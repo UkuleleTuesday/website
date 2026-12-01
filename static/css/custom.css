@@ -1061,3 +1061,62 @@
   max-width: 600px;
   margin: 0 auto 24px;
 }
+
+/* Header menu button: a real button, reset to look like the theme's icon */
+button.mobile-menu-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+button.mobile-menu-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* Phone menu: white labels on the brand green (7.4:1; the theme's teal was
+   2.65:1), one large link per line between hairlines. */
+.header_mobile {
+  background: #006566;
+}
+.header_mobile li span {
+  padding: 16px 15px;
+  border-top-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.header_mobile li a:hover span,
+.header_mobile li a:focus-visible span {
+  text-decoration: underline;
+}
+.header_mobile a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+.header_mobile .mobile-menu-note {
+  margin: 0;
+  padding: 16px 15px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+.header_mobile .tt-mobile-additional .social-icons {
+  border-top: 0;
+}
+
+/* Narrow desktops: the five nav links need the room, so the social icons
+   (also in the footer) step out of the header until 1180px. */
+@media (min-width: 979px) and (max-width: 1180px) {
+  .header_main .tt-main-additional {
+    display: none;
+  }
+}

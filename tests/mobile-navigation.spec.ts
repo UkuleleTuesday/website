@@ -100,4 +100,28 @@ test.describe('Mobile Navigation', () => {
     await hamburger.click();
     await expect(hamburger).not.toHaveClass(/open/);
   });
+
+  test('the menu button is a button that says whether the menu is open', async ({ page }) => {
+    await page.goto('/');
+    await page.setViewportSize({ width: 375, height: 667 });
+    const toggle = page.getByRole('button', { name: 'Menu' });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const mobileMenu = page.locator('.header_mobile');
+    await expect(mobileMenu.getByRole('link', { name: 'WhatsApp community' })).toBeVisible();
+    await expect(mobileMenu.getByRole('link', { name: 'Contact us' })).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(mobileMenu).not.toBeVisible();
+  });
+
+  test('menu labels are white on the brand green', async ({ page }) => {
+    await page.goto('/');
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const menu = page.locator('.header_mobile');
+    await expect(menu).toHaveCSS('background-color', 'rgb(0, 101, 102)');
+    await expect(menu.locator('li span').first()).toHaveCSS('color', 'rgb(255, 255, 255)');
+  });
 });
