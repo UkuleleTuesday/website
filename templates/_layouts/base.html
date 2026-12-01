@@ -19,11 +19,13 @@
     <meta content="{% block og_title %}{% endblock %}" property="og:title">
     <meta content="{% block og_description %}{% endblock %}"
           property="og:description">
-    <meta content="{% block og_url %}{% endblock %}" property="og:url">
+    <meta content="{{ base_url }}{% block og_url %}{% endblock %}"
+          property="og:url">
     <meta content="Ukulele Tuesday" property="og:site_name">
     <meta content="{% block article_modified_time %}{% endblock %}"
           property="article:modified_time">
-    <meta content="{% block og_image %}{% endblock %}" property="og:image">
+    <meta content="{{ base_url }}{% block og_image %}{% endblock %}"
+          property="og:image">
     <meta content="1000" property="og:image:width">
     <meta content="667" property="og:image:height">
     <meta content="image/jpeg" property="og:image:type">
@@ -32,7 +34,7 @@
           name="twitter:title">
     <meta content="{% block twitter_description %}{% endblock %}"
           name="twitter:description">
-    <meta content="{% block twitter_image %}{% endblock %}"
+    <meta content="{{ base_url }}{% block twitter_image %}{% endblock %}"
           name="twitter:image">
     <meta content="Estimated reading time" name="twitter:label1">
     <meta content="{% block twitter_reading_time %}{% endblock %}"
