@@ -1,3 +1,4 @@
+import datetime
 import os
 import re
 import shutil
@@ -172,7 +173,8 @@ def build():
                 calendar_enabled=calendar_enabled,
                 base_url=base_url,
                 breadcrumbs=breadcrumbs,
-                page_url=page_url
+                page_url=page_url,
+                current_year=datetime.date.today().year
             )
 
             output_path = os.path.join(OUTPUT_DIR, template_file)

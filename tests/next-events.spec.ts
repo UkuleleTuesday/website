@@ -1,8 +1,8 @@
 import { test, expect, Page } from '@playwright/test';
 
 /**
- * The "next session" box in Play Along With Us and the
- * "next gig" box in See Us Live, filled from the Events Calendar (issue #187).
+ * The next-session card in the homepage's session panel, filled from the
+ * Events Calendar (issue #187), and the upcoming events list below it.
  *
  * The clock is frozen on dates in late September 2026, when Dublin is on UTC+1:
  * a session from 20:00 to 22:30 in Dublin is 19:00 to 21:30 UTC.
@@ -82,12 +82,38 @@ test.describe('Next session on the homepage', () => {
     );
   });
 
+  test('a week off turns the card maroon', async ({ page }) => {
+    await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(2).map(session));
+    await expect(card(page)).toHaveAttribute('data-state', 'skipped');
+    await expect(card(page)).toHaveCSS('border-left-color', 'rgb(102, 2, 60)');
+    await expect(card(page).locator('.next-event-headline')).toHaveCSS('color', 'rgb(102, 2, 60)');
+  });
+
+  test('an ordinary week keeps the orange card', async ({ page }) => {
+    await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
+    await expect(card(page)).toHaveAttribute('data-state', 'upcoming');
+    await expect(card(page)).toHaveCSS('border-left-color', 'rgb(239, 165, 55)');
+  });
+
   test('keeps the built-in wording when the calendar fails', async ({ page }) => {
     await page.route('**/.netlify/functions/calendar', (route) => route.fulfill({ status: 500, json: {} }));
     await page.goto('/');
-    await expect(page.locator('.error-events')).toBeVisible();
+    await expect(page.locator('.error-events')).toContainText('Sessions run every Tuesday from 8pm');
     await expect(card(page).locator('.next-event-headline')).toHaveText('Every Tuesday from 8pm');
-    await expect(page.locator('.next-gig')).toBeHidden();
+    await expect(card(page).locator('.next-event-detail')).toHaveText('Central Dublin · Free · All levels welcome');
+    await expect(card(page).locator('[data-next-session-directions]')).toBeHidden();
+    await expect(card(page).locator('[data-next-session-fallback]')).toHaveAttribute('href', '/whatsapp/');
+  });
+
+  test('links to directions for the session venue', async ({ page }) => {
+    await openAt(page, '/', '2026-09-29T09:00:00Z', TUESDAYS.map(session));
+    const link = card(page).locator('[data-next-session-directions]');
+    await expect(link).toHaveText("Directions to The Stag's Head");
+    await expect(link).toHaveAttribute(
+      'href',
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STAGS_HEAD)}`,
+    );
+    await expect(card(page).locator('[data-next-session-fallback]')).toBeHidden();
   });
 
   test('the hero carries no next-session line', async ({ page }) => {
@@ -118,6 +144,7 @@ test.describe('A session away from the usual venue or day', () => {
     await expect(card(page).locator('.next-event-detail')).toHaveText(
       'Next session: Tuesday 8 December, 8pm · The Wild Duck Dublin',
     );
+    await expect(card(page).locator('[data-next-session-directions]')).toHaveText('Directions to The Wild Duck Dublin');
   });
 
   test('a session at another venue names that venue', async ({ page }) => {
@@ -176,16 +203,6 @@ test.describe('A week kept in the calendar but marked as cancelled', () => {
     await expect(card(page).locator('.next-event-headline')).toHaveText('No session this Tuesday');
   });
 
-  test('a cancelled gig is skipped for the next one', async ({ page }) => {
-    await openAt(page, '/', '2026-09-30T11:00:00Z', [
-      ...TUESDAYS.slice(1).map(session),
-      { ...gig, summary: 'Harvest Fair (cancelled)', start: { dateTime: '2026-10-24T15:00:00Z' } },
-      gig,
-    ]);
-    await expect(page.locator('.next-gig .next-event-headline')).toHaveText('Next gig: Saturday 14 November, 3pm');
-    await expect(page.locator('.next-gig .next-event-detail')).toHaveText('Ukulele Hooley · Dún Laoghaire');
-  });
-
   test('structured data marks the cancelled session as cancelled', async ({ page }) => {
     await openAt(page, '/', '2026-09-30T11:00:00Z', [
       renamed('2026-10-06', 'CANCELLED: Ukulele Tuesday Session'),
@@ -199,56 +216,107 @@ test.describe('A week kept in the calendar but marked as cancelled', () => {
   });
 });
 
-test.describe('Next gig on the homepage', () => {
-  test('shows the next concert in See Us Live', async ({ page }) => {
-    await openAt(page, '/', '2026-09-30T11:00:00Z', [...TUESDAYS.slice(1).map(session), gig]);
-    const box = page.locator('.next-gig');
-    await expect(box).toBeVisible();
-    await expect(box.locator('.next-event-headline')).toHaveText('Next gig: Saturday 14 November, 3pm');
-    await expect(box.locator('.next-event-detail')).toHaveText('Ukulele Hooley · Dún Laoghaire');
-  });
-
-  test('a gig on the day itself says today', async ({ page }) => {
-    await openAt(page, '/', '2026-11-14T09:00:00Z', [gig]);
-    await expect(page.locator('.next-gig .next-event-headline')).toHaveText('Next gig: today, 3pm');
-  });
-
-  test('renders like the next-session card, in its own section colour', async ({ page }) => {
-    await openAt(page, '/', '2026-09-30T11:00:00Z', [...TUESDAYS.slice(1).map(session), gig]);
-    await expect(page.locator('.next-gig')).toBeVisible();
-    const look = (selector: string) =>
-      page.locator(selector).evaluate((box) => {
-        const style = (el: Element) => getComputedStyle(el);
-        const headline = box.querySelector('.next-event-headline')!;
-        const detail = box.querySelector('.next-event-detail')!;
-        return {
-          padding: style(box).padding,
-          headline: [style(headline).fontSize, style(headline).fontWeight],
-          detail: style(detail).fontSize,
-          border: style(box).borderLeftColor,
-        };
-      });
-    const sessionBox = await look('#play-along .next-session');
-    const gigBox = await look('.next-gig');
-    expect({ ...gigBox, border: null }).toEqual({ ...sessionBox, border: null });
-    expect(sessionBox.border).toBe('rgb(0, 101, 102)');
-    expect(gigBox.border).toBe('rgb(102, 2, 60)');
-  });
-
-  test('stays hidden when no concert is announced', async ({ page }) => {
-    await openAt(page, '/', '2026-09-30T11:00:00Z', [festivalPlayAlong, ...TUESDAYS.slice(1).map(session)]);
-    await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Saturday 3 October, 2pm');
-    await expect(page.locator('.next-gig')).toBeHidden();
-  });
-
-  test('the event list still shows the first ten upcoming events', async ({ page }) => {
-    const weekly = Array.from({ length: 20 }, (_, week) =>
+test.describe('Upcoming events on the homepage', () => {
+  test('shows five events, and five more each time "Show more events" is pressed', async ({ page }) => {
+    const weekly = Array.from({ length: 12 }, (_, week) =>
       session(new Date(Date.UTC(2026, 9, 6 + week * 7)).toISOString().slice(0, 10)),
     );
-    await openAt(page, '/', '2026-09-30T11:00:00Z', [...weekly, gig]);
-    await expect(page.locator('#upcoming-events')).toHaveText('All Upcoming Events');
-    await expect(page.locator('#upcoming-events-list .calendar-event')).toHaveCount(10);
-    // The gig is beyond the list's ten events but still reaches See Us Live
-    await expect(page.locator('.next-gig')).toBeVisible();
+    await openAt(page, '/', '2026-09-30T11:00:00Z', weekly);
+    await expect(page.locator('#upcoming-events')).toHaveText('Upcoming sessions and gigs');
+    const visible = page.locator('#upcoming-events-list .calendar-event:visible');
+    const more = page.getByRole('button', { name: 'Show more events' });
+    await expect(visible).toHaveCount(5);
+    await more.click();
+    await expect(visible).toHaveCount(10);
+    await more.click();
+    await expect(visible).toHaveCount(12);
+    await expect(more).toHaveCount(0);
+  });
+
+  test('has no "Show more events" button when everything fits', async ({ page }) => {
+    await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
+    await expect(page.locator('#upcoming-events-list .calendar-event')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: 'Show more events' })).toHaveCount(0);
+  });
+
+  test('each event shows a date block and its times', async ({ page }) => {
+    await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
+    const first = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(first.locator('.event-day-name')).toHaveText('Tue');
+    await expect(first.locator('.event-day-number')).toHaveText('6');
+    await expect(first.locator('.event-day-month')).toHaveText('Oct');
+    await expect(first.locator('.event-time')).toHaveText('8pm to 10:30pm');
+  });
+
+  test('an all-day event over several days shows its range', async ({ page }) => {
+    const festival = {
+      summary: 'Ukulele Hooley',
+      description: '#concert',
+      location: 'Dún Laoghaire, Co. Dublin',
+      start: { date: '2026-10-09' },
+      end: { date: '2026-10-12' },
+    };
+    await openAt(page, '/', '2026-09-30T11:00:00Z', [festival]);
+    const row = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(row.locator('.event-day-name')).toHaveText('Fri');
+    await expect(row.locator('.event-day-number')).toHaveText('9–11');
+    await expect(row.locator('.event-time')).toHaveText('All day');
+  });
+
+  test('an all-day range across a month end names both months', async ({ page }) => {
+    const newYear = {
+      summary: 'New Year Busk',
+      description: '#concert',
+      location: 'Grafton Street, Dublin',
+      start: { date: '2026-12-30' },
+      end: { date: '2027-01-03' },
+    };
+    await openAt(page, '/', '2026-12-01T11:00:00Z', [newYear]);
+    const row = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(row.locator('.event-day-number')).toHaveText('30–2');
+    await expect(row.locator('.event-day-month')).toHaveText('Dec–Jan');
+  });
+
+  test('a timed event over several days shows its range and last day', async ({ page }) => {
+    const weekend = {
+      summary: 'Festival weekend',
+      description: '#concert',
+      location: 'Stradbally',
+      start: { dateTime: '2026-10-09T09:00:00Z' },
+      end: { dateTime: '2026-10-11T17:00:00Z' },
+    };
+    await openAt(page, '/', '2026-09-30T11:00:00Z', [weekend]);
+    const row = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(row.locator('.event-day-number')).toHaveText('9–11');
+    await expect(row.locator('.event-time')).toHaveText('10am to Sun 6pm');
+  });
+
+  test('focus moves to the first revealed event when the button goes', async ({ page }) => {
+    const weekly = Array.from({ length: 7 }, (_, week) =>
+      session(new Date(Date.UTC(2026, 9, 6 + week * 7)).toISOString().slice(0, 10)),
+    );
+    await openAt(page, '/', '2026-09-30T11:00:00Z', weekly);
+    await page.getByRole('button', { name: 'Show more events' }).click();
+    await expect(page.locator('#upcoming-events-list .calendar-event').nth(5)).toBeFocused();
+  });
+});
+
+test.describe('Next session without a location, and on the Play-Along Session page', () => {
+  test('a session with no location keeps the WhatsApp link instead of directions', async ({ page }) => {
+    const { location, ...noLocation } = session('2026-10-06');
+    await openAt(page, '/', '2026-09-30T11:00:00Z', [noLocation]);
+    await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
+    await expect(card(page).locator('[data-next-session-directions]')).toBeHidden();
+    await expect(card(page).locator('[data-next-session-fallback]')).toBeVisible();
+  });
+
+  test('the Play-Along Session page names this week\'s venue', async ({ page }) => {
+    const WILD_DUCK = 'The Wild Duck Dublin, 17/20 Sycamore St, Temple Bar, Dublin, Ireland';
+    await openAt(page, '/tuesday-session/', '2026-12-08T09:00:00Z', [
+      { ...session('2026-12-08'), location: WILD_DUCK, start: { dateTime: '2026-12-08T20:00:00Z' }, end: { dateTime: '2026-12-08T22:30:00Z' } },
+    ]);
+    const slot = page.locator('[data-next-session]');
+    await expect(slot.locator('.next-event-headline')).toHaveText('Tonight from 8pm');
+    await expect(slot.locator('[data-next-session-directions]')).toHaveText('Directions to The Wild Duck Dublin');
   });
 });

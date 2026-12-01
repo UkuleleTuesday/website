@@ -6,9 +6,10 @@
 // Use Netlify function to fetch calendar data (handles API key)
 const CALENDAR_API_URL = '/.netlify/functions/calendar';
 
-// The function returns up to 50 events so the next gig is found even when weekly
-// sessions fill the next few months; the event list still shows this many.
-const EVENT_LIST_LENGTH = 10;
+// The function returns up to 50 events, so the list can reach well past the
+// next few weekly sessions. It shows this many at first and this many more each
+// time "Show more events" is pressed.
+const EVENT_LIST_STEP = 5;
 
 // Times are shown in the venue's time zone, whatever the visitor's device says.
 const TIME_ZONE = 'Europe/Dublin';
@@ -44,36 +45,69 @@ function getEventType(event) {
 }
 
 /**
- * Format date for display
+ * The parts of a date for an event's date block: "Tue", "8", "Dec".
+ * All-day events carry a bare date, so read it as that date rather than as
+ * midnight in Dublin.
  */
-function formatEventDate(startDateTime, isAllDay) {
-  if (!startDateTime) return '';
-  
-  const start = new Date(startDateTime);
-  
-  const options = {
-    weekday: 'short',
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  };
-  
-  // All-day events carry a bare date: format it as that date, not as midnight in Dublin
-  options.timeZone = isAllDay ? 'UTC' : TIME_ZONE;
+function dayParts(date, isAllDay) {
+  const parts = {};
+  new Intl.DateTimeFormat('en-IE', {
+    weekday: 'short', day: 'numeric', month: 'short',
+    timeZone: isAllDay ? 'UTC' : TIME_ZONE
+  })
+    .formatToParts(date)
+    .forEach(part => { parts[part.type] = part.value; });
+  return { weekday: parts.weekday, day: parts.day, month: parts.month };
+}
 
-  let formatted = start.toLocaleDateString('en-IE', options);
+/**
+ * A sortable day key for a moment: in Dublin for timed events, as a bare date
+ * (UTC) for all-day ones.
+ */
+function dublinDayKey(date, isAllDay) {
+  return isAllDay ? date.toISOString().slice(0, 10) : dublinDate(date).key;
+}
 
-  if (!isAllDay) {
-    const timeOptions = {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-      timeZone: TIME_ZONE
-    };
-    formatted += ' at ' + start.toLocaleTimeString('en-IE', timeOptions);
+/**
+ * The date block and time line for an event in the list. An event over several
+ * days shows its range ("4–6"): "All day" when it is all-day, otherwise its
+ * start and its last day's end ("10am to Sun 6pm").
+ */
+function describeEventDate(event) {
+  const isAllDay = !event.start.dateTime;
+  const start = eventStart(event);
+  const first = dayParts(start, isAllDay);
+  let day = first.day;
+  let month = first.month;
+
+  // The last day the event runs: an all-day end date is the day after it
+  // finishes, and a timed event ending at midnight belongs to the day before.
+  let last = null;
+  if (isAllDay && event.end && event.end.date) {
+    last = new Date(new Date(event.end.date).getTime() - 24 * 60 * 60 * 1000);
+  } else if (!isAllDay && event.end && event.end.dateTime) {
+    last = new Date(eventEnd(event).getTime() - 60 * 1000);
   }
-  
-  return formatted;
+  const lastParts = last && last > start ? dayParts(last, isAllDay) : null;
+  const spansDays = lastParts !== null && dublinDayKey(last, isAllDay) !== dublinDayKey(start, isAllDay);
+
+  if (spansDays) {
+    day = `${first.day}–${lastParts.day}`;
+    if (lastParts.month !== first.month) {
+      month = `${first.month}–${lastParts.month}`;
+    }
+  }
+
+  let time = 'All day';
+  if (!isAllDay) {
+    time = formatClockTime(start);
+    if (event.end && event.end.dateTime) {
+      const until = formatClockTime(eventEnd(event));
+      time += spansDays ? ` to ${lastParts.weekday} ${until}` : ` to ${until}`;
+    }
+  }
+
+  return { weekday: first.weekday, day, month, time, iso: event.start.dateTime || event.start.date };
 }
 
 /**
@@ -200,13 +234,6 @@ function findNextSession(events, now) {
 }
 
 /**
- * The next concert that has not started yet and is not cancelled, or null
- */
-function findNextGig(events, now) {
-  return events.find(event => getEventType(event) === 'concert' && !isCancelled(event) && !hasStarted(event, now)) || null;
-}
-
-/**
  * "8pm", "10:30pm"
  */
 function formatClockTime(date) {
@@ -291,7 +318,7 @@ function describeNextSession(next) {
 
 /**
  * Fill every [data-next-session] slot. Slots keep their built-in "every Tuesday"
- * text when the calendar has no upcoming session.
+ * text, which names no venue, when the calendar has no upcoming session.
  */
 function renderNextSession(events, now) {
   const next = findNextSession(events, now);
@@ -299,8 +326,38 @@ function renderNextSession(events, now) {
     return;
   }
   const text = describeNextSession(next);
+  const directions = directionsLink(next.event);
 
-  document.querySelectorAll('[data-next-session]').forEach(slot => fillNextEvent(slot, text));
+  document.querySelectorAll('[data-next-session]').forEach(slot => {
+    fillNextEvent(slot, text);
+    // The card's colour follows its state: a week off is called out in maroon.
+    // Set by name so optimize-css.mjs (PurgeCSS) keeps the [data-state] rules.
+    slot.setAttribute('data-state', next.state);
+    const link = slot.querySelector('[data-next-session-directions]');
+    const fallback = slot.querySelector('[data-next-session-fallback]');
+    if (link && directions) {
+      link.href = directions.href;
+      link.textContent = directions.label;
+      link.hidden = false;
+      if (fallback) fallback.hidden = true;
+    }
+  });
+}
+
+/**
+ * A Google Maps link to the session's location, or null when the event has none.
+ * "Directions to The Stag's Head" at the usual venue, otherwise the place name.
+ */
+function directionsLink(event) {
+  const location = (event.location || '').trim();
+  if (!location) {
+    return null;
+  }
+  const place = SESSION_VENUE_PATTERN.test(location) ? 'The Stag\'s Head' : location.split(',')[0].trim();
+  return {
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`,
+    label: `Directions to ${place}`
+  };
 }
 
 /**
@@ -314,41 +371,27 @@ function fillNextEvent(slot, text) {
 }
 
 /**
- * Wording for the next-gig box, in the same shape as the next-session card:
- * the date and time as the headline, what and where as the detail line.
+ * "Show more events" reveals the next few hidden events, and goes once none are left.
  */
-function describeNextGig(gig, now) {
-  const start = eventStart(gig);
-  const time = gig.start.dateTime ? formatClockTime(start) : '';
-  const isToday = dublinDate(start).key === dublinDate(now).key;
-  const day = isToday ? 'today' : formatDay(start, 'long');
-
-  const title = (gig.summary || '').trim();
-  const place = (gig.location || '').split(',')[0].trim();
-  const details = [];
-  if (title) details.push(title);
-  if (place && place.toLowerCase() !== title.toLowerCase()) details.push(place);
-
-  return {
-    headline: `Next gig: ${day}${time ? `, ${time}` : ''}`,
-    detail: details.join(' · ')
-  };
-}
-
-/**
- * Fill and reveal every [data-next-gig] slot; they stay hidden when no gig is announced.
- */
-function renderNextGig(events, now) {
-  const gig = findNextGig(events, now);
-  if (!gig) {
+function bindShowMore(container) {
+  const button = container.querySelector('.events-more');
+  if (!button) {
     return;
   }
-
-  const text = describeNextGig(gig, now);
-
-  document.querySelectorAll('[data-next-gig]').forEach(slot => {
-    fillNextEvent(slot, text);
-    slot.hidden = false;
+  button.addEventListener('click', () => {
+    const hiddenEvents = container.querySelectorAll('.calendar-event[hidden]');
+    const revealed = Array.from(hiddenEvents).slice(0, EVENT_LIST_STEP);
+    revealed.forEach(event => { event.hidden = false; });
+    if (hiddenEvents.length <= EVENT_LIST_STEP) {
+      // The button goes once nothing is left: move focus to the first event it
+      // revealed rather than letting it drop back to the top of the page.
+      button.remove();
+      const first = revealed[0];
+      if (first) {
+        if (!first.hasAttribute('tabindex')) first.setAttribute('tabindex', '-1');
+        first.focus();
+      }
+    }
   });
 }
 
@@ -368,30 +411,38 @@ function renderEvents(events, containerId) {
   }
   
   const eventsHTML = events.map((event, index) => {
-    // Google Calendar API returns start.dateTime for timed events or start.date for all-day events
-    const startDateTime = event.start.dateTime || event.start.date;
-    const isAllDay = !event.start.dateTime; // If no dateTime, it's an all-day event
     const eventType = getEventType(event);
-    
-    const dateStr = formatEventDate(startDateTime, isAllDay);
+    const when = describeEventDate(event);
+
     const location = event.location ? `<div class="event-location">📍 ${escapeHtml(event.location)}</div>` : '';
     const description = event.description ? `<div class="event-description event-description--hidden" id="event-desc-${index}">${sanitizeHtml(event.description)}</div>` : '';
     const toggleIndicator = event.description ? `<span class="toggle-indicator" aria-hidden="true">▸</span>` : '';
-    
+
     return `
-      <div class="calendar-event ${eventType}" data-event-index="${index}" ${description ? 'role="button" tabindex="0" aria-expanded="false" aria-controls="event-desc-' + index + '"' : ''}>
-        <div class="event-date">${dateStr}</div>
-        <div class="event-title-wrapper">
-          ${toggleIndicator}
-          <div class="event-title">${escapeHtml(event.summary || 'Untitled Event')}</div>
+      <div class="calendar-event ${eventType}" data-event-index="${index}" ${index >= EVENT_LIST_STEP ? 'hidden' : ''} ${description ? 'role="button" tabindex="0" aria-expanded="false" aria-controls="event-desc-' + index + '"' : ''}>
+        <time class="event-day" datetime="${escapeHtml(when.iso)}">
+          <span class="event-day-name">${escapeHtml(when.weekday)}</span>
+          <span class="event-day-number">${escapeHtml(when.day)}</span>
+          <span class="event-day-month">${escapeHtml(when.month)}</span>
+        </time>
+        <div class="event-body">
+          <div class="event-title-wrapper">
+            ${toggleIndicator}
+            <div class="event-title">${escapeHtml(event.summary || 'Untitled Event')}</div>
+          </div>
+          <div class="event-time">${escapeHtml(when.time)}</div>
+          ${description}
+          ${location}
         </div>
-        ${description}
-        ${location}
       </div>
     `;
   }).join('');
   
-  container.innerHTML = eventsHTML;
+  const moreButton = events.length > EVENT_LIST_STEP
+    ? '<button type="button" class="home-btn home-btn-secondary events-more">Show more events</button>'
+    : '';
+  container.innerHTML = eventsHTML + moreButton;
+  bindShowMore(container);
   
   // Add click/touch handlers for events with descriptions
   const eventElements = container.querySelectorAll('.calendar-event');
@@ -599,7 +650,7 @@ function addEventsToStructuredData(events) {
 
 /**
  * Initialize the calendar: the event list when the page has one, the next-session
- * and next-gig lines wherever they appear, and the structured data.
+ * card wherever it appears, and the structured data.
  */
 async function initCalendar(containerId) {
   const container = document.getElementById(containerId);
@@ -615,14 +666,15 @@ async function initCalendar(containerId) {
     const notStarted = events.filter(event => !hasStarted(event, now));
 
     if (container) {
-      renderEvents(notStarted.slice(0, EVENT_LIST_LENGTH), containerId);
+      renderEvents(notStarted, containerId);
     }
     renderNextSession(events, now);
-    renderNextGig(events, now);
     addEventsToStructuredData(notStarted);
   } catch (error) {
     if (container) {
-      container.innerHTML = '<p class="error-events">Unable to load events. Please try again later.</p>';
+      container.innerHTML = '<p class="error-events"><strong>We couldn’t load the calendar just now.</strong> ' +
+        'Sessions run every Tuesday from 8pm, and venue changes go to ' +
+        '<a href="/whatsapp/">our WhatsApp community</a> first.</p>';
     }
   }
 }
