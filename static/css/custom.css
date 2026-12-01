@@ -105,7 +105,7 @@
 }
 
 /* Homepage hero: a short photo band, not a full screen. It carries a literal
-   H1, a one-line tagline and two buttons, so the Play Along card with the next
+   H1 and two buttons, so the Play Along card with the next
    session sits on the first screen below it, on a phone as on desktop. The
    photo is darkened enough for white text to pass contrast without relying on
    a text shadow. */
@@ -153,14 +153,6 @@
   line-height: 1.15;
   letter-spacing: 0;
 }
-.hero-tagline {
-  margin: 12px auto 0;
-  max-width: 620px;
-  color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 18px;
-  line-height: 1.5;
-}
 .hero-buttons {
   margin-top: 24px;
   display: flex;
@@ -199,9 +191,6 @@
   }
   .hero-title {
     font-size: 34px;
-  }
-  .hero-tagline {
-    font-size: 15px;
   }
   .hero-buttons {
     margin-top: 18px;
