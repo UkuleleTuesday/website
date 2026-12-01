@@ -108,7 +108,7 @@
    H1 over the maroon-tinted photo, then a white panel that overlaps the banner
    and groups this week's session, the two main buttons and the first-timer's
    facts. Below it, sections share one 900px column and one header style (an H2
-   over a dark rule), and the page ends in the maroon band. */
+   over a hairline), and the page ends in the maroon band. */
 .hero-banner {
   position: relative;
   left: 50%;
@@ -278,7 +278,7 @@
   gap: 8px 24px;
   margin-bottom: 8px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #293340;
+  border-bottom: 1px solid #dfe3e6;
 }
 .entry-content .home-section-title {
   margin: 0;
@@ -464,7 +464,7 @@
     width: 60px;
     height: 60px;
     cursor: pointer;
-    order: 3; /* Position at far right, after BOOK US button */
+    order: 3; /* Position at far right */
   }
   
   /* Ensure logo image area maintains its layout */
@@ -472,10 +472,6 @@
     order: 1;
   }
   
-  /* Position mobile extra button in the center */
-  .header_logo .header-mobile-extras {
-    order: 2;
-  }
   
   /* Ensure the mobile menu hamburger lines are visible */
   .mobile-menu-toggle .lines {
