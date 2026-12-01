@@ -630,7 +630,7 @@
    description and location. The row's left bar carries the event type colour. */
 .calendar-event {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: minmax(56px, max-content) minmax(0, 1fr);
   column-gap: 20px;
   align-items: start;
 }
@@ -784,9 +784,6 @@
   font-family: 'Poppins', sans-serif;
   text-align: left;
 }
-.next-event[hidden] {
-  display: none;
-}
 .next-event-headline {
   display: block;
   color: #293340;
@@ -828,7 +825,7 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .calendar-event {
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: minmax(44px, max-content) minmax(0, 1fr);
     column-gap: 14px;
   }
 
@@ -1046,4 +1043,20 @@
 .site-footer .footer-links a:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
+}
+
+/* Read by screen readers, not shown */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Play-Along Session page: this week's session above the map */
+.session-next-event {
+  max-width: 600px;
+  margin: 0 auto 24px;
 }

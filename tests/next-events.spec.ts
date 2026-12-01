@@ -262,4 +262,61 @@ test.describe('Upcoming events on the homepage', () => {
     await expect(row.locator('.event-day-number')).toHaveText('9–11');
     await expect(row.locator('.event-time')).toHaveText('All day');
   });
+
+  test('an all-day range across a month end names both months', async ({ page }) => {
+    const newYear = {
+      summary: 'New Year Busk',
+      description: '#concert',
+      location: 'Grafton Street, Dublin',
+      start: { date: '2026-12-30' },
+      end: { date: '2027-01-03' },
+    };
+    await openAt(page, '/', '2026-12-01T11:00:00Z', [newYear]);
+    const row = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(row.locator('.event-day-number')).toHaveText('30–2');
+    await expect(row.locator('.event-day-month')).toHaveText('Dec–Jan');
+  });
+
+  test('a timed event over several days shows its range and last day', async ({ page }) => {
+    const weekend = {
+      summary: 'Festival weekend',
+      description: '#concert',
+      location: 'Stradbally',
+      start: { dateTime: '2026-10-09T09:00:00Z' },
+      end: { dateTime: '2026-10-11T17:00:00Z' },
+    };
+    await openAt(page, '/', '2026-09-30T11:00:00Z', [weekend]);
+    const row = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(row.locator('.event-day-number')).toHaveText('9–11');
+    await expect(row.locator('.event-time')).toHaveText('10am to Sun 6pm');
+  });
+
+  test('focus moves to the first revealed event when the button goes', async ({ page }) => {
+    const weekly = Array.from({ length: 7 }, (_, week) =>
+      session(new Date(Date.UTC(2026, 9, 6 + week * 7)).toISOString().slice(0, 10)),
+    );
+    await openAt(page, '/', '2026-09-30T11:00:00Z', weekly);
+    await page.getByRole('button', { name: 'Show more events' }).click();
+    await expect(page.locator('#upcoming-events-list .calendar-event').nth(5)).toBeFocused();
+  });
+});
+
+test.describe('Next session without a location, and on the Play-Along Session page', () => {
+  test('a session with no location keeps the WhatsApp link instead of directions', async ({ page }) => {
+    const { location, ...noLocation } = session('2026-10-06');
+    await openAt(page, '/', '2026-09-30T11:00:00Z', [noLocation]);
+    await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
+    await expect(card(page).locator('[data-next-session-directions]')).toBeHidden();
+    await expect(card(page).locator('[data-next-session-fallback]')).toBeVisible();
+  });
+
+  test('the Play-Along Session page names this week\'s venue', async ({ page }) => {
+    const WILD_DUCK = 'The Wild Duck Dublin, 17/20 Sycamore St, Temple Bar, Dublin, Ireland';
+    await openAt(page, '/tuesday-session/', '2026-12-08T09:00:00Z', [
+      { ...session('2026-12-08'), location: WILD_DUCK, start: { dateTime: '2026-12-08T20:00:00Z' }, end: { dateTime: '2026-12-08T22:30:00Z' } },
+    ]);
+    const slot = page.locator('[data-next-session]');
+    await expect(slot.locator('.next-event-headline')).toHaveText('Tonight from 8pm');
+    await expect(slot.locator('[data-next-session-directions]')).toHaveText('Directions to The Wild Duck Dublin');
+  });
 });

@@ -61,8 +61,17 @@ function dayParts(date, isAllDay) {
 }
 
 /**
- * The date block and time line for an event in the list. An all-day event
- * over several days shows its range ("4–6") and "All day".
+ * A sortable day key for a moment: in Dublin for timed events, as a bare date
+ * (UTC) for all-day ones.
+ */
+function dublinDayKey(date, isAllDay) {
+  return isAllDay ? date.toISOString().slice(0, 10) : dublinDate(date).key;
+}
+
+/**
+ * The date block and time line for an event in the list. An event over several
+ * days shows its range ("4–6"): "All day" when it is all-day, otherwise its
+ * start and its last day's end ("10am to Sun 6pm").
  */
 function describeEventDate(event) {
   const isAllDay = !event.start.dateTime;
@@ -71,15 +80,21 @@ function describeEventDate(event) {
   let day = first.day;
   let month = first.month;
 
+  // The last day the event runs: an all-day end date is the day after it
+  // finishes, and a timed event ending at midnight belongs to the day before.
+  let last = null;
   if (isAllDay && event.end && event.end.date) {
-    // An all-day event's end date is the day after it finishes
-    const last = new Date(new Date(event.end.date).getTime() - 24 * 60 * 60 * 1000);
-    if (last > start) {
-      const lastParts = dayParts(last, true);
-      day = `${first.day}–${lastParts.day}`;
-      if (lastParts.month !== first.month) {
-        month = `${first.month}–${lastParts.month}`;
-      }
+    last = new Date(new Date(event.end.date).getTime() - 24 * 60 * 60 * 1000);
+  } else if (!isAllDay && event.end && event.end.dateTime) {
+    last = new Date(eventEnd(event).getTime() - 60 * 1000);
+  }
+  const lastParts = last && last > start ? dayParts(last, isAllDay) : null;
+  const spansDays = lastParts !== null && dublinDayKey(last, isAllDay) !== dublinDayKey(start, isAllDay);
+
+  if (spansDays) {
+    day = `${first.day}–${lastParts.day}`;
+    if (lastParts.month !== first.month) {
+      month = `${first.month}–${lastParts.month}`;
     }
   }
 
@@ -87,7 +102,8 @@ function describeEventDate(event) {
   if (!isAllDay) {
     time = formatClockTime(start);
     if (event.end && event.end.dateTime) {
-      time += ` to ${formatClockTime(eventEnd(event))}`;
+      const until = formatClockTime(eventEnd(event));
+      time += spansDays ? ` to ${lastParts.weekday} ${until}` : ` to ${until}`;
     }
   }
 
@@ -364,9 +380,17 @@ function bindShowMore(container) {
   }
   button.addEventListener('click', () => {
     const hiddenEvents = container.querySelectorAll('.calendar-event[hidden]');
-    Array.from(hiddenEvents).slice(0, EVENT_LIST_STEP).forEach(event => { event.hidden = false; });
+    const revealed = Array.from(hiddenEvents).slice(0, EVENT_LIST_STEP);
+    revealed.forEach(event => { event.hidden = false; });
     if (hiddenEvents.length <= EVENT_LIST_STEP) {
+      // The button goes once nothing is left: move focus to the first event it
+      // revealed rather than letting it drop back to the top of the page.
       button.remove();
+      const first = revealed[0];
+      if (first) {
+        if (!first.hasAttribute('tabindex')) first.setAttribute('tabindex', '-1');
+        first.focus();
+      }
     }
   });
 }

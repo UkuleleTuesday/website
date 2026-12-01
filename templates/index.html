@@ -32,7 +32,7 @@
         <article class="page type-page status-publish hentry" id="post-9">
           <div class="entry-content">
             {# Opens like every other page: a literal H1 over the maroon-tinted photo. #}
-            <section class="hero-banner" aria-labelledby="home-title">
+            <section class="hero-banner">
               <picture class="hero-banner-bg">
                 <source srcset="/assets/images/ukulele-tuesday-showcase-01.avif"
                         type="image/avif">
@@ -52,9 +52,8 @@
                panel that overlaps the banner so it sits on the first screen. The card is
                filled from the Events Calendar by static/js/calendar.js; its built-in
                wording is the fallback and names no venue, since the venue can change. #}
-            <section class="home-session"
-                     id="play-along"
-                     aria-label="The play-along session">
+            <section class="home-session" id="play-along" aria-labelledby="session-title">
+              <h2 class="screen-reader-text" id="session-title">This week’s session</h2>
               <div class="home-session-panel">
                 <div class="next-event next-session" data-next-session>
                   <strong class="next-event-headline">Every Tuesday from 8pm</strong>
