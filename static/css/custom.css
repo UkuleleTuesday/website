@@ -338,23 +338,6 @@
 .entry-content .home-book-copy p {
   margin: 0;
 }
-.entry-content .home-book-proof {
-  align-self: stretch;
-  padding: 12px 0;
-  border-top: 1px solid #dfe3e6;
-  border-bottom: 1px solid #dfe3e6;
-  color: #293340;
-  font-size: 14px;
-  line-height: 22px;
-}
-.home-book-proof span {
-  display: block;
-  color: #6d7783;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
 
 /* The wave sits in the band's top 50px; keep the headings clear of it. */
 .entry-content .home-band {
@@ -443,8 +426,12 @@
   .home-band-inner {
     padding: 0 15px;
   }
-  .home-band-item .home-btn {
+  /* On a phone every button is full width; on wider screens they keep
+     their own width, aligned left like the text above them. */
+  .entry-content .home-btn {
+    display: block;
     align-self: stretch;
+    width: 100%;
   }
 }
 
