@@ -4,62 +4,76 @@
   <div class="footer_main">
     <div class="site-container">
       <div class="footer_widget_ctn">
+        {# Every page's way to the five top tasks and the things every page needs.
+           No session time or venue: the venue moves, and the homepage and the
+           Play-Along Session page answer it from the calendar. #}
         <div class="footer_widget footer-col first_col">
-          <section class="footer-widget widget_text" id="text-2">
+          <section class="footer-widget">
+            <h2 class="footer-widget-title">Ukulele Tuesday</h2>
+            <ul class="footer-links">
+              <li>
+                <a href="/tuesday-session/">Play-Along Session</a>
+              </li>
+              <li>
+                <a href="https://songbooks.ukuleletuesday.ie/">Songbook</a>
+              </li>
+              <li>
+                <a href="/book-us/">Book Us</a>
+              </li>
+              <li>
+                <a href="/support-us">Support Us</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <div class="footer_widget footer-col">
+          <section class="footer-widget">
             <h2 class="footer-widget-title">Get In Touch</h2>
-            <div class="textwidget">
-              <p>
-                Need to reach us? <a href="/contact-us/">Say hi here</a>.
+            <ul class="footer-links">
+              <li>
+                <a href="/contact-us/">Contact us</a>
+              </li>
+              <li>
+                <a href="/whatsapp/">WhatsApp community</a>
+              </li>
+              <li>
+                <a href="/code-of-conduct/">Code of Conduct</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <div class="footer_widget footer-col">
+          <section class="widget_text footer-widget widget_custom_html"
+                   id="custom_html-2">
+            <div class="textwidget custom-html-widget">
+              <p style="text-align: center">
+                <a href="https://www.ukuleletuesday.ie/">
+                  {{ static_picture("ut-icon-white-green-header-1", "png", "Ukulele Tuesday icon", 80, 128, loading="lazy") }}
+                </a>
               </p>
             </div>
           </section>
         </div>
-        <div class="footer_widget footer-col">
-          <section class="footer-widget widget_text" id="text-3">
-            <h2 class="footer-widget-title">The Play-Along Session</h2>
-            <div class="textwidget">
-              <p>Tuesdays from 20:00 to 22:30</p>
-              <p>
-                Address: <strong><a href="https://www.google.com/maps/dir//The+Stags+Head+1+Dame+Ct+Dublin+D02+TW84/@53.3438235,-6.2636593,16z/data=!4m8!4m7!1m0!1m5!1m1!1s0x48670e9ce8919bf1:0x7310209e5b553be6!2m2!1d-6.2636593!2d53.3438235"
-   rel="noopener"
-   target="_blank">The Stags Head, 1 Dame Ct, Dublin, D02
-              TW84</a></strong>
-            </p>
-          </div>
-        </section>
       </div>
-      <div class="footer_widget footer-col">
-        <section class="widget_text footer-widget widget_custom_html"
-                 id="custom_html-2">
-          <div class="textwidget custom-html-widget">
-            <p style="text-align: center">
-              <a href="https://www.ukuleletuesday.ie/">
-                {{ static_picture("ut-icon-white-green-header-1", "png", "Ukulele Tuesday icon", 80, 128, loading="lazy") }}
-              </a>
-            </p>
-          </div>
-        </section>
-      </div>
+      <!-- .footer_widget_ctn -->
     </div>
-    <!-- .footer_widget_ctn -->
+    <!-- .container -->
   </div>
-  <!-- .container -->
-</div>
-<!-- .footer_main -->
-<div class="footer_sub">
-  <div class="site-container">
-    <div class="footer_sub_left">
-      <div class="f_text_one">
-        <span>© 2022 Ukulele Tuesday.</span>
+  <!-- .footer_main -->
+  <div class="footer_sub">
+    <div class="site-container">
+      <div class="footer_sub_left">
+        <div class="f_text_one">
+          <span>© {{ current_year }} Ukulele Tuesday</span>
+        </div>
+      </div>
+      <div class="footer_sub_center"></div>
+      <div class="footer_sub_right">
+        <div class="f_si">{{ social_icons("simple") }}</div>
       </div>
     </div>
-    <div class="footer_sub_center"></div>
-    <div class="footer_sub_right">
-      <div class="f_si">{{ social_icons("simple") }}</div>
-    </div>
+    <!-- .container -->
   </div>
-  <!-- .container -->
-</div>
-<!-- .footer_sub -->
+  <!-- .footer_sub -->
 </footer>
 <!-- #site-colophon -->

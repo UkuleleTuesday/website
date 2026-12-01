@@ -666,12 +666,12 @@
 }
 
 .event-description a {
-  color: #1db1ad;
+  color: #006566;
   text-decoration: underline;
 }
 
 .event-description a:hover {
-  color: #006566;
+  color: #66023c;
 }
 
 .loading-events,
@@ -961,4 +961,28 @@
   font-size: 18px;
   line-height: 26px;
   text-align: center;
+}
+
+/* Footer link lists: one link per line, in the footer's own grey, underlined so
+   they read as links on the dark ground. */
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-links li {
+  margin: 0;
+}
+.site-footer .footer-links a {
+  display: inline-block;
+  padding: 6px 0;
+  color: #aeb7c1;
+  text-decoration: underline;
+}
+.site-footer .footer-links a:hover {
+  color: #ffffff;
+}
+.site-footer .footer-links a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
