@@ -26,6 +26,9 @@ const OUTPUT_DIR = 'public/assets/images';
 // in templates/_macros/images.html lists these in its srcset).
 const CONTENT_WIDTHS = [300, 500, 768];
 
+// Widths of the page banner variants, in addition to the 1800 w original.
+const BANNER_WIDTHS = [480, 768, 1200];
+
 // Images referenced in <img srcset> in templates, mapped to the widths of the
 // responsive variants to generate in addition to the full-size conversion.
 const RESPONSIVE_IMAGES = new Map([
@@ -34,9 +37,12 @@ const RESPONSIVE_IMAGES = new Map([
   ['Ukulele-Tuesday-play-along-Monopolele-2023.jpg', CONTENT_WIDTHS],
   ['Ukulele-Tuesday-community-group-Darkness-Into-Light.jpg', CONTENT_WIDTHS],
   ['Ukulele-Tuesday-songwriting-workshop-Galway-Uke-Fest-2026.jpg', CONTENT_WIDTHS],
-  // Homepage hero background, full-bleed: phones get the 480/768/1200 w
-  // variants instead of the 1800 w original (#236).
-  ['ukulele-tuesday-showcase-01.jpg', [480, 768, 1200]],
+  // Page banners, full-bleed: phones get the 480/768/1200 w variants instead
+  // of the 1800 w original (#236). page_banner in templates/_macros/banner.html
+  // lists these widths in its srcset.
+  ['ukulele-tuesday-showcase-01.jpg', BANNER_WIDTHS],
+  ['jam-session-in-stags-head-banner.jpg', BANNER_WIDTHS],
+  ['banner-ukulele-tuesday-mic-crowd.jpg', BANNER_WIDTHS],
 ]);
 
 // WebP quality (0–100). 85 gives excellent quality with ~30 % size reduction vs JPEG.

@@ -1,5 +1,7 @@
 {% extends "_layouts/base.html" %}
+{% set HOME_BANNER_SIZES = "(max-width: 359px) 410px, 100vw" %}
 {% from "_macros/images.html" import content_picture %}
+{% from "_macros/banner.html" import page_banner, banner_preload %}
 {% block title %}Ukulele group Dublin: free weekly play-along | Ukulele Tuesday{% endblock %}
 {% block description %}
   A free ukulele play-along every Tuesday from 8pm in central Dublin. All levels welcome, no tickets. Bring a ukulele or borrow one of ours.
@@ -19,14 +21,8 @@
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-Band-playing.jpg{% endblock %}
 {% block twitter_reading_time %}2 minutes{% endblock %}
 {% block lcp_preload %}
-  {# Same srcset and sizes as the hero <picture> below, so phones preload a small variant (#236). #}
-  <link as="image"
-        fetchpriority="high"
-        href="/assets/images/ukulele-tuesday-showcase-01.avif"
-        imagesizes="(max-width: 359px) 410px, 100vw"
-        imagesrcset="/assets/images/ukulele-tuesday-showcase-01-480w.avif 480w, /assets/images/ukulele-tuesday-showcase-01-768w.avif 768w, /assets/images/ukulele-tuesday-showcase-01-1200w.avif 1200w, /assets/images/ukulele-tuesday-showcase-01.avif 1800w"
-        rel="preload"
-        type="image/avif">
+  {# The band is taller than the photo's ratio on the narrowest phones, where the title takes three lines. #}
+  {{ banner_preload("ukulele-tuesday-showcase-01", HOME_BANNER_SIZES) }}
 {% endblock %}
 {% block content %}
   <main class="site-main full-width-container" id="page-main" role="main">
@@ -34,35 +30,11 @@
       <div class="article_ctn">
         <article class="page type-page status-publish hentry" id="post-9">
           <div class="entry-content">
-            {# Opens like every other page: a literal H1 over the maroon-tinted photo. #}
-            <section class="hero-banner">
-              <picture class="hero-banner-bg">
-                <!-- The band is full width, except on the narrowest phones where the
-                     three-line title makes it taller than the photo's ratio. -->
-                <source sizes="(max-width: 359px) 410px,
-                               100vw"
-                        srcset="/assets/images/ukulele-tuesday-showcase-01-480w.avif 480w,
-                                /assets/images/ukulele-tuesday-showcase-01-768w.avif 768w,
-                                /assets/images/ukulele-tuesday-showcase-01-1200w.avif 1200w,
-                                /assets/images/ukulele-tuesday-showcase-01.avif 1800w"
-                        type="image/avif">
-                <source sizes="(max-width: 359px) 410px,
-                               100vw"
-                        srcset="/assets/images/ukulele-tuesday-showcase-01-480w.webp 480w,
-                                /assets/images/ukulele-tuesday-showcase-01-768w.webp 768w,
-                                /assets/images/ukulele-tuesday-showcase-01-1200w.webp 1200w,
-                                /assets/images/ukulele-tuesday-showcase-01.webp 1800w"
-                        type="image/webp">
-                <img alt=""
-                     fetchpriority="high"
-                     height="1044"
-                     src="/assets/images/ukulele-tuesday-showcase-01.jpg"
-                     width="1800">
-              </picture>
-              <div class="hero-banner-content">
-                <h1 class="hero-title" id="home-title">Dublin’s free weekly ukulele play-along</h1>
-              </div>
-            </section>
+            {{ page_banner("Dublin’s free weekly ukulele play-along",
+                        "ukulele-tuesday-showcase-01",
+                        1044,
+                        sizes=HOME_BANNER_SIZES,
+                        modifier="hero-banner-home") }}
             {# This week's session, the songbook and the first-timer's facts, grouped in one
                panel that overlaps the banner so it sits on the first screen. The card is
                filled from the Events Calendar by static/js/calendar.js; its built-in

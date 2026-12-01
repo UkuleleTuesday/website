@@ -1,4 +1,5 @@
 {% extends "_layouts/base.html" %}
+{% from "_macros/banner.html" import page_banner, banner_preload %}
 {% block title %}Ukulele Tuesday Play-Along Session{% endblock %}
 {% block description %}
   The Ukulele Tuesday play-along session is hosted every Tuesday from 8 PM in the Stag's Head. Ukulele players of all levels are welcome to join in.
@@ -9,7 +10,7 @@
   The Ukulele Tuesday play-along session is hosted every Tuesday from 8 PM in the Stag's Head. Ukulele players of all levels are welcome to join in.
 {% endblock %}
 {% block og_url %}/tuesday-session/{% endblock %}
-{% block article_modified_time %}2025-07-25T23:38:46+00:00{% endblock %}
+{% block article_modified_time %}2026-12-01T00:00:00+00:00{% endblock %}
 {% block og_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
 {% block twitter_title %}Ukulele Tuesday Play-Along Session{% endblock %}
 {% block twitter_description %}
@@ -17,12 +18,7 @@
 {% endblock %}
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
 {% block twitter_reading_time %}2 minutes{% endblock %}
-{% block lcp_preload %}
-  <link as="image"
-        href="/assets/images/jam-session-in-stags-head-banner.avif"
-        rel="preload"
-        type="image/avif">
-{% endblock %}
+{% block lcp_preload %}{{ banner_preload("jam-session-in-stags-head-banner") }}{% endblock %}
 {% block content %}
   <main class="site-main full-width-container no no no"
         id="page-main"
@@ -34,41 +30,9 @@
           </header>
           <!-- .entry-content-header -->
           <div class="entry-content">
-            {% set banner_title = "The Play-Along Session" %}
-            {% set banner_image_url = "/assets/images/jam-session-in-stags-head-banner.jpg" %}
-            {% set banner_class = "banner-padding" %}
-            {% include "_partials/banner.html" %}
-            <div class="row-full-width clearfix"></div>
-            <div class="content-row section-teal row-fill" data-vc-full-width="true">
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="col col-8">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <h2 class="text-normal section-heading"
-                        data-max_size=""
-                        data-min_size="18"
-                        style="color: #ffffff;
-                               text-align: center;
-                               letter-spacing:0px">
-                      Love to play uke?
-                      Love to sing? Join us in the Stag's Head, Dame Lane, every Tuesday from 8
-                      PM.
-                    </h2>
-                  </div>
-                </div>
-              </div>
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
-            </div>
+            {{ page_banner("The Play-Along Session",
+                        "jam-session-in-stags-head-banner",
+                        1035) }}
             <div class="row-full-width clearfix"></div>
             <div class="content-row">
               <div class="col col-6">

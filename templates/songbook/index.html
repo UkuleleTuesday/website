@@ -1,4 +1,5 @@
 {% extends "_layouts/base.html" %}
+{% from "_macros/banner.html" import page_banner, banner_preload %}
 {% block title %}Ukulele Tuesday Songbooks{% endblock %}
 {% block description %}
   The Ukulele Tuesday songbooks are hosted on our songbook site. Songs are projected on a screen during our ukulele play-along sessions.
@@ -9,7 +10,7 @@
   The Ukulele Tuesday songbooks are hosted on our songbook site. Songs are projected on a screen during our ukulele play-along sessions.
 {% endblock %}
 {% block og_url %}/songbook/{% endblock %}
-{% block article_modified_time %}2025-07-25T23:43:29+00:00{% endblock %}
+{% block article_modified_time %}2026-12-01T00:00:00+00:00{% endblock %}
 {% block og_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
 {% block twitter_title %}Ukulele Tuesday Songbooks{% endblock %}
 {% block twitter_description %}
@@ -17,12 +18,7 @@
 {% endblock %}
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
 {% block twitter_reading_time %}1 minute{% endblock %}
-{% block lcp_preload %}
-  <link as="image"
-        href="/assets/images/banner-ukulele-tuesday-mic-crowd.avif"
-        rel="preload"
-        type="image/avif">
-{% endblock %}
+{% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-mic-crowd") }}{% endblock %}
 {% block content %}
   <main class="site-main full-width-container no no no"
         id="page-main"
@@ -34,40 +30,10 @@
           </header>
           <!-- .entry-content-header -->
           <div class="entry-content">
-            {% set banner_title = "Our Songbooks" %}
-            {% set banner_image_url = "/assets/images/banner-ukulele-tuesday-mic-crowd.jpg" %}
-            {% set banner_class = "banner-padding-large mb-0" %}
-            {% include "_partials/banner.html" %}
-            <div class="row-full-width clearfix"></div>
-            <div class="content-row section-teal row-fill" data-vc-full-width="true">
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="col col-8">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <h2 class="text-normal section-heading"
-                        data-max_size=""
-                        data-min_size="18"
-                        style="color: #ffffff;
-                               text-align: center;
-                               letter-spacing:0px">
-                      The best of the
-                      80s, 90s, and today, with accurate ukulele chords on every tab.
-                    </h2>
-                  </div>
-                </div>
-              </div>
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
-            </div>
+            {{ page_banner("Our Songbooks",
+                        "banner-ukulele-tuesday-mic-crowd",
+                        1350,
+                        subtitle="The best of the 80s, 90s, and today, with accurate ukulele chords on every tab.") }}
             <div class="row-full-width clearfix"></div>
             <div class="content-row">
               <div class="col col-2">
