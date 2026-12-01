@@ -45,13 +45,10 @@ jobs:
         with:
           node-version: lts/*
       - name: Install pnpm and dependencies for CSS optimization
-        # --ignore-scripts skips the postinstall hook (playwright install --with-deps).
-        # This job only needs purgecss + sharp for CSS/image optimization, not a
-        # browser; the test job runs in a Playwright image that has them.
+        # --ignore-scripts skips the postinstall browser install: this job only
+        # needs purgecss + sharp.
         run: npm install -g pnpm && pnpm install --ignore-scripts
       - name: Read installed Playwright version
-        # The test job runs in the Playwright image matching this version, so
-        # upgrading @playwright/test upgrades the image with it.
         id: playwright
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Optimize CSS
@@ -67,10 +64,6 @@ jobs:
   test:
     needs: build
     runs-on: ubuntu-latest
-    # Run in Microsoft's Playwright image, which ships the browsers and their
-    # OS dependencies. Installing them on the runner broke whenever the runner
-    # image moved to an Ubuntu release Playwright didn't support yet, or when
-    # the browser download stalled.
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.build.outputs.playwright_version }}-noble
     if: github.event_name == 'pull_request'
@@ -87,8 +80,6 @@ jobs:
           name: public-site
           path: public/
       - name: Install dependencies
-        # --ignore-scripts skips the postinstall hook (playwright install
-        # --with-deps): the container already has the browsers.
         run: npm install -g pnpm && pnpm install --ignore-scripts
       - name: Run Playwright tests
         run: pnpm exec playwright test --project "${{ matrix.project }}"

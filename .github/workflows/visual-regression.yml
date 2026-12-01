@@ -38,8 +38,6 @@ jobs:
   visual-regression:
     needs: playwright-version
     runs-on: ubuntu-latest
-    # Same Playwright image as ci.yml's test job: browsers and their OS
-    # dependencies are baked in, so nothing is installed on the runner.
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
     permissions:
@@ -55,7 +53,6 @@ jobs:
       - name: Build static site
         run: uv run build.py
       - name: Install pnpm and dependencies
-        # --ignore-scripts skips the postinstall browser install: the container has them.
         run: npm install -g pnpm && pnpm install --ignore-scripts
       - name: Optimize CSS
         run: node optimize-css.mjs
