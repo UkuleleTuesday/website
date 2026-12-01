@@ -1,20 +1,20 @@
 {% extends "_layouts/base.html" %}
 {% from "_macros/images.html" import content_picture %}
-{% block title %}Ukulele Tuesday - Home{% endblock %}
+{% block title %}Ukulele group Dublin: free weekly play-along | Ukulele Tuesday{% endblock %}
 {% block description %}
-  Ukulele Tuesday is an open play-along session and a gigging group based in Dublin, Ireland. We play ukes every Tuesday in the Stag's Head pub, and perform around Ireland (and beyond!).
+  A free ukulele play-along every Tuesday from 8pm in central Dublin. All levels welcome, no tickets. Bring a ukulele or borrow one of ours.
 {% endblock %}
 {% block canonical_url %}/{% endblock %}
 {% block og_title %}Ukulele Tuesday{% endblock %}
 {% block og_description %}
-  Ukulele Tuesday is an open play-along session and a gigging group based in Dublin, Ireland. We play ukes every Tuesday in the Stag's Head pub, and perform around Ireland (and beyond!).
+  A free ukulele play-along every Tuesday from 8pm in central Dublin. All levels welcome, no tickets. Bring a ukulele or borrow one of ours.
 {% endblock %}
 {% block og_url %}/{% endblock %}
-{% block article_modified_time %}2025-07-25T23:27:51+00:00{% endblock %}
+{% block article_modified_time %}2026-12-01T00:00:00+00:00{% endblock %}
 {% block og_image %}/assets/images/Ukulele-Tuesday-Band-playing.jpg{% endblock %}
 {% block twitter_title %}Ukulele Tuesday{% endblock %}
 {% block twitter_description %}
-  Ukulele Tuesday is an open play-along session and a gigging group based in Dublin, Ireland. We play ukes every Tuesday in the Stag's Head pub, and perform around Ireland (and beyond!).
+  A free ukulele play-along every Tuesday from 8pm in central Dublin. All levels welcome, no tickets. Bring a ukulele or borrow one of ours.
 {% endblock %}
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-Band-playing.jpg{% endblock %}
 {% block twitter_reading_time %}2 minutes{% endblock %}
@@ -29,19 +29,12 @@
         type="image/avif">
 {% endblock %}
 {% block content %}
-  <main class="site-main full-width-container no no no"
-        id="page-main"
-        role="main">
+  <main class="site-main full-width-container" id="page-main" role="main">
     <div class="site-container">
       <div class="article_ctn">
-        <article class="post-9 page type-page status-publish hentry" id="post-9">
-          <header class="entry-content-header">
-          </header>
-          <!-- .entry-content-header -->
+        <article class="page type-page status-publish hentry" id="post-9">
           <div class="entry-content">
-            <!-- Compact hero: says what this is in the H1, then the two jumps most
-                 visitors want. The next session itself is in the Play Along card
-                 just below, which this hero keeps on the first screen. -->
+            {# Opens like every other page: a literal H1 over the maroon-tinted photo. #}
             <section class="hero-banner">
               <picture class="hero-banner-bg">
                 <!-- The band is full width, except on the narrowest phones where the
@@ -67,202 +60,103 @@
                      width="1800">
               </picture>
               <div class="hero-banner-content">
-                <h1 class="hero-title">Dublin's free weekly ukulele play-along</h1>
-                <div class="hero-buttons">
-                  <a class="rev-btn rev-btn-primary" href="/songbook/">Songbook</a>
-                  {% if calendar_enabled %}<a class="rev-btn" href="#upcoming-events">Upcoming events</a>{% endif %}
+                <h1 class="hero-title" id="home-title">Dublin’s free weekly ukulele play-along</h1>
+              </div>
+            </section>
+            {# This week's session, the songbook and the first-timer's facts, grouped in one
+               panel that overlaps the banner so it sits on the first screen. The card is
+               filled from the Events Calendar by static/js/calendar.js; its built-in
+               wording is the fallback and names no venue, since the venue can change. #}
+            <section class="home-session" id="play-along" aria-labelledby="session-title">
+              <h2 class="screen-reader-text" id="session-title">This week’s session</h2>
+              <div class="home-session-panel">
+                <div class="next-event next-session" data-next-session>
+                  <strong class="next-event-headline">Every Tuesday from 8pm</strong>
+                  <span class="next-event-detail">Central Dublin · Free · All levels welcome</span>
+                  <a class="next-event-link"
+                     data-next-session-directions
+                     hidden
+                     href="/tuesday-session/">Directions</a>
+                  <a class="next-event-link" data-next-session-fallback href="/whatsapp/">This week’s venue is on WhatsApp</a>
+                </div>
+                <div class="home-session-actions">
+                  <a class="home-btn home-btn-primary"
+                     href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a>
+                  <a class="home-btn home-btn-secondary" href="/tuesday-session/">What to expect</a>
+                </div>
+                <p class="home-session-summary">
+                  <strong>Every Tuesday, 8pm to 10:30pm. Free, no tickets, no need to book, all levels welcome.</strong>
+                  Bring your ukulele or borrow one. Play, sing, or just soak up the chaos.
+                </p>
+              </div>
+            </section>
+            {% if calendar_enabled %}
+              <section class="home-section" aria-labelledby="upcoming-events">
+                <div class="home-section-header">
+                  <h2 class="home-section-title" id="upcoming-events">Upcoming sessions and gigs</h2>
+                  <div class="calendar-legend">
+                    <div class="legend-item">
+                      <div class="legend-color jam-session"></div>
+                      <span>Play-along</span>
+                    </div>
+                    <div class="legend-item">
+                      <div class="legend-color concert"></div>
+                      <span>Concert</span>
+                    </div>
+                    <div class="legend-item">
+                      <div class="legend-color other"></div>
+                      <span>Other</span>
+                    </div>
+                  </div>
+                </div>
+                <div id="upcoming-events-list"></div>
+              </section>
+            {% endif %}
+            <section class="home-section home-section-last"
+                     id="book-us"
+                     aria-labelledby="book-us-title">
+              <div class="home-section-header">
+                <h2 class="home-section-title" id="book-us-title">Book us for your event</h2>
+              </div>
+              <div class="home-book">
+                <figure class="home-book-media">
+                  <div class="home-frame">
+                    {{ content_picture("Ukulele-Tuesday-Band-new",
+                                        "Ukulele Tuesday on stage at Galway Uke Fest",
+                                        666,
+                                        "(max-width: 767px) 100vw, 440px") }}
+                  </div>
+                  <figcaption>Ukulele Tuesday on stage at Galway Uke Fest 2024</figcaption>
+                </figure>
+                <div class="home-book-copy">
+                  <p>
+                    Book our full live band for festivals and gigs, or let us lead a play-along for your crowd. Our community group plays charity events, usually for free, and our members run hands-on workshops.
+                  </p>
+                  <a class="home-btn home-btn-primary" href="/book-us/">Book us</a>
                 </div>
               </div>
             </section>
-            <div class="row-full-width clearfix"></div>
-            <div class="content-row mt-25 row-content-middle row-flex media-after-heading"
-                 id="play-along">
-              <div class="col col-6 col-copy">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <h2 class="text-normal section-heading"
-                        data-max_size=""
-                        data-min_size="18"
-                        style="text-align: left;
-                               letter-spacing:0px">Play Along With Us</h2>
-                    <!-- New design element (#211, #215): the next-event box and its tinted
-                         background colours (#f0f6f6 teal, #f6f0f3 maroon) are not used anywhere
-                         else on the site. Review against the page design before reusing. -->
-                    <p class="next-event next-session" data-next-session>
-                      <strong class="next-event-headline">Every Tuesday from 8pm</strong>
-                      <span class="next-event-detail">Upstairs at The Stag's Head · Free · All levels welcome</span>
-                    </p>
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p style="text-align: left;">
-                          Bring your ukulele (or borrow one of ours) and join our big, friendly singalong where everyone plays together. Play, sing, or just soak up the chaos.
-                          Come upstairs to The Stag's Head (Dame Lane) every Tuesday from 8pm. Free entry, all levels welcome.
-                        </p>
-                      </div>
-                    </div>
-                    <div class="wpbsctn" data-delay="0">
-                      <a class="btn main_font btn-lg btn-left"
-                         data-delay="0"
-                         href="/tuesday-session/"
-                         id="play-along-btn"
-                         onmouseenter="this.style.boxShadow='none'; this.style.borderColor='#66023c'; this.style.background='#006566'; this.style.color='#ffffff';"
-                         onmouseleave="this.style.boxShadow='0 14px 28px rgba(0,0,0,0.05), 0 10px 10px rgba(0,0,0,0.05)'; this.style.borderColor='#efa537'; this.style.background='#efa537'; this.style.color='#ffffff';"
-                         style="margin-top:0px;
-                                margin-bottom:0px;
-                                margin-right:0px;
-                                margin-left:0px;
-                                box-shadow:0 14px 28px rgba(0,0,0,0.05), 0 10px 10px rgba(0,0,0,0.05);
-                                font-size:16px;
-                                font-weight:700;
-                                line-height:64px;
-                                text-transform:uppercase;
-                                letter-spacing:0px;
-                                border:0px solid #efa537;
-                                border-radius:100px;
-                                background:#efa537;
-                                color:#ffffff"
-                         target="_self"><span class="btn-inner btn-icon-hover btn-icon-right"><span class="btn-text">Join the Session →</span></span></a>
-                    </div>
-                  </div>
+            {# The colour band that does something: the two remaining top tasks, entered through the wave. #}
+            <div class="content-row section-maroon row-fill home-band"
+                 data-vc-full-width="true"
+                 id="support">
+              <div class="home-band-inner">
+                <div class="home-band-item">
+                  <h2>Help keep Tuesdays free</h2>
+                  <p>We’re 100% volunteer-run. Your tips keep the gear going and the theme nights coming.</p>
+                  <a class="home-btn home-btn-light" href="/support-us">Support us</a>
+                </div>
+                <div class="home-band-item" id="community">
+                  <h2>Join the community</h2>
+                  <p>Chat with members, hear about venue changes first, and buy or sell ukes.</p>
+                  <a class="home-btn home-btn-outline-light" href="/whatsapp/">Join on WhatsApp</a>
                 </div>
               </div>
-              <div class="col col-6 col-media">
-                <div class="col-inner mt-15">
-                  <div class="col-content">
-                    <div class="image-block content-element align-center img-border-green">
-                      <figure class="col-content image-figure">
-                        <div class="image-wrapper image-border-grey">
-                          {{ content_picture("Ukulele-Tuesday-jam-crowd",
-                                                    "Play-along session in Stags Head crowd",
-                                                    667,
-                                                    "(max-width: 1000px) 100vw, 1000px",
-                                                    title="Play-along session in Stags Head crowd",
-                                                    loading="eager",
-                                                    fetchpriority="high") 
-                          }}
-                        </div>
-                      </figure>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
+              <div class="tt-shape tt-shape-top" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
             </div>
-            <div class="content-row mt-25 row-content-middle row-flex media-after-heading">
-              <div class="col col-6 col-media">
-                <div class="col-inner mt-15">
-                  <div class="col-content">
-                    <div class="image-block content-element align-center img-border-maroon">
-                      <figure class="col-content image-figure">
-                        <div class="image-wrapper image-border-grey">
-                          {{ content_picture("Ukulele-Tuesday-Band-new",
-                                                    "Ukulele Tuesday band",
-                                                    666,
-                                                    "(max-width: 1000px) 100vw, 1000px",
-                                                    title="Ukulele Tuesday band") 
-                          }}
-                        </div>
-                      </figure>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col col-6 col-copy">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <h2 class="text-normal section-heading"
-                        data-max_size=""
-                        data-min_size="18"
-                        style="text-align: left;
-                               letter-spacing:0px">See Us Live</h2>
-                    {% if calendar_enabled %}
-                      <!-- New design element (#211, #215): the next-event box and its tinted
-                           background colours (#f0f6f6 teal, #f6f0f3 maroon) are not used anywhere
-                           else on the site. Review against the page design before reusing. -->
-                      <p class="next-event next-gig" data-next-gig hidden>
-                        <strong class="next-event-headline"></strong>
-                        <span class="next-event-detail"></span>
-                      </p>
-                    {% endif %}
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p style="text-align: left;">
-                          When we're not jamming, we take the ukuleles on the road — bringing our big singalong energy to concerts, festivals, and special events across Ireland (and beyond!).
-                          Catch us at the <a href="https://tradfest.com/" rel="noopener" target="_blank">Temple Bar TradFest</a>, the <a href="https://ukulelehooley.com/" rel="noopener" target="_blank">Ukulele Hooley</a>, <a href="https://galwayukefest.com/" rel="noopener" target="_blank">Galway Uke Fest</a>, and even <a href="https://monopolele.com" rel="noopener" target="_blank">Monopolele</a>.
-                        </p>
-                      </div>
-                    </div>
-                    <div class="wpbsctn" data-delay="0">
-                      <a class="btn main_font btn-lg btn-left"
-                         data-delay="0"
-                         href="/book-us/"
-                         id="book-us-btn"
-                         onmouseenter="this.style.boxShadow='none'; this.style.borderColor='#66023c'; this.style.background='#006566'; this.style.color='#ffffff';"
-                         onmouseleave="this.style.boxShadow='0 14px 28px rgba(0,0,0,0.05), 0 10px 10px rgba(0,0,0,0.05)'; this.style.borderColor='#efa537'; this.style.background='#efa537'; this.style.color='#ffffff';"
-                         style="margin-top:0px;
-                                margin-bottom:0px;
-                                margin-right:0px;
-                                margin-left:0px;
-                                box-shadow:0 14px 28px rgba(0,0,0,0.05), 0 10px 10px rgba(0,0,0,0.05);
-                                font-size:16px;
-                                font-weight:700;
-                                line-height:64px;
-                                text-transform:uppercase;
-                                letter-spacing:0px;
-                                border:0px solid #efa537;
-                                border-radius:100px;
-                                background:#efa537;
-                                color:#ffffff"
-                         target="_self"><span class="btn-inner btn-icon-hover btn-icon-right"><span class="btn-text">Book Us for Your Event →</span></span></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
-            </div>
-            <div class="content-row">
-              <div class="col col-12">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <div class="spacer" style="height: 32px"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
-            </div>
-          </div>
-          <div style="margin-top: 20px; margin-bottom: 20px">
-            {% if calendar_enabled %}
-              <h2 class="text-normal section-heading"
-                  data-max_size=""
-                  data-min_size="18"
-                  id="upcoming-events">All Upcoming Events</h2>
-              <p>See what’s coming up — Tuesday play-along sessions, gigs, and festival shows.</p>
-              <div class="calendar-legend">
-                <div class="legend-item">
-                  <div class="legend-color jam-session"></div>
-                  <span>Play-Along</span>
-                </div>
-                <div class="legend-item">
-                  <div class="legend-color concert"></div>
-                  <span>Concert</span>
-                </div>
-                <div class="legend-item">
-                  <div class="legend-color other"></div>
-                  <span>Other</span>
-                </div>
-              </div>
-              <div id="upcoming-events-list"></div>
-            {% endif %}
           </div>
           <!-- .entry-content -->
-          <footer class="entry-footer">
-          </footer>
-          <!-- .entry-footer -->
-        </article><!-- #post-## -->
+        </article>
       </div>
     </div>
     <!-- .container -->

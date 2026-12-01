@@ -12,7 +12,7 @@ Do:
 - Weigh value as well as frequency: event organisers are a tiny share of visits and by far the most valuable, so their needs count more than their numbers.
 - Make each top task reachable in one tap from the homepage, and answer the first-timer's questions (when, where, is it free, is it on this week) in its first screen, as facts rather than prose.
 - Write titles, headings, menu labels and meta descriptions in the words people search for; keep the playful voice for body copy.
-- Put proof next to the decision it supports ([social proof](https://www.nngroup.com/videos/social-proof-ux/)), FAQs and policies likewise, and use the footer for what every page needs: contact, Code of Conduct, WhatsApp, session time and venue.
+- Put proof next to the decision it supports ([social proof](https://www.nngroup.com/videos/social-proof-ux/)), FAQs and policies likewise, and use the footer for what every page needs: the top tasks, contact, Code of Conduct and WhatsApp. Leave the session time and venue to the homepage and the Play-Along Session page, which take them from the calendar: the venue moves.
 - Design for a phone in the pub first; organisers, on desktop, are the exception.
 - Judge a change by whether more visitors complete their task, not by page views.
 
@@ -76,7 +76,7 @@ The homepage lists upcoming events from the "Ukulele Tuesday Public Events" Goog
 When adding an event:
 
 - Tag it in the description: `#playalong` (or `#jam`) for a play-along, `#concert` for a gig. Anything else shows as "Other".
-- The next-session box shows the next timed event tagged `#playalong` (or `#jam`), whatever its venue or day, so a session moved to another pub or night just needs the tag. It names the event's location, or "Upstairs at The Stag's Head" for the Stag's. A one-off play-along, such as at a festival, shows there too if it comes first.
+- The next-session box shows the next timed event tagged `#playalong` (or `#jam`), whatever its venue or day, so a session moved to another pub or night just needs the tag. It names the event's location, or "Upstairs at The Stag's Head" for the Stag's, and links to directions from the event's location, so make sure the location is filled in. A one-off play-along, such as at a festival, shows there too if it comes first. When the coming Tuesday has no session, the box turns maroon and says so.
 - To cancel a week or a gig, delete it, or put "Cancelled" in its title.
 - Google Calendar event colours are ignored ([#107](https://github.com/UkuleleTuesday/website/issues/107)).
 
@@ -150,11 +150,12 @@ They test the built site in `public/`, so build it the way CI does first:
 ```bash
 pnpm install                  # also installs the Playwright browsers
 uv run python build.py
+node optimize-css.mjs
 node optimize-images.mjs
 pnpm playwright test
 ```
 
-`optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
+`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
 
 To run one project, one file or one page:
 

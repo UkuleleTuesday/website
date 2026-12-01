@@ -11,14 +11,10 @@ document.addEventListener('DOMContentLoaded', function() {
     if (hamburger && mobileMenu) {
         hamburger.addEventListener('click', function() {
             // Toggle open class on hamburger for animation
-            hamburger.classList.toggle('open');
-            
-            // Toggle mobile menu visibility
-            if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
-                mobileMenu.style.display = 'block';
-            } else {
-                mobileMenu.style.display = 'none';
-            }
+            const opening = !hamburger.classList.contains('open');
+            hamburger.classList.toggle('open', opening);
+            hamburger.setAttribute('aria-expanded', String(opening));
+            mobileMenu.style.display = opening ? 'block' : 'none';
         });
         
         // Close mobile menu when clicking on menu items (for better UX)
@@ -26,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         menuLinks.forEach(function(link) {
             link.addEventListener('click', function() {
                 hamburger.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
                 mobileMenu.style.display = 'none';
             });
         });
