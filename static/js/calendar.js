@@ -13,7 +13,7 @@ const EVENT_LIST_LENGTH = 10;
 // Times are shown in the venue's time zone, whatever the visitor's device says.
 const TIME_ZONE = 'Europe/Dublin';
 
-// The weekly session venue. Play-alongs held here are the routine Tuesday session.
+// The usual session venue. Sessions held here are described as upstairs at the Stag's.
 const SESSION_VENUE_PATTERN = /stag/i;
 
 // A cancelled week can be deleted from the calendar, or kept and renamed
@@ -124,12 +124,12 @@ function hasStarted(event, now) {
 }
 
 /**
- * The routine weekly session: a timed play-along at the session venue
+ * A session: any timed play-along that is not cancelled, whatever its venue or
+ * day, so sessions moved to another pub or another night still count.
  */
-function isRoutineSession(event) {
+function isSession(event) {
   return Boolean(event.start.dateTime) &&
     getEventType(event) === 'jam-session' &&
-    SESSION_VENUE_PATTERN.test(event.location || '') &&
     !isCancelled(event);
 }
 
@@ -180,7 +180,7 @@ function expectedSessionTuesday(now) {
  * Returns null when the calendar has no upcoming routine session.
  */
 function findNextSession(events, now) {
-  const event = events.find(isRoutineSession);
+  const event = events.find(isSession);
   if (!event) {
     return null;
   }
@@ -237,35 +237,54 @@ function formatDay(date, style) {
 }
 
 /**
+ * Where a session is held: "Upstairs at The Stag's Head" at the usual venue,
+ * otherwise the place name from the event's location ("The Wild Duck Dublin").
+ */
+function sessionVenue(event) {
+  const location = event.location || '';
+  if (SESSION_VENUE_PATTERN.test(location)) {
+    return 'Upstairs at The Stag\'s Head';
+  }
+  return location.split(',')[0].trim();
+}
+
+/**
+ * Join the non-empty parts of a detail line with middle dots
+ */
+function joinDetail(...parts) {
+  return parts.filter(Boolean).join(' · ');
+}
+
+/**
  * Wording for the next-session card: a bold headline and a detail line.
  */
 function describeNextSession(next) {
   const start = eventStart(next.event);
   const time = formatClockTime(start);
-  const venue = 'Upstairs at The Stag\'s Head';
+  const venue = sessionVenue(next.event);
 
   switch (next.state) {
     case 'now': {
       const until = next.event.end && next.event.end.dateTime ? ` until ${formatClockTime(eventEnd(next.event))}` : '';
       return {
         headline: `On now${until}`,
-        detail: `${venue} · Free · Come on up`
+        detail: joinDetail(venue, 'Free', 'Come on up')
       };
     }
     case 'tonight':
       return {
         headline: `Tonight from ${time}`,
-        detail: `${venue} · Free · All levels welcome`
+        detail: joinDetail(venue, 'Free', 'All levels welcome')
       };
     case 'skipped':
       return {
         headline: 'No session this Tuesday',
-        detail: `Next session: ${formatDay(start, 'long')}, ${time} · ${venue}`
+        detail: joinDetail(`Next session: ${formatDay(start, 'long')}, ${time}`, venue)
       };
     default:
       return {
         headline: `Next session: ${formatDay(start, 'long')}, ${time}`,
-        detail: `${venue} · Free · All levels welcome`
+        detail: joinDetail(venue, 'Free', 'All levels welcome')
       };
   }
 }
