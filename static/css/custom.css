@@ -471,6 +471,16 @@
   .header_logo #logo_img {
     order: 1;
   }
+
+  /* Phones get the logo with its wordmark: with no Book Us button in the
+     header there is room for it beside the menu button. */
+  body:not(.custom-breakpoint) .header_logo #logo_img {
+    max-width: 200px !important;
+  }
+  body:not(.custom-breakpoint) .header_logo img.mobile_logo {
+    max-width: 200px !important;
+    max-height: 36px !important;
+  }
   
   
   /* Ensure the mobile menu hamburger lines are visible */
