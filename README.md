@@ -76,7 +76,7 @@ The homepage lists upcoming events from the "Ukulele Tuesday Public Events" Goog
 When adding an event:
 
 - Tag it in the description: `#playalong` (or `#jam`) for a play-along, `#concert` for a gig. Anything else shows as "Other".
-- The weekly session needs `#playalong` and the Stag's Head as its location; the homepage's next-session box relies on both.
+- The next-session box shows the next timed event tagged `#playalong` (or `#jam`), whatever its venue or day, so a session moved to another pub or night just needs the tag. It names the event's location, or "Upstairs at The Stag's Head" for the Stag's. A one-off play-along, such as at a festival, shows there too if it comes first.
 - To cancel a week or a gig, delete it, or put "Cancelled" in its title.
 - Google Calendar event colours are ignored ([#107](https://github.com/UkuleleTuesday/website/issues/107)).
 

@@ -64,8 +64,14 @@ test.describe('Next session on the homepage', () => {
   });
 
   test('later in the week it gives the coming Tuesday', async ({ page }) => {
-    await openAt(page, '/', '2026-09-30T11:00:00Z', [festivalPlayAlong, ...TUESDAYS.slice(1).map(session)]);
+    await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
+  });
+
+  test('any play-along counts as the next session, wherever it is', async ({ page }) => {
+    await openAt(page, '/', '2026-09-30T11:00:00Z', [festivalPlayAlong, ...TUESDAYS.slice(1).map(session)]);
+    await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Saturday 3 October, 2pm');
+    await expect(card(page).locator('.next-event-detail')).toHaveText('Festival Field · Free · All levels welcome');
   });
 
   test('a Tuesday with no session in the calendar is called out', async ({ page }) => {
@@ -89,6 +95,54 @@ test.describe('Next session on the homepage', () => {
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
     await expect(page.locator('.hero-banner [data-next-session]')).toHaveCount(0);
     await expect(page.locator('[data-next-session]')).toHaveCount(1);
+  });
+});
+
+test.describe('A session away from the usual venue or day', () => {
+  // December 2026, when Dublin is on UTC+0
+  const WILD_DUCK = 'The Wild Duck Dublin, 17/20 Sycamore St, Temple Bar, Dublin, Ireland';
+  const at = (dateTime: string, location: string, summary = 'Ukulele Tuesday Session') => ({
+    summary,
+    description: '#playalong',
+    location,
+    start: { dateTime },
+    end: { dateTime: dateTime.replace('T20:00', 'T22:30') },
+  });
+
+  test('a week off is followed by the session at another venue', async ({ page }) => {
+    await openAt(page, '/', '2026-12-01T11:00:00Z', [
+      at('2026-12-08T20:00:00Z', WILD_DUCK, 'Ukulele Tuesday Session @ The Wild Duck'),
+      at('2027-01-05T20:00:00Z', STAGS_HEAD),
+    ]);
+    await expect(card(page).locator('.next-event-headline')).toHaveText('No session this Tuesday');
+    await expect(card(page).locator('.next-event-detail')).toHaveText(
+      'Next session: Tuesday 8 December, 8pm · The Wild Duck Dublin',
+    );
+  });
+
+  test('a session at another venue names that venue', async ({ page }) => {
+    await openAt(page, '/', '2026-12-08T09:00:00Z', [at('2026-12-08T20:00:00Z', WILD_DUCK)]);
+    await expect(card(page).locator('.next-event-headline')).toHaveText('Tonight from 8pm');
+    await expect(card(page).locator('.next-event-detail')).toHaveText('The Wild Duck Dublin · Free · All levels welcome');
+  });
+
+  test('a session moved to Monday is the next one', async ({ page }) => {
+    const items = [
+      at('2026-11-30T20:00:00Z', STAGS_HEAD, 'Ukulele Tuesday Session (but on MONDAY)'),
+      at('2026-12-08T20:00:00Z', STAGS_HEAD),
+    ];
+    await openAt(page, '/', '2026-11-29T11:00:00Z', items);
+    await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Monday 30 November, 8pm');
+    await expect(card(page).locator('.next-event-detail')).toHaveText(
+      "Upstairs at The Stag's Head · Free · All levels welcome",
+    );
+  });
+
+  test('a session moved to Monday is tonight on the Monday', async ({ page }) => {
+    await openAt(page, '/', '2026-11-30T11:00:00Z', [
+      at('2026-11-30T20:00:00Z', STAGS_HEAD, 'Ukulele Tuesday Session (but on MONDAY)'),
+    ]);
+    await expect(card(page).locator('.next-event-headline')).toHaveText('Tonight from 8pm');
   });
 });
 
