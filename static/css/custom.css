@@ -635,6 +635,14 @@
   align-items: start;
 }
 
+.calendar-event[hidden] {
+  display: none;
+}
+
+.entry-content .events-more {
+  margin-top: 24px;
+}
+
 .event-day {
   display: flex;
   flex-direction: column;

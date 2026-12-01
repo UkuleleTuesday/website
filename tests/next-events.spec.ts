@@ -217,13 +217,26 @@ test.describe('A week kept in the calendar but marked as cancelled', () => {
 });
 
 test.describe('Upcoming events on the homepage', () => {
-  test('lists the first ten upcoming events under its heading', async ({ page }) => {
-    const weekly = Array.from({ length: 20 }, (_, week) =>
+  test('shows five events, and five more each time "Show more events" is pressed', async ({ page }) => {
+    const weekly = Array.from({ length: 12 }, (_, week) =>
       session(new Date(Date.UTC(2026, 9, 6 + week * 7)).toISOString().slice(0, 10)),
     );
-    await openAt(page, '/', '2026-09-30T11:00:00Z', [...weekly, gig]);
+    await openAt(page, '/', '2026-09-30T11:00:00Z', weekly);
     await expect(page.locator('#upcoming-events')).toHaveText('Upcoming sessions and gigs');
-    await expect(page.locator('#upcoming-events-list .calendar-event')).toHaveCount(10);
+    const visible = page.locator('#upcoming-events-list .calendar-event:visible');
+    const more = page.getByRole('button', { name: 'Show more events' });
+    await expect(visible).toHaveCount(5);
+    await more.click();
+    await expect(visible).toHaveCount(10);
+    await more.click();
+    await expect(visible).toHaveCount(12);
+    await expect(more).toHaveCount(0);
+  });
+
+  test('has no "Show more events" button when everything fits', async ({ page }) => {
+    await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
+    await expect(page.locator('#upcoming-events-list .calendar-event')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: 'Show more events' })).toHaveCount(0);
   });
 
   test('each event shows a date block and its times', async ({ page }) => {

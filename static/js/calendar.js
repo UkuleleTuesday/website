@@ -6,9 +6,10 @@
 // Use Netlify function to fetch calendar data (handles API key)
 const CALENDAR_API_URL = '/.netlify/functions/calendar';
 
-// The function returns up to 50 events so the next gig is found even when weekly
-// sessions fill the next few months; the event list still shows this many.
-const EVENT_LIST_LENGTH = 10;
+// The function returns up to 50 events, so the list can reach well past the
+// next few weekly sessions. It shows this many at first and this many more each
+// time "Show more events" is pressed.
+const EVENT_LIST_STEP = 5;
 
 // Times are shown in the venue's time zone, whatever the visitor's device says.
 const TIME_ZONE = 'Europe/Dublin';
@@ -354,6 +355,23 @@ function fillNextEvent(slot, text) {
 }
 
 /**
+ * "Show more events" reveals the next few hidden events, and goes once none are left.
+ */
+function bindShowMore(container) {
+  const button = container.querySelector('.events-more');
+  if (!button) {
+    return;
+  }
+  button.addEventListener('click', () => {
+    const hiddenEvents = container.querySelectorAll('.calendar-event[hidden]');
+    Array.from(hiddenEvents).slice(0, EVENT_LIST_STEP).forEach(event => { event.hidden = false; });
+    if (hiddenEvents.length <= EVENT_LIST_STEP) {
+      button.remove();
+    }
+  });
+}
+
+/**
  * Render events to the DOM
  */
 function renderEvents(events, containerId) {
@@ -377,7 +395,7 @@ function renderEvents(events, containerId) {
     const toggleIndicator = event.description ? `<span class="toggle-indicator" aria-hidden="true">▸</span>` : '';
 
     return `
-      <div class="calendar-event ${eventType}" data-event-index="${index}" ${description ? 'role="button" tabindex="0" aria-expanded="false" aria-controls="event-desc-' + index + '"' : ''}>
+      <div class="calendar-event ${eventType}" data-event-index="${index}" ${index >= EVENT_LIST_STEP ? 'hidden' : ''} ${description ? 'role="button" tabindex="0" aria-expanded="false" aria-controls="event-desc-' + index + '"' : ''}>
         <time class="event-day" datetime="${escapeHtml(when.iso)}">
           <span class="event-day-name">${escapeHtml(when.weekday)}</span>
           <span class="event-day-number">${escapeHtml(when.day)}</span>
@@ -396,7 +414,11 @@ function renderEvents(events, containerId) {
     `;
   }).join('');
   
-  container.innerHTML = eventsHTML;
+  const moreButton = events.length > EVENT_LIST_STEP
+    ? '<button type="button" class="home-btn home-btn-secondary events-more">Show more events</button>'
+    : '';
+  container.innerHTML = eventsHTML + moreButton;
+  bindShowMore(container);
   
   // Add click/touch handlers for events with descriptions
   const eventElements = container.querySelectorAll('.calendar-event');
@@ -620,7 +642,7 @@ async function initCalendar(containerId) {
     const notStarted = events.filter(event => !hasStarted(event, now));
 
     if (container) {
-      renderEvents(notStarted.slice(0, EVENT_LIST_LENGTH), containerId);
+      renderEvents(notStarted, containerId);
     }
     renderNextSession(events, now);
     addEventsToStructuredData(notStarted);
