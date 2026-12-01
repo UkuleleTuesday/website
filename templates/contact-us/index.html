@@ -1,4 +1,5 @@
 {% extends "_layouts/base.html" %}
+{% from "_macros/banner.html" import page_banner, banner_preload %}
 {% block title %}Ukulele Tuesday Contact Form{% endblock %}
 {% block description %}
   Contact Ukulele Tuesday: book the band or a jam session for your event, ask about the Tuesday session in Dublin, or request accessibility help. Volunteers reply within a few days.
@@ -17,12 +18,7 @@
 {% endblock %}
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-Band-playing.jpg{% endblock %}
 {% block twitter_reading_time %}1 minute{% endblock %}
-{% block lcp_preload %}
-  <link as="image"
-        href="/assets/images/banner-ukulele-tuesday-mic-crowd.avif"
-        rel="preload"
-        type="image/avif">
-{% endblock %}
+{% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-mic-crowd") }}{% endblock %}
 {% block extra_head %}
   <style>
   #contact-form-wrapper input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
@@ -41,10 +37,9 @@
           </header>
           <!-- .entry-content-header -->
           <div class="entry-content">
-            {% set banner_title = "Contact Us" %}
-            {% set banner_image_url = "/assets/images/banner-ukulele-tuesday-mic-crowd.jpg" %}
-            {% set banner_class = "banner-padding-large mb-25" %}
-            {% include "_partials/banner.html" %}
+            {{ page_banner("Contact Us",
+                        "banner-ukulele-tuesday-mic-crowd",
+                        1350) }}
             <div class="row-full-width clearfix"></div>
             <div class="content-row">
               <div class="col col-3">

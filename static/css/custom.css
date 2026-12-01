@@ -9,17 +9,6 @@
 }
 /* Utility classes to replace vc_custom_* styles */
 
-/* Banners */
-.banner-padding {
-  padding-top: 70px !important;
-  padding-bottom: 70px !important;
-}
-
-.banner-padding-large {
-  padding-top: 90px !important;
-  padding-bottom: 70px !important;
-}
-
 /* Sections */
 .section-teal {
   background-color: #1db1ad !important;
@@ -104,11 +93,9 @@
   border: 0;
 }
 
-/* Homepage (#234). It reads like the other pages: a page banner with a literal
-   H1 over the maroon-tinted photo, then a white panel that overlaps the banner
-   and groups this week's session, the two main buttons and the first-timer's
-   facts. Below it, sections share one 900px column and one header style (an H2
-   over a hairline), and the page ends in the maroon band. */
+/* Page banner, on every page (page_banner in templates/_macros/banner.html): a
+   literal H1 over the maroon-tinted photo, a responsive <picture> rather than a
+   CSS background so phones fetch a small variant (#236). */
 .hero-banner {
   position: relative;
   left: 50%;
@@ -117,7 +104,12 @@
   margin-left: -50vw;
   margin-right: -50vw;
   overflow: hidden;
+  margin-bottom: 48px;
   background-color: #66023c;
+}
+/* The homepage panel overlaps the banner's foot. */
+.hero-banner-home {
+  margin-bottom: 0;
 }
 .hero-banner-bg {
   position: absolute;
@@ -143,8 +135,11 @@
   box-sizing: border-box;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 72px 20px 136px;
+  padding: 64px 20px;
   text-align: center;
+}
+.hero-banner-home .hero-banner-content {
+  padding: 72px 20px 136px;
 }
 .hero-title {
   margin: 0;
@@ -156,6 +151,10 @@
   letter-spacing: 0;
 }
 
+/* Homepage (#234). Under the page banner, a white panel overlaps it and groups
+   this week's session, the two main buttons and the first-timer's facts. Below
+   it, sections share one 900px column and one header style (an H2 over a
+   hairline), and the page ends in the maroon band. */
 .home-session {
   position: relative;
   z-index: 2;
@@ -382,7 +381,16 @@
   }
 }
 @media (max-width: 767px) {
+  .hero-banner {
+    margin-bottom: 32px;
+  }
+  .hero-banner-home {
+    margin-bottom: 0;
+  }
   .hero-banner-content {
+    padding: 40px 16px;
+  }
+  .hero-banner-home .hero-banner-content {
     padding: 32px 16px 80px;
   }
   .hero-title {

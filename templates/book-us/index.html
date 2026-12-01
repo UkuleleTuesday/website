@@ -1,4 +1,5 @@
 {% extends "_layouts/base.html" %}
+{% from "_macros/banner.html" import page_banner, banner_preload %}
 {% from "_macros/video.html" import youtube_video %}
 {% from "_macros/images.html" import content_picture %}
 {% block title %}Ukulele band for festivals and events in Ireland | Ukulele Tuesday{% endblock %}
@@ -19,12 +20,7 @@
 {% endblock %}
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-Band-playing.jpg{% endblock %}
 {% block twitter_reading_time %}3 minutes{% endblock %}
-{% block lcp_preload %}
-  <link as="image"
-        href="/assets/images/banner-ukulele-tuesday-mic-crowd.avif"
-        rel="preload"
-        type="image/avif">
-{% endblock %}
+{% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-mic-crowd") }}{% endblock %}
 {% block extra_head %}
   <link href="/vendor/lite-youtube-embed/lite-yt-embed.css" rel="stylesheet">
   <style>
@@ -42,11 +38,10 @@
           <header class="entry-content-header">
           </header>
           <div class="entry-content">
-            {% set banner_title = "Book Us" %}
-            {% set banner_subtitle = "Ukulele Tuesday is available for a variety of events across Ireland and abroad, including festivals, play-along sessions, and workshops." %}
-            {% set banner_image_url = "/assets/images/banner-ukulele-tuesday-mic-crowd.jpg" %}
-            {% set banner_class = "banner-padding mb-25" %}
-            {% include "_partials/banner.html" %}
+            {{ page_banner("Book Us",
+                        "banner-ukulele-tuesday-mic-crowd",
+                        1350,
+                        subtitle="Ukulele Tuesday is available for a variety of events across Ireland and abroad, including festivals, play-along sessions, and workshops.") }}
             <div class="row-full-width clearfix"></div>
             {# Each offer is one centred column at every width (heading, framed media and caption, then the copy): the markup keeps the theme's two-column row for its frames and spacing, custom.css stacks it. #}
             <div class="content-row mt-25 row-flex offer-row" id="the-band">

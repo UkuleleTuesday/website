@@ -1,0 +1,51 @@
+{#
+  page_banner — the page's literal H1 over the maroon-tinted photo, on every
+  page. The photo is a responsive <picture>, so phones fetch a 480/768/1200 w
+  variant instead of the 1800 w original (#236). Every banner image needs those
+  variants listed in RESPONSIVE_IMAGES in optimize-images.mjs.
+
+  Parameters
+  ----------
+  title     the H1
+  image     image filename without extension, e.g. "jam-session-in-stags-head-banner"
+  height    full-size image height in pixels (the width is 1800)
+  subtitle  optional line under the H1
+  sizes     sizes attribute; widen it where the banner is taller than the photo's ratio
+  modifier  extra class on the banner, e.g. "hero-banner-home"
+
+  banner_preload — the matching <link rel="preload"> for the lcp_preload block.
+  Pass the same image and sizes as to page_banner.
+#}
+{% macro banner_srcset(image, format) -%}
+  /assets/images/{{ image }}-480w.{{ format }} 480w, /assets/images/{{ image }}-768w.{{ format }} 768w, /assets/images/{{ image }}-1200w.{{ format }} 1200w, /assets/images/{{ image }}.{{ format }} 1800w
+{%- endmacro %}
+{% macro page_banner(title, image, height, subtitle="", sizes="100vw", modifier="") -%}
+  <section class="hero-banner {{ modifier }}">
+    <picture class="hero-banner-bg">
+      <source sizes="{{ sizes }}"
+              srcset="{{ banner_srcset(image, 'avif') }}"
+              type="image/avif">
+      <source sizes="{{ sizes }}"
+              srcset="{{ banner_srcset(image, 'webp') }}"
+              type="image/webp">
+      <img alt=""
+           fetchpriority="high"
+           height="{{ height }}"
+           src="/assets/images/{{ image }}.jpg"
+           width="1800">
+    </picture>
+    <div class="hero-banner-content">
+      <h1 class="hero-title">{{ title }}</h1>
+      {% if subtitle %}<p class="banner-subtitle">{{ subtitle }}</p>{% endif %}
+    </div>
+  </section>
+{%- endmacro %}
+{% macro banner_preload(image, sizes="100vw") -%}
+  <link as="image"
+        fetchpriority="high"
+        href="/assets/images/{{ image }}.avif"
+        imagesizes="{{ sizes }}"
+        imagesrcset="{{ banner_srcset(image, 'avif') }}"
+        rel="preload"
+        type="image/avif">
+{%- endmacro %}
