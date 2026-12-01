@@ -10,9 +10,12 @@
   sizes     value for the sizes attribute, e.g. "(max-width: 1000px) 100vw, 1000px"
   width     full-size image width in pixels (default: 1000)
   title     optional title attribute value
-  loading   loading attribute value (default: "lazy")
+  loading   loading attribute value (default: "lazy"); pass "eager" for an
+            image on the first screen, which may be the page's LCP element
+  fetchpriority  optional fetchpriority attribute value, e.g. "high" for the
+            LCP image (omitted if empty)
 #}
-{% macro content_picture(basename, alt, height, sizes, width=1000, title="", loading="lazy") -%}
+{% macro content_picture(basename, alt, height, sizes, width=1000, title="", loading="lazy", fetchpriority="") -%}
   <picture>
     <source sizes="{{ sizes }}"
             srcset="/assets/images/{{ basename }}.avif {{ width }}w,
@@ -29,6 +32,7 @@
     <img alt="{{ alt }}"
          class="vc_single_image-img attachment-full"
          decoding="async"
+         {%- if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
          height="{{ height }}"
          loading="{{ loading }}"
          sizes="{{ sizes }}"
