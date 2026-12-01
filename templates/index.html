@@ -36,6 +36,9 @@
           </header>
           <!-- .entry-content-header -->
           <div class="entry-content">
+            <!-- Compact hero: says what this is in the H1, then the two jumps most
+                 visitors want. The next session itself is in the Play Along card
+                 just below, which this hero keeps on the first screen. -->
             <section class="hero-banner">
               <picture class="hero-banner-bg">
                 <source srcset="/assets/images/ukulele-tuesday-showcase-01.avif"
@@ -48,29 +51,15 @@
                      src="/assets/images/ukulele-tuesday-showcase-01.jpg"
                      width="1800">
               </picture>
-              <h1 style="color: white;
-                         font-family: 'Pattaya', sans-serif;
-                         font-size: 72px;
-                         line-height: 80px;
-                         margin: 0;
-                         text-shadow: 2px 2px 4px rgba(0,0,0,0.5)">Welcome to Ukulele Tuesday</h1>
-              <div class="hero-buttons">
-                <a class="rev-btn" href="/songbook/" target="_self">View Songbook</a>
-                <a class="rev-btn" href="/contact-us" target="_self">Get In touch</a>
+              <div class="hero-banner-content">
+                <h1 class="hero-title">Dublin's free weekly ukulele play-along</h1>
+                <p class="hero-tagline">A pub upstairs, a room full of ukuleles, and pop songs that turn strangers into a band.</p>
+                <div class="hero-buttons">
+                  <a class="rev-btn rev-btn-primary" href="/songbook/">Songbook</a>
+                  {% if calendar_enabled %}<a class="rev-btn" href="#upcoming-events">Upcoming events</a>{% endif %}
+                </div>
               </div>
             </section>
-            <div class="purple-section content-row row-fill"
-                 data-vc-full-width="true"
-                 data-vc-full-width-init="true">
-              <h2 class="text-normal section-heading"
-                  data-max_size=""
-                  data-min_size="18">
-                A pub upstairs, a room full of ukuleles, and pop songs that turn strangers into a band.
-                That's Ukulele Tuesday.
-              </h2>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
-            </div>
             <div class="row-full-width clearfix"></div>
             <div class="content-row mt-25 row-content-middle row-flex media-after-heading"
                  id="play-along">
