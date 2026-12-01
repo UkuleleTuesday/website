@@ -113,6 +113,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs these stages:
 
 The visual regression sweep runs on demand only (see [Visual Regression Testing](#visual-regression-testing-on-demand)).
 
+Both Playwright workflows run in Microsoft's Playwright container (`mcr.microsoft.com/playwright:v<version>-noble`), which ships the browsers and their system libraries, so CI doesn't depend on the runner's Ubuntu release or on downloading browsers. The image tag follows the exact `@playwright/test` version in `package.json`: to upgrade Playwright, change that version and the image follows. Then regenerate the visual regression baselines, since the browser builds change.
+
 ### Lighthouse CI
 
 Every pull request automatically runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) against the built site, measuring performance, accessibility, best practices, and SEO.
