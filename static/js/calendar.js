@@ -296,8 +296,9 @@ function renderNextSession(events, now) {
 
   document.querySelectorAll('[data-next-session]').forEach(slot => {
     fillNextEvent(slot, text);
-    // The card's colour follows its state: a week off is called out in maroon
-    slot.dataset.state = next.state;
+    // The card's colour follows its state: a week off is called out in maroon.
+    // Set by name so optimize-css.mjs (PurgeCSS) keeps the [data-state] rules.
+    slot.setAttribute('data-state', next.state);
     const link = slot.querySelector('[data-next-session-directions]');
     const fallback = slot.querySelector('[data-next-session-fallback]');
     if (link && directions) {
