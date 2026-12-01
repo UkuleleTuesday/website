@@ -24,8 +24,22 @@ permissions:
   contents: read
 
 jobs:
-  visual-regression:
+  playwright-version:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Read pinned Playwright version
+        id: read
+        run: echo "version=$(node -p "require('./package.json').devDependencies['@playwright/test']")" >> "$GITHUB_OUTPUT"
+
+  visual-regression:
+    needs: playwright-version
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
     permissions:
       contents: write # update mode pushes regenerated baselines
     steps:
@@ -38,27 +52,12 @@ jobs:
           enable-cache: true
       - name: Build static site
         run: uv run build.py
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
       - name: Install pnpm and dependencies
-        run: npm install -g pnpm && pnpm install
+        run: npm install -g pnpm && pnpm install --ignore-scripts
       - name: Optimize CSS
         run: node optimize-css.mjs
       - name: Optimize images (WebP + AVIF conversion)
         run: node optimize-images.mjs
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/ms-playwright
-            ~/.cache/playwright-browsers
-          key: playwright-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            playwright-${{ runner.os }}-
-      - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
       # No --project flag: all three browser projects run in one process so
       # update mode produces a single commit covering every baseline.
       - name: Run visual regression sweep
@@ -81,6 +80,7 @@ jobs:
       - name: Commit and push updated baselines
         if: inputs.mode == 'update'
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tests/snapshots.spec.ts-snapshots

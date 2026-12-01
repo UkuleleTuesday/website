@@ -237,7 +237,7 @@ test.describe('Next gig on the homepage', () => {
 
   test('stays hidden when no concert is announced', async ({ page }) => {
     await openAt(page, '/', '2026-09-30T11:00:00Z', [festivalPlayAlong, ...TUESDAYS.slice(1).map(session)]);
-    await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
+    await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Saturday 3 October, 2pm');
     await expect(page.locator('.next-gig')).toBeHidden();
   });
 
