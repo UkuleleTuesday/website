@@ -28,6 +28,22 @@
   color: #ffffff;
 }
 
+/* On the maroon band the submit button is white, like .button-light: green
+   would turn maroon on hover and vanish into the band. */
+.section-maroon .contact-form-btn input[type='submit'] {
+  border: 2px solid #ffffff;
+  background: #ffffff;
+  color: #66023c;
+}
+.section-maroon .contact-form-btn input[type='submit']:hover {
+  border: 2px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+.section-maroon .contact-form-btn input[type='submit']:focus-visible {
+  outline-color: #ffffff;
+}
+
 /* Spacing */
 .mt-15 {
   margin-top: 15px !important;
@@ -151,6 +167,72 @@
   letter-spacing: 0;
 }
 
+/* Buttons, on every page: pills in the brand green (white on it is 6.9:1),
+   white on the maroon band. White on the theme's orange is 2.08:1, so no
+   button uses orange. Form submit buttons get the same colours in main.css. */
+.entry-content .button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 14px 32px;
+  border: 2px solid transparent;
+  border-radius: 100px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+.entry-content .button:focus-visible {
+  outline: 2px solid #006566;
+  outline-offset: 2px;
+}
+.entry-content .button-primary {
+  border-color: #006566;
+  background-color: #006566;
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.05), 0 10px 10px rgba(0, 0, 0, 0.05);
+}
+.entry-content .button-primary:hover {
+  border-color: #66023c;
+  background-color: #66023c;
+  color: #ffffff;
+  box-shadow: none;
+}
+.entry-content .button-secondary {
+  border-color: #006566;
+  background-color: #ffffff;
+  color: #006566;
+}
+.entry-content .button-secondary:hover {
+  background-color: #006566;
+  color: #ffffff;
+}
+.entry-content .button-light {
+  border-color: #ffffff;
+  background-color: #ffffff;
+  color: #66023c;
+}
+.entry-content .button-light:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+.entry-content .button-outline-light {
+  border-color: #ffffff;
+  background-color: transparent;
+  color: #ffffff;
+}
+.entry-content .button-outline-light:hover {
+  background-color: #ffffff;
+  color: #66023c;
+}
+.entry-content .home-band .button:focus-visible {
+  outline-color: #ffffff;
+}
+
 /* Homepage (#234). Under the page banner, a white panel overlaps it and groups
    this week's session, the two main buttons and the first-timer's facts. Below
    it, sections share one 900px column and one header style (an H2 over a
@@ -195,71 +277,6 @@
 }
 .home-session-summary strong {
   color: #293340;
-}
-
-/* Buttons: pills in the brand green, white on the maroon band. Orange labels
-   fail contrast (2.08:1), so the homepage does not use them. */
-.entry-content .home-btn {
-  display: inline-block;
-  box-sizing: border-box;
-  padding: 14px 32px;
-  border: 2px solid transparent;
-  border-radius: 100px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 20px;
-  letter-spacing: 0.5px;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
-}
-.entry-content .home-btn:focus-visible {
-  outline: 2px solid #006566;
-  outline-offset: 2px;
-}
-.entry-content .home-btn-primary {
-  border-color: #006566;
-  background-color: #006566;
-  color: #ffffff;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.05), 0 10px 10px rgba(0, 0, 0, 0.05);
-}
-.entry-content .home-btn-primary:hover {
-  border-color: #66023c;
-  background-color: #66023c;
-  color: #ffffff;
-  box-shadow: none;
-}
-.entry-content .home-btn-secondary {
-  border-color: #006566;
-  background-color: #ffffff;
-  color: #006566;
-}
-.entry-content .home-btn-secondary:hover {
-  background-color: #006566;
-  color: #ffffff;
-}
-.entry-content .home-btn-light {
-  border-color: #ffffff;
-  background-color: #ffffff;
-  color: #66023c;
-}
-.entry-content .home-btn-light:hover {
-  background-color: transparent;
-  color: #ffffff;
-}
-.entry-content .home-btn-outline-light {
-  border-color: #ffffff;
-  background-color: transparent;
-  color: #ffffff;
-}
-.entry-content .home-btn-outline-light:hover {
-  background-color: #ffffff;
-  color: #66023c;
-}
-.entry-content .home-band .home-btn:focus-visible {
-  outline-color: #ffffff;
 }
 
 .home-section {
@@ -435,8 +452,8 @@
     padding: 0 15px;
   }
   /* On a phone every button is full width; on wider screens they keep
-     their own width, aligned left like the text above them. */
-  .entry-content .home-btn {
+     their own width. */
+  .entry-content .button {
     display: block;
     align-self: stretch;
     width: 100%;
