@@ -225,4 +225,28 @@ test.describe('Upcoming events on the homepage', () => {
     await expect(page.locator('#upcoming-events')).toHaveText('Upcoming sessions and gigs');
     await expect(page.locator('#upcoming-events-list .calendar-event')).toHaveCount(10);
   });
+
+  test('each event shows a date block and its times', async ({ page }) => {
+    await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
+    const first = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(first.locator('.event-day-name')).toHaveText('Tue');
+    await expect(first.locator('.event-day-number')).toHaveText('6');
+    await expect(first.locator('.event-day-month')).toHaveText('Oct');
+    await expect(first.locator('.event-time')).toHaveText('8pm to 10:30pm');
+  });
+
+  test('an all-day event over several days shows its range', async ({ page }) => {
+    const festival = {
+      summary: 'Ukulele Hooley',
+      description: '#concert',
+      location: 'Dún Laoghaire, Co. Dublin',
+      start: { date: '2026-10-09' },
+      end: { date: '2026-10-12' },
+    };
+    await openAt(page, '/', '2026-09-30T11:00:00Z', [festival]);
+    const row = page.locator('#upcoming-events-list .calendar-event').first();
+    await expect(row.locator('.event-day-name')).toHaveText('Fri');
+    await expect(row.locator('.event-day-number')).toHaveText('9–11');
+    await expect(row.locator('.event-time')).toHaveText('All day');
+  });
 });

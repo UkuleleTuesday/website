@@ -44,36 +44,53 @@ function getEventType(event) {
 }
 
 /**
- * Format date for display
+ * The parts of a date for an event's date block: "Tue", "8", "Dec".
+ * All-day events carry a bare date, so read it as that date rather than as
+ * midnight in Dublin.
  */
-function formatEventDate(startDateTime, isAllDay) {
-  if (!startDateTime) return '';
-  
-  const start = new Date(startDateTime);
-  
-  const options = {
-    weekday: 'short',
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  };
-  
-  // All-day events carry a bare date: format it as that date, not as midnight in Dublin
-  options.timeZone = isAllDay ? 'UTC' : TIME_ZONE;
+function dayParts(date, isAllDay) {
+  const parts = {};
+  new Intl.DateTimeFormat('en-IE', {
+    weekday: 'short', day: 'numeric', month: 'short',
+    timeZone: isAllDay ? 'UTC' : TIME_ZONE
+  })
+    .formatToParts(date)
+    .forEach(part => { parts[part.type] = part.value; });
+  return { weekday: parts.weekday, day: parts.day, month: parts.month };
+}
 
-  let formatted = start.toLocaleDateString('en-IE', options);
+/**
+ * The date block and time line for an event in the list. An all-day event
+ * over several days shows its range ("4–6") and "All day".
+ */
+function describeEventDate(event) {
+  const isAllDay = !event.start.dateTime;
+  const start = eventStart(event);
+  const first = dayParts(start, isAllDay);
+  let day = first.day;
+  let month = first.month;
 
-  if (!isAllDay) {
-    const timeOptions = {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-      timeZone: TIME_ZONE
-    };
-    formatted += ' at ' + start.toLocaleTimeString('en-IE', timeOptions);
+  if (isAllDay && event.end && event.end.date) {
+    // An all-day event's end date is the day after it finishes
+    const last = new Date(new Date(event.end.date).getTime() - 24 * 60 * 60 * 1000);
+    if (last > start) {
+      const lastParts = dayParts(last, true);
+      day = `${first.day}–${lastParts.day}`;
+      if (lastParts.month !== first.month) {
+        month = `${first.month}–${lastParts.month}`;
+      }
+    }
   }
-  
-  return formatted;
+
+  let time = 'All day';
+  if (!isAllDay) {
+    time = formatClockTime(start);
+    if (event.end && event.end.dateTime) {
+      time += ` to ${formatClockTime(eventEnd(event))}`;
+    }
+  }
+
+  return { weekday: first.weekday, day, month, time, iso: event.start.dateTime || event.start.date };
 }
 
 /**
@@ -352,25 +369,29 @@ function renderEvents(events, containerId) {
   }
   
   const eventsHTML = events.map((event, index) => {
-    // Google Calendar API returns start.dateTime for timed events or start.date for all-day events
-    const startDateTime = event.start.dateTime || event.start.date;
-    const isAllDay = !event.start.dateTime; // If no dateTime, it's an all-day event
     const eventType = getEventType(event);
-    
-    const dateStr = formatEventDate(startDateTime, isAllDay);
+    const when = describeEventDate(event);
+
     const location = event.location ? `<div class="event-location">📍 ${escapeHtml(event.location)}</div>` : '';
     const description = event.description ? `<div class="event-description event-description--hidden" id="event-desc-${index}">${sanitizeHtml(event.description)}</div>` : '';
     const toggleIndicator = event.description ? `<span class="toggle-indicator" aria-hidden="true">▸</span>` : '';
-    
+
     return `
       <div class="calendar-event ${eventType}" data-event-index="${index}" ${description ? 'role="button" tabindex="0" aria-expanded="false" aria-controls="event-desc-' + index + '"' : ''}>
-        <div class="event-date">${dateStr}</div>
-        <div class="event-title-wrapper">
-          ${toggleIndicator}
-          <div class="event-title">${escapeHtml(event.summary || 'Untitled Event')}</div>
+        <time class="event-day" datetime="${escapeHtml(when.iso)}">
+          <span class="event-day-name">${escapeHtml(when.weekday)}</span>
+          <span class="event-day-number">${escapeHtml(when.day)}</span>
+          <span class="event-day-month">${escapeHtml(when.month)}</span>
+        </time>
+        <div class="event-body">
+          <div class="event-title-wrapper">
+            ${toggleIndicator}
+            <div class="event-title">${escapeHtml(event.summary || 'Untitled Event')}</div>
+          </div>
+          <div class="event-time">${escapeHtml(when.time)}</div>
+          ${description}
+          ${location}
         </div>
-        ${description}
-        ${location}
       </div>
     `;
   }).join('');
