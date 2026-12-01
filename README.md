@@ -150,11 +150,12 @@ They test the built site in `public/`, so build it the way CI does first:
 ```bash
 pnpm install                  # also installs the Playwright browsers
 uv run python build.py
+node optimize-css.mjs
 node optimize-images.mjs
 pnpm playwright test
 ```
 
-`optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
+`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
 
 To run one project, one file or one page:
 
