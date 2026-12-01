@@ -1097,20 +1097,8 @@ button.mobile-menu-toggle:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: -2px;
 }
-.header_mobile .mobile-menu-note {
-  margin: 0;
-  padding: 16px 15px 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  line-height: 20px;
-  text-transform: uppercase;
-}
 .header_mobile .tt-mobile-additional .social-icons {
-  border-top: 0;
+  border-top-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Narrow desktops: the five nav links need the room, so the social icons
