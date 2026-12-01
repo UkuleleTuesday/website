@@ -439,7 +439,7 @@ function renderEvents(events, containerId) {
   }).join('');
   
   const moreButton = events.length > EVENT_LIST_STEP
-    ? '<button type="button" class="home-btn home-btn-secondary events-more">Show more events</button>'
+    ? '<button type="button" class="button button-secondary events-more">Show more events</button>'
     : '';
   container.innerHTML = eventsHTML + moreButton;
   bindShowMore(container);

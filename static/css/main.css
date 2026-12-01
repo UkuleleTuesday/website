@@ -1989,10 +1989,13 @@ a:hover {
   color: #66023c;
 }
 
+/* Brand green, like .button-primary in custom.css: white on the orange was 2.08:1.
+   White on the maroon band: see custom.css. */
 .contact-form-btn input[type='submit'] {
   color: #ffffff;
-  background: rgba(239, 165, 55, 1);
-  border-color: rgba(239, 165, 55, 1);
+  background: #006566;
+  border-color: #006566;
+  border-radius: 100px;
   font-family: Quicksand;
   font-size: 15px;
   font-weight: 600;
@@ -2003,8 +2006,13 @@ a:hover {
 
 .contact-form-btn input[type='submit']:hover {
   color: #ffffff;
-  background: rgba(0, 101, 102, 1);
-  border-color: rgba(0, 101, 102, 1);
+  background: #66023c;
+  border-color: #66023c;
+}
+
+.contact-form-btn input[type='submit']:focus-visible {
+  outline: 2px solid #006566;
+  outline-offset: 2px;
 }
 
 /*--------------------------------------------------------------
