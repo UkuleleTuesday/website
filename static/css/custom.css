@@ -129,12 +129,13 @@
   object-fit: cover;
   object-position: center 30%;
 }
-/* The design system's maroon-overlay, as on the other page banners */
+/* Maroon fading to black, as on main: dark enough for the white H1 to pass
+   contrast without relying on a text shadow. */
 .hero-banner-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(102, 2, 60, 0.75);
+  background: linear-gradient(rgba(102, 2, 60, 0.55), rgba(0, 0, 0, 0.65));
 }
 .hero-banner-content {
   position: relative;
