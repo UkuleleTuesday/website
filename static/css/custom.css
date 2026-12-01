@@ -104,11 +104,11 @@
   border: 0;
 }
 
-/* Homepage hero: a short photo band, not a full screen. It carries a literal
-   H1 and two buttons, so the Play Along card with the next
-   session sits on the first screen below it, on a phone as on desktop. The
-   photo is darkened enough for white text to pass contrast without relying on
-   a text shadow. */
+/* Homepage (#234). It reads like the other pages: a page banner with a literal
+   H1 over the maroon-tinted photo, then a white panel that overlaps the banner
+   and groups this week's session, the two main buttons and the first-timer's
+   facts. Below it, sections share one 900px column and one header style (an H2
+   over a dark rule), and the page ends in the maroon band. */
 .hero-banner {
   position: relative;
   left: 50%;
@@ -129,75 +129,321 @@
   object-fit: cover;
   object-position: center 30%;
 }
+/* The design system's maroon-overlay, as on the other page banners */
 .hero-banner-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(102, 2, 60, 0.55), rgba(0, 0, 0, 0.65));
+  background: rgba(102, 2, 60, 0.75);
 }
 .hero-banner-content {
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  max-width: 880px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 56px 20px;
+  padding: 72px 20px 136px;
   text-align: center;
 }
 .hero-title {
   margin: 0;
   color: #ffffff;
   font-family: 'Pattaya', sans-serif;
-  font-size: 52px;
+  font-size: 60px;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 72px;
   letter-spacing: 0;
 }
-.hero-buttons {
-  margin-top: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+
+.home-session {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: 980px;
+  margin: -80px auto 0;
+  padding: 0 20px;
 }
-.rev-btn {
+.home-session-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  padding: 28px 32px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 2px 2px 6px 0 rgba(0, 0, 0, 0.2);
+}
+.home-session .next-event {
+  flex: 1 1 380px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+.home-session-actions {
+  display: flex;
+  flex: 0 1 300px;
+  flex-direction: column;
+  gap: 12px;
+}
+.entry-content .home-session-summary {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid #dfe3e6;
+  font-size: 16px;
+  line-height: 26px;
+}
+.home-session-summary strong {
+  color: #293340;
+}
+
+/* Buttons: pills in the brand green, white on the maroon band. Orange labels
+   fail contrast (2.08:1), so the homepage does not use them. */
+.entry-content .home-btn {
   display: inline-block;
-  background-color: #006566;
-  color: #ffffff;
+  box-sizing: border-box;
+  padding: 14px 32px;
+  border: 2px solid transparent;
+  border-radius: 100px;
   font-family: 'Poppins', sans-serif;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 20px;
-  text-transform: uppercase;
-  padding: 14px 28px;
-  border-radius: 100px;
+  letter-spacing: 0.5px;
+  text-align: center;
   text-decoration: none;
-  box-shadow: rgba(0, 0, 0, 0.2) 2px 2px 6px 0px;
-  transition: background-color 0.3s, color 0.3s;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
 }
-.rev-btn-primary {
-  background-color: #efa537;
-  color: #0d0d0d;
+.entry-content .home-btn:focus-visible {
+  outline: 2px solid #006566;
+  outline-offset: 2px;
 }
-.rev-btn:hover,
-.rev-btn:focus-visible {
+.entry-content .home-btn-primary {
+  border-color: #006566;
+  background-color: #006566;
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.05), 0 10px 10px rgba(0, 0, 0, 0.05);
+}
+.entry-content .home-btn-primary:hover {
+  border-color: #66023c;
+  background-color: #66023c;
+  color: #ffffff;
+  box-shadow: none;
+}
+.entry-content .home-btn-secondary {
+  border-color: #006566;
   background-color: #ffffff;
-  color: #0d0d0d;
+  color: #006566;
+}
+.entry-content .home-btn-secondary:hover {
+  background-color: #006566;
+  color: #ffffff;
+}
+.entry-content .home-btn-light {
+  border-color: #ffffff;
+  background-color: #ffffff;
+  color: #66023c;
+}
+.entry-content .home-btn-light:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+.entry-content .home-btn-outline-light {
+  border-color: #ffffff;
+  background-color: transparent;
+  color: #ffffff;
+}
+.entry-content .home-btn-outline-light:hover {
+  background-color: #ffffff;
+  color: #66023c;
+}
+.entry-content .home-band .home-btn:focus-visible {
+  outline-color: #ffffff;
+}
+
+.home-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 72px;
+}
+.home-section-last {
+  padding-bottom: 88px;
+}
+.home-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 8px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #293340;
+}
+.entry-content .home-section-title {
+  margin: 0;
+  color: #293340;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0;
+}
+.home-section .calendar-legend {
+  margin: 0;
+}
+
+.home-book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  margin-top: 28px;
+}
+.home-book-media {
+  flex: 1 1 400px;
+  min-width: 0;
+  margin: 0;
+}
+/* Photos wear a 15px frame; both homepage photos are cropped to 16:9 */
+.home-frame {
+  overflow: hidden;
+  border: 15px solid #66023c;
+  border-radius: 10px;
+  line-height: 0;
+}
+.home-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.home-book-media figcaption {
+  margin-top: 10px;
+  color: #6d7783;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 19px;
+}
+.home-book-copy {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+.entry-content .home-book-copy p {
+  margin: 0;
+}
+.entry-content .home-book-proof {
+  align-self: stretch;
+  padding: 12px 0;
+  border-top: 1px solid #dfe3e6;
+  border-bottom: 1px solid #dfe3e6;
+  color: #293340;
+  font-size: 14px;
+  line-height: 22px;
+}
+.home-book-proof span {
+  display: block;
+  color: #6d7783;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* The wave sits in the band's top 50px; keep the headings clear of it. */
+.entry-content .home-band {
+  padding-top: 110px !important;
+  padding-bottom: 72px !important;
+}
+.home-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+  box-sizing: border-box;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.home-band-item {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.entry-content .home-band h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0;
+  text-align: left;
+}
+.entry-content .home-band p {
+  margin: 0;
+  color: #ffffff;
+}
+
+@media (max-width: 1080px) {
+  .hero-title {
+    font-size: 48px;
+    line-height: 56px;
+  }
 }
 @media (max-width: 767px) {
   .hero-banner-content {
-    padding: 28px 16px 32px;
+    padding: 32px 16px 80px;
   }
   .hero-title {
-    font-size: 34px;
+    font-size: 36px;
+    line-height: 42px;
   }
-  .hero-buttons {
-    margin-top: 18px;
+  .home-session {
+    margin-top: -48px;
+    padding: 0;
   }
-  .rev-btn {
-    padding: 12px 20px;
-    font-size: 14px;
+  .home-session-panel {
+    gap: 16px;
+    padding: 20px;
+  }
+  .home-session .next-event,
+  .home-session-actions {
+    flex: 1 1 100%;
+  }
+  /* On a phone the facts come first, then this week's card and the buttons */
+  .entry-content .home-session-summary {
+    order: -1;
+    padding: 0 0 16px;
+    border-top: 0;
+    border-bottom: 1px solid #dfe3e6;
+  }
+  .home-section {
+    padding-top: 48px;
+  }
+  .home-section-last {
+    padding-bottom: 56px;
+  }
+  .entry-content .home-section-title,
+  .entry-content .home-band h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .entry-content .home-band {
+    padding-top: 90px !important;
+    padding-bottom: 56px !important;
+  }
+  .home-band-inner {
+    padding: 0 15px;
+  }
+  .home-band-item .home-btn {
+    align-self: stretch;
   }
 }
 
@@ -442,16 +688,39 @@
   font-family: 'Poppins', sans-serif;
 }
 
-.error-events {
-  color: #d32f2f;
+.entry-content .error-events {
+  padding: 16px 18px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  color: #555555;
+  font-style: normal;
+  text-align: left;
+}
+.error-events strong {
+  display: block;
+  color: #293340;
 }
 
-/* Next session (Play Along row) and next gig (See Us Live row): one box
-   design, filled from the calendar by static/js/calendar.js. A bold headline
-   with the date and time, then a detail line with what and where. Each box
-   takes its section's picture frame colour (.img-border-green,
-   .img-border-maroon); orange stays for buttons. The box keeps two lines'
-   height either way, so filling it causes no shift. */
+/* Homepage list: rows ruled with hairlines rather than grey cards */
+.home-section .calendar-event {
+  margin: 0;
+  padding: 16px 0 16px 16px;
+  border-bottom: 1px solid #dfe3e6;
+  border-radius: 0;
+  background-color: transparent;
+}
+.home-section .calendar-event:hover {
+  background-color: #f9f9f9;
+  box-shadow: none;
+}
+.home-section #upcoming-events-list {
+  margin-top: 0;
+}
+
+/* Next session card: filled from the calendar by static/js/calendar.js. A bold
+   headline with the date and time, a detail line with where, and a link to
+   directions. The card keeps the design system's tint for live calendar facts:
+   orange-tint normally, maroon-tint when there is no session this Tuesday. */
 .next-event {
   box-sizing: border-box;
   min-height: 78px;
@@ -468,22 +737,40 @@
 }
 .next-event-headline {
   display: block;
-  font-size: 18px;
+  color: #293340;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 26px;
+  line-height: 28px;
 }
 .next-event-detail {
   display: block;
   font-size: 15px;
   line-height: 22px;
 }
-.next-session {
-  border-left-color: #006566;
-  background-color: #f0f6f6;
+.next-event-link {
+  display: inline-block;
+  padding: 8px 0 2px;
+  color: #006566;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
 }
-.next-gig {
+.next-event-link:hover {
+  color: #66023c;
+}
+.next-event-link[hidden] {
+  display: none;
+}
+.next-session {
+  border-left-color: #efa537;
+  background-color: #fdf4e6;
+}
+.next-session[data-state="skipped"] {
   border-left-color: #66023c;
-  background-color: #f6f0f3;
+  background-color: #f7eef3;
+}
+.next-session[data-state="skipped"] .next-event-headline {
+  color: #66023c;
 }
 
 /* Responsive adjustments */
@@ -512,43 +799,6 @@
 
 .hidden {
   display: none;
-}
-
-/* Homepage "Play Along With Us" / "See Us Live" rows: on phones the columns
-   stack, which put the picture after the button (or before the heading).
-   Flatten the copy column into the row's flex items and order them
-   heading -> next session or gig -> picture -> text -> button. Desktop keeps
-   the two columns. */
-@media (max-width: 767px) {
-  .media-after-heading {
-    display: flex;
-    flex-wrap: wrap;
-  }
-  .content-row.row-flex.media-after-heading > .col.col-copy,
-  .content-row.row-flex.media-after-heading > .col.col-copy > .col-inner,
-  .content-row.row-flex.media-after-heading > .col.col-copy > .col-inner > .col-content {
-    display: contents;
-  }
-  .media-after-heading .section-heading,
-  .media-after-heading .text-block,
-  .media-after-heading .wpbsctn {
-    width: 100%;
-    padding-left: 15px;
-    padding-right: 15px;
-    box-sizing: border-box;
-  }
-  /* The next-session and next-gig boxes are the answer, so they come
-     straight after the heading: heading -> answer -> picture -> text -> button. */
-  .media-after-heading .next-event {
-    width: calc(100% - 30px);
-    margin-left: 15px;
-    margin-right: 15px;
-  }
-  .media-after-heading .section-heading { order: 1; }
-  .media-after-heading .next-event { order: 2; }
-  .media-after-heading > .col-media { order: 3; }
-  .media-after-heading .text-block { order: 4; }
-  .media-after-heading .wpbsctn { order: 5; }
 }
 
 /* Book Us page (#178): each offer reads the same way at every width, in one

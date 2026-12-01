@@ -200,13 +200,6 @@ function findNextSession(events, now) {
 }
 
 /**
- * The next concert that has not started yet and is not cancelled, or null
- */
-function findNextGig(events, now) {
-  return events.find(event => getEventType(event) === 'concert' && !isCancelled(event) && !hasStarted(event, now)) || null;
-}
-
-/**
  * "8pm", "10:30pm"
  */
 function formatClockTime(date) {
@@ -291,7 +284,7 @@ function describeNextSession(next) {
 
 /**
  * Fill every [data-next-session] slot. Slots keep their built-in "every Tuesday"
- * text when the calendar has no upcoming session.
+ * text, which names no venue, when the calendar has no upcoming session.
  */
 function renderNextSession(events, now) {
   const next = findNextSession(events, now);
@@ -299,8 +292,37 @@ function renderNextSession(events, now) {
     return;
   }
   const text = describeNextSession(next);
+  const directions = directionsLink(next.event);
 
-  document.querySelectorAll('[data-next-session]').forEach(slot => fillNextEvent(slot, text));
+  document.querySelectorAll('[data-next-session]').forEach(slot => {
+    fillNextEvent(slot, text);
+    // The card's colour follows its state: a week off is called out in maroon
+    slot.dataset.state = next.state;
+    const link = slot.querySelector('[data-next-session-directions]');
+    const fallback = slot.querySelector('[data-next-session-fallback]');
+    if (link && directions) {
+      link.href = directions.href;
+      link.textContent = directions.label;
+      link.hidden = false;
+      if (fallback) fallback.hidden = true;
+    }
+  });
+}
+
+/**
+ * A Google Maps link to the session's location, or null when the event has none.
+ * "Directions to The Stag's Head" at the usual venue, otherwise the place name.
+ */
+function directionsLink(event) {
+  const location = (event.location || '').trim();
+  if (!location) {
+    return null;
+  }
+  const place = SESSION_VENUE_PATTERN.test(location) ? 'The Stag\'s Head' : location.split(',')[0].trim();
+  return {
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`,
+    label: `Directions to ${place}`
+  };
 }
 
 /**
@@ -311,45 +333,6 @@ function fillNextEvent(slot, text) {
   const detail = slot.querySelector('.next-event-detail');
   if (headline) headline.textContent = text.headline;
   if (detail) detail.textContent = text.detail;
-}
-
-/**
- * Wording for the next-gig box, in the same shape as the next-session card:
- * the date and time as the headline, what and where as the detail line.
- */
-function describeNextGig(gig, now) {
-  const start = eventStart(gig);
-  const time = gig.start.dateTime ? formatClockTime(start) : '';
-  const isToday = dublinDate(start).key === dublinDate(now).key;
-  const day = isToday ? 'today' : formatDay(start, 'long');
-
-  const title = (gig.summary || '').trim();
-  const place = (gig.location || '').split(',')[0].trim();
-  const details = [];
-  if (title) details.push(title);
-  if (place && place.toLowerCase() !== title.toLowerCase()) details.push(place);
-
-  return {
-    headline: `Next gig: ${day}${time ? `, ${time}` : ''}`,
-    detail: details.join(' · ')
-  };
-}
-
-/**
- * Fill and reveal every [data-next-gig] slot; they stay hidden when no gig is announced.
- */
-function renderNextGig(events, now) {
-  const gig = findNextGig(events, now);
-  if (!gig) {
-    return;
-  }
-
-  const text = describeNextGig(gig, now);
-
-  document.querySelectorAll('[data-next-gig]').forEach(slot => {
-    fillNextEvent(slot, text);
-    slot.hidden = false;
-  });
 }
 
 /**
@@ -599,7 +582,7 @@ function addEventsToStructuredData(events) {
 
 /**
  * Initialize the calendar: the event list when the page has one, the next-session
- * and next-gig lines wherever they appear, and the structured data.
+ * card wherever it appears, and the structured data.
  */
 async function initCalendar(containerId) {
   const container = document.getElementById(containerId);
@@ -618,11 +601,12 @@ async function initCalendar(containerId) {
       renderEvents(notStarted.slice(0, EVENT_LIST_LENGTH), containerId);
     }
     renderNextSession(events, now);
-    renderNextGig(events, now);
     addEventsToStructuredData(notStarted);
   } catch (error) {
     if (container) {
-      container.innerHTML = '<p class="error-events">Unable to load events. Please try again later.</p>';
+      container.innerHTML = '<p class="error-events"><strong>We couldn’t load the calendar just now.</strong> ' +
+        'Sessions run every Tuesday from 8pm, and venue changes go to ' +
+        '<a href="/whatsapp/">our WhatsApp community</a> first.</p>';
     }
   }
 }
