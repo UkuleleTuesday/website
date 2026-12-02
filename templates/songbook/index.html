@@ -24,37 +24,48 @@
   (songbooks.py). Each card opens the edition's PDF; covers are 1242 x 1755.
   Each card's id is its edition, so /songbook/#<edition> links to it, and its
   Share link hands that address out (static/js/songbook.js).
+  On phones each card is a row, its cover on the left of .songbook-card-main.
+  On phones the current songbook, when listed first, leads: a "This week's
+  songbook" label and an "Open the songbook" button under its row.
 #}
-{% macro songbook_card(book, eager=false) %}
-  <li class="songbook-card" id="{{ book.edition }}">
-    <a class="songbook-card-link"
-       href="{{ book.pdf_url }}"
-       data-songbook-title="{{ book.title }}"
-       data-songbook-url="{{ book.pdf_url }}"
-       data-songbook-filename="{{ book.pdf_filename }}"
-       data-songbook-edition="{{ book.edition }}">
-      <span class="songbook-cover">
-        {% if book.cover_url %}
-          <img alt=""
-               decoding="async"
-               height="1755"
-               loading="{{ 'eager' if eager else 'lazy' }}"
-               src="{{ book.cover_url }}"
-               width="1242">
-        {% else %}
-          <span class="songbook-cover-placeholder"></span>
+{% macro tracking(book) -%}
+  data-songbook-title="{{ book.title }}" data-songbook-url="{{ book.pdf_url }}" data-songbook-filename="{{ book.pdf_filename }}" data-songbook-edition="{{ book.edition }}"
+{%- endmacro %}
+{% macro share_link(book) %}
+  <a class="songbook-share"
+     href="#{{ book.edition }}"
+     data-songbook-title="{{ book.title }}">Share</a>
+{% endmacro %}
+{% macro songbook_card(book, eager=false, lead=false) %}
+  <li class="songbook-card{% if lead %} songbook-card-lead{% endif %}"
+      id="{{ book.edition }}">
+    <div class="songbook-card-main">
+      {% if lead %}<p class="songbook-lead-label">This week’s songbook</p>{% endif %}
+      <a class="songbook-card-link" href="{{ book.pdf_url }}" {{ tracking(book) }}>
+        <span class="songbook-cover">
+          {% if book.cover_url %}
+            <img alt=""
+                 decoding="async"
+                 height="1755"
+                 loading="{{ 'eager' if eager else 'lazy' }}"
+                 src="{{ book.cover_url }}"
+                 width="1242">
+          {% else %}
+            <span class="songbook-cover-placeholder"></span>
+          {% endif %}
+        </span>
+        <span class="songbook-title">{{ book.title }}</span>
+        {% if book.updated_display %}
+          <span class="songbook-updated{% if book.recently_updated %} is-recent{% endif %}">Updated <time datetime="{{ book.updated_at }}">{{ book.updated_display }}</time></span>
         {% endif %}
-        {% if book.recently_updated %}<span class="songbook-badge">Updated</span>{% endif %}
-      </span>
-      <span class="songbook-title">{{ book.title }}</span>
-      {% if book.updated_display %}
-        <span class="songbook-updated">Updated <time datetime="{{ book.updated_at }}">{{ book.updated_display }}</time></span>
-      {% endif %}
-    </a>
-    {% if book.subject %}<p class="songbook-subject">{{ book.subject }}</p>{% endif %}
-    <a class="songbook-share"
-       href="#{{ book.edition }}"
-       data-songbook-title="{{ book.title }}">Share</a>
+      </a>
+      {% if book.subject %}<p class="songbook-subject">{{ book.subject }}</p>{% endif %}
+      {% if not lead %}{{ share_link(book) }}{% endif %}
+    </div>
+    {% if lead %}
+      <a class="button button-primary songbook-open" href="{{ book.pdf_url }}" {{ tracking(book) }}>Open the songbook</a>
+      {{ share_link(book) }}
+    {% endif %}
   </li>
 {% endmacro %}
 {% block content %}
@@ -71,9 +82,11 @@
             <section class="songbook-panel" aria-labelledby="songbooks-title">
               <h2 class="songbook-panel-title" id="songbooks-title">Download a songbook</h2>
               {% if songbooks %}
-                <p class="songbook-intro">Tap a cover to open the PDF. At the session the songs are also on a big screen.</p>
+                <p class="songbook-intro">Open a cover to read the PDF. At the session the songs are also on a big screen.</p>
                 <ul class="songbook-grid">
-                  {% for book in songbooks.featured %}{{ songbook_card(book, eager=loop.index <= 2) }}{% endfor %}
+                  {% for book in songbooks.featured %}
+                    {{ songbook_card(book, eager=loop.index <= 2, lead=loop.first and book.edition == 'current') }}
+                  {% endfor %}
                 </ul>
                 {% if songbooks.more %}
                   <details class="songbook-archive">
@@ -83,6 +96,7 @@
                     </ul>
                   </details>
                 {% endif %}
+                <p class="screen-reader-text" role="status" data-songbook-status></p>
               {% else %}
                 {# The bucket was unreachable at build time: link to the current edition. #}
                 <p class="songbook-intro">

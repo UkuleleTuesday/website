@@ -1,17 +1,21 @@
 /**
  * Songbook page (templates/songbook/index.html).
  *
- * 1. Each card's "Updated 29 Nov 2026" becomes "Updated 3 days ago" in the
- *    visitor's language. Without JavaScript the date stays.
- * 2. Opening a songbook is counted as a "Songbook Download" Mixpanel event,
+ * 1. Each card's "Updated 29 Nov 2026" becomes "Updated 3 days ago" (weeks
+ *    from 14 days, then months and years) in the visitor's language.
+ *    Without JavaScript the date stays.
+ * 2. Opening a songbook (its card, or the current songbook's "Open the
+ *    songbook" button) is counted as a "Songbook Download" Mixpanel event,
  *    the event the songbooks site has sent since it launched, so the
  *    numbers carry on after the move. The PDF opens in the same tab, so the
  *    event is sent with sendBeacon. Mixpanel is only on production builds.
  * 3. /songbook/#<edition> links to a card: one under "Show all songbooks" has
  *    its disclosure opened so the browser can scroll to it.
  * 4. A card's Share link opens the phone's share sheet with that address, or
- *    copies it where there is none. Without JavaScript it is a plain link to
- *    the card, so the address bar shows the address to share.
+ *    copies it where there is none, saying "Link copied" on the link and to
+ *    screen readers (the panel's role="status" paragraph). Without
+ *    JavaScript it is a plain link to the card, so the address bar shows the
+ *    address to share.
  */
 (function () {
   var DAY = 86400000;
@@ -26,8 +30,10 @@
       var then = new Date(el.getAttribute('datetime'));
       if (isNaN(then)) return;
       var days = Math.min(Math.round((then.getTime() - Date.now()) / DAY), 0);
-      if (days > -30) {
+      if (days > -14) {
         el.textContent = rtf.format(days, 'day');
+      } else if (days > -30) {
+        el.textContent = rtf.format(Math.round(days / 7), 'week');
       } else if (days > -365) {
         el.textContent = rtf.format(Math.round(days / 30), 'month');
       } else {
@@ -36,7 +42,7 @@
     });
   }
 
-  document.querySelectorAll('.songbook-card-link').forEach(function (link) {
+  document.querySelectorAll('.songbook-card-link, .songbook-open').forEach(function (link) {
     link.addEventListener('click', function () {
       if (!window.mixpanel || typeof window.mixpanel.track !== 'function') return;
       window.mixpanel.track('Songbook Download', {
@@ -61,6 +67,8 @@
   showTarget();
   window.addEventListener('hashchange', showTarget);
 
+  var status = document.querySelector('[data-songbook-status]');
+
   document.querySelectorAll('.songbook-share').forEach(function (link) {
     link.addEventListener('click', function (event) {
       var url = link.href;
@@ -72,7 +80,11 @@
         event.preventDefault();
         navigator.clipboard.writeText(url).then(function () {
           link.textContent = 'Link copied';
-          setTimeout(function () { link.textContent = 'Share'; }, 2000);
+          if (status) status.textContent = 'Link to ' + title + ' copied';
+          setTimeout(function () {
+            link.textContent = 'Share';
+            if (status) status.textContent = '';
+          }, 2000);
         }, function () {
           location.hash = link.hash;
         });

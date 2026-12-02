@@ -141,3 +141,62 @@ test('Share hands out the link to the book', async ({ page }) => {
   expect(data.url).toBe(new URL(`/songbook/#${edition}`, page.url()).href);
   expect(data.title).toBeTruthy();
 });
+
+test('on a phone each songbook is a row, and the current songbook leads', async ({ page }) => {
+  const width = page.viewportSize()!.width;
+  test.skip(width > 767, 'phone layout only');
+  await page.goto('/songbook/');
+  const cards = page.locator('.songbook-panel > .songbook-grid .songbook-card');
+  test.skip((await cards.count()) < 2, 'not enough songbooks in this build');
+
+  // Every row starts at the same x and spans the panel's width; each one sits below the last.
+  const boxes = await Promise.all((await cards.all()).map((card) => card.boundingBox()));
+  for (const box of boxes) {
+    expect(box!.x).toBeCloseTo(boxes[0]!.x, 0);
+    expect(box!.width).toBeCloseTo(boxes[0]!.width, 0);
+  }
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i]!.y).toBeGreaterThanOrEqual(boxes[i - 1]!.y + boxes[i - 1]!.height - 1);
+  }
+  // The cover is on the left of the title.
+  const first = cards.nth(1);
+  const cover = (await first.locator('.songbook-cover').boundingBox())!;
+  const title = (await first.locator('.songbook-title').boundingBox())!;
+  expect(title.x).toBeGreaterThan(cover.x + cover.width);
+
+  const lead = page.locator('.songbook-card-lead');
+  if ((await lead.count()) > 0) {
+    await expect(lead).toHaveAttribute('id', 'current');
+    const open = lead.locator('.songbook-open');
+    await expect(open).toBeVisible();
+    await expect(open).toHaveAttribute('href', await lead.locator('.songbook-card-link').getAttribute('href') ?? '');
+    // The button starts below the cover.
+    const leadCover = (await lead.locator('.songbook-cover').boundingBox())!;
+    expect((await open.boundingBox())!.y).toBeGreaterThanOrEqual(leadCover.y + leadCover.height);
+  }
+});
+
+test('Share is tall enough to tap', async ({ page }) => {
+  await page.goto('/songbook/');
+  const share = page.locator('.songbook-share').first();
+  test.skip((await share.count()) === 0, 'no songbooks in this build');
+  expect((await share.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
+
+test('"Open the songbook" is tracked as a Songbook Download', async ({ page }) => {
+  test.skip(page.viewportSize()!.width > 767, 'the button is shown on phones only');
+  await page.goto('/songbook/');
+  const open = page.locator('.songbook-open');
+  test.skip((await open.count()) === 0, 'the current songbook is not listed first in this build');
+
+  await page.evaluate(() => {
+    const calls: unknown[] = [];
+    (window as any).trackedEvents = calls;
+    (window as any).mixpanel = { track: (...args: unknown[]) => calls.push(args) };
+    document.addEventListener('click', (event) => event.preventDefault());
+  });
+  await open.click();
+  const [[name, properties]] = await page.evaluate(() => (window as any).trackedEvents);
+  expect(name).toBe('Songbook Download');
+  expect(properties.songbook_edition).toBe('current');
+});

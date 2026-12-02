@@ -41,8 +41,8 @@ OVERRIDES = {
 # ones go under "Show all songbooks". Pinned and featured editions always come
 # first.
 FEATURED_WINDOW_DAYS = 30
-# Editions whose songs changed in this window get an "Updated" badge.
-RECENT_BADGE_DAYS = 7
+# Editions whose songs changed in this window show their date line in green.
+RECENT_DAYS = 7
 # featured_until is a day in the sessions' timezone.
 SITE_TZ = ZoneInfo('Europe/Dublin')
 VISIBILITIES = ('public', 'unlisted')
@@ -160,7 +160,7 @@ def edition_card(name, latest, changes, now):
         'updated_dt': updated,
         'updated_at': updated.isoformat() if updated else None,
         'updated_display': short_date(updated),
-        'recently_updated': bool(updated and now - updated <= datetime.timedelta(days=RECENT_BADGE_DAYS)),
+        'recently_updated': bool(updated and now - updated <= datetime.timedelta(days=RECENT_DAYS)),
     }
 
 

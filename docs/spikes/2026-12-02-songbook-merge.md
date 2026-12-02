@@ -22,7 +22,7 @@ The [top-tasks review](2026-09-27-top-tasks-review.md) (F11) found the two songb
 |---|---|
 | Grid of covers, each opening the PDF | Kept. Two covers per row on a phone, in a white panel that overlaps the banner so they start on the first screen. |
 | Featured, pinned and recently updated books first, the rest under "Show all songbooks (N more)" | Kept, same rules, now in `songbooks.py`. On today's bucket the order, dates, badges and covers match the microsite exactly. |
-| "Updated" badge (last 7 days) and "Updated 3 days ago" | Kept. |
+| "Updated" badge (last 7 days) and "Updated 3 days ago" | Kept as the date line, in green for the last 7 days, rather than a badge over the cover. |
 | Book subtitle (PDF subject) | Kept, clamped to three lines. |
 | "What's new" changelog | Not ported: it is switched off on the microsite (`SHOW_CHANGELOG = False`). `changes.json` is already read, so it can be added once the upstream changelog is fixed. |
 | "Support Ukulele Tuesday" box with €3 ask | Kept as "Free, and always will be", in the maroon band that ends the page as on the homepage, with the button going to `/support-us` like the rest of the site. |
