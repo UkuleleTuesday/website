@@ -193,6 +193,18 @@ test('Share is tall enough to tap', async ({ page }) => {
   expect((await share.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
 
+test('Share ends the date line of every book', async ({ page }) => {
+  await page.goto('/songbook/');
+  for (const card of await page.locator('.songbook-panel > .songbook-grid .songbook-card').all()) {
+    const meta = card.locator('.songbook-meta');
+    await expect(meta.locator('.songbook-share')).toHaveText('Share');
+    // Whole 20px lines (it may wrap on a narrow phone): the padding that
+    // makes Share tappable doesn't make the line taller.
+    expect((await meta.boundingBox())!.height % 20).toBeLessThanOrEqual(1);
+    await expect(card.locator('.songbook-card-link .songbook-share')).toHaveCount(0);
+  }
+});
+
 test('"Open the songbook" is tracked as a Songbook Download', async ({ page }) => {
   await page.goto('/songbook/');
   const open = page.locator('.songbook-open');

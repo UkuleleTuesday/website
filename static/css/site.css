@@ -2699,9 +2699,9 @@ Part 2: the site's own rules (formerly custom.css)
 .entry-content .songbook-intro {
   margin: 0 0 var(--space-24);
 }
-/* Each songbook is a row: its cover on the left, the title, date, subject
-   and Share beside it, rows between hairlines. Two rows side by side on
-   wider screens, one on phones. */
+/* Each songbook is a row: its cover on the left, the title, the date line
+   with Share, and the subject beside it, rows between hairlines. Two rows
+   side by side on wider screens, one on phones. */
 .entry-content .songbook-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2785,7 +2785,9 @@ Part 2: the site's own rules (formerly custom.css)
 .songbook-card-link:hover .songbook-title {
   color: var(--color-role-link-hover);
 }
-.songbook-updated {
+/* "Updated … · Share": the date, then the link to share the book. */
+.entry-content .songbook-meta {
+  margin: var(--space-4) 0 0;
   color: var(--color-ink-body);
   font-size: var(--typography-small-font-size);
   line-height: var(--typography-small-line-height);
@@ -2803,20 +2805,19 @@ Part 2: the site's own rules (formerly custom.css)
   line-height: var(--typography-small-line-height);
 }
 /* A text link like any other (colour and underline from the text link
-   rules), in a row tall enough to tap. */
+   rules). Padding makes it tall enough to tap; the negative margin keeps
+   the line its usual height. */
 .entry-content .songbook-share {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  min-height: var(--space-48);
-  font-size: var(--typography-small-font-size);
-  line-height: var(--typography-small-line-height);
+  display: inline-block;
+  padding: var(--space-12) 0;
+  margin: calc(-1 * var(--space-12)) 0;
 }
 
 /* The current songbook leads, across the whole panel: a bigger cover, a
-   label, a larger title, then "Open the songbook" and Share under the text. */
+   label, a larger title, then "Open the songbook" under the text. */
 .entry-content .songbook-card-lead {
   grid-column: 1 / -1;
+  padding-bottom: var(--space-24);
   min-height: calc(var(--space-128) * 1755 / 1242 + var(--space-24));
 }
 .songbook-card-lead .songbook-card-main {
@@ -2842,12 +2843,9 @@ Part 2: the site's own rules (formerly custom.css)
 .songbook-card-lead .songbook-subject {
   max-width: var(--size-lead);
 }
-.entry-content .songbook-open,
-.entry-content .songbook-card-lead .songbook-share {
-  margin-left: calc(var(--space-128) + var(--space-16));
-}
 .entry-content .songbook-open {
   margin-top: var(--space-16);
+  margin-left: calc(var(--space-128) + var(--space-16));
 }
 
 /* A disclosure like Book Us's offer details (the summary's rules are shared
@@ -2884,7 +2882,7 @@ Part 2: the site's own rules (formerly custom.css)
   .entry-content .songbook-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* The lead's button and Share run across the row, under the cover. */
+  /* The lead's button runs across the row, under the cover. */
   .entry-content .songbook-card-lead {
     min-height: 0;
   }
@@ -2894,9 +2892,6 @@ Part 2: the site's own rules (formerly custom.css)
   .entry-content .songbook-open {
     display: block;
     margin-left: 0;
-  }
-  .entry-content .songbook-card-lead .songbook-share {
-    margin: 0 auto;
   }
 }
 

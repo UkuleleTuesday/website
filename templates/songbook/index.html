@@ -22,8 +22,8 @@
 {#
   The songbooks are read from the songbook-generator's bucket at build time
   (songbooks.py). Each card opens the edition's PDF; covers are 1242 x 1755.
-  Each card's id is its edition, so /songbook/#<edition> links to it, and its
-  Share link hands that address out (static/js/songbook.js).
+  Each card's id is its edition, so /songbook/#<edition> links to it, and the
+  Share link on its date line hands that address out (static/js/songbook.js).
   Each card is a row, its cover on the left of .songbook-card-main: two per
   line on wider screens, one on phones. The current songbook, when listed
   first, leads across the whole panel with a "This week's songbook" label
@@ -56,16 +56,17 @@
           {% endif %}
         </span>
         <span class="songbook-title">{{ book.title }}</span>
-        {% if book.updated_display %}
-          <span class="songbook-updated{% if book.recently_updated %} is-recent{% endif %}">Updated <time datetime="{{ book.updated_at }}">{{ book.updated_display }}</time></span>
-        {% endif %}
       </a>
+      <p class="songbook-meta">
+        {% if book.updated_display %}
+          <span class="songbook-updated{% if book.recently_updated %} is-recent{% endif %}">Updated <time datetime="{{ book.updated_at }}">{{ book.updated_display }}</time></span> ·
+        {% endif %}
+        {{ share_link(book) }}
+      </p>
       {% if book.subject %}<p class="songbook-subject">{{ book.subject }}</p>{% endif %}
-      {% if not lead %}{{ share_link(book) }}{% endif %}
     </div>
     {% if lead %}
       <a class="button button-primary songbook-open" href="{{ book.pdf_url }}" {{ tracking(book) }}>Open the songbook</a>
-      {{ share_link(book) }}
     {% endif %}
   </li>
 {% endmacro %}
