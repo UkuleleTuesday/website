@@ -135,9 +135,6 @@ motion:
   card:
     duration: "300ms"
     timingFunction: "cubic-bezier(0.25, 0.1, 0.25, 1)"
-  header:
-    duration: "950ms"
-    timingFunction: "cubic-bezier(0.2, 1, 0.2, 1)"
 components:
   button-primary:
     backgroundColor: "{colors.brand.green}"
@@ -240,7 +237,7 @@ Weights and styles beyond the token's (bold H5s, italic captions, uppercase labe
 The site is flat. Depth only shows where something sits over something else, in two shadows:
 
 - `shadow.raised`: panels lifted over the banner, the homepage session panel and the Play-Along card.
-- `shadow.subtle`: a primary button at rest (it goes on hover), the sticky header, a calendar card on hover.
+- `shadow.subtle`: a primary button at rest (it goes on hover), the header, a calendar card on hover.
 
 Don't add new ones, coloured shadows or text shadows: the banner's tint is dark enough for the white H1 without one.
 
@@ -255,7 +252,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 
 ## Motion & Micro-interaction
 
-- `transition.quick` (200ms ease-in-out) for buttons, links and inputs; `transition.card` (300ms ease) for calendar cards and the menu button's turn into an X; `transition.header` (950ms) for the sticky header hiding on scroll. No entrance animations.
+- `transition.quick` (200ms ease-in-out) for buttons, links and inputs; `transition.card` (300ms ease) for calendar cards and the menu button's turn into an X. No entrance animations.
 - **Hover:** a primary button goes green → maroon and loses its shadow; a secondary button fills green; the on-colour buttons swap fill and outline on the maroon band. Text links turn maroon, text and underline together. Nav labels stay white and underline. The offer-details summary goes green.
 - **Focus:** a `border.thin` solid outline offset by 2px, in `color.role.focus` (green) on white and `color.role.focus-on-color` (white) on green, maroon or the footer. The base theme removes outlines, so add the focus ring back wherever you touch a control. Inputs also turn their border orange on focus.
 - **Disclosures:** offer details show "+"/"−"; expandable events show "▸"/"▾" and work with Enter and Space.
@@ -295,7 +292,7 @@ Each component is Jinja markup plus CSS: there's no component library. Names in 
 - **Songbook grid**: the Songbook page's list, in a white panel like the session panel that overlaps the banner (`hero-banner-overlap`). Each book is a row between hairlines: a `space.96` cover on the left (A4 portrait, flat, with a hairline edge and `radius.small` corners), with the title in body type, a date line ("Updated … · Share") and the subject in full beside it. The cover and title open the PDF together. Rows sit two per line in the panel, one per line at 767px and below. The current songbook leads across the whole panel, with a `space.128` cover, a "This week’s songbook" label in `typography.label-s`, its title in `typography.lead`, and a primary "Open the songbook" button (full width on phones). A book changed in the last 7 days has its date line in `color.brand.green` semibold, not a badge: nothing sits on the cover art. Older books sit behind "Show all songbooks", a disclosure styled like the offer details ("+"/"−"). Each "Share" is a text link at the end of the date line, padded to 44px tall to tap without moving the line, and hands out `/songbook/#<edition>`; the card it targets gets a `color.role.focus` ring round its cover.
 - **Colour band** (`band`): `.section-maroon`, a full-width maroon band with the wave on top. On the homepage it holds two calls to action ("Help keep Tuesdays free" with a light button, "Join the community" with an outline-light button); on the Songbook page, one ("Free, and always will be" with a light button); on Book Us it holds the enquiry form under "Tell us about your event" (`typography.heading-xl`). One per page, at the end. The teal statement bands are gone: don't bring them back.
 - **Contact form** (`input`): `templates/_partials/contact_form.html`, the Netlify "contact" form: name, email, "What are you enquiring about?" and message, in white inputs with `color.line.control` borders. Set `enquiry_options` and `form_margin_bottom` before including it. Keep the field names, especially `enquiry-type`, the same on every page: Netlify registers them from the built HTML and booking demand is counted by it.
-- **Header and phone menu**: `templates/_partials/header.html`. A sticky 90px green bar with the wordmark, five task links (Play-Along Session, Songbook, Book Us, Support Us, Community) in white `typography.label`, underlined in orange for the current page and in white on hover or focus, and white social icons, all above a `color.line.hairline` rule. At 978px and below it's a 60px bar with the wordmark and a menu button, opening a green menu with large white `typography.heading-m` items between `color.line.on-color` rules, which adds Contact us. Every item must serve a top task.
+- **Header and phone menu**: `templates/_partials/header.html`. A 90px green bar, which scrolls away with the page, with the wordmark, five task links (Play-Along Session, Songbook, Book Us, Support Us, Community) in white `typography.label`, underlined in orange for the current page and in white on hover or focus, and white social icons, all above a `color.line.hairline` rule. At 978px and below it's a 60px bar with the wordmark and a menu button, opening a green menu with large white `typography.heading-m` items between `color.line.on-color` rules, which adds Contact us. Every item must serve a top task.
 - **Footer**: `templates/_partials/footer.html`. Two link lists ("Ukulele Tuesday": the four tasks; "Get In Touch": contact, WhatsApp, Code of Conduct) and the "T" mark on `color.footer.ground`, then a strip with the copyright and social icons. Footer links are underlined in `color.footer.ink` and turn white. No session time or venue: they change.
 - **Promo bar**: `templates/_partials/promo_banner.html`, one sentence and at most one link in white `typography.small` on maroon above the header. Leave the file empty to hide it, as it is now.
 
