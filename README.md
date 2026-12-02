@@ -261,7 +261,7 @@ Edit `.env` with the required API keys (ask a team member for secret values). Th
 **2. Build the site:**
 
 ```bash
-uv run poe build
+uv run python build.py
 ```
 
 Then run `node optimize-images.mjs` and `node optimize-songbook-covers.mjs`, or the pages' AVIF and WebP images and the songbook covers won't load.
@@ -285,15 +285,15 @@ The site will be available at `http://localhost:8888`.
 **Limitations and caveats:**
 
 - Edge Functions run in a Deno runtime; minor behavioural differences from production are possible.
-- The site is not rebuilt automatically when template or static files change — re-run `uv run poe build` after any source changes.
+- The site is not rebuilt automatically when template or static files change — re-run `uv run python build.py` after any source changes.
 
 #### Fallback: Simple Static Server
 
 If you only need to check static content (HTML, CSS, JS) without dynamic features, you can use the simpler built-in server instead:
 
 ```bash
-uv run poe build
-uv run poe serve
+uv run python build.py
+uv run python -m http.server --directory public
 ```
 
 The site will be available at `http://localhost:8000`.
