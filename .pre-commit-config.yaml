@@ -8,9 +8,9 @@ repos:
         args: ["--indent", "2"]
   - repo: local
     hooks:
-      - id: design-md-sync
-        name: DESIGN.md front matter matches the design tokens
-        entry: node design/sync-design-md.mjs --check
+      - id: design-tokens-sync
+        name: DESIGN.md and tokens.css match the design tokens
+        entry: node design/sync-tokens.mjs --check
         language: system
-        files: ^(DESIGN\.md|design/.*)$
+        files: ^(DESIGN\.md|design/.*|static/css/tokens\.css)$
         pass_filenames: false
