@@ -178,14 +178,6 @@ pnpm exec stylelint static/css/site.css
 
 For a value that has to stay literal, add a `/* stylelint-disable-next-line <rule> -- reason */` comment above it.
 
-**For now, hard-coded values and unused tokens are warnings, not errors.** The existing CSS still has about 130 hard-coded values and a few unused tokens ([#255](https://github.com/UkuleleTuesday/website/issues/255)), and failing on them would block every pull request. Both hooks print their warnings and pass. They will become errors once the backlog is cleared, so treat them as errors already:
-
-- Before you open a pull request, run the hooks (`uvx pre-commit run --all-files`) and read the warnings.
-- Resolve every warning in the rules, templates and tokens you add or change: use the token, snap to the nearest step, or add a token on purpose. Don't add new ones.
-- Fixing warnings in code you happen to be near is welcome; say so in the pull request.
-
-Misspelt variable names, invalid tokens and stale generated files already fail. When the warnings reach zero, delete `defaultSeverity` from `stylelint.config.mjs` and set `UNUSED_TOKENS_FAIL` to `true` in `design/sync-tokens.mjs`.
-
 ## Development
 
 ### Pre-commit Hooks
