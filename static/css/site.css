@@ -436,8 +436,8 @@ embed, iframe, object {
 	float: left;
 	position: relative;
 	min-height: 1px;
-	padding-left: 15px;
-	padding-right: 15px;
+	padding-left: var(--space-16);
+	padding-right: var(--space-16);
 	-webkit-box-sizing: border-box;
 	-moz-box-sizing: border-box;
 	box-sizing: border-box;
@@ -572,7 +572,7 @@ transition: all 0.2s ease-in-out;
 
 /* Additional elements */
 .tt-header-additional .social-icons,.tt-header-additional .header-book-btn { display: inline-block;}
-.tt-header-additional .social-icons a { text-align:center; font-size: var(--typography-body-font-size); margin: 0 9px; font-weight:var(--font-weight-regular);}
+.tt-header-additional .social-icons a { text-align:center; font-size: var(--typography-body-font-size); margin: 0 var(--space-8); font-weight:var(--font-weight-regular);}
 .tt-header-additional .header-book-btn,.header-cta {
     vertical-align: top;
 }
@@ -596,9 +596,9 @@ transition: all 0.2s ease-in-out;
 		position: relative;
 		z-index: 1;
 }
-.tt-header-additional > span { margin:0 9px;}
-.tt-header-additional .social-icons a:first-child,.tt-header-additional > span:first-child { margin:0 9px 0 0;}
-.tt-header-additional .social-icons a:last-child,.tt-header-additional > span:last-child { margin:0 0 0 9px;}
+.tt-header-additional > span { margin:0 var(--space-8);}
+.tt-header-additional .social-icons a:first-child,.tt-header-additional > span:first-child { margin:0 var(--space-8) 0 0;}
+.tt-header-additional .social-icons a:last-child,.tt-header-additional > span:last-child { margin:0 0 0 var(--space-8);}
 .tt-header-additional .social-icons a:only-child,.tt-header-additional > span:only-child { margin: 0;}
 .logo_left .header-mobile-extras > div:last-child {
     padding-left:0 !important;
@@ -609,10 +609,10 @@ transition: all 0.2s ease-in-out;
 .header_mobile { display: none; position: absolute;  width: 100%; z-index: 9997; overflow:auto;}
 
 .mobile-menu li span,.tt-mobile-additional .social-icons
-{ padding: 10px 40px; display: inline-block; width: 100%; border-top: 1px solid}
+{ padding: var(--space-12) var(--space-40); display: inline-block; width: 100%; border-top: 1px solid}
 
 .tt-mobile-additional .social-icons a {
-    padding: 0 15px;
+    padding: 0 var(--space-16);
 }
 body:not(.rtl) .tt-mobile-additional .social-icons a:first-child{
     padding-left:0;
@@ -636,7 +636,7 @@ position: static;}
     -webkit-background-clip: padding-box;
     -moz-border-radius: 5px;
     -moz-background-clip: padding;
-    border-radius: 5px;
+    border-radius: var(--radius-small);
     background-clip: padding-box;
 }
 
@@ -755,7 +755,7 @@ position: static;}
 
 /* Footer widgets */
 .footer_widget_ctn {
-	margin:0 -15px;
+	margin:0 calc(-1 * var(--space-16));
 }
 .footer-widget-title {
 	line-height:normal;
@@ -803,9 +803,9 @@ position: static;}
 .footer_sub .footer_sub_left { text-align: left;}
 .footer_sub .footer_sub_center { text-align: center;}
 .footer_sub .footer_sub_right  { text-align: right;}
-.footer_sub .social-icons a {padding:0 10px; font-size: var(--typography-body-font-size);}
-.footer_sub .social-icons a:first-child {padding:0 10px 0 0;}
-.footer_sub .social-icons a:last-child {padding:0 0 0 10px;}
+.footer_sub .social-icons a {padding:0 var(--space-12); font-size: var(--typography-body-font-size);}
+.footer_sub .social-icons a:first-child {padding:0 var(--space-12) 0 0;}
+.footer_sub .social-icons a:last-child {padding:0 0 0 var(--space-12);}
 .footer_sub .social-icons a:only-child {padding:0;}
 .f_text_one{
 	display: flex;
@@ -1440,7 +1440,7 @@ text-align:left;
 /* header */
 
 	.mobile-menu li span,.tt-mobile-additional .social-icons {
-		padding: 10px 15px;
+		padding: var(--space-12) var(--space-16);
 	}
 	.header_mobile li span:before,
 	.header_mobile li span:after {
@@ -1450,10 +1450,10 @@ text-align:left;
 /* Main content */
 
 .site-container {
-		padding: 0 15px;
+		padding: 0 var(--space-16);
 }
 .header_main .site-container {
-		padding: 0 15px !important;
+		padding: 0 var(--space-16) !important;
 }
 
 
@@ -1461,13 +1461,13 @@ text-align:left;
 
  .footer-col {
 	width: 100%;
-	padding-bottom:30px;
+	padding-bottom:var(--space-32);
 }
 .footer_sub .site-container {
 	flex-direction: column;
 }
 .footer_sub .site-container > div {
-	padding-bottom:15px;
+	padding-bottom:var(--space-16);
 }
 .footer_sub .site-container > div:last-child {
 	padding-bottom:0;
@@ -1620,7 +1620,7 @@ legend {
 }
 
 .tt-main-navigation > div > ul > li > a {
-  padding: 0 10px;
+  padding: 0 var(--space-12);
 }
 .tt-main-additional.logo_left:not(.edge_border):not(.nav_line_separator) {
   padding-left: var(--space-20);
@@ -1675,15 +1675,15 @@ legend {
 
 .tt-header-additional .social-icons a,
 .tt-header-additional > span {
-  margin: 0 10px;
+  margin: 0 var(--space-12);
 }
 body:not(.rtl) .tt-header-additional .social-icons a:first-child,
 body:not(.rtl) .tt-header-additional > span:first-child {
-  margin: 0 10px 0 0;
+  margin: 0 var(--space-12) 0 0;
 }
 body:not(.rtl) .tt-header-additional .social-icons a:last-child,
 body:not(.rtl) .tt-header-additional > span:last-child {
-  margin: 0 0 0 10px;
+  margin: 0 0 0 var(--space-12);
 }
 .header_mobile span {
   font-family: var(--font-family-body);
@@ -1927,8 +1927,8 @@ a:hover {
 /* container settings */
 .footer_main .site-container {
   max-width: 1250px;
-  padding-top: 60px;
-  padding-bottom: 60px;
+  padding-top: var(--space-64);
+  padding-bottom: var(--space-64);
 }
 
 /* Footer main settings */
@@ -2814,7 +2814,7 @@ Part 2: the site's own rules (formerly custom.css)
   background-color: var(--color-brand-maroon);
   color: var(--color-ink-on-color);
   text-align: center;
-  padding: 10px;
+  padding: var(--space-12);
   font-size: var(--typography-small-font-size);
   font-family: var(--font-family-body);
   width: 100%;
@@ -3325,7 +3325,7 @@ Part 2: the site's own rules (formerly custom.css)
 }
 .site-footer .footer-links a {
   display: inline-block;
-  padding: 6px 0;
+  padding: var(--space-8) 0;
   color: var(--color-footer-ink);
   text-decoration: underline;
 }
@@ -3450,7 +3450,7 @@ button.mobile-menu-toggle:focus-visible {
   background: var(--color-brand-green);
 }
 .header_mobile li span {
-  padding: var(--space-16) 15px;
+  padding: var(--space-16) var(--space-16);
   border-top-color: var(--color-line-on-color);
   color: var(--color-ink-on-color);
   font-family: var(--font-family-heading);
