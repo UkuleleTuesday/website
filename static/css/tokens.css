@@ -1,0 +1,258 @@
+/* Generated from design/ukulele-tuesday.tokens.json by design/sync-tokens.mjs.
+   Don't edit this file: change the tokens file, then run node design/sync-tokens.mjs.
+   DESIGN.md says what each token is for. Breakpoints aren't here, because
+   variables don't work in @media queries: see breakpoint.* in the tokens file. */
+
+:root {
+  /* color */
+  --color-primary: var(--color-brand-green);
+  --color-secondary: var(--color-brand-maroon);
+  --color-tertiary: var(--color-brand-orange);
+  --color-neutral: var(--color-surface-page);
+  --color-brand-green: #006566;
+  --color-brand-maroon: #66023c;
+  --color-brand-orange: #efa537;
+  --color-brand-teal: #1db1ad;
+  --color-brand-teal-bright: #1dc4b3;
+  --color-tint-orange: #fdf4e6;
+  --color-tint-maroon: #f7eef3;
+  --color-ink-heading: #293340;
+  --color-ink-body: #6d7783;
+  --color-ink-strong: #333333;
+  --color-ink-muted: #666666;
+  --color-ink-description: #555555;
+  --color-ink-on-color: #ffffff;
+  --color-surface-page: #ffffff;
+  --color-surface-event: #f9f9f9;
+  --color-surface-event-hover: #f0f0f0;
+  --color-surface-map: #f7f7f7;
+  --color-surface-backdrop: #006860;
+  --color-line-hairline: #dfe3e6;
+  --color-line-input: #edf0f7;
+  --color-line-table: #ebebeb;
+  --color-line-header: rgba(235, 235, 235, 0.5);
+  --color-line-on-color: rgba(255, 255, 255, 0.2);
+  --color-overlay-banner-top: rgba(102, 2, 60, 0.55);
+  --color-overlay-banner-bottom: rgba(0, 0, 0, 0.65);
+  --color-footer-ground: #1e2228;
+  --color-footer-sub-ground: #191a1b;
+  --color-footer-ink: #aeb7c1;
+  --color-footer-icon: var(--color-ink-body);
+  --color-role-link: var(--color-brand-orange);
+  --color-role-link-hover: var(--color-brand-maroon);
+  --color-role-link-strong: var(--color-brand-green);
+  --color-role-focus: var(--color-brand-green);
+  --color-role-focus-on-color: var(--color-ink-on-color);
+  --color-role-selection: var(--color-brand-orange);
+  --color-event-play-along: var(--color-brand-orange);
+  --color-event-concert: var(--color-brand-maroon);
+  --color-event-other: var(--color-brand-teal);
+
+  /* font */
+  --font-family-display: "Pattaya", sans-serif;
+  --font-family-heading: "Quicksand", sans-serif;
+  --font-family-body: "Poppins", sans-serif;
+  --font-family-mono: "Monaco", "Consolas", "Andale Mono", "DejaVu Sans Mono", monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* typography */
+  --typography-h1-font-family: var(--font-family-display);
+  --typography-h1-font-size: 60px;
+  --typography-h1-font-weight: var(--font-weight-regular);
+  --typography-h1-line-height: 72px;
+  --typography-h1-letter-spacing: 0;
+  --typography-h1-tablet-font-family: var(--font-family-display);
+  --typography-h1-tablet-font-size: 48px;
+  --typography-h1-tablet-font-weight: var(--font-weight-regular);
+  --typography-h1-tablet-line-height: 56px;
+  --typography-h1-tablet-letter-spacing: 0;
+  --typography-h1-phone-font-family: var(--font-family-display);
+  --typography-h1-phone-font-size: 36px;
+  --typography-h1-phone-font-weight: var(--font-weight-regular);
+  --typography-h1-phone-line-height: 42px;
+  --typography-h1-phone-letter-spacing: 0;
+  --typography-h2-band-font-family: var(--font-family-heading);
+  --typography-h2-band-font-size: 36px;
+  --typography-h2-band-font-weight: var(--font-weight-bold);
+  --typography-h2-band-line-height: 42px;
+  --typography-h2-band-letter-spacing: 0;
+  --typography-h2-font-family: var(--font-family-heading);
+  --typography-h2-font-size: 30px;
+  --typography-h2-font-weight: var(--font-weight-bold);
+  --typography-h2-line-height: 36px;
+  --typography-h2-letter-spacing: 0;
+  --typography-h2-phone-font-family: var(--font-family-heading);
+  --typography-h2-phone-font-size: 26px;
+  --typography-h2-phone-font-weight: var(--font-weight-bold);
+  --typography-h2-phone-line-height: 32px;
+  --typography-h2-phone-letter-spacing: 0;
+  --typography-event-day-font-family: var(--font-family-heading);
+  --typography-event-day-font-size: 26px;
+  --typography-event-day-font-weight: var(--font-weight-bold);
+  --typography-event-day-line-height: 30px;
+  --typography-event-day-letter-spacing: 0;
+  --typography-nav-font-family: var(--font-family-heading);
+  --typography-nav-font-size: 13px;
+  --typography-nav-font-weight: var(--font-weight-semibold);
+  --typography-nav-line-height: 24px;
+  --typography-nav-letter-spacing: 1px;
+  --typography-mobile-nav-font-family: var(--font-family-heading);
+  --typography-mobile-nav-font-size: 20px;
+  --typography-mobile-nav-font-weight: var(--font-weight-bold);
+  --typography-mobile-nav-line-height: 28px;
+  --typography-mobile-nav-letter-spacing: 0;
+  --typography-submit-font-family: var(--font-family-heading);
+  --typography-submit-font-size: 15px;
+  --typography-submit-font-weight: var(--font-weight-semibold);
+  --typography-submit-line-height: 24px;
+  --typography-submit-letter-spacing: 0;
+  --typography-h5-font-family: var(--font-family-body);
+  --typography-h5-font-size: 18px;
+  --typography-h5-font-weight: var(--font-weight-bold);
+  --typography-h5-line-height: 27px;
+  --typography-h5-letter-spacing: 0;
+  --typography-lead-font-family: var(--font-family-body);
+  --typography-lead-font-size: 18px;
+  --typography-lead-font-weight: var(--font-weight-regular);
+  --typography-lead-line-height: 26px;
+  --typography-lead-letter-spacing: 0;
+  --typography-session-headline-font-family: var(--font-family-body);
+  --typography-session-headline-font-size: 20px;
+  --typography-session-headline-font-weight: var(--font-weight-bold);
+  --typography-session-headline-line-height: 28px;
+  --typography-session-headline-letter-spacing: 0;
+  --typography-event-title-font-family: var(--font-family-body);
+  --typography-event-title-font-size: 18px;
+  --typography-event-title-font-weight: var(--font-weight-medium);
+  --typography-event-title-line-height: 24px;
+  --typography-event-title-letter-spacing: 0;
+  --typography-body-large-font-family: var(--font-family-body);
+  --typography-body-large-font-size: 16px;
+  --typography-body-large-font-weight: var(--font-weight-regular);
+  --typography-body-large-line-height: 26px;
+  --typography-body-large-letter-spacing: 0;
+  --typography-body-font-family: var(--font-family-body);
+  --typography-body-font-size: 15px;
+  --typography-body-font-weight: var(--font-weight-regular);
+  --typography-body-line-height: 24px;
+  --typography-body-letter-spacing: 0;
+  --typography-session-detail-font-family: var(--font-family-body);
+  --typography-session-detail-font-size: 15px;
+  --typography-session-detail-font-weight: var(--font-weight-regular);
+  --typography-session-detail-line-height: 22px;
+  --typography-session-detail-letter-spacing: 0;
+  --typography-link-strong-font-family: var(--font-family-body);
+  --typography-link-strong-font-size: 15px;
+  --typography-link-strong-font-weight: var(--font-weight-semibold);
+  --typography-link-strong-line-height: 24px;
+  --typography-link-strong-letter-spacing: 0;
+  --typography-button-font-family: var(--font-family-body);
+  --typography-button-font-size: 15px;
+  --typography-button-font-weight: var(--font-weight-bold);
+  --typography-button-line-height: 20px;
+  --typography-button-letter-spacing: 0.5px;
+  --typography-footer-title-font-family: var(--font-family-body);
+  --typography-footer-title-font-size: 16px;
+  --typography-footer-title-font-weight: var(--font-weight-bold);
+  --typography-footer-title-line-height: 24px;
+  --typography-footer-title-letter-spacing: 1px;
+  --typography-small-font-family: var(--font-family-body);
+  --typography-small-font-size: 14px;
+  --typography-small-font-weight: var(--font-weight-regular);
+  --typography-small-line-height: 24px;
+  --typography-small-letter-spacing: 0;
+  --typography-event-time-font-family: var(--font-family-body);
+  --typography-event-time-font-size: 14px;
+  --typography-event-time-font-weight: var(--font-weight-regular);
+  --typography-event-time-line-height: 20px;
+  --typography-event-time-letter-spacing: 0;
+  --typography-caption-font-family: var(--font-family-body);
+  --typography-caption-font-size: 13px;
+  --typography-caption-font-weight: var(--font-weight-regular);
+  --typography-caption-line-height: 19px;
+  --typography-caption-letter-spacing: 0;
+  --typography-footer-meta-font-family: var(--font-family-body);
+  --typography-footer-meta-font-size: 13px;
+  --typography-footer-meta-font-weight: var(--font-weight-regular);
+  --typography-footer-meta-line-height: 24px;
+  --typography-footer-meta-letter-spacing: 0;
+  --typography-label-font-family: var(--font-family-body);
+  --typography-label-font-size: 12px;
+  --typography-label-font-weight: var(--font-weight-semibold);
+  --typography-label-line-height: 16px;
+  --typography-label-letter-spacing: 0;
+  --typography-code-font-family: var(--font-family-mono);
+  --typography-code-font-size: 15px;
+  --typography-code-font-weight: var(--font-weight-regular);
+  --typography-code-line-height: 24px;
+  --typography-code-letter-spacing: 0;
+
+  /* space */
+  --space-2: 2px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-15: 15px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-25: 25px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-35: 35px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-50: 50px;
+  --space-55: 55px;
+  --space-60: 60px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-80: 80px;
+  --space-88: 88px;
+
+  /* radius */
+  --radius-bar: 2px;
+  --radius-card: 4px;
+  --radius-frame: 10px;
+  --radius-embed: 12px;
+  --radius-pill: 100px;
+
+  /* border */
+  --border-frame: 15px;
+  --border-accent: 4px;
+  --border-button: 2px;
+  --border-focus: 2px;
+  --border-hairline: 1px;
+
+  /* shadow */
+  --shadow-button: 0 14px 28px 0 rgba(0, 0, 0, 0.05), 0 10px 10px 0 rgba(0, 0, 0, 0.05);
+  --shadow-raised: 2px 2px 6px 0 rgba(0, 0, 0, 0.2);
+  --shadow-header: 0 0 8px 0 rgba(0, 0, 0, 0.07);
+  --shadow-event-hover: 0 2px 8px 0 rgba(0, 0, 0, 0.1);
+
+  /* size */
+  --size-container: 1250px;
+  --size-banner-content: 1040px;
+  --size-session-panel: 980px;
+  --size-home-column: 900px;
+  --size-offer-column: 820px;
+  --size-lead: 640px;
+  --size-session-card: 600px;
+  --size-session-card-min-height: 78px;
+  --size-header: 90px;
+  --size-header-phone: 60px;
+  --size-logo: 250px;
+  --size-logo-phone: 200px;
+  --size-wave: 50px;
+
+  /* transition */
+  --transition-quick: 200ms cubic-bezier(0.42, 0, 0.58, 1);
+  --transition-card: 300ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-header: 950ms cubic-bezier(0.2, 1, 0.2, 1);
+}
