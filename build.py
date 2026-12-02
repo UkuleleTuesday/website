@@ -7,6 +7,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 from jinja2 import Environment, FileSystemLoader
 
+import songbooks as songbook_listing
+
 # --- Configuration ---
 STATIC_DIR = 'static'
 TEMPLATES_DIR = 'templates'
@@ -157,6 +159,16 @@ def build():
     base_url = os.environ.get('BASE_URL', 'https://www.ukuleletuesday.ie')
     print(f"Using base URL: {base_url}")
 
+    songbooks = songbook_listing.load_songbooks(os.environ.get('SONGBOOKS_SOURCE'))
+    if songbooks:
+        print(f"Songbooks: {len(songbooks['featured'])} listed first, {len(songbooks['more'])} under Show all")
+    else:
+        print("Songbooks unavailable: the songbook page links to the current songbook only.")
+
+    cover_count = songbook_listing.download_covers(songbooks)
+    if cover_count:
+        print(f"Downloaded {cover_count} songbook covers for optimize-songbook-covers.mjs.")
+
     errors = []
     for template_file in template_files:
         print(f"  - Rendering: {template_file}")
@@ -174,7 +186,8 @@ def build():
                 base_url=base_url,
                 breadcrumbs=breadcrumbs,
                 page_url=page_url,
-                current_year=datetime.date.today().year
+                current_year=datetime.date.today().year,
+                songbooks=songbooks,
             )
 
             output_path = os.path.join(OUTPUT_DIR, template_file)
@@ -194,6 +207,9 @@ def build():
         sys.exit(1)
 
     generate_sitemaps(template_files, base_url)
+    redirect_count = songbook_listing.write_redirects(songbooks, OUTPUT_DIR)
+    if redirect_count:
+        print(f"Added {redirect_count} songbook edition redirects to _redirects.")
     print("Templates rendered successfully.")
     print("Build process completed.")
 

@@ -3,7 +3,7 @@
 // apart. The tokens file is the source; never edit the generated files.
 //
 //   node design/sync-tokens.mjs          rewrite the generated files
-//   node design/sync-tokens.mjs --check  exit 1 if one is out of date or a token is invalid
+//   node design/sync-tokens.mjs --check  exit 1 if one is out of date, or a token is invalid or unused
 //
 // It writes:
 //
@@ -16,7 +16,7 @@
 //   are left out (variables don't work in @media queries) and so are component
 //   tokens (they only alias the others).
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -272,6 +272,28 @@ ${cssBlocks.join('\n\n')}
 }
 `;
 
+// --- Unused tokens ------------------------------------------------------------------
+
+// A token earns its place by being used: by site.css or a template (as its CSS
+// variable), or by another token (as an alias). Exempt are the groups tokens.css
+// leaves out, and DESIGN.md's colour roles, which the format requires.
+const DESIGN_ROLES = ['color.primary', 'color.secondary', 'color.tertiary', 'color.neutral'];
+const templateFiles = readdirSync(join(root, 'templates'), { recursive: true })
+  .filter((file) => file.endsWith('.html'))
+  .map((file) => join(root, 'templates', file));
+const usage = [join(root, 'static', 'css', 'site.css'), ...templateFiles].map((file) => readFileSync(file, 'utf8')).join('\n');
+const aliases = [...flat.values()].map((token) => JSON.stringify(token.$value)).join('\n');
+const usesVariable = (name) => new RegExp(`${name}(?![\\w-])`).test(usage);
+const variablesOf = (path, token) =>
+  token.$type === 'typography'
+    ? Object.values(TYPOGRAPHY_PROPERTIES).map(([property]) => `${cssName(path)}-${property}`)
+    : [cssName(path)];
+
+const unused = [...flat]
+  .filter(([path]) => !CSS_SKIPPED_GROUPS.includes(path.split('.')[0]) && !DESIGN_ROLES.includes(path))
+  .filter(([path, token]) => !aliases.includes(`{${path}}`) && !variablesOf(path, token).some(usesVariable))
+  .map(([path]) => path);
+
 // --- Write or check -----------------------------------------------------------------
 
 const outputs = [
@@ -287,10 +309,16 @@ const read = (path) => {
   }
 };
 
+const unusedMessage = `${unused.length} token(s) that neither site.css, a template nor another token uses; use them or delete them:\n  ${unused.join('\n  ')}`;
+
 const stale = outputs.filter((output) => read(output.path) !== output.content);
 if (process.argv.includes('--check')) {
   if (stale.length) {
     console.error(`${stale.map((o) => o.label).join(' and ')} out of date: run ${COMMAND}`);
+    process.exit(1);
+  }
+  if (unused.length) {
+    console.error(unusedMessage);
     process.exit(1);
   }
   console.log('DESIGN.md front matter and static/css/tokens.css match design/ukulele-tuesday.tokens.json.');
@@ -300,4 +328,5 @@ if (process.argv.includes('--check')) {
     console.log(`Updated ${output.label}.`);
   }
   if (!stale.length) console.log('Generated files already up to date.');
+  if (unused.length) console.warn(unusedMessage);
 }

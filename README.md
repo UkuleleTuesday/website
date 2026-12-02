@@ -11,7 +11,7 @@ Do:
 - Give every page and menu item one of those tasks to serve; anything else (story, governance, press) goes on an About page ([what belongs there](https://www.nngroup.com/articles/about-us-information-on-websites/)) or into the footer.
 - Weigh value as well as frequency: event organisers are a tiny share of visits and by far the most valuable, so their needs count more than their numbers.
 - Make each top task reachable in one tap from the homepage, and answer the first-timer's questions (when, where, is it free, is it on this week) in its first screen, as facts rather than prose.
-- Write titles, headings, menu labels and meta descriptions in the words people search for; keep the playful voice for body copy.
+- Write titles, headings, menu labels and meta descriptions in the words people search for. How copy sounds beyond that is in DESIGN.md's [Voice & Content Strategy](DESIGN.md#voice--content-strategy).
 - Put proof next to the decision it supports ([social proof](https://www.nngroup.com/videos/social-proof-ux/)), FAQs and policies likewise, and use the footer for what every page needs: the top tasks, contact, Code of Conduct and WhatsApp. Leave the session time and venue to the homepage and the Play-Along Session page, which take them from the calendar: the venue moves.
 - Design for a phone in the pub first; organisers, on desktop, are the exception.
 - Judge a change by whether more visitors complete their task, not by page views.
@@ -19,7 +19,8 @@ Do:
 Don't:
 
 - Add a page, section or menu item because the content exists.
-- Greet or be clever where a visitor needs a literal answer: the H1, a page title, a button label.
+
+How pages look and read (layout, components, colour, type and voice) is in [DESIGN.md](DESIGN.md).
 
 ## Overview
 
@@ -31,7 +32,7 @@ The rare dynamic parts of the site are handled via:
 * Netlify Forms for forms
 * Netlify functions/edge functions for everything else.
 
-The songbook itself is a separate site, `songbooks.ukuleletuesday.ie`, built weekly from [UkuleleTuesday/songbooks](https://github.com/UkuleleTuesday/songbooks); this site only links to it.
+The songbooks are listed on `/songbook/`, read at build time from the bucket the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes them to (see [Songbook page](#songbook-page)).
 
 ## Prerequisites
 
@@ -86,6 +87,31 @@ The calendar function needs `GOOGLE_CALENDAR_API_KEY`. CI copies it from the rep
 ENABLE_CALENDAR=false uv run python build.py
 ```
 
+#### Songbook page
+
+`/songbook/` lists the songbooks that the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes to the public `ukulele-tuesday-songbooks` Google Cloud Storage bucket. At build time, `songbooks.py` lists the bucket's folders (one per edition) and reads each one's `latest.json` (PDF, cover, title, subject, and the publish settings `visibility`, `pinned` and `featured_until`) and `changes.json` (the songs each publish added or removed). No credentials are needed.
+
+To publish, feature, pin or retire an edition, set it in the edition's config in the songbook-generator. `OVERRIDES` in `songbooks.py` is only for editions the generator doesn't manage, or to pull a book off the page in a hurry. The page lists public editions in this order:
+
+1. editions on or before their `featured_until` day (Dublin time), the soonest-ending first;
+2. pinned editions, by name;
+3. the rest, the most recently updated first, where "updated" means the last publish that added or removed songs.
+
+Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. Each songbook is a row (two per line on wider screens, one on phones), and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `templates/songbook/index.html` renders the page, and `static/js/songbook.js` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
+
+Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. The Share link on each card's date line opens the phone's share sheet with that address, or copies it on a computer.
+
+The build also adds a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
+
+The bucket's covers are 1242 × 1755 PNGs of about 350 kB each, so they aren't hotlinked. The build downloads each listed edition's cover to `.cache/songbook-covers/`, and `optimize-songbook-covers.mjs` resizes them to 96, 128, 192 and 256 px wide, as AVIF and WebP, into `public/assets/songbook-covers/<edition>/` (about 10 kB each). The page picks the size with `srcset` and `sizes`. A cover that fails to download is hotlinked from the bucket as before.
+
+The bucket is read when the site is built, so the page shows the songbooks as they were at the last deploy. If the bucket can't be reached, the build still succeeds and the page links to the current songbook instead. To build from the test snapshot, or without songbooks:
+
+```bash
+SONGBOOKS_SOURCE=tests/fixtures/songbook-bucket.json uv run python build.py
+SONGBOOKS_SOURCE=false uv run python build.py
+```
+
 #### Analytics (Mixpanel)
 
 Mixpanel is only included in production builds (`ENABLE_ANALYTICS=true`, set by CI for deploys from `main`). It is the standard integration: Mixpanel's loader snippet in `static/js/mixpanel.js` (an unmodified copy of `mixpanel-browser/dist/mixpanel-jslib-snippet.min.js`) followed by `mixpanel.init(...)` with the project token and options, plus the two proxy settings Mixpanel documents, so the browser never talks to Mixpanel's own domains (tracking protection and ad blockers block them, which logged a CORS error on every page, see [#125](https://github.com/UkuleleTuesday/website/issues/125)):
@@ -105,11 +131,13 @@ YouTube videos are embedded with [lite-youtube-embed](https://github.com/pauliri
 
 GitHub Actions (`.github/workflows/ci.yml`) runs these stages:
 
-1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation
+Runs are grouped by workflow and branch or pull request. Only the latest run for a ref is kept; a new run cancels an older run still in progress.
+
+1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation. Optimised images are cached, keyed on the source images, `optimize-images.mjs` and `pnpm-lock.yaml`, so unchanged images aren't re-encoded. Songbook covers change with each publish, so `optimize-songbook-covers.mjs` resizes them on every build
 2. **Test:** the functional Playwright tests in three browser projects, on pull requests (see [Running the Tests](#running-the-tests))
 3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment
 4. **Lighthouse:** Lighthouse CI against the built site, on pull requests (see below)
-5. **Deploy Production:** every push to `main` is built and deployed to Netlify
+5. **Deploy Production:** every push to `main` is built, but deployed to Netlify only if what it would ship (`public/`, `netlify/`, `netlify.toml`) differs from the live site. The job hashes those files and tags the deploy title with `[site:<hash>]`; if the live deploy's title already has the hash, the deploy is skipped and the log says so. To force a deploy (for example after changing only a secret or env var), run the CI workflow manually with `workflow_dispatch`; its `force` input defaults to true
 
 The visual regression sweep runs on demand only (see [Visual Regression Testing](#visual-regression-testing-on-demand)).
 
@@ -117,11 +145,18 @@ Playwright jobs run in the `mcr.microsoft.com/playwright` image matching the `@p
 
 ### Lighthouse CI
 
-Every pull request automatically runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) against the built site, measuring performance, accessibility, best practices, and SEO.
+Every pull request that affects an important page runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) against the built site, measuring performance, accessibility, best practices, and SEO.
+
+**Which pages are audited:** the important pages are `/`, `/tuesday-session/`, `/songbook/` and `/book-us/`, which serve the top tasks. The `lighthouse` job compares the PR with its base branch and picks the pages:
+
+- A shared file (`templates/_layouts/`, `templates/_partials/`, `templates/_macros/`, `static/css/`, `static/js/mixpanel.js`, `static/js/mobile-menu.js`, `build.py`, `optimize-*.mjs`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
+- A page's own template (`templates/<page>/index.html`, `templates/index.html`) audits that page, if it is important.
+- Any other file under `static/` audits the important pages whose built HTML refers to it.
+- Anything else (docs, tests, other pages) audits nothing: the Lighthouse steps are skipped and the PR comment says so.
 
 **Configuration:**
 
-Lighthouse CI is configured in `.lighthouserc.json` at the project root. Performance, accessibility, best practices and SEO all have a minimum score of 0.9, set to `error`, so CI fails if a PR drops below any of them.
+Lighthouse CI is configured in `.lighthouserc.json` at the project root. Performance, accessibility, best practices and SEO fail CI (`error`) below a score of 0.85 and show a warning below 0.9. The workflow passes the selected pages to `lhci autorun` with `--collect.url`, and posts a PR comment with one row per audited page (its representative run), which is updated in place on every new commit.
 
 ## Design System
 
@@ -135,13 +170,21 @@ To change a token, edit the tokens file, update any value `site.css` still repea
 node design/sync-tokens.mjs
 ```
 
-The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid or a generated file is out of date or edited by hand. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
+The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid, a generated file is out of date or edited by hand, or a token is unused: neither `site.css`, a template nor another token refers to it. Breakpoints, component tokens and DESIGN.md's colour roles (`color.primary` and its siblings) are exempt. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
+
+The `stylelint` pre-commit hook keeps `site.css` and the templates' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. To check one file by hand:
+
+```bash
+pnpm exec stylelint static/css/site.css
+```
+
+For a value that has to stay literal, add a `/* stylelint-disable-next-line <rule> -- reason */` comment above it.
 
 ## Development
 
 ### Pre-commit Hooks
 
-This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, and `design-tokens-sync` checks [the design tokens](#design-system). The second needs Node.
+This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, `design-tokens-sync` checks [the design tokens](#design-system), and `stylelint` checks that the CSS uses them. The last two need Node.
 
 To install the hooks:
 
@@ -166,10 +209,11 @@ pnpm install                  # also installs the Playwright browsers
 uv run python build.py
 node optimize-css.mjs
 node optimize-images.mjs
+node optimize-songbook-covers.mjs
 pnpm playwright test
 ```
 
-`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
+`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` and `optimize-songbook-covers.mjs` generate the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
 
 To run one project, one file or one page:
 
@@ -220,6 +264,8 @@ Edit `.env` with the required API keys (ask a team member for secret values). Th
 uv run poe build
 ```
 
+Then run `node optimize-images.mjs` and `node optimize-songbook-covers.mjs`, or the pages' AVIF and WebP images and the songbook covers won't load.
+
 **3. Start Netlify Dev:**
 
 ```bash
@@ -256,7 +302,7 @@ The site will be available at `http://localhost:8000`.
 
 ### Troubleshooting
 
-- **Tests fail with 404s for `.avif` or `.webp` images:** the image variants weren't generated; run `node optimize-images.mjs` after the build (see [Running the Tests](#running-the-tests)).
+- **Tests fail with 404s for `.avif` or `.webp` images:** the image variants weren't generated; run `node optimize-images.mjs` and `node optimize-songbook-covers.mjs` after the build (see [Running the Tests](#running-the-tests)).
 - **Tests or the local server can't find pages:** `public/` is missing or stale; rebuild the site.
 - **Pre-commit fails:** run `uvx pre-commit run --all-files` to see the formatting issues; the djLint hook reformats templates in place.
 - **Server won't start:** check that port 8888 (Netlify Dev) or 8000 (static server) is free.

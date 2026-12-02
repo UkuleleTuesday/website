@@ -22,7 +22,7 @@
 {% block twitter_reading_time %}2 minutes{% endblock %}
 {% block lcp_preload %}
   {# The band is taller than the photo's ratio on the narrowest phones, where the title takes three lines. #}
-  {{ banner_preload("ukulele-tuesday-showcase-01", HOME_BANNER_SIZES) }}
+  {{ banner_preload("banner-ukulele-tuesday-showcase", HOME_BANNER_SIZES) }}
 {% endblock %}
 {% block content %}
   <main class="site-main full-width-container" id="page-main" role="main">
@@ -31,7 +31,7 @@
         <article class="page type-page status-publish hentry" id="post-9">
           <div class="entry-content">
             {{ page_banner("Dublin’s free weekly ukulele play-along",
-                        "ukulele-tuesday-showcase-01",
+                        "banner-ukulele-tuesday-showcase",
                         1044,
                         sizes=HOME_BANNER_SIZES,
                         modifier="hero-banner-home") }}
@@ -52,8 +52,7 @@
                   <a class="next-event-link" data-next-session-fallback href="/whatsapp/">This week’s venue is on WhatsApp</a>
                 </div>
                 <div class="home-session-actions">
-                  <a class="button button-primary"
-                     href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a>
+                  <a class="button button-primary" href="/songbook/">Open the songbook</a>
                   <a class="button button-secondary" href="/tuesday-session/">What to expect</a>
                 </div>
                 <p class="home-session-summary">

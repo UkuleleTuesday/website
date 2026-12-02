@@ -135,9 +135,6 @@ motion:
   card:
     duration: "300ms"
     timingFunction: "cubic-bezier(0.25, 0.1, 0.25, 1)"
-  header:
-    duration: "950ms"
-    timingFunction: "cubic-bezier(0.2, 1, 0.2, 1)"
 components:
   button-primary:
     backgroundColor: "{colors.brand.green}"
@@ -180,11 +177,9 @@ The look and rules of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/), in th
 
 The same script writes `static/css/tokens.css`, every token as a CSS variable named after its path: `color.brand.green` is `var(--color-brand-green)`, `typography.heading-l` is `--typography-heading-l-font-size` and its siblings, `space.16` is `var(--space-16)`. Use the variables in new CSS, and pick the nearest step of a scale rather than an exact pixel value: the system stays small on purpose.
 
-**Still to snap.** The calendar, the next-session card, the forms, the header, the footer and the promo bar still write their values by hand (#253, #254). Until they move, they keep the old greys (`#333`, `#666`), the teal nav hover and header icons, and the faint input borders described under Accessibility.
-
 ## Overview
 
-Ukulele Tuesday runs a free weekly play-along in central Dublin and plays as a band at concerts and festivals. The site is built around five top tasks: come to a session, use the songbook, book us, support us, join the community. Every page and component exists to get a visitor through one of them, starting on a phone in the pub.
+Ukulele Tuesday runs a free weekly play-along in central Dublin and plays as a band at concerts and festivals. The site is built around five top tasks: come to a session, use the songbook, book us, support us, join the community. Every page and component exists to get a visitor through one of them, starting on a phone in the pub. What goes on the site, and where, is decided by the README's [Purpose](README.md#purpose); this file covers how it looks and reads.
 
 The look is a warm, photo-led community site: real photos of people playing, a script H1 over a maroon-tinted photo, white pages with one centred column, brand-green pill buttons, thick coloured frames round photos, hairlines for structure, and a maroon band with a hand-drawn wave at the foot of the page.
 
@@ -197,7 +192,7 @@ The look is a warm, photo-led community site: real photos of people playing, a s
 - **Facts as facts.** Short lines joined with "·", or rows behind a disclosure, drawn with hairlines rather than boxes.
 - **End in a colour band that does something.** The `color.brand.maroon` band, entered through the wave, holds the page's last calls to action (homepage) or the enquiry form (Book Us).
 
-The Songbook, Play-Along Session, WhatsApp, Contact and Code of Conduct pages still use the WordPress-era float grid (`.col-2`, `.col-8`) and title-case headings. They share the banner, header, footer and buttons. Move them toward the reference pages when you rework them.
+The Play-Along Session, WhatsApp, Contact and Code of Conduct pages still use the WordPress-era float grid (`.col-2`, `.col-8`) and title-case headings. They share the banner, header, footer and buttons. Move them toward the reference pages when you rework them.
 
 ## Colors
 
@@ -242,7 +237,7 @@ Weights and styles beyond the token's (bold H5s, italic captions, uppercase labe
 The site is flat. Depth only shows where something sits over something else, in two shadows:
 
 - `shadow.raised`: panels lifted over the banner, the homepage session panel and the Play-Along card.
-- `shadow.subtle`: a primary button at rest (it goes on hover), the sticky header, a calendar card on hover.
+- `shadow.subtle`: a primary button at rest (it goes on hover), the header, a calendar card on hover.
 
 Don't add new ones, coloured shadows or text shadows: the banner's tint is dark enough for the white H1 without one.
 
@@ -257,7 +252,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 
 ## Motion & Micro-interaction
 
-- `transition.quick` (200ms ease-in-out) for buttons, links and inputs; `transition.card` (300ms ease) for calendar cards and the menu button's turn into an X; `transition.header` (950ms) for the sticky header hiding on scroll. No entrance animations.
+- `transition.quick` (200ms ease-in-out) for buttons, links and inputs; `transition.card` (300ms ease) for calendar cards and the menu button's turn into an X. No entrance animations.
 - **Hover:** a primary button goes green → maroon and loses its shadow; a secondary button fills green; the on-colour buttons swap fill and outline on the maroon band. Text links turn maroon, text and underline together. Nav labels stay white and underline. The offer-details summary goes green.
 - **Focus:** a `border.thin` solid outline offset by 2px, in `color.role.focus` (green) on white and `color.role.focus-on-color` (white) on green, maroon or the footer. The base theme removes outlines, so add the focus ring back wherever you touch a control. Inputs also turn their border orange on focus.
 - **Disclosures:** offer details show "+"/"−"; expandable events show "▸"/"▾" and work with Enter and Space.
@@ -272,12 +267,12 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 - **Sentence case** for new headings and buttons: "Upcoming sessions and gigs", "Book us for your event", "Help keep Tuesdays free". Buttons start with a verb: "Open the songbook", "Support us", "Join on WhatsApp". Older pages still use title case; change it when you rework them.
 - **Captions** say who, where and when: "Ukulele Tuesday on stage at Galway Uke Fest 2024".
 - **Emoji:** rare, at most one, never in headings or buttons. 📍 marks event locations.
-- **Don't** add a page, section or menu item just because the content exists, and don't greet or try to be clever where the visitor needs a literal answer.
+- **Don't** greet or try to be clever where the visitor needs a literal answer: the H1, a page title, a button label.
 
 ## Imagery and Iconography
 
 - **Photos** are real photos of the group: crowds playing along, the band on stage, members leading workshops, mid-song, with ukuleles visible and warm light. Never stock or illustration. In content they're always framed and captioned, with alt text that describes the scene. Masters are JPEGs in `static/assets/images/`; `optimize-images.mjs` makes AVIF and WebP versions, and the 300, 500 and 768w content sizes or 480, 768 and 1200w banner sizes.
-- **Banners** use the 1800px-wide photos (`ukulele-tuesday-showcase-01`, `jam-session-in-stags-head-banner`, `banner-ukulele-tuesday-mic-crowd`) under the maroon-to-black tint.
+- **Banners** are 1800px-wide photos named `banner-*.jpg`, shown under the maroon-to-black tint. The prefix is what gets them their banner sizes. When a photo's subject doesn't survive the wide desktop crop, pass `page_banner()` a separate `wide_image` crop for 768px and up.
 - **Logo:** `ut-logo-white-green.png` (the white script wordmark with the teal "T" mark) in the header on green, at most `size.logo` wide (`size.logo-phone` on phones). The "T" mark alone (`ut-icon-white-green-header-1.png`) sits in the footer; `ut-icon-white-green.png` is the favicon. The logo only goes on green or the dark footer, where its white reads. Never redraw, recolour or stretch it. There's no dark version: on white, set the name in type.
 - **Icons:** only the five social icons (Instagram, Facebook, WhatsApp, Tripadvisor, YouTube), as inline Simple Icons SVG from `templates/_macros/social-icons.html`, 16px, `fill: currentColor`, white on the green header and `color.footer.icon` in the footer, each with a title and an aria-label. No icon font and no UI icon set: text glyphs do the rest ("→", "+"/"−", "▸"/"▾", 📍).
 
@@ -294,18 +289,17 @@ Each component is Jinja markup plus CSS: there's no component library. Names in 
 - **Calendar event**: `.calendar-event`, built by `calendar.js` from the public Google Calendar: a date block (weekday and month in `typography.label-s`, day in `typography.heading-l-phone`) beside the title, time, location and an expandable description, with a 4px left bar in the event colour and a legend (`.calendar-legend`, 20 × 4px swatches) above the list. On the homepage the events are hairline-ruled rows rather than grey cards. "Show more events" is a secondary button.
 - **Framed media**: a photo through `content_picture()` (`templates/_macros/images.html`) or a video through `youtube_video()` (`templates/_macros/video.html`) inside a coloured frame (`.home-frame`, `.img-border-green`, `.img-border-yellow`, `.img-border-maroon`, `.youtube-embed`), with an italic `typography.small` caption under it. Don't frame logos or decorative images.
 - **Offer row and offer details**: Book Us's building block, one offer in the 820px column: an H2, framed proof with caption, two or three paragraphs, a `<details class="offer-details">` with label-and-value rows between hairlines (What to expect · Set length · Where · You provide · We provide · Cost), then a closing line pointing to the form. The Play-Along Session FAQ uses the same disclosure.
-- **Colour band** (`band`): `.section-maroon`, a full-width maroon band with the wave on top. On the homepage it holds two calls to action ("Help keep Tuesdays free" with a light button, "Join the community" with an outline-light button); on Book Us it holds the enquiry form under "Tell us about your event" (`typography.heading-xl`). One per page, at the end. The teal statement bands are gone: don't bring them back.
+- **Songbook grid**: the Songbook page's list, in a white panel like the session panel that overlaps the banner (`hero-banner-overlap`). Each book is a row between hairlines: a `space.96` cover on the left (A4 portrait, flat, with a hairline edge and `radius.small` corners), with the title in body type, a date line ("Updated … · Share") and the subject in full beside it. The cover and title open the PDF together. Rows sit two per line in the panel, one per line at 767px and below. The current songbook leads across the whole panel, with a `space.128` cover, a "This week’s songbook" label in `typography.label-s`, its title in `typography.lead`, and a primary "Open the songbook" button (full width on phones). A book changed in the last 7 days has its date line in `color.brand.green` semibold, not a badge: nothing sits on the cover art. Older books sit behind "Show all songbooks", a disclosure styled like the offer details ("+"/"−"). Each "Share" is a text link at the end of the date line, padded to 44px tall to tap without moving the line, and hands out `/songbook/#<edition>`; the card it targets gets a `color.role.focus` ring round its cover.
+- **Colour band** (`band`): `.section-maroon`, a full-width maroon band with the wave on top. On the homepage it holds two calls to action ("Help keep Tuesdays free" with a light button, "Join the community" with an outline-light button); on the Songbook page, one ("Free, and always will be" with a light button); on Book Us it holds the enquiry form under "Tell us about your event" (`typography.heading-xl`). One per page, at the end. The teal statement bands are gone: don't bring them back.
 - **Contact form** (`input`): `templates/_partials/contact_form.html`, the Netlify "contact" form: name, email, "What are you enquiring about?" and message, in white inputs with `color.line.control` borders. Set `enquiry_options` and `form_margin_bottom` before including it. Keep the field names, especially `enquiry-type`, the same on every page: Netlify registers them from the built HTML and booking demand is counted by it.
-- **Header and phone menu**: `templates/_partials/header.html`. A sticky 90px green bar with the wordmark, five task links (Play-Along Session, Songbook, Book Us, Support Us, Community) and white social icons. At 978px and below it's a 60px bar with the wordmark and a menu button, opening a green menu with large white `typography.heading-m` items between `color.line.on-color` rules, which adds Contact us. Every item must serve a top task.
+- **Header and phone menu**: `templates/_partials/header.html`. A 90px green bar, which scrolls away with the page, with the wordmark, five task links (Play-Along Session, Songbook, Book Us, Support Us, Community) in white `typography.label`, underlined in orange for the current page and in white on hover or focus, and white social icons, all above a `color.line.hairline` rule. At 978px and below it's a 60px bar with the wordmark and a menu button, opening a green menu with large white `typography.heading-m` items between `color.line.on-color` rules, which adds Contact us. Every item must serve a top task.
 - **Footer**: `templates/_partials/footer.html`. Two link lists ("Ukulele Tuesday": the four tasks; "Get In Touch": contact, WhatsApp, Code of Conduct) and the "T" mark on `color.footer.ground`, then a strip with the copyright and social icons. Footer links are underlined in `color.footer.ink` and turn white. No session time or venue: they change.
 - **Promo bar**: `templates/_partials/promo_banner.html`, one sentence and at most one link in white `typography.small` on maroon above the header. Leave the file empty to hide it, as it is now.
 
 ## Accessibility
 
-Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). The tokens meet it. Until #253 and #254 move the rest of the CSS onto them, these pairs on the site still fall short:
+Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). These pairs on the site still fall short:
 
-- The teal nav hover on green (2.60:1) and the teal header icons (3.14:1, passes for icons only).
-- Input borders at `#edf0f7` on white (1.14:1); `color.line.control` fixes them (#141).
 - `color.event.other` (teal) and `color.event.play-along` (orange) bars on `color.surface.subtle`: 2.51:1 and 1.97:1 (#256). The legend and title carry the type.
 - `color.footer.icon` on `color.footer.sub-ground`: 3.83:1, fine for icons only.
 
@@ -319,9 +313,9 @@ Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). Th
 - **Do** frame and caption every content photo, and rotate frame colours down a page.
 - **Do** add the focus ring back to any control you style.
 - **Do** use the `tokens.css` variables in new CSS, at the nearest step of each scale. Change a value in `design/ukulele-tuesday.tokens.json`, then run `node design/sync-tokens.mjs`; never edit `tokens.css` by hand.
+- **Don't** write a raw colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow in `site.css` or a template: the Stylelint pre-commit hook fails on it, and so does `design-tokens-sync` on a token nothing uses. A new value means a new token first, on purpose.
 - **Don't** add a token for a one-off value: snap to the scale.
 - **Don't** put white text on orange or teal, or `color.ink.body` on grey or tints.
 - **Don't** use Pattaya for anything but the banner H1.
 - **Don't** name the session venue in fixed copy.
 - **Don't** add icons, shadows, gradients or shapes beyond the ones above.
-- **Don't** add a menu item, page or section just because the content exists.

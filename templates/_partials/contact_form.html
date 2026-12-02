@@ -1,7 +1,6 @@
 {# enquiry_options: set it before including this partial to offer other choices; the field name stays enquiry-type on every form.
-   form_margin_bottom: space under the form, 0px inside a coloured band (Book Us), 40px above the footer (Contact Us). #}
+   form_spaced_below: set it to true for space.40 under the form, above the footer (Contact Us); none inside a coloured band (Book Us). #}
 {% set enquiry_options = enquiry_options | default(["A festival or gig", "A play-along session", "A charity or community event", "Something else"]) %}
-{% set form_margin_bottom = form_margin_bottom | default("0px") %}
 {#
   contact_form — the Netlify "contact" form shared by the Book Us and Contact
   pages. Netlify Forms registers the fields from the built HTML, so both pages
@@ -14,11 +13,10 @@
   dropdown and the sender's name when the form is sent. Without JavaScript the
   static value stays, and the submission ID keeps each email in its own thread.
 #}
-<div class="contact-form contact-form-horizontal contact-form-md contact-form-btn contact-form-md-btn contact-form-fw-btn contact-form-regular contact-form-no-transform"
+<div class="contact-form contact-form-horizontal contact-form-md contact-form-btn contact-form-md-btn contact-form-fw-btn contact-form-regular contact-form-no-transform{% if form_spaced_below %} contact-form-spaced{% endif %}"
      id="contact-form-wrapper"
-     style="font-weight:400;
-            margin-top:0px;
-            margin-bottom:{{ form_margin_bottom }}">
+     style="font-weight:var(--font-weight-regular);
+            margin-top:0">
   <div class="wpcf7 no-js" dir="ltr" lang="en-US">
     <div class="screen-reader-response">
       <p aria-atomic="true" aria-live="polite" role="status"></p>
