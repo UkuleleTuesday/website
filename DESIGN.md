@@ -180,7 +180,7 @@ The look and rules of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/), in th
 
 The same script writes `static/css/tokens.css`, every token as a CSS variable named after its path: `color.brand.green` is `var(--color-brand-green)`, `typography.heading-l` is `--typography-heading-l-font-size` and its siblings, `space.16` is `var(--space-16)`. Use the variables in new CSS, and pick the nearest step of a scale rather than an exact pixel value: the system stays small on purpose.
 
-**Still to snap.** The calendar, the next-session card, the forms, the header, the footer and the promo bar still write their values by hand (#253, #254). Until they move, they keep the old greys (`#333`, `#666`), the teal nav hover and header icons, and the faint input borders described under Accessibility.
+**Still to snap.** The header, the footer and the promo bar still write their values by hand (#254). Until they move, they keep the teal nav hover and header icons described under Accessibility.
 
 ## Overview
 
@@ -302,10 +302,9 @@ Each component is Jinja markup plus CSS: there's no component library. Names in 
 
 ## Accessibility
 
-Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). The tokens meet it. Until #253 and #254 move the rest of the CSS onto them, these pairs on the site still fall short:
+Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). These pairs on the site still fall short:
 
-- The teal nav hover on green (2.60:1) and the teal header icons (3.14:1, passes for icons only).
-- Input borders at `#edf0f7` on white (1.14:1); `color.line.control` fixes them (#141).
+- The teal nav hover on green (2.60:1) and the teal header icons (3.14:1, passes for icons only), until #254.
 - `color.event.other` (teal) and `color.event.play-along` (orange) bars on `color.surface.subtle`: 2.51:1 and 1.97:1 (#256). The legend and title carry the type.
 - `color.footer.icon` on `color.footer.sub-ground`: 3.83:1, fine for icons only.
 
