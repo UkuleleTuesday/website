@@ -424,7 +424,7 @@ embed, iframe, object {
 }
 .site-container {
 	width:100%;
-	max-width: 1250px;
+	max-width: var(--size-container);
 	padding:0 var(--space-40);
 	margin:0 auto;
 	position:relative;
@@ -469,8 +469,8 @@ body:not(.has-site-header):not(.has-topbar) #header_container{
 /* transparent & sticky header */
 
 .header-hiding {
-	transition: all .95s cubic-bezier(.2,1,.2,1), transform .95s cubic-bezier(.2,1,.2,1);
-	-webkit-transition: all .95s cubic-bezier(.2,1,.2,1), -webkit-transform .95s cubic-bezier(.2,1,.2,1);
+	transition: all var(--transition-header), transform var(--transition-header);
+	-webkit-transition: all var(--transition-header), -webkit-transform var(--transition-header);
 }
 .header-sticky {
 	transform: translate3d(0px,0px,0px);
@@ -488,8 +488,8 @@ body:not(.has-site-header):not(.has-topbar) #header_container{
 }
 .header_main {
 	border-bottom: 1px solid;
-	transition: all .95s cubic-bezier(.2,1,.2,1), transform .95s cubic-bezier(.2,1,.2,1);
-	-webkit-transition: all .95s cubic-bezier(.2,1,.2,1), -webkit-transform .95s cubic-bezier(.2,1,.2,1);
+	transition: all var(--transition-header), transform var(--transition-header);
+	-webkit-transition: all var(--transition-header), -webkit-transform var(--transition-header);
 }
 .header_main .site-container{
 	font-size:0;
@@ -1619,7 +1619,7 @@ legend {
 
 
 .header_main .site-container {
-  max-width: 1250px;
+  max-width: var(--size-container);
 }
 
 .header_main {
@@ -1651,11 +1651,11 @@ legend {
 }
 
 .header_logo {
-  max-width: 250px;
+  max-width: var(--size-logo);
 }
 .header_logo #logo_img,
 .header_logo #logo_img img {
-  max-width: 250px;
+  max-width: var(--size-logo);
   max-height: 90px;
 }
 
@@ -1753,12 +1753,12 @@ body:not(.rtl) .tt-header-additional > span:last-child {
   body:not(.custom-breakpoint) .mobile_logo {
     display: inline-block !important;
     height: auto !important;
-    max-height: 60px !important;
+    max-height: var(--size-header-phone) !important;
     max-width: 90px !important;
     width: auto !important;
   }
   body:not(.custom-breakpoint) .header_logo #logo_img {
-    max-height: 60px !important;
+    max-height: var(--size-header-phone) !important;
     max-width: 90px !important;
   }
   body:not(.custom-breakpoint) .header_logo {
@@ -1767,12 +1767,12 @@ body:not(.rtl) .tt-header-additional > span:last-child {
   }
   body:not(.custom-breakpoint) .header_main,
   body:not(.custom-breakpoint) .header_logo {
-    height: 60px !important;
+    height: var(--size-header-phone) !important;
     min-height: auto !important;
-    line-height: 60px !important;
+    line-height: var(--size-header-phone) !important;
   }
   body:not(.custom-breakpoint) #header_container.header-opaque {
-    min-height: 60px !important;
+    min-height: var(--size-header-phone) !important;
   }
 
   body:not(.custom-breakpoint) .mobile-menu-toggle,
@@ -2047,7 +2047,7 @@ a:hover {
 }
 
 .footer_sub .site-container {
-  max-width: 1250px;
+  max-width: var(--size-container);
 }
 
 /* Footer sub main settings */
@@ -2081,7 +2081,7 @@ a:hover {
 
 /* width settings */
 .page .site-main .site-container {
-  max-width: 1250px;
+  max-width: var(--size-container);
 }
 
 /* top and bottom padding settings */
@@ -2092,7 +2092,7 @@ a:hover {
 }
 
 body.blog .site-main .site-container {
-  max-width: 1250px;
+  max-width: var(--size-container);
 }
 
 /*==============================================================
@@ -2792,10 +2792,10 @@ Part 2: the site's own rules (formerly custom.css)
   /* Phones get the logo with its wordmark: with no Book Us button in the
      header there is room for it beside the menu button. */
   body:not(.custom-breakpoint) .header_logo #logo_img {
-    max-width: 200px !important;
+    max-width: var(--size-logo-phone) !important;
   }
   body:not(.custom-breakpoint) .header_logo img.mobile_logo {
-    max-width: 200px !important;
+    max-width: var(--size-logo-phone) !important;
     max-height: 36px !important;
   }
   
