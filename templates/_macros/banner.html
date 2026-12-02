@@ -12,18 +12,28 @@
   subtitle  optional line under the H1
   sizes     sizes attribute; widen it where the banner is taller than the photo's ratio
   modifier  extra class on the banner, e.g. "hero-banner-home"
-  position  optional object-position keeping the photo's subject in frame,
-            e.g. "center 10%"; defaults to the CSS one
+  wide_image  optional wider crop shown from 768px up, for a photo whose
+              subject doesn't survive the desktop banner's crop
 
   banner_preload — the matching <link rel="preload"> for the lcp_preload block.
-  Pass the same image and sizes as to page_banner.
+  Pass the same image, sizes and wide_image as to page_banner.
 #}
 {% macro banner_srcset(image, format) -%}
   /assets/images/{{ image }}-480w.{{ format }} 480w, /assets/images/{{ image }}-768w.{{ format }} 768w, /assets/images/{{ image }}-1200w.{{ format }} 1200w, /assets/images/{{ image }}.{{ format }} 1800w
 {%- endmacro %}
-{% macro page_banner(title, image, height, subtitle="", sizes="100vw", modifier="", position="") -%}
+{% macro page_banner(title, image, height, subtitle="", sizes="100vw", modifier="", wide_image="") -%}
   <section class="hero-banner {{ modifier }}">
     <picture class="hero-banner-bg">
+      {% if wide_image %}
+        <source media="(min-width: 768px)"
+                sizes="{{ sizes }}"
+                srcset="{{ banner_srcset(wide_image, 'avif') }}"
+                type="image/avif">
+        <source media="(min-width: 768px)"
+                sizes="{{ sizes }}"
+                srcset="{{ banner_srcset(wide_image, 'webp') }}"
+                type="image/webp">
+      {% endif %}
       <source sizes="{{ sizes }}"
               srcset="{{ banner_srcset(image, 'avif') }}"
               type="image/avif">
@@ -34,7 +44,6 @@
            fetchpriority="high"
            height="{{ height }}"
            src="/assets/images/{{ image }}.jpg"
-           {% if position %}style="object-position: {{ position }}"{% endif %}
            width="1800">
     </picture>
     <div class="hero-banner-content">
@@ -43,12 +52,23 @@
     </div>
   </section>
 {%- endmacro %}
-{% macro banner_preload(image, sizes="100vw") -%}
+{% macro banner_preload(image, sizes="100vw", wide_image="") -%}
   <link as="image"
         fetchpriority="high"
         href="/assets/images/{{ image }}.avif"
         imagesizes="{{ sizes }}"
         imagesrcset="{{ banner_srcset(image, 'avif') }}"
+        {% if wide_image %}media="(max-width: 767px)"{% endif %}
         rel="preload"
         type="image/avif">
+  {% if wide_image %}
+    <link as="image"
+          fetchpriority="high"
+          href="/assets/images/{{ wide_image }}.avif"
+          imagesizes="{{ sizes }}"
+          imagesrcset="{{ banner_srcset(wide_image, 'avif') }}"
+          media="(min-width: 768px)"
+          rel="preload"
+          type="image/avif">
+  {% endif %}
 {%- endmacro %}

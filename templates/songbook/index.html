@@ -18,7 +18,9 @@
 {% endblock %}
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
 {% block twitter_reading_time %}1 minute{% endblock %}
-{% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-songbook-big-screen") }}{% endblock %}
+{% block lcp_preload %}
+  {{ banner_preload("banner-ukulele-tuesday-songbook-big-screen", wide_image="banner-ukulele-tuesday-songbook-lyrics") }}
+{% endblock %}
 {#
   The songbooks are read from the songbook-generator's bucket at build time
   (songbooks.py). Each card opens the edition's PDF; covers are 1242 x 1755.
@@ -80,7 +82,7 @@
                         1350,
                         subtitle="Free PDF songbooks with ukulele chords, updated every week.",
                         modifier="hero-banner-overlap",
-                        position="center 25%") }}
+                        wide_image="banner-ukulele-tuesday-songbook-lyrics") }}
             <section class="songbook-panel" aria-labelledby="songbooks-title">
               <h2 class="songbook-panel-title" id="songbooks-title">Download a songbook</h2>
               {% if songbooks %}
