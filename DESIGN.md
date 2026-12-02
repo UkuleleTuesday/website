@@ -277,7 +277,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 ## Imagery and Iconography
 
 - **Photos** are real photos of the group: crowds playing along, the band on stage, members leading workshops, mid-song, with ukuleles visible and warm light. Never stock or illustration. In content they're always framed and captioned, with alt text that describes the scene. Masters are JPEGs in `static/assets/images/`; `optimize-images.mjs` makes AVIF and WebP versions, and the 300, 500 and 768w content sizes or 480, 768 and 1200w banner sizes.
-- **Banners** use the 1800px-wide photos (`ukulele-tuesday-showcase-01`, `jam-session-in-stags-head-banner`, `banner-ukulele-tuesday-mic-crowd`) under the maroon-to-black tint.
+- **Banners** are 1800px-wide photos named `banner-*.jpg`, shown under the maroon-to-black tint. The prefix is what gets them their banner sizes.
 - **Logo:** `ut-logo-white-green.png` (the white script wordmark with the teal "T" mark) in the header on green, at most `size.logo` wide (`size.logo-phone` on phones). The "T" mark alone (`ut-icon-white-green-header-1.png`) sits in the footer; `ut-icon-white-green.png` is the favicon. The logo only goes on green or the dark footer, where its white reads. Never redraw, recolour or stretch it. There's no dark version: on white, set the name in type.
 - **Icons:** only the five social icons (Instagram, Facebook, WhatsApp, Tripadvisor, YouTube), as inline Simple Icons SVG from `templates/_macros/social-icons.html`, 16px, `fill: currentColor`, white on the green header and `color.footer.icon` in the footer, each with a title and an aria-label. No icon font and no UI icon set: text glyphs do the rest ("→", "+"/"−", "▸"/"▾", 📍).
 
