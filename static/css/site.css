@@ -2776,10 +2776,11 @@ Part 2: the site's own rules (formerly custom.css)
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
-/* /songbook/#<edition> lands below the sticky header (90px, 60px on phones)
-   and rings the cover in the focus colour. */
+/* /songbook/#<edition> lands with a little room above the card (the header
+   scrolls away with the page, so nothing covers it) and rings the cover in
+   the focus colour. */
 .entry-content .songbook-card {
-  scroll-margin-top: 110px;
+  scroll-margin-top: 24px;
 }
 .songbook-card:target .songbook-cover {
   outline: 2px solid #006566;
@@ -2839,9 +2840,6 @@ Part 2: the site's own rules (formerly custom.css)
   }
   .entry-content .songbook-intro {
     margin-bottom: 20px;
-  }
-  .entry-content .songbook-card {
-    scroll-margin-top: 80px;
   }
   /* Two covers side by side on a phone */
   .entry-content .songbook-grid {

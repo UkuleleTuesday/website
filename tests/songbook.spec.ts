@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 import { readFileSync } from 'fs';
 import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
 
@@ -85,8 +85,29 @@ test('/songbook/#<edition> opens "Show all songbooks" and scrolls to the book', 
 
   await page.goto(`/songbook/#${edition}`);
   await expect(page.locator('.songbook-archive')).toHaveAttribute('open', '');
-  await expect(older).toBeInViewport();
+  await expectLandedOn(page, edition!);
 });
+
+test('/songbook/#<edition> shows the whole cover of a book listed first', async ({ page }) => {
+  await page.goto('/songbook/');
+  const first = page.locator('.songbook-panel > .songbook-grid .songbook-card').first();
+  test.skip((await first.count()) === 0, 'no songbooks in this build');
+  const edition = await first.getAttribute('id');
+
+  await page.goto(`/songbook/#${edition}`);
+  await expectLandedOn(page, edition!);
+});
+
+/** The book's whole cover is on screen, with its ring, and stays put once the covers above it load. */
+async function expectLandedOn(page: Page, edition: string) {
+  const cover = page.locator(`#${edition} .songbook-cover`);
+  await expect(cover).toBeInViewport({ ratio: 1 });
+  await expect(cover).toHaveCSS('outline-style', 'solid');
+  const top = await cover.evaluate((el) => el.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(4);
+  await page.waitForTimeout(500);
+  expect(await cover.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(top, 0);
+}
 
 test('every card is a link target, and no id on the page is repeated', async ({ page }) => {
   await page.goto('/songbook/');
