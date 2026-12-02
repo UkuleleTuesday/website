@@ -460,6 +460,190 @@
   }
 }
 
+/* Songbook page (templates/songbook/index.html). As on the homepage, a white
+   panel overlaps the banner's foot so the covers start on the first screen of
+   a phone. Covers are A4 portrait (1242 x 1755). */
+.hero-banner-overlap {
+  margin-bottom: 0;
+}
+.hero-banner-overlap .hero-banner-content {
+  padding: 56px 20px 120px;
+}
+.songbook-panel {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: 980px;
+  margin: -80px auto 0;
+  padding: 28px 32px 32px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 2px 2px 6px 0 rgba(0, 0, 0, 0.2);
+}
+.entry-content .songbook-panel-title {
+  margin: 0 0 8px;
+  color: #293340;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0;
+  text-align: left;
+}
+.entry-content .songbook-intro {
+  margin: 0 0 24px;
+}
+.entry-content .songbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 28px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-content .songbook-card {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.entry-content .songbook-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #293340;
+  text-decoration: none;
+}
+.songbook-cover {
+  position: relative;
+  display: block;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #f2f4f5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  line-height: 0;
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+.songbook-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1242 / 1755;
+  object-fit: cover;
+}
+.songbook-card-link:hover .songbook-cover,
+.songbook-card-link:focus-visible .songbook-cover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+.entry-content .songbook-card-link:focus-visible {
+  outline: 2px solid #006566;
+  outline-offset: 4px;
+}
+.songbook-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #006566;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.songbook-title {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.songbook-card-link:hover .songbook-title {
+  color: #006566;
+}
+.songbook-updated {
+  color: #4f5965;
+  font-size: 14px;
+  line-height: 20px;
+}
+.entry-content .songbook-subject {
+  display: -webkit-box;
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: #4f5965;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.songbook-archive {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #dfe3e6;
+}
+.songbook-archive summary {
+  margin-bottom: 4px;
+  color: #006566;
+  font-weight: 600;
+  cursor: pointer;
+}
+.songbook-archive[open] summary {
+  margin-bottom: 24px;
+}
+.songbook-support-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+}
+.entry-content .songbook-support-body p {
+  margin: 0;
+}
+.entry-content .songbook-proof {
+  color: #293340;
+  font-weight: 600;
+}
+.entry-content .songbook-supporters {
+  font-size: 14px;
+  line-height: 22px;
+}
+.songbook-small-print {
+  padding-top: 48px;
+  color: #4f5965;
+  font-size: 14px;
+  line-height: 22px;
+}
+.entry-content .songbook-small-print p {
+  margin: 0 0 8px;
+}
+
+@media (max-width: 767px) {
+  .hero-banner-overlap .hero-banner-content {
+    padding: 32px 16px 72px;
+  }
+  .songbook-panel {
+    margin: -48px 0 0;
+    padding: 20px 16px 24px;
+  }
+  .entry-content .songbook-panel-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .entry-content .songbook-intro {
+    margin-bottom: 20px;
+  }
+  /* Two covers side by side on a phone */
+  .entry-content .songbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .songbook-title {
+    font-size: 16px;
+    line-height: 21px;
+  }
+}
+
 /* Mobile Navigation Fix */
 @media only screen and (max-width: 978px) {
   /* Ensure proper layout for header logo container */

@@ -1,174 +1,132 @@
 {% extends "_layouts/base.html" %}
 {% from "_macros/banner.html" import page_banner, banner_preload %}
-{% block title %}Ukulele Tuesday Songbooks{% endblock %}
+{% block title %}Ukulele Tuesday Songbook: free ukulele songbooks with chords (PDF){% endblock %}
 {% block description %}
-  The Ukulele Tuesday songbooks are hosted on our songbook site. Songs are projected on a screen during our ukulele play-along sessions.
+  Download the Ukulele Tuesday songbook: free PDF ukulele songbooks with chords, updated every week, plus editions for theme nights and festivals.
 {% endblock %}
 {% block canonical_url %}/songbook/{% endblock %}
-{% block og_title %}Ukulele Tuesday Songbooks{% endblock %}
+{% block og_title %}Ukulele Tuesday Songbook{% endblock %}
 {% block og_description %}
-  The Ukulele Tuesday songbooks are hosted on our songbook site. Songs are projected on a screen during our ukulele play-along sessions.
+  Free PDF ukulele songbooks with chords, updated every week, plus editions for theme nights and festivals.
 {% endblock %}
 {% block og_url %}/songbook/{% endblock %}
-{% block article_modified_time %}2026-12-01T00:00:00+00:00{% endblock %}
+{% block article_modified_time %}2026-12-02T00:00:00+00:00{% endblock %}
 {% block og_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
-{% block twitter_title %}Ukulele Tuesday Songbooks{% endblock %}
+{% block twitter_title %}Ukulele Tuesday Songbook{% endblock %}
 {% block twitter_description %}
-  The Ukulele Tuesday songbooks are hosted on our songbook site. Songs are projected on a screen during our ukulele play-along sessions.
+  Free PDF ukulele songbooks with chords, updated every week, plus editions for theme nights and festivals.
 {% endblock %}
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
 {% block twitter_reading_time %}1 minute{% endblock %}
 {% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-mic-crowd") }}{% endblock %}
+{#
+  The songbooks come from the songbooks feed (see load_songbooks_feed in
+  build.py). Each card opens the edition's PDF; covers are 1242 x 1755.
+#}
+{% macro songbook_card(book, eager=false) %}
+  <li class="songbook-card">
+    <a class="songbook-card-link"
+       href="{{ book.pdf_url }}"
+       data-songbook-title="{{ book.title }}"
+       data-songbook-url="{{ book.pdf_url }}"
+       data-songbook-filename="{{ book.pdf_filename }}"
+       data-songbook-edition="{{ book.edition }}">
+      <span class="songbook-cover">
+        <img alt=""
+             decoding="async"
+             height="1755"
+             loading="{{ 'eager' if eager else 'lazy' }}"
+             src="{{ book.cover_url }}"
+             width="1242">
+        {% if book.recently_updated %}<span class="songbook-badge">Updated</span>{% endif %}
+      </span>
+      <span class="songbook-title">{{ book.title }}</span>
+      {% if book.updated_display %}
+        <span class="songbook-updated">Updated <time datetime="{{ book.updated_at }}">{{ book.updated_display }}</time></span>
+      {% endif %}
+    </a>
+    {% if book.subject %}<p class="songbook-subject">{{ book.subject }}</p>{% endif %}
+  </li>
+{% endmacro %}
 {% block content %}
-  <main class="site-main full-width-container no no no"
-        id="page-main"
-        role="main">
+  <main class="site-main full-width-container" id="page-main" role="main">
     <div class="site-container">
       <div class="article_ctn">
-        <article class="post-34 page type-page status-publish hentry" id="post-34">
-          <header class="entry-content-header">
-          </header>
-          <!-- .entry-content-header -->
+        <article class="page type-page status-publish hentry" id="post-34">
           <div class="entry-content">
-            {{ page_banner("Our Songbooks",
+            {{ page_banner("Ukulele Tuesday Songbook",
                         "banner-ukulele-tuesday-mic-crowd",
                         1350,
-                        subtitle="The best of the 80s, 90s, and today, with accurate ukulele chords on every tab.") }}
-            <div class="row-full-width clearfix"></div>
-            <div class="content-row">
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
+                        subtitle="Free PDF songbooks with ukulele chords, updated every week.",
+                        modifier="hero-banner-overlap") }}
+            <section class="songbook-panel" aria-labelledby="songbooks-title">
+              <h2 class="songbook-panel-title" id="songbooks-title">Download a songbook</h2>
+              {% if songbooks %}
+                <p class="songbook-intro">Tap a cover to open the PDF. At the session the songs are also on a big screen.</p>
+                <ul class="songbook-grid">
+                  {% for book in songbooks.featured %}{{ songbook_card(book, eager=loop.index <= 2) }}{% endfor %}
+                </ul>
+                {% if songbooks.more %}
+                  <details class="songbook-archive">
+                    <summary>Show all songbooks ({{ songbooks.more|length }} more)</summary>
+                    <ul class="songbook-grid">
+                      {% for book in songbooks.more %}{{ songbook_card(book) }}{% endfor %}
+                    </ul>
+                  </details>
+                {% endif %}
+              {% else %}
+                {# The feed was unavailable at build time: link to the current edition. #}
+                <p class="songbook-intro">
+                  The current songbook has the songs we play on Tuesdays. At the session they are on a big screen, and you can follow on your phone too.
+                </p>
+                <a class="button button-primary songbook-fallback"
+                   href="https://songbooks.ukuleletuesday.ie/current/">Download the current songbook</a>
+              {% endif %}
+            </section>
+            <section class="home-section songbook-support" aria-labelledby="support-title">
+              <div class="home-section-header">
+                <h2 class="home-section-title" id="support-title">Free, and always will be</h2>
               </div>
-              <div class="col col-8">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p data-min_size="18">
-                          During the jam, we project the songs on a big
-                          screen so you can follow along; you can also load them from your
-                          device. Click this link to download our songbooks:
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="songbook-support-body">
+                <p>
+                  Volunteers tab every song and rebuild the songbook each week. If it helps you play, pitch in <strong>€3</strong> to keep it free and fresh.
+                </p>
+                {% if songbooks and songbooks.supporter_stats %}
+                  <p class="songbook-proof">
+                    {{ songbooks.supporter_stats.currency }}{{ songbooks.supporter_stats.total_amount }} raised from {{ songbooks.supporter_stats.supporter_count }} supporters so far. Thank you!
+                  </p>
+                {% endif %}
+                <a class="button button-primary" href="/support-us">Support us</a>
+                {% if songbooks and songbooks.monthly_supporters %}
+                  <p class="songbook-supporters">
+                    <strong>Special thanks to our monthly supporters:</strong>
+                    {{ songbooks.monthly_supporters|join(", ") }}
+                  </p>
+                {% endif %}
               </div>
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
-            </div>
-            <div class="content-row mb-55">
-              <div class="col col-4">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="col col-4">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <div class="wpbsctn" data-delay="0">
-                      <div class="btn-center">
-                        <a class="button button-primary"
-                           href="https://songbooks.ukuleletuesday.ie/"
-                           id="songbook-btn"
-                           target="_blank">Download songbooks</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col col-4">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
-            </div>
-            <div class="content-row">
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="col col-8">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p>
-                          The songbook gets updated regularly. We also release custom editions
-                          for&nbsp; special occasions, like Valentine’s Day, Christmas, or
-                          Halloween. So make sure to download the freshest version before coming
-                          to the Tuesday session!
-                        </p>
-                        <p>
-                          All our songs are tabbed in the original key, so grab your ukulele
-                          and play along to our Spotify playlist:
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
-            </div>
-            <div class="content-row">
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="col col-8">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p>
-                          <iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                                  allowfullscreen
-                                  frameborder="0"
-                                  height="380"
-                                  src="https://open.spotify.com/embed/playlist/4JCnmWFGIRJdMfU1gOMvUG?si=MBhI5GAGR2OS6HboTVZ1ug&amp;utm_source=oembed"
-                                  style="border-radius: 12px"
-                                  title="Spotify Embed: Ukulele Tuesday: The Songbook"
-                                  width="100%"></iframe>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col col-2">
-                <div class="col-inner">
-                  <div class="col-content"></div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
-            </div>
+            </section>
+            <section class="home-section home-section-last songbook-small-print"
+                     aria-label="About the songbooks">
+              <p>
+                We claim no copyright on the songs in these songbooks, except our own. Our songbooks are free, and always will be: if someone charged you for a digital or printed copy, please <a href="/contact-us/">contact us</a>.
+              </p>
+              <p>
+                More songbooks are on our <a href="https://buymeacoffee.com/ukuleletuesday/extras">Buy Me a Coffee page</a>.
+              </p>
+              {% if songbooks and songbooks.last_updated %}
+                <p>
+                  Last updated <time datetime="{{ songbooks.last_updated }}">{{ songbooks.last_updated_display }}</time>.
+                </p>
+              {% endif %}
+            </section>
           </div>
           <!-- .entry-content -->
-          <footer class="entry-footer">
-          </footer>
-          <!-- .entry-footer -->
-        </article><!-- #post-## -->
+        </article>
       </div>
     </div>
     <!-- .container -->
   </main>
 {% endblock %}
-{% block extra_scripts %}{% endblock %}
+{% block extra_scripts %}
+  {% if songbooks %}<script src="/js/songbook.js"></script>{% endif %}
+{% endblock %}

@@ -31,7 +31,7 @@ The rare dynamic parts of the site are handled via:
 * Netlify Forms for forms
 * Netlify functions/edge functions for everything else.
 
-The songbook itself is a separate site, `songbooks.ukuleletuesday.ie`, built weekly from [UkuleleTuesday/songbooks](https://github.com/UkuleleTuesday/songbooks); this site only links to it.
+The songbooks are listed on `/songbook/`, rendered at build time from a feed that [UkuleleTuesday/songbooks](https://github.com/UkuleleTuesday/songbooks) publishes (see [Songbook page](#songbook-page)). The PDFs themselves are produced by the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator).
 
 ## Prerequisites
 
@@ -84,6 +84,19 @@ The calendar function needs `GOOGLE_CALENDAR_API_KEY`. CI copies it from the rep
 
 ```bash
 ENABLE_CALENDAR=false uv run python build.py
+```
+
+#### Songbook page
+
+`/songbook/` lists the songbooks from `songbooks.json`, which the [songbooks repo](https://github.com/UkuleleTuesday/songbooks) publishes at `https://songbooks.ukuleletuesday.ie/songbooks.json`. That repo decides which editions are listed and in what order (pinned, featured, recently updated, "Show all"); to publish, feature or retire an edition, follow its README. This site only renders the feed, in `templates/songbook/index.html`, with `static/js/songbook.js` for relative dates and the "Songbook Download" Mixpanel event.
+
+The build also adds a `/songbook/<edition>/` rule per edition to `_redirects`, a 302 to that edition's current PDF, so every edition has a stable link here (for QR codes and event pages). Editions the feed does not list fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
+
+The feed is read when the site is built, so the page shows the songbooks as they were at the last deploy. If the feed cannot be read, the build still succeeds and the page links to the current songbook instead. To build from another feed, for example the test fixture, or without one:
+
+```bash
+SONGBOOKS_FEED=tests/fixtures/songbooks.json uv run python build.py
+SONGBOOKS_FEED=false uv run python build.py
 ```
 
 #### Analytics (Mixpanel)
