@@ -21,13 +21,7 @@
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-Band-playing.jpg{% endblock %}
 {% block twitter_reading_time %}3 minutes{% endblock %}
 {% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-mic-crowd") }}{% endblock %}
-{% block extra_head %}
-  <link href="/vendor/lite-youtube-embed/lite-yt-embed.css" rel="stylesheet">
-  <style>
-  #contact-form-wrapper input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-        #contact-form-wrapper textarea,#contact-form-wrapper select{border-radius:var(--radius-large);}#contact-form-wrapper input[type="submit"]{border-radius:var(--radius-pill);}
-  </style>
-{% endblock %}
+{% block extra_head %}<link href="/vendor/lite-youtube-embed/lite-yt-embed.css" rel="stylesheet">{% endblock %}
 {% block content %}
   <main class="site-main full-width-container no no no"
         id="page-main"

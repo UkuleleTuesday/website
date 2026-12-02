@@ -19,14 +19,6 @@
 {% block twitter_image %}/assets/images/Ukulele-Tuesday-jam-crowd.jpg{% endblock %}
 {% block twitter_reading_time %}1 minute{% endblock %}
 {% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-mic-crowd") }}{% endblock %}
-{% block extra_head %}
-  <style>
-  /* Hide the default CF7 response message */
-  .wpcf7 .wpcf7-response-output {
-    display: none !important;
-  }
-  </style>
-{% endblock %}
 {% block content %}
   <main class="site-main full-width-container no no no"
         id="page-main"
@@ -70,74 +62,24 @@
             <div class="layout-row">
               <div class="layout-col layout-col--8">
                 <div class="col-content">
-                  <div class="contact-form contact-form-vertical contact-form-md contact-form-btn contact-form-sm-btn contact-form-regular contact-form-no-transform"
-                       data-delay="0"
-                       id="contact-form-wrapper"
-                       style="font-weight:var(--font-weight-regular);
-                              margin-top:0;
-                              margin-bottom:0">
-                    <div class="wpcf7 no-js"
-                         data-wpcf7-id="306"
-                         dir="ltr"
-                         id="wpcf7-f306-p247-o1"
-                         lang="en-GB">
-                      <div class="screen-reader-response">
-                        <p aria-atomic="true" aria-live="polite" role="status"></p>
-                      </div>
-                      <form aria-label="Contact form"
-                            class="wpcf7-form init"
-                            data-status="init"
-                            id="whatsapp-form"
-                            method="post"
-                            name="whatsapp"
-                            novalidate="novalidate">
-                        <input class="wpcf7-form-control wpcf7-hidden"
-                               name="form-name"
-                               type="hidden"
-                               value="whatsapp">
-                        <p>
-                          <span class="wpcf7-form-control-wrap" data-name= "test-accept"><span class= "wpcf7-form-control wpcf7-acceptance"><span class= "wpcf7-list-item">
-                            <label>
-                              <input aria-invalid="false" name= "test-accept" type="checkbox" value="1">
-                              <span class= "wpcf7-list-item-label">By joining, I agree to follow the <a href= "/code-of-conduct/" target="_blank">Code of
-                              Conduct</a>.</span>
-                            </label>
-                          </span></span></span>
-                        </p>
-                        <br>
-                        <input class="wpcf7-form-control wpcf7-submit has-spinner"
-                               type="submit"
-                               value="Join Community">
-                        <div aria-hidden="true" class="wpcf7-response-output"></div>
-                      </form>
-                      <div id="form-result"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="layout-row">
-              <div class="layout-col">
-                <div class="col-content">
-                  <div class="raw-html-block raw-js-block">
-                    <div class="col-content">
-                      <script>
-                    document.addEventListener('wpcf7mailsent', function(e) {
-                    // grab the invite URL from the CF7 payload
-                    const url = e.detail.apiResponse.message.trim();
-
-                    // disable the button so they can’t double-click
-                    const btn = e.target.querySelector('input[type=submit]');
-                    if (btn) {
-                    btn.disabled = true;
-                    btn.value = 'Redirecting…';
-                    }
-
-                    // send them straight to WhatsApp
-                    window.location.href = url;
-                    }, false);
-                      </script>
-                    </div>
+                  <div class="whatsapp-gate">
+                    <form aria-label="Contact form"
+                          class="form"
+                          id="whatsapp-form"
+                          method="post"
+                          name="whatsapp"
+                          novalidate="novalidate">
+                      <input name="form-name" type="hidden" value="whatsapp">
+                      <p class="form__field">
+                        <label class="form__check">
+                          <input aria-invalid="false" name="test-accept" type="checkbox" value="1">
+                          By joining, I agree to follow the <a href="/code-of-conduct/" target="_blank">Code of Conduct</a>.
+                        </label>
+                      </p>
+                      <br>
+                      <input type="submit" value="Join Community">
+                    </form>
+                    <div id="form-result"></div>
                   </div>
                 </div>
               </div>
