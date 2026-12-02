@@ -91,72 +91,68 @@
   </li>
 {% endmacro %}
 {% block content %}
-  <main class="site-main full-width-container" id="page-main" role="main">
+  <main class="site-main" id="page-main" role="main">
     <div class="site-container">
-      <div class="article_ctn">
-        <article class="page type-page status-publish hentry" id="post-34">
-          <div class="entry-content">
-            {{ page_banner("Songbooks",
-                        "banner-ukulele-tuesday-songbook-big-screen",
-                        1350,
-                        subtitle="Free PDF songbooks with ukulele chords, updated every week.",
-                        modifier="hero-banner-overlap",
-                        wide_image="banner-ukulele-tuesday-songbook-lyrics") }}
-            <section class="songbook-panel" aria-labelledby="songbooks-title">
-              <h2 class="songbook-panel-title" id="songbooks-title">Download a songbook</h2>
-              {% if songbooks %}
-                <p class="songbook-intro">Open a cover to read the PDF. At the session the songs are also on a big screen.</p>
-                <ul class="songbook-grid">
-                  {% for book in songbooks.featured %}
-                    {{ songbook_card(book, eager=loop.index <= 2, lead=loop.first and book.edition == 'current') }}
-                  {% endfor %}
-                </ul>
-                {% if songbooks.more %}
-                  <details class="songbook-archive">
-                    <summary>Show all songbooks ({{ songbooks.more|length }} more)</summary>
-                    <ul class="songbook-grid">
-                      {% for book in songbooks.more %}{{ songbook_card(book) }}{% endfor %}
-                    </ul>
-                  </details>
-                {% endif %}
-                <p class="screen-reader-text" role="status" data-songbook-status></p>
-              {% else %}
-                {# The bucket was unreachable at build time: link to the current edition. #}
-                <p class="songbook-intro">
-                  The current songbook has the songs we play on Tuesdays. At the session they are on a big screen, and you can follow on your phone too.
-                </p>
-                <a class="button button-primary songbook-fallback"
-                   href="https://songbooks.ukuleletuesday.ie/current/">Download the current songbook</a>
+      <article>
+        <div class="entry-content">
+          {{ page_banner("Songbooks",
+                    "banner-ukulele-tuesday-songbook-big-screen",
+                    1350,
+                    subtitle="Free PDF songbooks with ukulele chords, updated every week.",
+                    modifier="hero-banner-overlap",
+                    wide_image="banner-ukulele-tuesday-songbook-lyrics") }}
+          <section class="songbook-panel" aria-labelledby="songbooks-title">
+            <h2 class="songbook-panel-title" id="songbooks-title">Download a songbook</h2>
+            {% if songbooks %}
+              <p class="songbook-intro">Open a cover to read the PDF. At the session the songs are also on a big screen.</p>
+              <ul class="songbook-grid">
+                {% for book in songbooks.featured %}
+                  {{ songbook_card(book, eager=loop.index <= 2, lead=loop.first and book.edition == 'current') }}
+                {% endfor %}
+              </ul>
+              {% if songbooks.more %}
+                <details class="songbook-archive">
+                  <summary>Show all songbooks ({{ songbooks.more|length }} more)</summary>
+                  <ul class="songbook-grid">
+                    {% for book in songbooks.more %}{{ songbook_card(book) }}{% endfor %}
+                  </ul>
+                </details>
               {% endif %}
-            </section>
-            <section class="home-section home-section-last songbook-small-print"
-                     aria-label="About the songbooks">
-              <p>
-                We claim no copyright on the songs in these songbooks, except our own. If someone charged you for a digital or printed copy, please <a href="/contact-us/">contact us</a>.
+              <p class="screen-reader-text" role="status" data-songbook-status></p>
+            {% else %}
+              {# The bucket was unreachable at build time: link to the current edition. #}
+              <p class="songbook-intro">
+                The current songbook has the songs we play on Tuesdays. At the session they are on a big screen, and you can follow on your phone too.
               </p>
-              <p>
-                More songbooks are on our <a href="https://buymeacoffee.com/ukuleletuesday/extras">Buy Me a Coffee page</a>.
-              </p>
-            </section>
-            {# The page ends in the maroon band, as the homepage does (colour band in DESIGN.md). #}
-            <div class="full-bleed section-maroon home-band" id="support">
-              <div class="home-band-inner">
-                <div class="home-band-item">
-                  <h2>Free, and always will be</h2>
-                  <p>
-                    Volunteers tab every song and rebuild the songbook each week. If it helps you play, pitch in €3 to keep it free and fresh.
-                  </p>
-                  <a class="button button-light" href="/support-us">Support us</a>
-                </div>
+              <a class="button button-primary songbook-fallback"
+                 href="https://songbooks.ukuleletuesday.ie/current/">Download the current songbook</a>
+            {% endif %}
+          </section>
+          <section class="home-section home-section-last songbook-small-print"
+                   aria-label="About the songbooks">
+            <p>
+              We claim no copyright on the songs in these songbooks, except our own. If someone charged you for a digital or printed copy, please <a href="/contact-us/">contact us</a>.
+            </p>
+            <p>
+              More songbooks are on our <a href="https://buymeacoffee.com/ukuleletuesday/extras">Buy Me a Coffee page</a>.
+            </p>
+          </section>
+          {# The page ends in the maroon band, as the homepage does (colour band in DESIGN.md). #}
+          <div class="full-bleed section-maroon home-band" id="support">
+            <div class="home-band-inner">
+              <div class="home-band-item">
+                <h2>Free, and always will be</h2>
+                <p>
+                  Volunteers tab every song and rebuild the songbook each week. If it helps you play, pitch in €3 to keep it free and fresh.
+                </p>
+                <a class="button button-light" href="/support-us">Support us</a>
               </div>
-              <div class="tt-shape tt-shape-top" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
             </div>
+            <div class="tt-shape tt-shape-top" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
           </div>
-          <!-- .entry-content -->
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
-    <!-- .container -->
   </main>
 {% endblock %}
 {% block extra_scripts %}

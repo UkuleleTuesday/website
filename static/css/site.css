@@ -1303,14 +1303,6 @@ legend {
 --------------------------------------------------------------*/
 
 /* mobile breakpoint */
-@media only screen and (max-width: 978px) {
-
-  
-  body:not(.custom-breakpoint) #main-content {
-    margin-right: 0 !important;
-    margin-left: 0 !important;
-  }
-}
 /* end mobile breakpoint */
 
 /*--------------------------------------------------------------
@@ -1484,20 +1476,8 @@ a:hover {
 --------------------------------------------------------------*/
 
 /* width settings */
-.page .site-main .site-container {
-  max-width: var(--size-container);
-}
 
 /* top and bottom padding settings */
-
-.page .article_ctn {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-body.blog .site-main .site-container {
-  max-width: var(--size-container);
-}
 
 /*==============================================================
 Part 2: the site's own rules (formerly custom.css)

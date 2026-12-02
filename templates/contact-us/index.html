@@ -20,71 +20,59 @@
 {% block twitter_reading_time %}1 minute{% endblock %}
 {% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-mic-crowd") }}{% endblock %}
 {% block content %}
-  <main class="site-main full-width-container no no no"
-        id="page-main"
-        role="main">
+  <main class="site-main" id="page-main" role="main">
     <div class="site-container">
-      <div class="article_ctn">
-        <article class="post-20 page type-page status-publish hentry" id="post-20">
-          <header class="entry-content-header">
-          </header>
-          <!-- .entry-content-header -->
-          <div class="entry-content">
-            {{ page_banner("Contact Us",
-                        "banner-ukulele-tuesday-mic-crowd",
-                        1350) }}
-            <div class="layout-row">
-              <div class="layout-col layout-col--6">
-                <div class="col-content">
-                  <div class="text-block content-element text-normal" id="contact-intro">
-                    <p>
-                      Use this form to book us for a performance or a jam session at your
-                      event, to ask about the Tuesday session, to tell us about any
-                      accessibility needs, or for anything else.
-                    </p>
-                    <p>
-                      Ukulele Tuesday is run by volunteers, and one of our organisers reads
-                      every message. We usually reply by email within a few days; if your
-                      event is soon, say so in your message.
-                    </p>
-                    <h2 style="font-size:var(--typography-heading-m-font-size);
-                               line-height:var(--typography-heading-m-line-height);
-                               margin-bottom:var(--space-12)">Other ways to reach us</h2>
-                    <ul>
-                      <li>
-                        <strong>Borrowing a ukulele on the night:</strong> send us a DM on
-                        <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or
-                        <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and
-                        we’ll set a house uke aside for you.
-                      </li>
-                      <li>
-                        <strong>Regulars:</strong> join our
-                        <a href="/whatsapp/">WhatsApp community</a> for session news and chat.
-                      </li>
-                    </ul>
-                  </div>
-                  {% set enquiry_options = [
-                    "Performance booking",
-                    "Jam session or workshop at my event",
-                    "Tuesday session question",
-                    "Accessibility",
-                    "Press",
-                    "Other"
-                  ] %}
-                  {% set form_spaced_below = true %}
-                  {% include "_partials/contact_form.html" %}
+      <article>
+        <div class="entry-content">
+          {{ page_banner("Contact Us",
+                    "banner-ukulele-tuesday-mic-crowd",
+                    1350) }}
+          <div class="layout-row">
+            <div class="layout-col layout-col--6">
+              <div class="col-content">
+                <div class="text-block content-element text-normal" id="contact-intro">
+                  <p>
+                    Use this form to book us for a performance or a jam session at your
+                    event, to ask about the Tuesday session, to tell us about any
+                    accessibility needs, or for anything else.
+                  </p>
+                  <p>
+                    Ukulele Tuesday is run by volunteers, and one of our organisers reads
+                    every message. We usually reply by email within a few days; if your
+                    event is soon, say so in your message.
+                  </p>
+                  <h2 style="font-size:var(--typography-heading-m-font-size);
+                             line-height:var(--typography-heading-m-line-height);
+                             margin-bottom:var(--space-12)">Other ways to reach us</h2>
+                  <ul>
+                    <li>
+                      <strong>Borrowing a ukulele on the night:</strong> send us a DM on
+                      <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or
+                      <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and
+                      we’ll set a house uke aside for you.
+                    </li>
+                    <li>
+                      <strong>Regulars:</strong> join our
+                      <a href="/whatsapp/">WhatsApp community</a> for session news and chat.
+                    </li>
+                  </ul>
                 </div>
+                {% set enquiry_options = [
+                  "Performance booking",
+                  "Jam session or workshop at my event",
+                  "Tuesday session question",
+                  "Accessibility",
+                  "Press",
+                  "Other"
+                ] %}
+                {% set form_spaced_below = true %}
+                {% include "_partials/contact_form.html" %}
               </div>
             </div>
           </div>
-          <!-- .entry-content -->
-          <footer class="entry-footer">
-          </footer>
-          <!-- .entry-footer -->
-        </article><!-- #post-## -->
-      </div>
+        </div>
+      </article>
     </div>
-    <!-- .container -->
   </main>
 {% endblock %}
 {% block extra_scripts %}{% endblock %}
