@@ -2790,16 +2790,6 @@ Part 2: the site's own rules (formerly custom.css)
 .songbook-archive[open] summary {
   margin-bottom: 24px;
 }
-.songbook-support-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 20px;
-}
-.entry-content .songbook-support-body p {
-  margin: 0;
-}
 .songbook-small-print {
   padding-top: 48px;
   color: #6d7783;

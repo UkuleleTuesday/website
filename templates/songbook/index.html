@@ -87,26 +87,30 @@
                    href="https://songbooks.ukuleletuesday.ie/current/">Download the current songbook</a>
               {% endif %}
             </section>
-            <section class="home-section songbook-support" aria-labelledby="support-title">
-              <div class="home-section-header">
-                <h2 class="home-section-title" id="support-title">Free, and always will be</h2>
-              </div>
-              <div class="songbook-support-body">
-                <p>
-                  Volunteers tab every song and rebuild the songbook each week. If it helps you play, pitch in <strong>€3</strong> to keep it free and fresh.
-                </p>
-                <a class="button button-primary" href="/support-us">Support us</a>
-              </div>
-            </section>
             <section class="home-section home-section-last songbook-small-print"
                      aria-label="About the songbooks">
               <p>
-                We claim no copyright on the songs in these songbooks, except our own. Our songbooks are free, and always will be: if someone charged you for a digital or printed copy, please <a href="/contact-us/">contact us</a>.
+                We claim no copyright on the songs in these songbooks, except our own. If someone charged you for a digital or printed copy, please <a href="/contact-us/">contact us</a>.
               </p>
               <p>
                 More songbooks are on our <a href="https://buymeacoffee.com/ukuleletuesday/extras">Buy Me a Coffee page</a>.
               </p>
             </section>
+            {# The page ends in the maroon band, as the homepage does (colour band in DESIGN.md). #}
+            <div class="content-row section-maroon row-fill home-band"
+                 data-vc-full-width="true"
+                 id="support">
+              <div class="home-band-inner">
+                <div class="home-band-item">
+                  <h2>Free, and always will be</h2>
+                  <p>
+                    Volunteers tab every song and rebuild the songbook each week. If it helps you play, pitch in €3 to keep it free and fresh.
+                  </p>
+                  <a class="button button-light" href="/support-us">Support us</a>
+                </div>
+              </div>
+              <div class="tt-shape tt-shape-top" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
+            </div>
           </div>
           <!-- .entry-content -->
         </article>
