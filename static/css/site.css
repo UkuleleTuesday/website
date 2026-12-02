@@ -571,25 +571,8 @@ transition: all 0.2s ease-in-out;
 /* Overlay nav */
 
 /* Additional elements */
-.tt-header-additional .social-icons,.tt-header-additional .header-book-btn { display: inline-block;}
+.tt-header-additional .social-icons { display: inline-block;}
 .tt-header-additional .social-icons a { text-align:center; font-size: var(--typography-body-font-size); margin: 0 var(--space-8); font-weight:var(--font-weight-regular);}
-.tt-header-additional .header-book-btn,.header-cta {
-    vertical-align: top;
-}
-.tt-header-additional .header-book-btn a,.header-cta a{
-		    vertical-align: middle;
-				display: inline-block;
-}
-.tt-header-additional .header-book-btn a span,.header-cta a span{
-	vertical-align: middle;
-	display: inline-block;
-	text-align: center;
-	border-style:solid;
-	-webkit-transition: all 0.2s ease-in-out;
-	-moz-transition: all 0.2s ease-in-out;
-	-o-transition: all 0.2s ease-in-out;
-	transition: all 0.2s ease-in-out;
-}
 .social-icons .fa:before {
     display: inline-block;
     width: 16px !important;
@@ -604,7 +587,7 @@ transition: all 0.2s ease-in-out;
     padding-left:0 !important;
 }
 /* Mobile menu */
-.header_main .mobile-menu-toggle,.header-cta{display: none;}
+.header_main .mobile-menu-toggle{display: none;}
 
 .header_mobile { display: none; position: absolute;  width: 100%; z-index: 9997; overflow:auto;}
 
@@ -1020,10 +1003,6 @@ span.wpcf7-list-item input[type="checkbox"] {
 }
 .btn-left {
 text-align:left;
-}
-.btn-lg {
-	height:64px;
-	min-width:200px;
 }
 .btn-text {
 	-webkit-transition: all 0.2s ease, color 0s;
@@ -1611,8 +1590,8 @@ legend {
 
 .header_main {
   background: var(--color-brand-green);
-  height: 90px;
-  border-color: var(--color-line-on-color);
+  height: var(--size-header);
+  border-color: var(--color-line-hairline);
 }
 #header_container.header-opaque {
   background: var(--color-brand-green);
@@ -1621,10 +1600,9 @@ legend {
 .header_main:not(.header_vertical) .tt-main-navigation > div > ul > li > a,
 .header_main:not(.header_vertical) .header_logo,
 .header_main:not(.header_vertical) .tt-main-additional .social-icons,
-.header_main:not(.header_vertical) .tt-main-additional .social-icons a,
-.header_main:not(.header_vertical) .tt-main-additional .header-book-btn a {
+.header_main:not(.header_vertical) .tt-main-additional .social-icons a {
   line-height: var(--size-header);
-  height: 90px;
+  height: var(--size-header);
 }
 
 .tt-main-navigation > div > ul > li > a {
@@ -1640,21 +1618,18 @@ legend {
 .header_logo #logo_img,
 .header_logo #logo_img img {
   max-width: var(--size-logo);
-  max-height: 90px;
+  max-height: var(--size-header);
 }
 
 .tt-main-navigation > div > ul > li > a span {
   color: var(--color-ink-on-color);
-  font-family: var(--font-family-heading);
+  font-family: var(--typography-label-font-family);
   font-size: var(--typography-label-font-size);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--typography-label-font-weight);
   text-transform: uppercase;
   letter-spacing: var(--typography-label-letter-spacing);
 }
 
-.tt-main-navigation > div > ul > li > a:hover span {
-  color: var(--color-brand-teal);
-}
 .header_logo a {
   color: var(--color-ink-on-color);
 }
@@ -1666,19 +1641,7 @@ legend {
 }
 
 .tt-main-additional .social-icons a {
-  color: var(--color-brand-teal);
-}
-.tt-main-additional .social-icons a:after {
-  background-color: var(--color-surface-page);
-  border-color: var(--color-line-hairline);
-}
-
-.tt-main-additional .social-icons a:hover {
   color: var(--color-ink-on-color);
-}
-.tt-main-additional .social-icons a:hover::after {
-  background-color: var(--color-ink-heading);
-  border-color: var(--color-ink-heading);
 }
 
 .tt-header-additional .social-icons a,
@@ -1724,7 +1687,7 @@ body:not(.rtl) .tt-header-additional > span:last-child {
   }
   body.has-site-header:not(.custom-breakpoint):not(.has-topbar):not(.header-vertical)
     #header_container.header-opaque {
-    min-height: 90px !important;
+    min-height: var(--size-header) !important;
   }
 }
 @media only screen and (max-width: 978px) {
@@ -1756,8 +1719,7 @@ body:not(.rtl) .tt-header-additional > span:last-child {
     min-height: var(--size-header-phone) !important;
   }
 
-  body:not(.custom-breakpoint) .mobile-menu-toggle,
-  body:not(.custom-breakpoint) .header-cta {
+  body:not(.custom-breakpoint) .mobile-menu-toggle {
     display: flex;
   }
   body:not(.custom-breakpoint) .tt-main-additional,
@@ -1766,8 +1728,7 @@ body:not(.rtl) .tt-header-additional > span:last-child {
   }
 
   
-  body:not(.custom-breakpoint) .logo_left .mobile-menu-toggle,
-  body:not(.custom-breakpoint) .logo_left .header-cta {
+  body:not(.custom-breakpoint) .logo_left .mobile-menu-toggle {
     float: right;
   }
 
@@ -1971,8 +1932,10 @@ a:hover {
 }
 
 .footer-widget-title {
-  font-family: var(--font-family-body);
-  font-size: var(--typography-body-font-size);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  line-height: var(--typography-label-line-height);
   letter-spacing: var(--typography-label-letter-spacing);
   text-transform: uppercase;
   margin-bottom: var(--space-40);
@@ -3430,13 +3393,20 @@ Part 2: the site's own rules (formerly custom.css)
   }
 }
 
-/* The menu marks the page you're on with an orange underline. */
+/* The menu marks the page you're on with an orange underline; on the desktop
+   menu, the link under the pointer or in focus gets the same underline in
+   white (teal on green fails contrast, #256). */
+.main-menu a:hover span,
+.main-menu a:focus-visible span,
 .main-menu a[aria-current="page"] span,
 .header_mobile li a[aria-current="page"] span {
   text-decoration: underline;
-  text-decoration-color: var(--color-brand-orange);
   text-decoration-thickness: 3px;
   text-underline-offset: 8px;
+}
+.main-menu a[aria-current="page"] span,
+.header_mobile li a[aria-current="page"] span {
+  text-decoration-color: var(--color-brand-orange);
 }
 
 /* Header menu button: a real button, reset to look like the theme's icon */
@@ -3461,9 +3431,9 @@ button.mobile-menu-toggle:focus-visible {
   padding: var(--space-16) var(--space-16);
   border-top-color: var(--color-line-on-color);
   color: var(--color-ink-on-color);
-  font-family: var(--font-family-heading);
+  font-family: var(--typography-heading-m-font-family);
   font-size: var(--typography-heading-m-font-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--typography-heading-m-font-weight);
   line-height: var(--typography-heading-m-line-height);
 }
 .header_mobile li a:hover span,
