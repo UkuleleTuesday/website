@@ -67,7 +67,7 @@ Edit `templates/_partials/promo_banner.html` and add your desired HTML content.
 
 Remove all content from `templates/_partials/promo_banner.html`, or comment it out.
 
-**Styling:** The banner uses the `.promo-bar` CSS class defined in `static/css/custom.css` with the site's maroon color scheme (#66023c).
+**Styling:** The banner uses the `.promo-bar` CSS class defined in `static/css/site.css` with the site's maroon color scheme (#66023c).
 
 #### Events Calendar
 
@@ -120,7 +120,7 @@ Neither proxy exists on the local static server, so `tests/analytics.spec.ts` an
 
 #### YouTube embeds
 
-YouTube videos are embedded with [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (`<lite-youtube>`, v0.3.4, copied unmodified to `static/vendor/lite-youtube-embed/` together with its licence). The page shows only the video's poster and a play button; the real player is created on the privacy-enhanced `youtube-nocookie.com` domain when the visitor presses play. A full YouTube player costs about 1 MB of third-party JavaScript per video and logs a stream of console warnings before anyone has pressed play ([#125](https://github.com/UkuleleTuesday/website/issues/125)). Use the `youtube_video(video_id, title)` macro from `templates/_macros/video.html` and include the library's stylesheet and script on the page (see the `extra_head` and `extra_scripts` blocks of `templates/book-us/index.html`). Without JavaScript the play button is a plain link to the video on YouTube. To upgrade the library, copy `src/lite-yt-embed.js`, `src/lite-yt-embed.css` and `LICENSE` from the new release and update the version here. If a video really has to autoplay, use a plain `<iframe>` on `https://www.youtube-nocookie.com/embed/...` as on the Play-Along Session page.
+YouTube videos are embedded with [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (`<lite-youtube>`, v0.3.4, copied unmodified to `static/vendor/lite-youtube-embed/` together with its licence). The page shows only the video's poster and a play button; the real player is created on the privacy-enhanced `youtube-nocookie.com` domain when the visitor presses play. A full YouTube player costs about 1 MB of third-party JavaScript per video and logs a stream of console warnings before anyone has pressed play ([#125](https://github.com/UkuleleTuesday/website/issues/125)). Use the `youtube_video(video_id, title)` macro from `templates/_macros/video.html` and include the library's stylesheet and script on the page (see the `extra_head` and `extra_scripts` blocks of `templates/book-us/index.html`). Without JavaScript the play button is a plain link to the video on YouTube. To upgrade the library, copy `src/lite-yt-embed.js`, `src/lite-yt-embed.css` and `LICENSE` from the new release and update the version here. If a video really has to autoplay, use a plain `<iframe>` on `https://www.youtube-nocookie.com/embed/...`.
 
 ### CI and Deployment
 
@@ -144,11 +144,23 @@ Every pull request automatically runs [Lighthouse CI](https://github.com/GoogleC
 
 Lighthouse CI is configured in `.lighthouserc.json` at the project root. Accessibility (minimum score 0.9), best practices and SEO (minimum score 0.8 each) are set to `error` and will fail CI if a PR drops below them. Performance is `warn` only (informational), since its scores are noisy on shared CI runners.
 
+## Design System
+
+[`DESIGN.md`](DESIGN.md) is the site's design system: colours, type, layout, components, voice and the rules for new pages, in the [DESIGN.md format](https://github.com/google-labs-code/design.md) that design and coding tools read. Its tokens live in [`design/ukulele-tuesday.tokens.json`](design/ukulele-tuesday.tokens.json), in the [W3C Design Tokens Format](https://www.designtokens.org/TR/2025.10/format/), which design tools such as Figma plugins, Style Dictionary and Tokens Studio can import.
+
+The tokens file is the source. To change a token, edit it, update the matching values in `static/css/` (the CSS doesn't read the tokens yet), then regenerate DESIGN.md's front matter:
+
+```bash
+node design/sync-design-md.mjs
+```
+
+The `design-md-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid or the front matter is out of date.
+
 ## Development
 
 ### Pre-commit Hooks
 
-This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed.
+This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, and `design-md-sync` checks [the design tokens](#design-system). The second needs Node.
 
 To install the hooks:
 
