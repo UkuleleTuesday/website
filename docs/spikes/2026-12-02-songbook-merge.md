@@ -28,7 +28,8 @@ The [top-tasks review](2026-09-27-top-tasks-review.md) (F11) found the two songb
 | "Support Ukulele Tuesday" box with €3 ask | Kept as "Free, and always will be", with the button going to `/support-us` like the rest of the site. |
 | Amount raised and monthly supporters' names | Not ported: they come from the Buy Me a Coffee API, which needs a token and a cache against its rate limit. Can follow if wanted (see Decisions). |
 | Floating Buy Me a Coffee widget | Dropped: third-party script, and the page already has the ask. |
-| Copyright disclaimer, Buy Me a Coffee extras link, "Last updated" | Kept as small print. |
+| Copyright disclaimer, Buy Me a Coffee extras link | Kept as small print. |
+| "Last updated" date | Dropped: each card already says when it was updated. |
 | `editions.yml` overrides | `OVERRIDES` in `songbooks.py`: only April Fools 2026, which the generator doesn't manage. |
 | `/<edition>/` links to each book's current PDF | Kept as `/songbook/<edition>/` (302 to the PDF). The microsite's own links keep working until phase 2 redirects them. |
 | Mixpanel "Songbook Download" event | Kept, now in the main site's Mixpanel project (see Analytics). |

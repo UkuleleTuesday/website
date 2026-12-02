@@ -157,7 +157,6 @@ def edition_card(name, latest, changes, now):
         'visibility': visibility if visibility in VISIBILITIES else 'unlisted',
         'pinned': bool(override.get('pinned', latest.get('pinned', False))),
         'featured_until': parse_date(override.get('featured_until', latest.get('featured_until'))),
-        'generated_at': parse_timestamp(latest.get('generated_at')),
         'updated_dt': updated,
         'updated_at': updated.isoformat() if updated else None,
         'updated_display': short_date(updated),
@@ -179,7 +178,7 @@ def sort_key(card, today):
 def build_listing(bucket, now=None):
     """The page's listing from fetch_bucket()'s data.
 
-    Returns {'featured', 'more', 'redirects', 'last_updated', 'last_updated_display'}:
+    Returns {'featured', 'more', 'redirects'}:
     the public editions split into the two sections, and every edition,
     unlisted ones included, mapped to its current PDF for the
     /songbook/<edition>/ redirects. Returns None when nothing is public.
@@ -193,13 +192,10 @@ def build_listing(bucket, now=None):
         return None
     featured = [c for c in public if sort_key(c, today)[0] < 2 or (c['updated_dt'] and c['updated_dt'] >= cutoff)]
     more = [c for c in public if c not in featured]
-    last_updated = max((c['generated_at'] for c in public if c['generated_at']), default=None)
     return {
         'featured': featured,
         'more': more,
         'redirects': {c['edition']: c['pdf_url'] for c in sorted(cards, key=lambda c: c['edition'])},
-        'last_updated': last_updated.isoformat() if last_updated else None,
-        'last_updated_display': short_date(last_updated),
     }
 
 
