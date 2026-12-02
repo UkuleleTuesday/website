@@ -438,9 +438,6 @@ embed, iframe, object {
  -o-transition: all 0.2s ease-in-out;
  transition: all 0.2s ease-in-out;
  }
- .text-normal {
-	 text-transform: none;
- }
 /*--------------------------------------------------------------
 #1 Header and Navigation
 --------------------------------------------------------------*/
@@ -625,6 +622,11 @@ embed, iframe, object {
   padding-top: var(--space-20); /* the space the theme's empty status paragraph held */
   font-weight: var(--font-weight-regular);
 }
+/* On the WhatsApp page the gate sits 32px under the introduction. */
+.whatsapp-gate {
+  margin-top: var(--space-32);
+}
+
 .enquiry-form--spaced {
   margin-bottom: var(--space-40);
 }
@@ -1151,35 +1153,13 @@ text-align:left;
 }
 
 /* Header desktop social icons */
-
-i.icon {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  line-height: var(--typography-label-s-line-height);
-  vertical-align: text-top;
-  margin-left: var(--space-4);
-}
-#content .text-block :last-child,
-#content .text-block p:last-child,
 .text-block :last-child,
 .text-block p:last-child {
   margin-bottom: 0;
 }
-.content-element {
+.text-block,
+.pdf-embed {
   margin-bottom: var(--space-32);
-}
-.parallax {
-  position: relative;
-  overflow: hidden;
-}
-.parallax>* {
-  position: relative;
-  z-index: 1;
-}
-.map-block .col-content {
-  background-color: var(--color-surface-subtle);
-  padding: var(--space-4);
 }
 .map-block .map-wrapper iframe {
   margin-bottom: 0;
@@ -1210,29 +1190,6 @@ i.icon {
   vertical-align: top;
   margin: 0;
   max-width: 100%;
-}
-.icon-element.icon-outer {
-  box-sizing: border-box;
-  text-align: center;
-}
-.icon-element.icon-outer.icon-center {
-  text-align: center;
-}
-.icon-element.icon-outer .icon-inner {
-  text-align: center;
-  display: inline-block;
-  border: 2px solid transparent;
-  width: 4em;
-  height: 4em;
-  box-sizing: content-box;
-  position: relative;
-}
-.icon-element.icon-outer .icon-inner.icon-md.icon-has-style-inner {
-  width: 4em!important;
-  height: 4em!important;
-}
-.icon-element.icon-outer .icon-inner.icon-rounded {
-  border-radius: 50%;
 }
 
 /*--------------------------------------------------------------
@@ -2932,7 +2889,6 @@ icons, side by side on wide screens and centred on phones.
    with an orange underline, so the orange marks the link without carrying the
    text (orange text on white is 2.08:1). On hover the text and underline turn
    maroon. Buttons, the nav, the footer and the promo bar style their own links. */
-.col-content p a,
 .entry-content p a,
 .entry-content li a,
 .entry-content dd a,
@@ -2945,7 +2901,6 @@ icons, side by side on wide screens and centred on phones.
   text-decoration-thickness: var(--border-thin);
   text-underline-offset: var(--size-link-underline-offset);
 }
-.col-content p a:hover,
 .entry-content p a:hover,
 .entry-content li a:hover,
 .entry-content dd a:hover,
