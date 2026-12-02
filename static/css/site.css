@@ -1,4 +1,20 @@
 /*--------------------------------------------------------------
+site.css: the site's one stylesheet (#249).
+
+Part 1 is the former main.css: the WordPress theme's CSS (Cesis and
+WPBakery), consolidated in #148. Part 2 is the former custom.css: the
+site's own rules, written since as overrides. Part 2 must stay after
+part 1, because many of its rules win only by coming later.
+
+Colours, type, spacing and the other design values must match
+design/ukulele-tuesday.tokens.json; see DESIGN.md.
+--------------------------------------------------------------*/
+
+/*==============================================================
+Part 1: base and theme (formerly main.css)
+==============================================================*/
+
+/*--------------------------------------------------------------
 # Normalize
 --------------------------------------------------------------*/
 
@@ -934,7 +950,7 @@ position: static;}
 
 .contact-form input:not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='file']),
 .contact-form textarea {
-	padding:8px 15px;
+	padding: var(--space-8) var(--space-16);
 }
 .contact-form textarea {
 	height: 200px;
@@ -953,7 +969,7 @@ position: static;}
     min-width: 150px;
 }
 .contact-form-md-btn input[type="submit"] {
-    height: 50px;
+    height: var(--space-48);
     min-width: 180px;
 }
 .contact-form-fw-btn input[type="submit"] {
@@ -970,16 +986,16 @@ span.wpcf7-list-item input[type="radio"] {
     margin: 0 10px 0 0;
 }
 .contact-form label textarea,.contact-form label select {
-    margin-top: 5px;
+    margin-top: var(--space-4);
 }
 .contact-form-md p {
-    margin: 0 0 20px 0;
+    margin: 0 0 var(--space-20) 0;
 }
 .contact-form-md label input,.contact-form label textarea,.contact-form label select {
-    margin-top: 10px;
+    margin-top: var(--space-12);
 }
 .contact-form label textarea,.contact-form label select {
-    margin-top: 15px;
+    margin-top: var(--space-16);
 }
 .contact-form-horizontal.contact-form-md p:nth-of-type(1){
 	margin-right:20px;
@@ -1601,39 +1617,40 @@ body {
 #1 Fonts / Typography
 --------------------------------------------------------------*/
 
+/* The type scale: typography.* in the design tokens. */
 body {
-  font-family: Poppins;
-  font-size: 15px;
-  line-height: 24px;
-  letter-spacing: 0px;
-  font-weight: 400;
+  font-family: var(--typography-body-font-family);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  font-weight: var(--typography-body-font-weight);
 }
 p {
-  margin: 0 0 17px 0;
+  margin: 0 0 var(--space-16) 0;
 }
 h1 {
-  font-family: Pattaya;
-  font-size: 60px;
-  line-height: 72px;
-  letter-spacing: 0px;
-  font-weight: 400;
-  margin-bottom: 28px;
+  font-family: var(--typography-display-font-family);
+  font-size: var(--typography-display-font-size);
+  line-height: var(--typography-display-line-height);
+  letter-spacing: var(--typography-display-letter-spacing);
+  font-weight: var(--typography-display-font-weight);
+  margin-bottom: var(--space-32);
 }
 h2 {
-  font-family: Quicksand;
-  font-size: 30px;
-  line-height: 36px;
-  letter-spacing: 0px;
-  font-weight: 700;
-  margin-bottom: 31px;
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
+  font-weight: var(--typography-heading-l-font-weight);
+  margin-bottom: var(--space-32);
 }
 h5 {
-  font-family: Poppins;
-  font-size: 18px;
-  line-height: 27px;
-  letter-spacing: 0px;
-  font-weight: 700;
-  margin-bottom: 19px;
+  font-family: var(--typography-lead-font-family);
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+  letter-spacing: var(--typography-lead-letter-spacing);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-20);
 }
 
 .main_font,
@@ -1919,7 +1936,7 @@ fieldset,
 .site-main input[type='date'],
 .site-main textarea,
 .site-main {
-  border-color: #edf0f7;
+  border-color: var(--color-line-control);
 }
 
 /* heading */
@@ -1931,7 +1948,7 @@ h1 a,
 h2 a,
 h5 a,
 legend {
-  color: #293340;
+  color: var(--color-ink-heading);
 }
 
 /* text color */
@@ -1947,30 +1964,33 @@ body,
 .site-main input[type='number'],
 .site-main input[type='date'],
 .site-main textarea {
-  color: #6d7783;
+  color: var(--color-ink-body);
 }
 
 .site-main textarea::-webkit-input-placeholder,
 .site-main input::-webkit-input-placeholder {
-  color: #6d7783;
+  color: var(--color-ink-body);
 }
 
 /* light text color */
 
 /* accent color one */
 
-a,
+a {
+  color: var(--color-role-link);
+}
+
 .site-main input[type='checkbox']:checked:before {
-  color: #efa537;
+  color: var(--color-brand-orange);
 }
 
 .site-main input[type='radio']:checked:before {
-  background: #efa537;
+  background: var(--color-brand-orange);
 }
 
 ::selection {
-  background: #efa537;
-  color: white;
+  background: var(--color-role-selection);
+  color: var(--color-ink-on-color);
 }
 
 input[type='text']:focus,
@@ -1979,32 +1999,43 @@ input[type='url']:focus,
 input[type='password']:focus,
 input[type='number']:focus,
 input[type='date']:focus,
+select:focus,
 textarea:focus {
-  border-color: #efa537 !important;
+  border-color: var(--color-brand-orange) !important;
 }
 
 /* accent color two */
 
 a:hover {
-  color: #66023c;
+  color: var(--color-role-link-hover);
 }
 
+/* Form submit: styled like .button-primary in part 2 (component.button-primary
+   in the design tokens), brand green with an uppercase label. White on the
+   maroon band: see part 2. */
 .contact-form-btn input[type='submit'] {
-  color: #ffffff;
-  background: rgba(239, 165, 55, 1);
-  border-color: rgba(239, 165, 55, 1);
-  font-family: Quicksand;
-  font-size: 15px;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0px;
+  color: var(--color-ink-on-color);
+  background: var(--color-brand-green);
+  border-color: var(--color-brand-green);
+  border-radius: var(--radius-pill);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  line-height: var(--typography-label-line-height);
+  text-transform: uppercase;
+  letter-spacing: var(--typography-label-letter-spacing);
 }
 
 
 .contact-form-btn input[type='submit']:hover {
-  color: #ffffff;
-  background: rgba(0, 101, 102, 1);
-  border-color: rgba(0, 101, 102, 1);
+  color: var(--color-ink-on-color);
+  background: var(--color-brand-maroon);
+  border-color: var(--color-brand-maroon);
+}
+
+.contact-form-btn input[type='submit']:focus-visible {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: 2px;
 }
 
 /*--------------------------------------------------------------
@@ -2165,3 +2196,1462 @@ body.blog .article_ctn {
   padding-bottom: 60px;
 }
 
+
+/*==============================================================
+Part 2: the site's own rules (formerly custom.css)
+==============================================================*/
+
+/* Full-width rows */
+.content-row[data-vc-full-width="true"] {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+/* Utility classes to replace vc_custom_* styles */
+
+/* Sections */
+.section-teal {
+  background-color: #1db1ad !important;
+  padding-top: 50px !important;
+  padding-bottom: 60px !important;
+  margin-bottom: 25px !important;
+}
+
+.section-maroon {
+  background-color: var(--color-brand-maroon) !important;
+  padding-top: var(--space-48) !important;
+  padding-bottom: var(--space-64) !important;
+}
+
+/* Form labels sit on the maroon background: the default grey (#6d7783) is unreadable there. */
+.section-maroon .contact-form label {
+  color: var(--color-ink-on-color);
+}
+
+/* On the maroon band the submit button is white, like .button-light: green
+   would turn maroon on hover and vanish into the band. */
+.section-maroon .contact-form-btn input[type='submit'] {
+  border: var(--border-thin) solid var(--color-ink-on-color);
+  background: var(--color-surface-page);
+  color: var(--color-brand-maroon);
+}
+.section-maroon .contact-form-btn input[type='submit']:hover {
+  border: var(--border-thin) solid var(--color-ink-on-color);
+  background: transparent;
+  color: var(--color-ink-on-color);
+}
+.section-maroon .contact-form-btn input[type='submit']:focus-visible {
+  outline-color: var(--color-role-focus-on-color);
+}
+
+/* Spacing */
+.mt-15 {
+  margin-top: 15px !important;
+}
+
+.mt-25 {
+  margin-top: 25px !important;
+}
+
+.mb-0 {
+  margin-bottom: 0px !important;
+}
+
+.mb-25 {
+  margin-bottom: 25px !important;
+}
+
+.mb-55 {
+  margin-bottom: 55px !important;
+}
+
+/* Images & Borders */
+.img-border-green {
+  border: var(--border-frame) solid var(--color-brand-green) !important;
+  border-radius: var(--radius-large) !important;
+}
+
+.img-border-yellow {
+  border: var(--border-frame) solid var(--color-brand-orange) !important;
+  border-radius: var(--radius-large) !important;
+}
+
+.img-border-maroon {
+  border: var(--border-frame) solid var(--color-brand-maroon) !important;
+  border-radius: var(--radius-large) !important;
+}
+
+/* Testimonials */
+.testimonial-box {
+  border: 2px solid #1eb0ad !important;
+  border-radius: 10px !important;
+  padding-top: 40px !important;
+  padding-right: 20px !important;
+  padding-bottom: 10px !important;
+  padding-left: 20px !important;
+  margin-top: 15px !important;
+}
+
+/* Misc */
+.youtube-embed {
+  border: var(--border-frame) solid var(--color-brand-orange) !important;
+  border-radius: var(--radius-large) !important;
+}
+
+/* Responsive 16:9 video embeds. Wrap a YouTube <iframe> in .video-embed so it
+   fills its column and keeps its aspect ratio; the 560x315 attributes stay as
+   an intrinsic-size fallback for browsers without aspect-ratio support. */
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* Page banner, on every page (page_banner in templates/_macros/banner.html): a
+   literal H1 over the maroon-tinted photo, a responsive <picture> rather than a
+   CSS background so phones fetch a small variant (#236). */
+.hero-banner {
+  position: relative;
+  left: 50%;
+  right: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  margin-bottom: var(--space-48);
+  background-color: var(--color-brand-maroon);
+}
+/* The homepage panel and the Play-Along Session card overlap the banner's foot. */
+.hero-banner-home,
+.hero-banner-session,
+.hero-banner-overlap {
+  margin-bottom: 0;
+}
+.hero-banner-bg {
+  position: absolute;
+  inset: 0;
+}
+.hero-banner-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+/* Maroon fading to black, as on main: dark enough for the white H1 to pass
+   contrast without relying on a text shadow. */
+.hero-banner-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--color-overlay-banner-top), var(--color-overlay-banner-bottom));
+}
+.hero-banner-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: var(--size-banner-content);
+  margin: 0 auto;
+  padding: var(--space-64) var(--space-20);
+  text-align: center;
+}
+.hero-banner-home .hero-banner-content,
+.hero-banner-session .hero-banner-content,
+.hero-banner-overlap .hero-banner-content {
+  padding: var(--space-80) var(--space-20) var(--space-128);
+}
+.hero-title {
+  margin: 0;
+  color: var(--color-ink-on-color);
+  font-family: var(--typography-display-font-family);
+  font-size: var(--typography-display-font-size);
+  font-weight: var(--typography-display-font-weight);
+  line-height: var(--typography-display-line-height);
+  letter-spacing: var(--typography-display-letter-spacing);
+}
+
+/* Buttons, on every page (component.button-* in the design tokens): pills in
+   the brand green (white on it is 6.9:1), white on the maroon band. White on
+   the theme's orange is 2.08:1, so no button uses orange. Form submit buttons
+   get the same colours in part 1. */
+.entry-content .button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: var(--space-16) var(--space-32);
+  border: var(--border-thin) solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color var(--transition-quick), border-color var(--transition-quick), color var(--transition-quick);
+}
+.entry-content .button:focus-visible {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: 2px;
+}
+.entry-content .button-primary {
+  border-color: var(--color-brand-green);
+  background-color: var(--color-brand-green);
+  color: var(--color-ink-on-color);
+  box-shadow: var(--shadow-subtle);
+}
+.entry-content .button-primary:hover {
+  border-color: var(--color-brand-maroon);
+  background-color: var(--color-brand-maroon);
+  color: var(--color-ink-on-color);
+  box-shadow: none;
+}
+.entry-content .button-secondary {
+  border-color: var(--color-brand-green);
+  background-color: var(--color-surface-page);
+  color: var(--color-brand-green);
+}
+.entry-content .button-secondary:hover {
+  background-color: var(--color-brand-green);
+  color: var(--color-ink-on-color);
+}
+.entry-content .button-light {
+  border-color: var(--color-ink-on-color);
+  background-color: var(--color-surface-page);
+  color: var(--color-brand-maroon);
+}
+.entry-content .button-light:hover {
+  background-color: transparent;
+  color: var(--color-ink-on-color);
+}
+.entry-content .button-outline-light {
+  border-color: var(--color-ink-on-color);
+  background-color: transparent;
+  color: var(--color-ink-on-color);
+}
+.entry-content .button-outline-light:hover {
+  background-color: var(--color-surface-page);
+  color: var(--color-brand-maroon);
+}
+.entry-content .home-band .button:focus-visible {
+  outline-color: var(--color-role-focus-on-color);
+}
+
+/* Homepage (#234). Under the page banner, a white panel overlaps it and groups
+   this week's session, the two main buttons and the first-timer's facts. Below
+   it, sections share one 900px column and one header style (an H2 over a
+   hairline), and the page ends in the maroon band. */
+.home-session {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: var(--size-session-panel);
+  margin: calc(-1 * var(--space-80)) auto 0;
+  padding: 0 var(--space-20);
+}
+.home-session-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-24) var(--space-40);
+  padding: var(--space-32) var(--space-32);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-page);
+  box-shadow: var(--shadow-raised);
+}
+.home-session .next-event {
+  flex: 1 1 380px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+.home-session-actions {
+  display: flex;
+  flex: 0 1 300px;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.entry-content .home-session-summary {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-top: var(--space-20);
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
+}
+.home-session-summary strong {
+  color: var(--color-ink-heading);
+}
+
+.home-section {
+  max-width: var(--size-home-column);
+  margin: 0 auto;
+  padding-top: var(--space-80);
+}
+.home-section-last {
+  padding-bottom: var(--space-96);
+}
+.home-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-24);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-16);
+  border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+}
+.entry-content .home-section-title {
+  margin: 0;
+  color: var(--color-ink-heading);
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
+}
+.home-section .calendar-legend {
+  margin: 0;
+}
+
+.home-book {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-24) var(--space-40);
+  margin-top: var(--space-32);
+}
+.home-book-media {
+  flex: 1 1 400px;
+  min-width: 0;
+  margin: 0;
+}
+/* Photos wear a 15px frame; both homepage photos are cropped to 16:9 */
+.home-frame {
+  overflow: hidden;
+  border: var(--border-frame) solid var(--color-brand-maroon);
+  border-radius: var(--radius-large);
+  line-height: 0;
+}
+.home-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.home-book-media figcaption {
+  margin-top: var(--space-12);
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  font-style: italic;
+  line-height: var(--typography-small-line-height);
+}
+.home-book-copy {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-width: 0;
+}
+.entry-content .home-book-copy p {
+  margin: 0;
+}
+
+/* The wave sits in the band's top 50px; keep the headings clear of it. */
+.entry-content .home-band {
+  padding-top: var(--space-96) !important;
+  padding-bottom: var(--space-80) !important;
+}
+.home-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-40) var(--space-64);
+  box-sizing: border-box;
+  max-width: var(--size-band);
+  margin: 0 auto;
+  padding: 0 var(--space-20);
+}
+.home-band-item {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+.entry-content .home-band h2 {
+  margin: 0;
+  color: var(--color-ink-on-color);
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
+  text-align: left;
+}
+.entry-content .home-band p {
+  margin: 0;
+  color: var(--color-ink-on-color);
+}
+
+@media (max-width: 1080px) {
+  .hero-title {
+    font-size: var(--typography-display-tablet-font-size);
+    line-height: var(--typography-display-tablet-line-height);
+  }
+}
+@media (max-width: 767px) {
+  .hero-banner {
+    margin-bottom: var(--space-32);
+  }
+  .hero-banner-home,
+  .hero-banner-session {
+    margin-bottom: 0;
+  }
+  .hero-banner-content {
+    padding: var(--space-40) var(--space-16);
+  }
+  .hero-banner-home .hero-banner-content,
+  .hero-banner-session .hero-banner-content,
+  .hero-banner-overlap .hero-banner-content {
+    padding: var(--space-32) var(--space-16) var(--space-80);
+  }
+  .hero-title {
+    font-size: var(--typography-display-phone-font-size);
+    line-height: var(--typography-display-phone-line-height);
+  }
+  .home-session {
+    margin-top: calc(-1 * var(--space-48));
+    padding: 0;
+  }
+  .home-session-panel {
+    gap: var(--space-16);
+    padding: var(--space-20);
+  }
+  .home-session .next-event,
+  .home-session-actions {
+    flex: 1 1 100%;
+  }
+  /* On a phone the facts come first, then this week's card and the buttons */
+  .entry-content .home-session-summary {
+    order: -1;
+    padding: 0 0 var(--space-16);
+    border-top: 0;
+    border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+  }
+  .home-section {
+    padding-top: var(--space-48);
+  }
+  .home-section-last {
+    padding-bottom: var(--space-64);
+  }
+  .entry-content .home-section-title,
+  .entry-content .home-band h2 {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
+  }
+  .entry-content .home-band {
+    padding-top: var(--space-96) !important;
+    padding-bottom: var(--space-64) !important;
+  }
+  .home-band-inner {
+    padding: 0 var(--space-16);
+  }
+  /* On a phone every button is full width; on wider screens they keep
+     their own width. */
+  .entry-content .button {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* Songbook page (templates/songbook/index.html). As on the homepage, a white
+   panel overlaps the banner's foot (hero-banner-overlap, above) so the covers
+   start on the first screen of a phone. Covers are A4 portrait (1242 x 1755),
+   flat, with a hairline edge. */
+.songbook-panel {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: var(--size-session-panel);
+  margin: calc(-1 * var(--space-80)) auto 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-page);
+  box-shadow: var(--shadow-raised);
+}
+.entry-content .songbook-panel-title {
+  margin: 0 0 var(--space-8);
+  color: var(--color-ink-heading);
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
+  text-align: left;
+}
+.entry-content .songbook-intro {
+  margin: 0 0 var(--space-24);
+}
+/* Each songbook is a row: its cover on the left, the title, date, subject
+   and Share beside it, rows between hairlines. Two rows side by side on
+   wider screens, one on phones. */
+.entry-content .songbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-content .songbook-card {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-16) 0 var(--space-8);
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+  /* /songbook/#<edition> lands a little below the top: the header scrolls
+     away with the page, so nothing covers the card. */
+  scroll-margin-top: var(--space-24);
+}
+.songbook-card-main {
+  min-height: calc(var(--space-96) * 1755 / 1242);
+  padding-left: calc(var(--space-96) + var(--space-16));
+}
+/* The card is one link to the PDF: no text-link underline. */
+.entry-content .songbook-card-link,
+.entry-content .songbook-card-link:hover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-ink-heading);
+  text-decoration: none;
+}
+/* The cover sits outside the link's box, so focus rings the cover and
+   underlines the title. */
+.entry-content .songbook-card-link:focus-visible {
+  outline: none;
+}
+.songbook-card-link:focus-visible .songbook-cover {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: var(--border-thin);
+}
+.songbook-card-link:focus-visible .songbook-title {
+  text-decoration: underline var(--border-thin) var(--color-role-link-underline);
+  text-underline-offset: var(--size-link-underline-offset);
+}
+/* Still inside the card's link, so cover and title open the PDF together. */
+.songbook-cover {
+  position: absolute;
+  top: var(--space-16);
+  left: 0;
+  display: block;
+  width: var(--space-96);
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--color-line-hairline);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface-subtle);
+  line-height: 0;
+}
+.songbook-cover-placeholder {
+  display: block;
+  aspect-ratio: 1242 / 1755;
+  background-color: var(--color-brand-green);
+}
+.songbook-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1242 / 1755;
+  object-fit: cover;
+}
+/* The book a /songbook/#<edition> link points at. */
+.songbook-card:target .songbook-cover {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: var(--border-thin);
+}
+.songbook-title {
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--typography-body-line-height);
+  transition: color var(--transition-quick);
+}
+.songbook-card-link:hover .songbook-title {
+  color: var(--color-role-link-hover);
+}
+.songbook-updated {
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+/* Updated in the last 7 days: the date line says so, in green. */
+.songbook-updated.is-recent {
+  color: var(--color-brand-green);
+  font-weight: var(--font-weight-semibold);
+}
+/* The subject in full: it's what tells editions apart. */
+.entry-content .songbook-subject {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+/* A text link like any other (colour and underline from the text link
+   rules), in a row tall enough to tap. */
+.entry-content .songbook-share {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--space-48);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+
+/* The current songbook leads, across the whole panel: a bigger cover, a
+   label, a larger title, then "Open the songbook" and Share under the text. */
+.entry-content .songbook-card-lead {
+  grid-column: 1 / -1;
+  min-height: calc(var(--space-128) * 1755 / 1242 + var(--space-24));
+}
+.songbook-card-lead .songbook-card-main {
+  min-height: 0;
+  padding-left: calc(var(--space-128) + var(--space-16));
+}
+.songbook-card-lead .songbook-cover {
+  width: var(--space-128);
+}
+.entry-content .songbook-lead-label {
+  margin: 0 0 var(--space-8);
+  color: var(--color-brand-green);
+  font-size: var(--typography-label-s-font-size);
+  font-weight: var(--typography-label-s-font-weight);
+  line-height: var(--typography-label-s-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  text-transform: uppercase;
+}
+.songbook-card-lead .songbook-title {
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+}
+.songbook-card-lead .songbook-subject {
+  max-width: var(--size-lead);
+}
+.entry-content .songbook-open,
+.entry-content .songbook-card-lead .songbook-share {
+  margin-left: calc(var(--space-128) + var(--space-16));
+}
+.entry-content .songbook-open {
+  margin-top: var(--space-16);
+}
+
+/* A disclosure like Book Us's offer details (the summary's rules are shared
+   with .offer-details below). Its hairline rules off the last row. */
+.songbook-archive {
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+}
+.entry-content .songbook-archive summary {
+  color: var(--color-ink-heading);
+}
+.songbook-small-print {
+  padding-top: var(--space-48);
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+.entry-content .songbook-small-print p {
+  margin: 0 0 var(--space-8);
+}
+
+@media (max-width: 767px) {
+  .songbook-panel {
+    margin: calc(-1 * var(--space-48)) 0 0;
+    padding: var(--space-20) var(--space-16) var(--space-24);
+  }
+  .entry-content .songbook-panel-title {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
+  }
+  .entry-content .songbook-intro {
+    margin-bottom: var(--space-20);
+  }
+  /* One row per line */
+  .entry-content .songbook-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The lead's button and Share run across the row, under the cover. */
+  .entry-content .songbook-card-lead {
+    min-height: 0;
+  }
+  .songbook-card-lead .songbook-card-main {
+    min-height: calc(var(--space-128) * 1755 / 1242);
+  }
+  .entry-content .songbook-open {
+    display: block;
+    margin-left: 0;
+  }
+  .entry-content .songbook-card-lead .songbook-share {
+    margin: 0 auto;
+  }
+}
+
+/* Mobile Navigation Fix */
+@media only screen and (max-width: 978px) {
+  /* Ensure proper layout for header logo container */
+  .header_logo.logo_left {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  /* Force display of mobile menu button on smaller screens */
+  .header_main .mobile-menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    order: 3; /* Position at far right */
+  }
+  
+  /* Ensure logo image area maintains its layout */
+  .header_logo #logo_img {
+    order: 1;
+  }
+
+  /* Phones get the logo with its wordmark: with no Book Us button in the
+     header there is room for it beside the menu button. */
+  body:not(.custom-breakpoint) .header_logo #logo_img {
+    max-width: 200px !important;
+  }
+  body:not(.custom-breakpoint) .header_logo img.mobile_logo {
+    max-width: 200px !important;
+    max-height: 36px !important;
+  }
+  
+  
+  /* Ensure the mobile menu hamburger lines are visible */
+  .mobile-menu-toggle .lines {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #ffffff;
+    position: relative;
+    transition: background 0.3s;
+  }
+  
+  .mobile-menu-toggle .lines:before,
+  .mobile-menu-toggle .lines:after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #ffffff;
+    position: absolute;
+    left: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  
+  .mobile-menu-toggle .lines:before {
+    top: -6px;
+  }
+  
+  .mobile-menu-toggle .lines:after {
+    top: 6px;
+  }
+  
+  /* Hamburger animation when open */
+  .mobile-menu-toggle.open .lines {
+    background: transparent;
+  }
+  
+  .mobile-menu-toggle.open .lines:before {
+    transform: rotate(45deg);
+    top: 0;
+  }
+  
+  .mobile-menu-toggle.open .lines:after {
+    transform: rotate(-45deg);
+    top: 0;
+  }
+  
+  /* Initially hide the mobile menu */
+  .header_mobile {
+    display: none;
+  }
+}
+
+/* Promo Bar */
+.promo-bar {
+  background-color: #66023c;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  z-index: 9999;
+  position: relative;
+}
+
+.promo-bar a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.promo-bar a:hover {
+  color: #efa537;
+  text-decoration: none;
+}
+
+/* Calendar Events */
+#upcoming-events-list {
+  margin-top: var(--space-20);
+}
+
+.calendar-legend {
+  display: flex;
+  gap: var(--space-20);
+  margin-bottom: var(--space-16);
+  font-family: var(--typography-small-font-family);
+  font-size: var(--typography-small-font-size);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.legend-color {
+  width: 20px;
+  height: var(--border-accent);
+  border-radius: var(--radius-small);
+}
+
+.legend-color.jam-session {
+  background-color: var(--color-event-play-along);
+}
+
+.legend-color.concert {
+  background-color: var(--color-event-concert);
+}
+
+.legend-color.other {
+  background-color: var(--color-event-other);
+}
+
+.calendar-event {
+  background-color: var(--color-surface-subtle);
+  border-left: var(--border-accent) solid var(--color-event-other);
+  padding: var(--space-16) var(--space-20);
+  margin-bottom: var(--space-12);
+  border-radius: var(--radius-small);
+  transition: background-color var(--transition-card), box-shadow var(--transition-card);
+}
+
+.calendar-event.jam-session {
+  border-left-color: var(--color-event-play-along);
+}
+
+.calendar-event.concert {
+  border-left-color: var(--color-event-concert);
+}
+
+.calendar-event.other {
+  border-left-color: var(--color-event-other);
+}
+
+.calendar-event:hover {
+  background-color: var(--color-surface-subtle);
+  box-shadow: var(--shadow-subtle);
+}
+
+.calendar-event[role="button"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Each event: a date block (weekday, day, month) beside the title, time,
+   description and location. The row's left bar carries the event type colour. */
+.calendar-event {
+  display: grid;
+  grid-template-columns: minmax(56px, max-content) minmax(0, 1fr);
+  column-gap: var(--space-20);
+  align-items: start;
+}
+
+.calendar-event[hidden] {
+  display: none;
+}
+
+.entry-content .events-more {
+  margin-top: var(--space-24);
+}
+
+.event-day {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--typography-label-s-font-family);
+  text-align: left;
+}
+
+.event-day-name,
+.event-day-month {
+  color: var(--color-ink-heading);
+  font-size: var(--typography-label-s-font-size);
+  font-weight: var(--typography-label-s-font-weight);
+  line-height: var(--typography-label-s-line-height);
+  text-transform: uppercase;
+}
+
+.event-day-month {
+  color: var(--color-ink-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.event-day-number {
+  color: var(--color-ink-heading);
+  font-family: var(--typography-heading-l-phone-font-family);
+  font-size: var(--typography-heading-l-phone-font-size);
+  font-weight: var(--typography-heading-l-phone-font-weight);
+  line-height: var(--typography-heading-l-phone-line-height);
+  white-space: nowrap;
+}
+
+.event-time {
+  color: var(--color-ink-muted);
+  font-family: var(--typography-small-font-family);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+
+.event-title-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.event-title {
+  color: var(--color-ink-heading);
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--typography-lead-font-family);
+  flex: 1;
+}
+
+.toggle-indicator {
+  color: var(--color-ink-heading);
+  font-size: var(--typography-label-s-font-size);
+  flex-shrink: 0;
+}
+
+.event-location {
+  color: var(--color-ink-muted);
+  font-size: var(--typography-small-font-size);
+  margin-top: var(--space-8);
+  font-family: var(--typography-small-font-family);
+}
+
+.event-description {
+  color: var(--color-ink-muted);
+  font-size: var(--typography-small-font-size);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+  line-height: var(--typography-small-line-height);
+  font-family: var(--typography-small-font-family);
+}
+
+.event-description--hidden {
+  display: none;
+}
+
+.loading-events,
+.error-events,
+.no-events {
+  text-align: center;
+  padding: var(--space-32);
+  color: var(--color-ink-muted);
+  font-style: italic;
+  font-family: var(--typography-body-font-family);
+}
+
+.entry-content .error-events {
+  padding: var(--space-16) var(--space-20);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink-muted);
+  font-style: normal;
+  text-align: left;
+}
+.error-events strong {
+  display: block;
+  color: var(--color-ink-heading);
+}
+
+/* Homepage list: rows ruled with hairlines rather than grey cards */
+.home-section .calendar-event {
+  margin: 0;
+  padding: var(--space-16) 0 var(--space-16) var(--space-16);
+  border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+  border-radius: 0;
+  background-color: transparent;
+}
+.home-section .calendar-event:hover {
+  background-color: var(--color-surface-subtle);
+  box-shadow: none;
+}
+.home-section #upcoming-events-list {
+  margin-top: 0;
+}
+
+/* Next session card: filled from the calendar by static/js/calendar.js. A bold
+   headline with the date and time, a detail line with where, and a link to
+   directions. The card keeps the design system's tint for live calendar facts:
+   orange-tint normally, maroon-tint when there is no session this Tuesday. */
+.next-event {
+  box-sizing: border-box;
+  min-height: var(--size-session-card-min-height);
+  margin: 0 0 var(--space-20);
+  padding: var(--space-12) var(--space-20);
+  border-left: var(--border-accent) solid;
+  border-radius: var(--radius-small);
+  color: var(--color-ink-heading);
+  font-family: var(--typography-body-font-family);
+  text-align: left;
+}
+.next-event-headline {
+  display: block;
+  color: var(--color-ink-heading);
+  font-size: var(--typography-heading-m-font-size);
+  font-weight: var(--typography-heading-m-font-weight);
+  line-height: var(--typography-heading-m-line-height);
+}
+.next-event-detail {
+  display: block;
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
+}
+/* Coloured and underlined as a text link: see the text-link rule. */
+.next-event-link {
+  display: inline-block;
+  padding: var(--space-8) 0 var(--space-4);
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--font-weight-semibold);
+}
+.next-event-link[hidden] {
+  display: none;
+}
+.next-session {
+  border-left-color: var(--color-brand-orange);
+  background-color: var(--color-tint-orange);
+}
+.next-session[data-state="skipped"] {
+  border-left-color: var(--color-brand-maroon);
+  background-color: var(--color-tint-maroon);
+}
+.next-session[data-state="skipped"] .next-event-headline {
+  color: var(--color-brand-maroon);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .calendar-event {
+    grid-template-columns: minmax(44px, max-content) minmax(0, 1fr);
+    column-gap: var(--space-16);
+  }
+
+  .calendar-event {
+    padding: var(--space-12) var(--space-16);
+  }
+  
+  .event-title {
+    font-size: var(--typography-body-font-size);
+  }
+  
+  .event-date,
+  .event-location,
+  .event-description {
+    font-size: var(--typography-small-font-size);
+  }
+}
+
+/* Text links, on every page (color.role.link in the design tokens): dark text
+   with an orange underline, so the orange marks the link without carrying the
+   text (orange text on white is 2.08:1). On hover the text and underline turn
+   maroon. Buttons, the nav, the footer and the promo bar style their own links. */
+.col-content p a,
+.entry-content p a,
+.entry-content li a,
+.entry-content dd a,
+.entry-content label a,
+.textwidget p a,
+.event-description a,
+.next-event-link {
+  color: var(--color-role-link);
+  text-decoration: underline;
+  text-decoration-color: var(--color-role-link-underline);
+  text-decoration-thickness: var(--border-thin);
+  text-underline-offset: var(--size-link-underline-offset);
+}
+.col-content p a:hover,
+.entry-content p a:hover,
+.entry-content li a:hover,
+.entry-content dd a:hover,
+.entry-content label a:hover,
+.textwidget p a:hover,
+.event-description a:hover,
+.next-event-link:hover {
+  color: var(--color-role-link-hover);
+  text-decoration-color: var(--color-role-link-hover);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Book Us page (#178): each offer reads the same way at every width, in one
+   centred column: heading, framed media (the theme's .youtube-embed and
+   .img-border-* frames) with its caption, then the copy, the practical details
+   and the closing line. The markup keeps the theme's two-column row so the frames
+   and spacing match the home page; the rules below stack it. Two columns on
+   desktop left a hole wherever copy and media differed in height (PR #201). */
+.offer-row {
+  margin-bottom: var(--space-40);
+}
+
+.offer-media {
+  margin: 0 0 var(--space-24);
+}
+
+/* Captions read as captions: smaller, italic, centred under the frame, in the theme's label grey. */
+.offer-media figcaption {
+  margin-top: var(--space-12);
+  padding: 0 var(--space-16);
+  font-size: var(--typography-small-font-size);
+  font-style: italic;
+  line-height: var(--typography-small-line-height);
+  color: var(--color-ink-body);
+  text-align: center;
+}
+
+/* Practical details: a native disclosure per offer, closed by default, holding
+   the label and value pairs as a small table. Labels in the theme's label grey,
+   hairline rules between rows; nothing else. */
+.entry-content .offer-details {
+  margin: 0 0 var(--space-32);
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+  border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+}
+
+.entry-content .songbook-archive summary,
+.entry-content .offer-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-12) 0;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.entry-content .songbook-archive summary::-webkit-details-marker,
+.entry-content .offer-details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The disclosure's own marker does not survive the theme's resets: a plus that
+   becomes a minus says what the row does. */
+.entry-content .songbook-archive summary::after,
+.entry-content .offer-details summary::after {
+  content: "+";
+  margin-left: var(--space-16);
+  font-size: 22px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  color: var(--color-brand-green);
+}
+
+.entry-content .songbook-archive[open] summary::after,
+.entry-content .offer-details[open] summary::after {
+  content: "\2212";
+}
+
+.entry-content .songbook-archive summary:hover,
+.entry-content .offer-details summary:hover {
+  color: var(--color-brand-green);
+}
+
+.entry-content .songbook-archive summary:focus-visible,
+.entry-content .offer-details summary:focus-visible {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: 2px;
+}
+
+.entry-content .offer-details[open] summary {
+  border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+}
+
+.entry-content .offer-facts {
+  display: grid;
+  grid-template-columns: minmax(auto, 10.5em) 1fr;
+  column-gap: var(--space-20);
+  margin: 0;
+  padding: 0;
+}
+
+.entry-content .offer-facts > div:last-child > * {
+  border-bottom: 0;
+}
+
+.entry-content .offer-facts > div {
+  display: contents;
+}
+
+.entry-content .offer-facts dt,
+.entry-content .offer-facts dd {
+  margin: 0;
+  padding: var(--space-8) 0;
+  border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+}
+
+.entry-content .offer-facts dt {
+  color: var(--color-ink-body);
+}
+
+/* The stack, in the home page's phone order: heading, media, then the rest of the
+   copy, whichever side the media sits on in the markup. The copy column is
+   flattened into the row's flex items so the heading can sit above the media. */
+.content-row.row-flex.offer-row {
+  max-width: var(--size-offer-column);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.content-row.row-flex.offer-row > .col.col-copy,
+.content-row.row-flex.offer-row > .col.col-copy > .col-inner,
+.content-row.row-flex.offer-row > .col.col-copy > .col-inner > .col-content {
+  display: contents;
+}
+
+.content-row.row-flex.offer-row > .col.col-copy > .col-inner > .col-content > * {
+  width: 100%;
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+  box-sizing: border-box;
+  order: 3;
+}
+
+.content-row.row-flex.offer-row > .col.col-copy > .col-inner > .col-content > .section-heading {
+  order: 1;
+}
+
+.content-row.row-flex.offer-row > .col.col-media {
+  order: 2;
+  width: 100%;
+}
+
+/* lite-youtube caps itself at 720px; the frame is the column's width. */
+.offer-media lite-youtube {
+  max-width: none;
+}
+
+#enquire {
+  scroll-margin-top: var(--size-header);
+}
+
+/* The form sits in the same 820px column as the offers above it. */
+#enquire > .col > .col-inner {
+  max-width: var(--size-offer-column);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* The wave sits in the band's top 50px; keep the heading clear of it. */
+.entry-content #enquire.section-maroon {
+  padding-top: var(--space-96) !important;
+}
+
+.entry-content .banner-subtitle {
+  max-width: var(--size-lead);
+  margin: var(--space-12) auto 0;
+  padding: 0 var(--space-16);
+  color: var(--color-ink-on-color);
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+  text-align: center;
+}
+
+/* Footer link lists: one link per line, in the footer's own grey, underlined so
+   they read as links on the dark ground. */
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-links li {
+  margin: 0;
+}
+.site-footer .footer-links a {
+  display: inline-block;
+  padding: 6px 0;
+  color: #aeb7c1;
+  text-decoration: underline;
+}
+.site-footer .footer-links a:hover {
+  color: #ffffff;
+}
+.site-footer .footer-links a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Read by screen readers, not shown */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Play-Along Session page. The next session overlaps the banner's foot, in the
+   Book Us column (790px of copy inside the 820px row), with its two buttons. */
+.session-next {
+  position: relative;
+  z-index: 2;
+  max-width: var(--size-session-column);
+  margin: calc(-1 * var(--space-80)) auto var(--space-40);
+}
+.session-next .next-event {
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-24) var(--space-32);
+  box-shadow: var(--shadow-raised);
+}
+.session-next .next-event-headline {
+  font-size: var(--typography-heading-l-phone-font-size);
+  line-height: var(--typography-heading-l-phone-line-height);
+}
+.session-next-actions,
+.session-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+.session-band-actions {
+  margin-top: 0;
+}
+
+/* The FAQ: one Book Us disclosure per question, stacked between hairlines. */
+.session-faq {
+  max-width: var(--size-session-column);
+  margin: 0 auto var(--space-64);
+}
+.entry-content .session-faq .section-heading {
+  margin-bottom: var(--space-20);
+  text-align: left;
+  letter-spacing: 0;
+}
+.entry-content .session-faq .offer-details {
+  margin: 0;
+}
+.entry-content .session-faq .offer-details + .offer-details {
+  border-top: 0;
+}
+.session-faq-answer {
+  padding: var(--space-12) 0 0;
+}
+.entry-content .session-faq-answer p {
+  margin: 0 0 var(--space-12);
+}
+
+/* The closing band's copy lines up with the column above it. */
+.session-page .home-band-inner {
+  max-width: var(--size-session-band);
+}
+
+@media (max-width: 767px) {
+  /* Inset like the rows' copy, which sits 15px inside the site container. */
+  .session-next {
+    margin: calc(-1 * var(--space-48)) var(--space-16) var(--space-32);
+  }
+  .session-faq {
+    margin-left: var(--space-16);
+    margin-right: var(--space-16);
+  }
+  .session-next .next-event {
+    padding: var(--space-20);
+  }
+  .session-next .next-event-headline {
+    font-size: var(--typography-heading-m-font-size);
+    line-height: var(--typography-heading-m-line-height);
+  }
+}
+
+/* The menu marks the page you're on with an orange underline. */
+.main-menu a[aria-current="page"] span,
+.header_mobile li a[aria-current="page"] span {
+  text-decoration: underline;
+  text-decoration-color: #efa537;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+/* Header menu button: a real button, reset to look like the theme's icon */
+button.mobile-menu-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+button.mobile-menu-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* Phone menu: white labels on the brand green (7.4:1; the theme's teal was
+   2.65:1), one large link per line between hairlines. */
+.header_mobile {
+  background: #006566;
+}
+.header_mobile li span {
+  padding: 16px 15px;
+  border-top-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.header_mobile li a:hover span,
+.header_mobile li a:focus-visible span {
+  text-decoration: underline;
+}
+.header_mobile a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+.header_mobile .tt-mobile-additional .social-icons {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Narrow desktops: the five nav links need the room, so the social icons
+   (also in the footer) step out of the header until 1180px. */
+@media (min-width: 979px) and (max-width: 1180px) {
+  .header_main .tt-main-additional {
+    display: none;
+  }
+}

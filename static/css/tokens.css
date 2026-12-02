@@ -1,0 +1,167 @@
+/* Generated from design/ukulele-tuesday.tokens.json by design/sync-tokens.mjs.
+   Don't edit this file: change the tokens file, then run node design/sync-tokens.mjs.
+   DESIGN.md says what each token is for. Breakpoints aren't here, because
+   variables don't work in @media queries: see breakpoint.* in the tokens file. */
+
+:root {
+  /* color */
+  --color-primary: var(--color-brand-green);
+  --color-secondary: var(--color-brand-maroon);
+  --color-tertiary: var(--color-brand-orange);
+  --color-neutral: var(--color-surface-page);
+  --color-brand-green: #006566;
+  --color-brand-maroon: #66023c;
+  --color-brand-orange: #efa537;
+  --color-brand-teal: #1db1ad;
+  --color-tint-orange: #fdf4e6;
+  --color-tint-maroon: #f7eef3;
+  --color-ink-heading: #293340;
+  --color-ink-body: #6d7783;
+  --color-ink-muted: #555555;
+  --color-ink-on-color: #ffffff;
+  --color-surface-page: #ffffff;
+  --color-surface-subtle: #f9f9f9;
+  --color-line-hairline: #dfe3e6;
+  --color-line-control: #8a94a0;
+  --color-line-on-color: rgba(255, 255, 255, 0.2);
+  --color-overlay-banner-top: rgba(102, 2, 60, 0.55);
+  --color-overlay-banner-bottom: rgba(0, 0, 0, 0.65);
+  --color-footer-ground: #1e2228;
+  --color-footer-sub-ground: #191a1b;
+  --color-footer-ink: #aeb7c1;
+  --color-footer-icon: var(--color-ink-body);
+  --color-role-link: var(--color-ink-heading);
+  --color-role-link-underline: var(--color-brand-orange);
+  --color-role-link-hover: var(--color-brand-maroon);
+  --color-role-focus: var(--color-brand-green);
+  --color-role-focus-on-color: var(--color-ink-on-color);
+  --color-role-selection: var(--color-brand-orange);
+  --color-event-play-along: var(--color-brand-orange);
+  --color-event-concert: var(--color-brand-maroon);
+  --color-event-other: var(--color-brand-teal);
+
+  /* font */
+  --font-family-display: "Pattaya", sans-serif;
+  --font-family-heading: "Quicksand", sans-serif;
+  --font-family-body: "Poppins", sans-serif;
+  --font-family-mono: "Monaco", "Consolas", "Andale Mono", "DejaVu Sans Mono", monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* typography */
+  --typography-display-font-family: var(--font-family-display);
+  --typography-display-font-size: 60px;
+  --typography-display-font-weight: var(--font-weight-regular);
+  --typography-display-line-height: 72px;
+  --typography-display-letter-spacing: 0;
+  --typography-display-tablet-font-family: var(--font-family-display);
+  --typography-display-tablet-font-size: 48px;
+  --typography-display-tablet-font-weight: var(--font-weight-regular);
+  --typography-display-tablet-line-height: 56px;
+  --typography-display-tablet-letter-spacing: 0;
+  --typography-display-phone-font-family: var(--font-family-display);
+  --typography-display-phone-font-size: 36px;
+  --typography-display-phone-font-weight: var(--font-weight-regular);
+  --typography-display-phone-line-height: 44px;
+  --typography-display-phone-letter-spacing: 0;
+  --typography-heading-xl-font-family: var(--font-family-heading);
+  --typography-heading-xl-font-size: 36px;
+  --typography-heading-xl-font-weight: var(--font-weight-bold);
+  --typography-heading-xl-line-height: 44px;
+  --typography-heading-xl-letter-spacing: 0;
+  --typography-heading-l-font-family: var(--font-family-heading);
+  --typography-heading-l-font-size: 30px;
+  --typography-heading-l-font-weight: var(--font-weight-bold);
+  --typography-heading-l-line-height: 36px;
+  --typography-heading-l-letter-spacing: 0;
+  --typography-heading-l-phone-font-family: var(--font-family-heading);
+  --typography-heading-l-phone-font-size: 24px;
+  --typography-heading-l-phone-font-weight: var(--font-weight-bold);
+  --typography-heading-l-phone-line-height: 32px;
+  --typography-heading-l-phone-letter-spacing: 0;
+  --typography-heading-m-font-family: var(--font-family-body);
+  --typography-heading-m-font-size: 20px;
+  --typography-heading-m-font-weight: var(--font-weight-bold);
+  --typography-heading-m-line-height: 28px;
+  --typography-heading-m-letter-spacing: 0;
+  --typography-lead-font-family: var(--font-family-body);
+  --typography-lead-font-size: 18px;
+  --typography-lead-font-weight: var(--font-weight-regular);
+  --typography-lead-line-height: 28px;
+  --typography-lead-letter-spacing: 0;
+  --typography-body-font-family: var(--font-family-body);
+  --typography-body-font-size: 16px;
+  --typography-body-font-weight: var(--font-weight-regular);
+  --typography-body-line-height: 24px;
+  --typography-body-letter-spacing: 0;
+  --typography-small-font-family: var(--font-family-body);
+  --typography-small-font-size: 14px;
+  --typography-small-font-weight: var(--font-weight-regular);
+  --typography-small-line-height: 20px;
+  --typography-small-letter-spacing: 0;
+  --typography-label-font-family: var(--font-family-body);
+  --typography-label-font-size: 14px;
+  --typography-label-font-weight: var(--font-weight-bold);
+  --typography-label-line-height: 20px;
+  --typography-label-letter-spacing: 0.5px;
+  --typography-label-s-font-family: var(--font-family-body);
+  --typography-label-s-font-size: 12px;
+  --typography-label-s-font-weight: var(--font-weight-semibold);
+  --typography-label-s-line-height: 16px;
+  --typography-label-s-letter-spacing: 0;
+
+  /* space */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* radius */
+  --radius-small: 4px;
+  --radius-large: 12px;
+  --radius-pill: 100px;
+
+  /* border */
+  --border-hairline: 1px;
+  --border-thin: 2px;
+  --border-accent: 4px;
+  --border-frame: 16px;
+
+  /* shadow */
+  --shadow-raised: 2px 2px 6px 0 rgba(0, 0, 0, 0.2);
+  --shadow-subtle: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+
+  /* size */
+  --size-container: 1250px;
+  --size-banner-content: 1040px;
+  --size-session-panel: 980px;
+  --size-band: 940px;
+  --size-home-column: 900px;
+  --size-offer-column: 820px;
+  --size-session-band: 830px;
+  --size-session-column: 790px;
+  --size-lead: 640px;
+  --size-session-card-min-height: 80px;
+  --size-header: 90px;
+  --size-header-phone: 60px;
+  --size-logo: 250px;
+  --size-logo-phone: 200px;
+  --size-wave: 50px;
+  --size-link-underline-offset: 3px;
+
+  /* transition */
+  --transition-quick: 200ms cubic-bezier(0.42, 0, 0.58, 1);
+  --transition-card: 300ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-header: 950ms cubic-bezier(0.2, 1, 0.2, 1);
+}

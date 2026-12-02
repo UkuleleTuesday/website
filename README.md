@@ -11,15 +11,16 @@ Do:
 - Give every page and menu item one of those tasks to serve; anything else (story, governance, press) goes on an About page ([what belongs there](https://www.nngroup.com/articles/about-us-information-on-websites/)) or into the footer.
 - Weigh value as well as frequency: event organisers are a tiny share of visits and by far the most valuable, so their needs count more than their numbers.
 - Make each top task reachable in one tap from the homepage, and answer the first-timer's questions (when, where, is it free, is it on this week) in its first screen, as facts rather than prose.
-- Write titles, headings, menu labels and meta descriptions in the words people search for; keep the playful voice for body copy.
-- Put proof next to the decision it supports ([social proof](https://www.nngroup.com/videos/social-proof-ux/)), FAQs and policies likewise, and use the footer for what every page needs: contact, Code of Conduct, WhatsApp, session time and venue.
+- Write titles, headings, menu labels and meta descriptions in the words people search for. How copy sounds beyond that is in DESIGN.md's [Voice & Content Strategy](DESIGN.md#voice--content-strategy).
+- Put proof next to the decision it supports ([social proof](https://www.nngroup.com/videos/social-proof-ux/)), FAQs and policies likewise, and use the footer for what every page needs: the top tasks, contact, Code of Conduct and WhatsApp. Leave the session time and venue to the homepage and the Play-Along Session page, which take them from the calendar: the venue moves.
 - Design for a phone in the pub first; organisers, on desktop, are the exception.
 - Judge a change by whether more visitors complete their task, not by page views.
 
 Don't:
 
 - Add a page, section or menu item because the content exists.
-- Greet or be clever where a visitor needs a literal answer: the H1, a page title, a button label.
+
+How pages look and read (layout, components, colour, type and voice) is in [DESIGN.md](DESIGN.md).
 
 ## Overview
 
@@ -31,7 +32,7 @@ The rare dynamic parts of the site are handled via:
 * Netlify Forms for forms
 * Netlify functions/edge functions for everything else.
 
-The songbook itself is a separate site, `songbooks.ukuleletuesday.ie`, built weekly from [UkuleleTuesday/songbooks](https://github.com/UkuleleTuesday/songbooks); this site only links to it.
+The songbooks are listed on `/songbook/`, read at build time from the bucket the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes them to (see [Songbook page](#songbook-page)).
 
 ## Prerequisites
 
@@ -67,7 +68,7 @@ Edit `templates/_partials/promo_banner.html` and add your desired HTML content.
 
 Remove all content from `templates/_partials/promo_banner.html`, or comment it out.
 
-**Styling:** The banner uses the `.promo-bar` CSS class defined in `static/css/custom.css` with the site's maroon color scheme (#66023c).
+**Styling:** The banner uses the `.promo-bar` CSS class defined in `static/css/site.css` with the site's maroon color scheme (#66023c).
 
 #### Events Calendar
 
@@ -76,7 +77,7 @@ The homepage lists upcoming events from the "Ukulele Tuesday Public Events" Goog
 When adding an event:
 
 - Tag it in the description: `#playalong` (or `#jam`) for a play-along, `#concert` for a gig. Anything else shows as "Other".
-- The weekly session needs `#playalong` and the Stag's Head as its location; the homepage's next-session box relies on both.
+- The next-session box shows the next timed event tagged `#playalong` (or `#jam`), whatever its venue or day, so a session moved to another pub or night just needs the tag. It names the event's location, or "Upstairs at The Stag's Head" for the Stag's, and links to directions from the event's location, so make sure the location is filled in. A one-off play-along, such as at a festival, shows there too if it comes first. When the coming Tuesday has no session, the box turns maroon and says so.
 - To cancel a week or a gig, delete it, or put "Cancelled" in its title.
 - Google Calendar event colours are ignored ([#107](https://github.com/UkuleleTuesday/website/issues/107)).
 
@@ -84,6 +85,29 @@ The calendar function needs `GOOGLE_CALENDAR_API_KEY`. CI copies it from the rep
 
 ```bash
 ENABLE_CALENDAR=false uv run python build.py
+```
+
+#### Songbook page
+
+`/songbook/` lists the songbooks that the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes to the public `ukulele-tuesday-songbooks` Google Cloud Storage bucket. At build time, `songbooks.py` lists the bucket's folders (one per edition) and reads each one's `latest.json` (PDF, cover, title, subject, and the publish settings `visibility`, `pinned` and `featured_until`) and `changes.json` (the songs each publish added or removed). No credentials are needed.
+
+To publish, feature, pin or retire an edition, set it in the edition's config in the songbook-generator. `OVERRIDES` in `songbooks.py` is only for editions the generator doesn't manage, or to pull a book off the page in a hurry. The page lists public editions in this order:
+
+1. editions on or before their `featured_until` day (Dublin time), the soonest-ending first;
+2. pinned editions, by name;
+3. the rest, the most recently updated first, where "updated" means the last publish that added or removed songs.
+
+Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. Each songbook is a row (two per line on wider screens, one on phones), and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `templates/songbook/index.html` renders the page, and `static/js/songbook.js` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
+
+Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. Each card's Share link opens the phone's share sheet with that address, or copies it on a computer.
+
+The build also adds a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
+
+The bucket is read when the site is built, so the page shows the songbooks as they were at the last deploy. If the bucket can't be reached, the build still succeeds and the page links to the current songbook instead. To build from the test snapshot, or without songbooks:
+
+```bash
+SONGBOOKS_SOURCE=tests/fixtures/songbook-bucket.json uv run python build.py
+SONGBOOKS_SOURCE=false uv run python build.py
 ```
 
 #### Analytics (Mixpanel)
@@ -99,33 +123,58 @@ Neither proxy exists on the local static server, so `tests/analytics.spec.ts` an
 
 #### YouTube embeds
 
-YouTube videos are embedded with [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (`<lite-youtube>`, v0.3.4, copied unmodified to `static/vendor/lite-youtube-embed/` together with its licence). The page shows only the video's poster and a play button; the real player is created on the privacy-enhanced `youtube-nocookie.com` domain when the visitor presses play. A full YouTube player costs about 1 MB of third-party JavaScript per video and logs a stream of console warnings before anyone has pressed play ([#125](https://github.com/UkuleleTuesday/website/issues/125)). Use the `youtube_video(video_id, title)` macro from `templates/_macros/video.html` and include the library's stylesheet and script on the page (see the `extra_head` and `extra_scripts` blocks of `templates/book-us/index.html`). Without JavaScript the play button is a plain link to the video on YouTube. To upgrade the library, copy `src/lite-yt-embed.js`, `src/lite-yt-embed.css` and `LICENSE` from the new release and update the version here. If a video really has to autoplay, use a plain `<iframe>` on `https://www.youtube-nocookie.com/embed/...` as on the Play-Along Session page.
+YouTube videos are embedded with [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (`<lite-youtube>`, v0.3.4, copied unmodified to `static/vendor/lite-youtube-embed/` together with its licence). The page shows only the video's poster and a play button; the real player is created on the privacy-enhanced `youtube-nocookie.com` domain when the visitor presses play. A full YouTube player costs about 1 MB of third-party JavaScript per video and logs a stream of console warnings before anyone has pressed play ([#125](https://github.com/UkuleleTuesday/website/issues/125)). Use the `youtube_video(video_id, title)` macro from `templates/_macros/video.html` and include the library's stylesheet and script on the page (see the `extra_head` and `extra_scripts` blocks of `templates/book-us/index.html`). Without JavaScript the play button is a plain link to the video on YouTube. To upgrade the library, copy `src/lite-yt-embed.js`, `src/lite-yt-embed.css` and `LICENSE` from the new release and update the version here. If a video really has to autoplay, use a plain `<iframe>` on `https://www.youtube-nocookie.com/embed/...`.
 
 ### CI and Deployment
 
 GitHub Actions (`.github/workflows/ci.yml`) runs these stages:
 
-1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation
+Runs are grouped by workflow and branch or pull request. Only the latest run for a ref is kept; a new run cancels an older run still in progress.
+
+1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation. Optimised images are cached, keyed on the source images, `optimize-images.mjs` and `pnpm-lock.yaml`, so unchanged images aren't re-encoded
 2. **Test:** the functional Playwright tests in three browser projects, on pull requests (see [Running the Tests](#running-the-tests))
 3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment
 4. **Lighthouse:** Lighthouse CI against the built site, on pull requests (see below)
-5. **Deploy Production:** every push to `main` is built and deployed to Netlify
+5. **Deploy Production:** every push to `main` is built, but deployed to Netlify only if what it would ship (`public/`, `netlify/`, `netlify.toml`) differs from the live site. The job hashes those files and tags the deploy title with `[site:<hash>]`; if the live deploy's title already has the hash, the deploy is skipped and the log says so. To force a deploy (for example after changing only a secret or env var), run the CI workflow manually with `workflow_dispatch`; its `force` input defaults to true
 
 The visual regression sweep runs on demand only (see [Visual Regression Testing](#visual-regression-testing-on-demand)).
 
+Playwright jobs run in the `mcr.microsoft.com/playwright` image matching the `@playwright/test` version in `package.json`. After upgrading Playwright, regenerate the visual regression baselines.
+
 ### Lighthouse CI
 
-Every pull request automatically runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) against the built site, measuring performance, accessibility, best practices, and SEO.
+Every pull request that affects an important page runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) against the built site, measuring performance, accessibility, best practices, and SEO.
+
+**Which pages are audited:** the important pages are `/`, `/tuesday-session/`, `/songbook/` and `/book-us/`, which serve the top tasks. The `lighthouse` job compares the PR with its base branch and picks the pages:
+
+- A shared file (`templates/_layouts/`, `templates/_partials/`, `templates/_macros/`, `static/css/`, `static/js/mixpanel.js`, `static/js/mobile-menu.js`, `build.py`, `optimize-*.mjs`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
+- A page's own template (`templates/<page>/index.html`, `templates/index.html`) audits that page, if it is important.
+- Any other file under `static/` audits the important pages whose built HTML refers to it.
+- Anything else (docs, tests, other pages) audits nothing: the Lighthouse steps are skipped and the PR comment says so.
 
 **Configuration:**
 
-Lighthouse CI is configured in `.lighthouserc.json` at the project root. The accessibility assertion is set to `error` (minimum score 0.9) and will fail CI if a PR regresses accessibility. Performance, best-practices, and SEO assertions are `warn` only — informational, since performance scores are noisy on shared CI runners.
+Lighthouse CI is configured in `.lighthouserc.json` at the project root. Performance, accessibility, best practices and SEO fail CI (`error`) below a score of 0.85 and show a warning below 0.9. The workflow passes the selected pages to `lhci autorun` with `--collect.url`, and posts a PR comment with one row per audited page (its representative run), which is updated in place on every new commit.
+
+## Design System
+
+[`DESIGN.md`](DESIGN.md) is the site's design system: colours, type, layout, components, voice and the rules for new pages, in the [DESIGN.md format](https://github.com/google-labs-code/design.md) that design and coding tools read. Its tokens live in [`design/ukulele-tuesday.tokens.json`](design/ukulele-tuesday.tokens.json), in the [W3C Design Tokens Format](https://www.designtokens.org/TR/2025.10/format/), which design tools such as Figma plugins, Style Dictionary and Tokens Studio can import.
+
+The tokens file is the source. Two files are generated from it: DESIGN.md's front matter, and [`static/css/tokens.css`](static/css/tokens.css), which defines every token as a CSS variable named after its path (`color.brand.green` is `--color-brand-green`). Every page loads `tokens.css` before `site.css`. `site.css` is moving onto the variables component by component ([#248](https://github.com/UkuleleTuesday/website/issues/248)); until a rule uses them, it repeats the value by hand.
+
+To change a token, edit the tokens file, update any value `site.css` still repeats, then regenerate both files:
+
+```bash
+node design/sync-tokens.mjs
+```
+
+The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid or a generated file is out of date or edited by hand. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
 
 ## Development
 
 ### Pre-commit Hooks
 
-This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed.
+This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, and `design-tokens-sync` checks [the design tokens](#design-system). The second needs Node.
 
 To install the hooks:
 
@@ -148,11 +197,12 @@ They test the built site in `public/`, so build it the way CI does first:
 ```bash
 pnpm install                  # also installs the Playwright browsers
 uv run python build.py
+node optimize-css.mjs
 node optimize-images.mjs
 pnpm playwright test
 ```
 
-`optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
+`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
 
 To run one project, one file or one page:
 

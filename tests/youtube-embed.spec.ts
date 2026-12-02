@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 import { blockOtherOrigins } from './utils/network';
 
 /**
- * YouTube embeds (issue #125): the Book Us videos are lite-youtube-embed
- * players rendered by the youtube_video macro, which load nothing from YouTube
+ * YouTube embeds (issue #125): the Book Us and Play-Along Session videos are
+ * lite-youtube-embed players rendered by the youtube_video macro, which load nothing from YouTube
  * until the visitor presses play, and every player that does get created uses
  * the privacy-enhanced youtube-nocookie.com domain.
  */
@@ -61,11 +61,13 @@ test.describe('YouTube embeds', () => {
     });
   });
 
-  test('the play-along session video uses the privacy-enhanced player', async ({ page }) => {
+  test('the play-along session video loads nothing from YouTube until pressed', async ({ page }) => {
     await page.goto('/tuesday-session/');
 
-    const player = page.locator('.youtube-embed iframe');
+    const player = page.locator('lite-youtube');
     await expect(player).toHaveCount(1);
-    await expect(player).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\//);
+    await expect(player).toHaveAttribute('videoid', 'Kiz21wokHu0');
+    await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+    await expect(player.getByRole('button', { name: /^Play video: / })).toBeVisible();
   });
 });

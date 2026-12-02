@@ -2,8 +2,8 @@
  * Image Optimization Script
  *
  * Converts JPEG/PNG source images to WebP and AVIF formats.
- * For content images (those used in <img srcset>), also generates
- * responsive variants at 300 w, 500 w, and 768 w breakpoints.
+ * For images used in <img srcset>, also generates responsive variants at the
+ * widths listed in RESPONSIVE_IMAGES.
  *
  * Run this script after building the site:
  *   node optimize-images.mjs
@@ -22,17 +22,27 @@ import { join, basename, extname } from 'path';
 const INPUT_DIR = 'static/assets/images';
 const OUTPUT_DIR = 'public/assets/images';
 
-// Responsive breakpoint widths to generate for content images
-const RESPONSIVE_WIDTHS = [300, 500, 768];
+// Responsive breakpoint widths for content images (the content_picture macro
+// in templates/_macros/images.html lists these in its srcset).
+const CONTENT_WIDTHS = [300, 500, 768];
 
-// Content images referenced in <img srcset> in templates.
-// These get responsive variants generated in addition to the full-size conversion.
-const CONTENT_IMAGES = new Set([
-  'Ukulele-Tuesday-jam-crowd.jpg',
-  'Ukulele-Tuesday-Band-new.jpg',
-  'Ukulele-Tuesday-play-along-Monopolele-2023.jpg',
-  'Ukulele-Tuesday-community-group-Darkness-Into-Light.jpg',
-  'Ukulele-Tuesday-songwriting-workshop-Galway-Uke-Fest-2026.jpg',
+// Widths of the page banner variants, in addition to the 1800 w original.
+const BANNER_WIDTHS = [480, 768, 1200];
+
+// Images referenced in <img srcset> in templates, mapped to the widths of the
+// responsive variants to generate in addition to the full-size conversion.
+const RESPONSIVE_IMAGES = new Map([
+  ['Ukulele-Tuesday-jam-crowd.jpg', CONTENT_WIDTHS],
+  ['Ukulele-Tuesday-Band-new.jpg', CONTENT_WIDTHS],
+  ['Ukulele-Tuesday-play-along-Monopolele-2023.jpg', CONTENT_WIDTHS],
+  ['Ukulele-Tuesday-community-group-Darkness-Into-Light.jpg', CONTENT_WIDTHS],
+  ['Ukulele-Tuesday-songwriting-workshop-Galway-Uke-Fest-2026.jpg', CONTENT_WIDTHS],
+  // Page banners, full-bleed: phones get the 480/768/1200 w variants instead
+  // of the 1800 w original (#236). page_banner in templates/_macros/banner.html
+  // lists these widths in its srcset.
+  ['ukulele-tuesday-showcase-01.jpg', BANNER_WIDTHS],
+  ['jam-session-in-stags-head-banner.jpg', BANNER_WIDTHS],
+  ['banner-ukulele-tuesday-mic-crowd.jpg', BANNER_WIDTHS],
 ]);
 
 // WebP quality (0–100). 85 gives excellent quality with ~30 % size reduction vs JPEG.
@@ -80,15 +90,15 @@ async function convertImage(inputPath) {
 }
 
 /**
- * Generates responsive WebP and AVIF variants for a content image.
+ * Generates responsive WebP and AVIF variants of an image at the given widths.
  * Variants are named {base}-{width}w.webp / {base}-{width}w.avif.
  */
-async function generateResponsiveVariants(inputPath) {
+async function generateResponsiveVariants(inputPath, widths) {
   const file = basename(inputPath);
   const ext = extname(file);
   const base = basename(file, ext);
 
-  for (const width of RESPONSIVE_WIDTHS) {
+  for (const width of widths) {
     const webpOut = join(OUTPUT_DIR, `${base}-${width}w.webp`);
     const avifOut = join(OUTPUT_DIR, `${base}-${width}w.avif`);
 
@@ -151,9 +161,10 @@ for (const imgPath of sourceImages) {
       `  ${formatPct(originalSize, avifSize)}`
   );
 
-  if (CONTENT_IMAGES.has(file)) {
-    await generateResponsiveVariants(imgPath);
-    for (const width of RESPONSIVE_WIDTHS) {
+  const widths = RESPONSIVE_IMAGES.get(file);
+  if (widths) {
+    await generateResponsiveVariants(imgPath, widths);
+    for (const width of widths) {
       const base = basename(file, extname(file));
       const webpVariant = join(OUTPUT_DIR, `${base}-${width}w.webp`);
       const avifVariant = join(OUTPUT_DIR, `${base}-${width}w.avif`);

@@ -6,3 +6,11 @@ repos:
         files: ^templates/.*\.html$
         types_or: ["html"]
         args: ["--indent", "2"]
+  - repo: local
+    hooks:
+      - id: design-tokens-sync
+        name: DESIGN.md and tokens.css match the design tokens
+        entry: node design/sync-tokens.mjs --check
+        language: system
+        files: ^(DESIGN\.md|design/.*|static/css/tokens\.css)$
+        pass_filenames: false

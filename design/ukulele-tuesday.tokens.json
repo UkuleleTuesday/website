@@ -1,0 +1,1003 @@
+{
+  "$description": "Ukulele Tuesday website design tokens, in the W3C Design Tokens Format Module 2025.10. This file is the source of the token values; DESIGN.md explains how to use them, and its front matter and static/css/tokens.css are generated from this file (node design/sync-tokens.mjs).",
+  "color": {
+    "$type": "color",
+    "$description": "Brand colours, inks, grounds, lines and their roles. Contrast ratios are WCAG 2 against the ground named.",
+    "primary": {
+      "$value": "{color.brand.green}",
+      "$description": "Primary colour: actions, the header and focus."
+    },
+    "secondary": {
+      "$value": "{color.brand.maroon}",
+      "$description": "Secondary colour: bands, banners and hover states."
+    },
+    "tertiary": {
+      "$value": "{color.brand.orange}",
+      "$description": "Tertiary colour: accents, links and frames, never under white text."
+    },
+    "neutral": {
+      "$value": "{color.surface.page}",
+      "$description": "Neutral ground: the white page."
+    },
+    "brand": {
+      "green": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.3961, 0.4],
+          "hex": "#006566"
+        },
+        "$description": "The brand green and the action colour: header bar, phone menu, every button and form submit, links in calendar cards, the green photo frame, the disclosure plus and the focus ring. White on it is 6.88:1."
+      },
+      "maroon": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.0078, 0.2353],
+          "hex": "#66023c"
+        },
+        "$description": "Colour bands, the page-banner tint and fallback, the promo bar, concert events, the maroon photo frame and every hover that leaves green (buttons, links). White on it is 12.81:1."
+      },
+      "orange": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9373, 0.6471, 0.2157],
+          "hex": "#efa537"
+        },
+        "$description": "Accent only: the text-link underline, input focus borders, text selection, play-along events, the orange photo frame and video frame, and the promo-bar link hover on maroon (6.17:1). Never a fill under white text (2.08:1)."
+      },
+      "teal": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1137, 0.6941, 0.6784],
+          "hex": "#1db1ad"
+        },
+        "$description": "The logo mark's teal, and the 'Other' event bar. Nothing else: white on it is 2.64:1 and it is 2.60:1 on the green header, so it never carries text or icons."
+      }
+    },
+    "tint": {
+      "orange": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9922, 0.9569, 0.902],
+          "hex": "#fdf4e6"
+        },
+        "$description": "Ground of the next-session card. ink.strong on it is 11.59:1, brand.green links 6.31:1."
+      },
+      "maroon": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9686, 0.9333, 0.9529],
+          "hex": "#f7eef3"
+        },
+        "$description": "Ground of the next-session card when there is no session this Tuesday. brand.maroon on it is 11.28:1."
+      }
+    },
+    "ink": {
+      "heading": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1608, 0.2, 0.251],
+          "hex": "#293340"
+        },
+        "$description": "Headings, bold lead-ins, the next-session headline, event titles and dates, and text links (12.79:1 on white, 12.15:1 on surface.subtle)."
+      },
+      "body": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4275, 0.4667, 0.5137],
+          "hex": "#6d7783"
+        },
+        "$description": "Running text, form labels on white, captions and fact labels. 4.55:1 on white only: on grey or a tint use ink.muted."
+      },
+      "muted": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3333, 0.3333, 0.3333],
+          "hex": "#555555"
+        },
+        "$description": "Secondary text on surface.subtle and tints: event time, location, descriptions and the calendar's loading, empty and error messages (7.08:1 on surface.subtle)."
+      },
+      "on-color": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff"
+        },
+        "$description": "Text and icons on brand.green, brand.maroon, footer grounds and banner photos."
+      }
+    },
+    "surface": {
+      "page": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff"
+        },
+        "$description": "The page, the session panel, inputs and light buttons. The body behind it is brand.green."
+      },
+      "subtle": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9765, 0.9765, 0.9765],
+          "hex": "#f9f9f9"
+        },
+        "$description": "The one grey ground: calendar event cards and the error box, the hover of homepage event rows, and the frame round the embedded map."
+      }
+    },
+    "line": {
+      "hairline": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8745, 0.8902, 0.902],
+          "hex": "#dfe3e6"
+        },
+        "$description": "Every structural rule: section headers, homepage event rows, the session-panel divider, offer details, tables and the rule under the header. Structure only (1.29:1), never a control border."
+      },
+      "control": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5412, 0.5804, 0.6275],
+          "hex": "#8a94a0"
+        },
+        "$description": "Borders of inputs, selects and textareas: 3.08:1 on white, above the 3:1 floor for controls (#141). Inputs turn brand.orange on focus."
+      },
+      "on-color": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "alpha": 0.2,
+          "hex": "#ffffff"
+        },
+        "$description": "Rules between phone-menu items, on brand.green."
+      }
+    },
+    "overlay": {
+      "banner-top": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.0078, 0.2353],
+          "alpha": 0.55,
+          "hex": "#66023c"
+        },
+        "$description": "Top stop of the page-banner tint: maroon at 55%."
+      },
+      "banner-bottom": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.65,
+          "hex": "#000000"
+        },
+        "$description": "Bottom stop of the page-banner tint: black at 65%, so the white H1 passes without a text shadow."
+      }
+    },
+    "footer": {
+      "ground": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.1333, 0.1569],
+          "hex": "#1e2228"
+        },
+        "$description": "Main footer ground."
+      },
+      "sub-ground": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.098, 0.102, 0.1059],
+          "hex": "#191a1b"
+        },
+        "$description": "Copyright and social strip under the footer."
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6824, 0.7176, 0.7569],
+          "hex": "#aeb7c1"
+        },
+        "$description": "Footer text and links (7.87:1 on footer.ground); links turn ink.on-color on hover."
+      },
+      "icon": {
+        "$value": "{color.ink.body}",
+        "$description": "Social icons in the footer strip, turning ink.on-color on hover. 3.83:1 on footer.sub-ground: fine for icons, not for text."
+      }
+    },
+    "role": {
+      "link": {
+        "$value": "{color.ink.heading}",
+        "$description": "Text links: dark text, so links pass contrast on white (12.79:1), tints and grey, always underlined in role.link-underline. Buttons, the nav, the footer and the promo bar have their own link styles."
+      },
+      "link-underline": {
+        "$value": "{color.brand.orange}",
+        "$description": "The underline of text links (border.link-underline thick, size.link-underline-offset below the text). The orange marks the link; the dark text carries the contrast."
+      },
+      "link-hover": {
+        "$value": "{color.brand.maroon}",
+        "$description": "Text links on hover: text and underline both turn maroon (12.81:1 on white)."
+      },
+      "focus": {
+        "$value": "{color.brand.green}",
+        "$description": "Keyboard focus ring on white: a 2px solid outline, offset 2px."
+      },
+      "focus-on-color": {
+        "$value": "{color.ink.on-color}",
+        "$description": "Keyboard focus ring on brand.green, brand.maroon and the footer."
+      },
+      "selection": {
+        "$value": "{color.brand.orange}",
+        "$description": "Text selection background, with white text."
+      }
+    },
+    "event": {
+      "play-along": {
+        "$value": "{color.brand.orange}",
+        "$description": "Play-along events (#jam, #playalong): the event's left bar and legend swatch."
+      },
+      "concert": {
+        "$value": "{color.brand.maroon}",
+        "$description": "Concerts (#concert): the event's left bar and legend swatch."
+      },
+      "other": {
+        "$value": "{color.brand.teal}",
+        "$description": "Any other event: the event's left bar and legend swatch."
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": ["Pattaya", "sans-serif"],
+        "$description": "Brush script for the page H1 only, 36px and up. Google Fonts, weight 400."
+      },
+      "heading": {
+        "$value": ["Quicksand", "sans-serif"],
+        "$description": "Headings: typography.heading-xl and heading-l (H2s, the calendar day number). Google Fonts, weights 600 and 700."
+      },
+      "body": {
+        "$value": ["Poppins", "sans-serif"],
+        "$description": "Everything else, including buttons, labels, the nav and the next-session headline. Google Fonts, weights 400, 500, 600 and 700."
+      },
+      "mono": {
+        "$value": ["Monaco", "Consolas", "Andale Mono", "DejaVu Sans Mono", "monospace"],
+        "$description": "code, tt and var in content, at typography.body size."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "$description": "The type scale: nine styles, two of which step down on smaller screens. lineHeight is a multiple of fontSize (W3C typography type); tokens.css gives it in px. Uppercase, italic and weight variants are set in CSS.",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 60,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.2
+      },
+      "$description": "The page-banner H1, white on the tinted photo. Never anything else. 60/72px."
+    },
+    "display-tablet": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.1667
+      },
+      "$description": "display at breakpoint.banner-type (1080px) and below. 48/56px."
+    },
+    "display-phone": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 36,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.2222
+      },
+      "$description": "display at breakpoint.columns (767px) and below. 36/44px."
+    },
+    "heading-xl": {
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontSize": {
+          "value": 36,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.2222
+      },
+      "$description": "The Book Us enquiry band heading. 36/44px."
+    },
+    "heading-l": {
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontSize": {
+          "value": 30,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.2
+      },
+      "$description": "H2: section, offer and band headings. 30/36px."
+    },
+    "heading-l-phone": {
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      },
+      "$description": "heading-l at breakpoint.columns and below, and the Play-Along card headline. 24/32px."
+    },
+    "heading-m": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4
+      },
+      "$description": "The next-session headline and the phone-menu items. 20/28px."
+    },
+    "lead": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5556
+      },
+      "$description": "Banner subtitles; in bold for minor headings (H5), in medium for event titles. 18/28px."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      },
+      "$description": "All running text, in ink.body. Paragraphs are 16px apart. 16/24px."
+    },
+    "small": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286
+      },
+      "$description": "Secondary lines: the promo bar, legend, event time and location, copyright; italic for captions. 14/20px."
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": 0.5,
+          "unit": "px"
+        },
+        "lineHeight": 1.4286
+      },
+      "$description": "Buttons, form submit, nav and footer titles, uppercase (the nav and footer titles in semibold with 1px tracking). 14/20px."
+    },
+    "label-s": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      },
+      "$description": "The weekday and month in a calendar date block, uppercase. 12/16px."
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "The spacing scale: 13 steps on a 4px grid. Use the nearest step; add a step only if a layout truly needs it.",
+    "4": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Hairline gaps: under an event title."
+    },
+    "8": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Tight gaps: legend swatch to label, toggle to title, inside a section header."
+    },
+    "12": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Between related lines and stacked buttons; card vertical padding; under the banner H1."
+    },
+    "16": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "The gutter and the default gap: column and phone padding, button vertical padding, paragraph spacing, section-header padding."
+    },
+    "20": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Banner side padding, phone panel padding, card side padding, fact-column gap."
+    },
+    "24": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Between blocks inside a panel or section; under framed media."
+    },
+    "32": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Button side padding, panel side padding, under content elements, phone banner margin."
+    },
+    "40": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Desktop container padding, between offers, between panel columns and band items."
+    },
+    "48": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Under a page banner, top padding of a colour band, homepage sections on phones."
+    },
+    "64": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Page-banner padding, between band items, bottom padding of a colour band, under the Play-Along FAQ."
+    },
+    "80": {
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Homepage section top padding, how far a panel overlaps the banner."
+    },
+    "96": {
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Colour-band top padding (with the wave), under the last homepage section."
+    },
+    "128": {
+      "$value": {
+        "value": 128,
+        "unit": "px"
+      },
+      "$description": "Home and Play-Along banners’ bottom padding, leaving room for the overlapping panel."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Three radii: small for calendar facts, large for frames and panels, pill for actions.",
+    "small": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Calendar event cards and legend swatches, the next-session card, the error box."
+    },
+    "large": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Framed photos and videos, the homepage session panel, embeds."
+    },
+    "pill": {
+      "$value": {
+        "value": 100,
+        "unit": "px"
+      },
+      "$description": "Every button and form submit."
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "$description": "Four border widths.",
+    "hairline": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Every line.* rule and control border."
+    },
+    "thin": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Button borders, the focus ring (offset 2px) and the text-link underline."
+    },
+    "accent": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "The coloured left bar of calendar events and the next-session card."
+    },
+    "frame": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "The coloured frame round photos and videos: brand.green, brand.orange or brand.maroon."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Two soft, black shadows.",
+    "raised": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.0, 0.0],
+          "alpha": 0.2,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 2,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 6,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Panels lifted over the banner: the homepage session panel and the Play-Along card."
+    },
+    "subtle": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.0, 0.0],
+          "alpha": 0.08,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 8,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "A primary button at rest (it goes on hover), the sticky header, a calendar card on hover."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "Widths and heights of the layout.",
+    "container": {
+      "$value": {
+        "value": 1250,
+        "unit": "px"
+      },
+      "$description": "Max width of .site-container (header, content, footer)."
+    },
+    "banner-content": {
+      "$value": {
+        "value": 1040,
+        "unit": "px"
+      },
+      "$description": "Max width of a page banner's H1 and subtitle."
+    },
+    "session-panel": {
+      "$value": {
+        "value": 980,
+        "unit": "px"
+      },
+      "$description": "Max width of the homepage session panel, including its 20px side padding."
+    },
+    "band": {
+      "$value": {
+        "value": 940,
+        "unit": "px"
+      },
+      "$description": "Max width of the homepage band's two items, including their 20px side padding."
+    },
+    "home-column": {
+      "$value": {
+        "value": 900,
+        "unit": "px"
+      },
+      "$description": "The homepage's single column of sections."
+    },
+    "offer-column": {
+      "$value": {
+        "value": 820,
+        "unit": "px"
+      },
+      "$description": "The single centred column on Book Us (offers and the enquiry form)."
+    },
+    "session-band": {
+      "$value": {
+        "value": 830,
+        "unit": "px"
+      },
+      "$description": "Max width of the band's items on the Play-Along Session page, lined up with the column above."
+    },
+    "session-column": {
+      "$value": {
+        "value": 790,
+        "unit": "px"
+      },
+      "$description": "The Play-Along Session page's column: the next-session card and the FAQ (the copy inside the 820px row)."
+    },
+    "lead": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "Max width of a banner subtitle."
+    },
+    "session-card-min-height": {
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Min height of the next-session card, so filling it from the calendar doesn't shift the page."
+    },
+    "header": {
+      "$value": {
+        "value": 90,
+        "unit": "px"
+      },
+      "$description": "Header bar height on desktop."
+    },
+    "header-phone": {
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      },
+      "$description": "Header bar height at breakpoint.nav and below."
+    },
+    "logo": {
+      "$value": {
+        "value": 250,
+        "unit": "px"
+      },
+      "$description": "Max width of the header wordmark on desktop (90px max height)."
+    },
+    "logo-phone": {
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Max width of the header wordmark on phones (36px max height)."
+    },
+    "wave": {
+      "$value": {
+        "value": 50,
+        "unit": "px"
+      },
+      "$description": "Height of the wave divider at the top of a colour band."
+    },
+    "link-underline-offset": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Gap between a text link and its underline, so the orange clears descenders."
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "max-width breakpoints. Design for the phone first.",
+    "header-icons": {
+      "$value": {
+        "value": 1180,
+        "unit": "px"
+      },
+      "$description": "From 979px to here the header hides its social icons so the five nav links fit."
+    },
+    "banner-type": {
+      "$value": {
+        "value": 1080,
+        "unit": "px"
+      },
+      "$description": "At and below: the banner H1 drops to typography.h1-tablet."
+    },
+    "nav": {
+      "$value": {
+        "value": 978,
+        "unit": "px"
+      },
+      "$description": "At and below: the phone header (wordmark and menu button) and the drop-down menu."
+    },
+    "columns": {
+      "$value": {
+        "value": 767,
+        "unit": "px"
+      },
+      "$description": "At and below: columns stack, buttons go full width, the session panel reorders and headings shrink."
+    }
+  },
+  "transition": {
+    "$type": "transition",
+    "$description": "Short state changes only; no entrance animations.",
+    "quick": {
+      "$value": {
+        "duration": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": [0.42, 0, 0.58, 1]
+      },
+      "$description": "Buttons, links and inputs: colours, borders and backgrounds (ease-in-out)."
+    },
+    "card": {
+      "$value": {
+        "duration": {
+          "value": 300,
+          "unit": "ms"
+        },
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": [0.25, 0.1, 0.25, 1]
+      },
+      "$description": "Calendar event cards on hover, and the menu button turning into an X (ease)."
+    },
+    "header": {
+      "$value": {
+        "duration": {
+          "value": 950,
+          "unit": "ms"
+        },
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": [0.2, 1, 0.2, 1]
+      },
+      "$description": "The sticky header hiding and showing on scroll."
+    }
+  },
+  "component": {
+    "$description": "A few component tokens, as aliases of the tokens above. DESIGN.md describes every component in full.",
+    "button-primary": {
+      "backgroundColor": {
+        "$type": "color",
+        "$value": "{color.brand.green}"
+      },
+      "textColor": {
+        "$type": "color",
+        "$value": "{color.ink.on-color}"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.label}"
+      },
+      "rounded": {
+        "$type": "dimension",
+        "$value": "{radius.pill}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      }
+    },
+    "button-secondary": {
+      "backgroundColor": {
+        "$type": "color",
+        "$value": "{color.surface.page}"
+      },
+      "textColor": {
+        "$type": "color",
+        "$value": "{color.brand.green}"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.label}"
+      },
+      "rounded": {
+        "$type": "dimension",
+        "$value": "{radius.pill}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      }
+    },
+    "button-on-color": {
+      "backgroundColor": {
+        "$type": "color",
+        "$value": "{color.surface.page}"
+      },
+      "textColor": {
+        "$type": "color",
+        "$value": "{color.brand.maroon}"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.label}"
+      },
+      "rounded": {
+        "$type": "dimension",
+        "$value": "{radius.pill}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      }
+    },
+    "card": {
+      "backgroundColor": {
+        "$type": "color",
+        "$value": "{color.tint.orange}"
+      },
+      "textColor": {
+        "$type": "color",
+        "$value": "{color.ink.heading}"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.heading-m}"
+      },
+      "rounded": {
+        "$type": "dimension",
+        "$value": "{radius.small}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      }
+    },
+    "band": {
+      "backgroundColor": {
+        "$type": "color",
+        "$value": "{color.brand.maroon}"
+      },
+      "textColor": {
+        "$type": "color",
+        "$value": "{color.ink.on-color}"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.heading-l}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.48}"
+      }
+    },
+    "input": {
+      "backgroundColor": {
+        "$type": "color",
+        "$value": "{color.surface.page}"
+      },
+      "textColor": {
+        "$type": "color",
+        "$value": "{color.ink.body}"
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.body}"
+      }
+    }
+  }
+}
