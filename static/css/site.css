@@ -2177,6 +2177,11 @@ Part 2: the site's own rules (formerly custom.css)
   object-fit: cover;
   object-position: center 30%;
 }
+/* The homepage's group photo: 45% keeps the middle of the crowd, not the
+   back row's heads, in the strip between the H1 and the session panel. */
+.hero-banner-home .hero-banner-bg img {
+  object-position: center 45%;
+}
 /* Maroon fading to black, as on main: dark enough for the white H1 to pass
    contrast without relying on a text shadow. */
 .hero-banner-bg::after {
