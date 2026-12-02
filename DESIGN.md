@@ -118,6 +118,11 @@ typography:
     fontSize: "18px"
     fontWeight: 400
     lineHeight: "26px"
+  session-headline-large:
+    fontFamily: "Poppins"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: "32px"
   session-headline:
     fontFamily: "Poppins"
     fontSize: "20px"
@@ -200,8 +205,10 @@ spacing:
   "2": "2px"
   "6": "6px"
   "8": "8px"
+  "9": "9px"
   "10": "10px"
   "12": "12px"
+  "13": "13px"
   "14": "14px"
   "15": "15px"
   "16": "16px"
@@ -216,11 +223,17 @@ spacing:
   "48": "48px"
   "50": "50px"
   "55": "55px"
+  "56": "56px"
   "60": "60px"
   "64": "64px"
+  "70": "70px"
   "72": "72px"
   "80": "80px"
   "88": "88px"
+  "90": "90px"
+  "100": "100px"
+  "110": "110px"
+  "136": "136px"
 motion:
   quick:
     duration: "200ms"

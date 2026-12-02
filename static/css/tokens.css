@@ -119,6 +119,11 @@
   --typography-lead-font-weight: var(--font-weight-regular);
   --typography-lead-line-height: 26px;
   --typography-lead-letter-spacing: 0;
+  --typography-session-headline-large-font-family: var(--font-family-body);
+  --typography-session-headline-large-font-size: 24px;
+  --typography-session-headline-large-font-weight: var(--font-weight-bold);
+  --typography-session-headline-large-line-height: 32px;
+  --typography-session-headline-large-letter-spacing: 0;
   --typography-session-headline-font-family: var(--font-family-body);
   --typography-session-headline-font-size: 20px;
   --typography-session-headline-font-weight: var(--font-weight-bold);
@@ -194,8 +199,10 @@
   --space-2: 2px;
   --space-6: 6px;
   --space-8: 8px;
+  --space-9: 9px;
   --space-10: 10px;
   --space-12: 12px;
+  --space-13: 13px;
   --space-14: 14px;
   --space-15: 15px;
   --space-16: 16px;
@@ -210,11 +217,17 @@
   --space-48: 48px;
   --space-50: 50px;
   --space-55: 55px;
+  --space-56: 56px;
   --space-60: 60px;
   --space-64: 64px;
+  --space-70: 70px;
   --space-72: 72px;
   --space-80: 80px;
   --space-88: 88px;
+  --space-90: 90px;
+  --space-100: 100px;
+  --space-110: 110px;
+  --space-136: 136px;
 
   /* radius */
   --radius-bar: 2px;
@@ -240,8 +253,11 @@
   --size-container: 1250px;
   --size-banner-content: 1040px;
   --size-session-panel: 980px;
+  --size-band: 940px;
   --size-home-column: 900px;
   --size-offer-column: 820px;
+  --size-session-band: 830px;
+  --size-session-column: 790px;
   --size-lead: 640px;
   --size-session-card: 600px;
   --size-session-card-min-height: 78px;
