@@ -16,7 +16,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 test('lists the songbooks, or links to the current one', async ({ page }) => {
   await page.goto('/songbook/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ukulele Tuesday Songbook');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Songbooks');
 
   const cards = page.locator('.songbook-panel > .songbook-grid .songbook-card');
   if ((await cards.count()) === 0) {
