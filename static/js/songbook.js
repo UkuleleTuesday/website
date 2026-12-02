@@ -7,6 +7,11 @@
  *    the event the songbooks site has sent since it launched, so the
  *    numbers carry on after the move. The PDF opens in the same tab, so the
  *    event is sent with sendBeacon. Mixpanel is only on production builds.
+ * 3. /songbook/#<edition> links to a card: one under "Show all songbooks" has
+ *    its disclosure opened so the browser can scroll to it.
+ * 4. A card's Share link opens the phone's share sheet with that address, or
+ *    copies it where there is none. Without JavaScript it is a plain link to
+ *    the card, so the address bar shows the address to share.
  */
 (function () {
   var DAY = 86400000;
@@ -40,6 +45,38 @@
         songbook_filename: link.dataset.songbookFilename,
         songbook_edition: link.dataset.songbookEdition,
       }, { transport: 'sendBeacon', send_immediately: true });
+    });
+  });
+
+  function showTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var card = id && document.getElementById(id);
+    if (!card || !card.classList.contains('songbook-card')) return;
+    var archive = card.closest('details');
+    if (archive && !archive.open) {
+      archive.open = true;
+      card.scrollIntoView();
+    }
+  }
+  showTarget();
+  window.addEventListener('hashchange', showTarget);
+
+  document.querySelectorAll('.songbook-share').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var url = link.href;
+      var title = link.dataset.songbookTitle;
+      if (navigator.share) {
+        event.preventDefault();
+        navigator.share({ title: title, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        event.preventDefault();
+        navigator.clipboard.writeText(url).then(function () {
+          link.textContent = 'Link copied';
+          setTimeout(function () { link.textContent = 'Share'; }, 2000);
+        }, function () {
+          location.hash = link.hash;
+        });
+      }
     });
   });
 })();

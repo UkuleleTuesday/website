@@ -2776,6 +2776,31 @@ Part 2: the site's own rules (formerly custom.css)
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
+/* /songbook/#<edition> lands below the sticky header (90px, 60px on phones)
+   and rings the cover in the focus colour. */
+.entry-content .songbook-card {
+  scroll-margin-top: 110px;
+}
+.songbook-card:target .songbook-cover {
+  outline: 2px solid #006566;
+  outline-offset: 2px;
+}
+.entry-content .songbook-share {
+  display: inline-block;
+  margin-top: 6px;
+  color: #006566;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: underline;
+  transition: color 0.2s ease-in-out;
+}
+.entry-content .songbook-share:hover {
+  color: #66023c;
+}
+.entry-content .songbook-share:focus-visible {
+  outline: 2px solid #006566;
+  outline-offset: 2px;
+}
 .songbook-archive {
   margin-top: 32px;
   padding-top: 20px;
@@ -2814,6 +2839,9 @@ Part 2: the site's own rules (formerly custom.css)
   }
   .entry-content .songbook-intro {
     margin-bottom: 20px;
+  }
+  .entry-content .songbook-card {
+    scroll-margin-top: 80px;
   }
   /* Two covers side by side on a phone */
   .entry-content .songbook-grid {

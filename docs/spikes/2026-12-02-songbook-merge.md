@@ -32,6 +32,7 @@ The [top-tasks review](2026-09-27-top-tasks-review.md) (F11) found the two songb
 | "Last updated" date | Dropped: each card already says when it was updated. |
 | `editions.yml` overrides | `OVERRIDES` in `songbooks.py`: only April Fools 2026, which the generator doesn't manage. |
 | `/<edition>/` links to each book's current PDF | Kept as `/songbook/<edition>/` (302 to the PDF). The microsite's own links keep working until phase 2 redirects them. |
+| No way to link to a book on the listing | `/songbook/#<edition>` scrolls to the book (opening "Show all" if needed), and each card's Share link hands it out. |
 | Mixpanel "Songbook Download" event | Kept, now in the main site's Mixpanel project (see Analytics). |
 
 ## How it works
@@ -67,6 +68,7 @@ Either way, add the trigger to the deploy condition in `.github/workflows/ci.yml
 
 **Follow-ups.**
 - Covers are hotlinked from the bucket as 1242 × 1755 PNGs of about 350 kB each, as on the microsite. Download them at build time and run them through `optimize-images.mjs` for AVIF/WebP at card widths, which would cut the phone page by roughly 1 MB. Alternatively, have the generator publish a smaller cover.
+- A page per edition at `/songbook/<edition>/`, with the PDF moving to `/songbook/<edition>/pdf`: cover, description, a download button with the file size and page count, and the song list from the generator's `manifest.json`. Shared links would preview with the cover, song titles would become searchable, and "is my song in the songbook?" would get an answer. The anchors above are the cheap first step.
 - Add `ItemList`/`Book` structured data for the editions.
 - Four to six weeks after phase 2, check in Search Console that "ukulele tuesday songbook" still lands on `/songbook/` and that combined songbook clicks did not fall.
 

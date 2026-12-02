@@ -98,7 +98,9 @@ To publish, feature, pin or retire an edition, set it in the edition's config in
 
 Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days gets an "Updated" badge. Unlisted editions are not shown. `templates/songbook/index.html` renders the page, and `static/js/songbook.js` adds relative dates and the "Songbook Download" Mixpanel event.
 
-The build also adds a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition has a stable link here (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
+Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. Each card's Share link opens the phone's share sheet with that address, or copies it on a computer.
+
+The build also adds a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
 
 The bucket is read when the site is built, so the page shows the songbooks as they were at the last deploy. If the bucket can't be reached, the build still succeeds and the page links to the current songbook instead. To build from the test snapshot, or without songbooks:
 

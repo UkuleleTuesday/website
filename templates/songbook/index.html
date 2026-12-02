@@ -22,9 +22,11 @@
 {#
   The songbooks are read from the songbook-generator's bucket at build time
   (songbooks.py). Each card opens the edition's PDF; covers are 1242 x 1755.
+  Each card's id is its edition, so /songbook/#<edition> links to it, and its
+  Share link hands that address out (static/js/songbook.js).
 #}
 {% macro songbook_card(book, eager=false) %}
-  <li class="songbook-card">
+  <li class="songbook-card" id="{{ book.edition }}">
     <a class="songbook-card-link"
        href="{{ book.pdf_url }}"
        data-songbook-title="{{ book.title }}"
@@ -50,6 +52,9 @@
       {% endif %}
     </a>
     {% if book.subject %}<p class="songbook-subject">{{ book.subject }}</p>{% endif %}
+    <a class="songbook-share"
+       href="#{{ book.edition }}"
+       data-songbook-title="{{ book.title }}">Share</a>
   </li>
 {% endmacro %}
 {% block content %}

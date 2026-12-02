@@ -76,3 +76,47 @@ test('every edition has a stable /songbook/<edition>/ link', () => {
     expect(rule).toMatch(/^\/songbook\/[\w-]+\/ https:\/\/\S+\.pdf 302$/);
   }
 });
+
+test('/songbook/#<edition> opens "Show all songbooks" and scrolls to the book', async ({ page }) => {
+  await page.goto('/songbook/');
+  const older = page.locator('.songbook-archive .songbook-card').first();
+  test.skip((await older.count()) === 0, 'no older songbooks in this build');
+  const edition = await older.getAttribute('id');
+
+  await page.goto(`/songbook/#${edition}`);
+  await expect(page.locator('.songbook-archive')).toHaveAttribute('open', '');
+  await expect(older).toBeInViewport();
+});
+
+test('every card is a link target, and no id on the page is repeated', async ({ page }) => {
+  await page.goto('/songbook/');
+  for (const card of await page.locator('.songbook-card').all()) {
+    const edition = await card.getAttribute('id');
+    expect(edition).toMatch(/^[\w-]+$/);
+    await expect(card.locator('.songbook-share')).toHaveAttribute('href', `#${edition}`);
+  }
+  // An edition named like another element on the page (say "support") would break its link.
+  const ids = await page.evaluate(() => [...document.querySelectorAll('[id]')].map((el) => el.id));
+  expect(ids.length).toBe(new Set(ids).size);
+});
+
+test('Share hands out the link to the book', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).shared = [];
+    Object.defineProperty(navigator, 'share', {
+      value: (data: unknown) => {
+        (window as any).shared.push(data);
+        return Promise.resolve();
+      },
+    });
+  });
+  await page.goto('/songbook/');
+  const share = page.locator('.songbook-share').first();
+  test.skip((await share.count()) === 0, 'no songbooks in this build');
+
+  await share.click();
+  const [data] = await page.evaluate(() => (window as any).shared);
+  const edition = await page.locator('.songbook-card').first().getAttribute('id');
+  expect(data.url).toBe(new URL(`/songbook/#${edition}`, page.url()).href);
+  expect(data.title).toBeTruthy();
+});
