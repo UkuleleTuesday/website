@@ -121,7 +121,7 @@ Every pull request automatically runs [Lighthouse CI](https://github.com/GoogleC
 
 **Configuration:**
 
-Lighthouse CI is configured in `.lighthouserc.json` at the project root. Accessibility (minimum score 0.9), best practices and SEO (minimum score 0.8 each) are set to `error` and will fail CI if a PR drops below them. Performance is `warn` only (informational), since its scores are noisy on shared CI runners.
+Lighthouse CI is configured in `.lighthouserc.json` at the project root. Performance, accessibility, best practices and SEO all have a minimum score of 0.9, set to `error`, so CI fails if a PR drops below any of them.
 
 ## Design System
 
