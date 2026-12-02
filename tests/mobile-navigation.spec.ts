@@ -124,4 +124,17 @@ test.describe('Mobile Navigation', () => {
     await expect(menu).toHaveCSS('background-color', 'rgb(0, 101, 102)');
     await expect(menu.locator('li span').first()).toHaveCSS('color', 'rgb(255, 255, 255)');
   });
+
+  // Every menu link to a page on this site marks itself as the current page there,
+  // so the menu highlights where the visitor is. /support-us is a redirect, not a page.
+  for (const path of ['/tuesday-session/', '/songbook/', '/book-us/', '/whatsapp/', '/contact-us/']) {
+    test(`the menu marks ${path} as the current page`, async ({ page }) => {
+      await page.goto(path);
+      const current = page.locator('#main-menu, #mobile-menu').locator('a[aria-current="page"]');
+      await expect(current.first()).toBeAttached();
+      for (const link of await current.all()) {
+        await expect(link).toHaveAttribute('href', path);
+      }
+    });
+  }
 });
