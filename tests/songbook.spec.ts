@@ -209,3 +209,15 @@ test('"Open the songbook" is tracked as a Songbook Download', async ({ page }) =
   expect(name).toBe('Songbook Download');
   expect(properties.songbook_edition).toBe('current');
 });
+
+test('no songbook text is cut off', async ({ page }) => {
+  await page.goto('/songbook/');
+  const archive = page.locator('.songbook-archive summary');
+  if ((await archive.count()) > 0) await archive.click();
+  const clipped = await page.evaluate(() =>
+    [...document.querySelectorAll('.songbook-card :is(.songbook-title, .songbook-updated, .songbook-subject)')]
+      .filter((el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
+      .map((el) => el.textContent!.trim()),
+  );
+  expect(clipped).toEqual([]);
+});

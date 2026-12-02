@@ -2795,15 +2795,12 @@ Part 2: the site's own rules (formerly custom.css)
   color: var(--color-brand-green);
   font-weight: var(--font-weight-semibold);
 }
+/* The subject in full: it's what tells editions apart. */
 .entry-content .songbook-subject {
-  display: -webkit-box;
   margin: var(--space-4) 0 0;
-  overflow: hidden;
   color: var(--color-ink-body);
   font-size: var(--typography-small-font-size);
   line-height: var(--typography-small-line-height);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 /* A text link like any other (colour and underline from the text link
    rules), in a row tall enough to tap. */
@@ -2844,7 +2841,6 @@ Part 2: the site's own rules (formerly custom.css)
 }
 .songbook-card-lead .songbook-subject {
   max-width: var(--size-lead);
-  -webkit-line-clamp: 3;
 }
 .entry-content .songbook-open,
 .entry-content .songbook-card-lead .songbook-share {
