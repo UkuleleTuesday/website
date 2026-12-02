@@ -23,280 +23,275 @@
 {% block lcp_preload %}{{ banner_preload("banner-ukulele-tuesday-stags-head-session") }}{% endblock %}
 {% block extra_head %}<link href="/vendor/lite-youtube-embed/lite-yt-embed.css" rel="stylesheet">{% endblock %}
 {% block content %}
-  <main class="site-main full-width-container" id="page-main" role="main">
+  <main class="site-main" id="page-main" role="main">
     <div class="site-container">
-      <div class="article_ctn">
-        <article class="page type-page status-publish hentry session-page"
-                 id="post-134">
-          <div class="entry-content">
-            {{ page_banner("The Play-Along Session",
-                        "banner-ukulele-tuesday-stags-head-session",
-                        1035,
-                        subtitle="Every Tuesday we fill a pub room with people playing along to songs on a big screen. Free, all levels, no booking.",
-                        modifier="hero-banner-session") }}
-            {# The first-timer's answers, on the first screen: the next session overlaps the
-               banner. calendar.js fills the card from the Events Calendar and points the
-               directions button at that session's venue; the built-in wording and the
-               Stag's Head directions are the fallback, as the venue can change. #}
-            <section class="session-next"
-                     id="next-session"
-                     aria-labelledby="next-session-title">
-              <h2 class="screen-reader-text" id="next-session-title">Next session</h2>
-              <div class="next-event next-session" data-next-session>
-                <strong class="next-event-headline">Every Tuesday from 8pm</strong>
-                <span class="next-event-detail">Usually upstairs at The Stag’s Head · Free · All levels welcome</span>
-                <div class="session-next-actions">
-                  <a class="button button-primary"
-                     data-next-session-directions
-                     href="https://www.google.com/maps/search/?api=1&amp;query=The%20Stag%27s%20Head%2C%201%20Dame%20Court%2C%20Dublin%202">Directions to The Stag’s Head</a>
-                  <a class="button button-secondary"
+      <article class="session-page">
+        <div class="entry-content">
+          {{ page_banner("The Play-Along Session",
+                    "banner-ukulele-tuesday-stags-head-session",
+                    1035,
+                    subtitle="Every Tuesday we fill a pub room with people playing along to songs on a big screen. Free, all levels, no booking.",
+                    modifier="hero-banner-session") }}
+          {# The first-timer's answers, on the first screen: the next session overlaps the
+             banner. calendar.js fills the card from the Events Calendar and points the
+             directions button at that session's venue; the built-in wording and the
+             Stag's Head directions are the fallback, as the venue can change. #}
+          <section class="session-next"
+                   id="next-session"
+                   aria-labelledby="next-session-title">
+            <h2 class="screen-reader-text" id="next-session-title">Next session</h2>
+            <div class="next-event next-session" data-next-session>
+              <strong class="next-event-headline">Every Tuesday from 8pm</strong>
+              <span class="next-event-detail">Usually upstairs at The Stag’s Head · Free · All levels welcome</span>
+              <div class="session-next-actions">
+                <a class="button button-primary"
+                   data-next-session-directions
+                   href="https://www.google.com/maps/search/?api=1&amp;query=The%20Stag%27s%20Head%2C%201%20Dame%20Court%2C%20Dublin%202">Directions to The Stag’s Head</a>
+                <a class="button button-secondary"
+                   href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a>
+              </div>
+            </div>
+          </section>
+          {# Each topic is one centred column, as on Book Us: heading, framed media and
+             caption, then the copy (.offer-row in site.css). #}
+          <div class="offer-row mt-24" id="how-it-works">
+            <h2 class="text-normal section-heading"
+                style="text-align: left;
+                       letter-spacing:0">How a Tuesday works</h2>
+            <div class="offer-row__media">
+              <div class="col-content">
+                <figure class="offer-media">
+                  <div class="image-block align-center img-border-green">
+                    <div class="image-wrapper">
+                      {{ content_picture("Ukulele-Tuesday-jam-crowd",
+                                            "A packed room upstairs at The Stag’s Head, people holding ukuleles up and singing along",
+                                            667,
+                                            "(max-width: 767px) 100vw, 790px") }}
+                    </div>
+                  </div>
+                  <figcaption>A full house upstairs at The Stag’s Head, ukes in the air</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="offer-row__copy col-content">
+              <div class="text-block content-element text-normal">
+                <div class="col-content">
+                  <p>
+                    Beginner, expert or anything in between: bring your own instrument, or borrow one of our house ukes. Clapping, singing, kazoos and shaky eggs are all welcome too.
+                  </p>
+                  <p>
+                    We project every song on a giant screen, so you can follow the chords as we go. Want them in your hand as well? <a href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a> on your phone.
+                  </p>
+                  <p>Requests are welcome! Call out a song from the songbook and we’ll try to fit it in. We add new songs every week.</p>
+                </div>
+              </div>
+              <details class="offer-details">
+                <summary>Practical details</summary>
+                <dl class="offer-facts">
+                  <div>
+                    <dt>When</dt>
+                    <dd>
+                      Every Tuesday of the year. Doors at 8pm, we start playing shortly after, until about 10:30pm.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Cost</dt>
+                    <dd>
+                      Free and non-ticketed. We’re volunteer-run, so tips on the night help cover the gear and theme nights.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Getting a seat</dt>
+                    <dd>
+                      It gets busy in summer: queue from about 7:45pm if you want to sit.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Borrowing a uke</dt>
+                    <dd>
+                      DM us on <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and we’ll set one aside, depending on availability.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Age</dt>
+                    <dd>
+                      18 and over. It’s a pub, and some of our tunes have swears.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Access</dt>
+                    <dd>
+                      Upstairs, up narrow stairs, with no lift. Need a seat or anything else? <a href="/contact-us/">Let us know</a>.
+                    </dd>
+                  </div>
+                </dl>
+              </details>
+              <div class="text-block content-element text-normal">
+                <div class="col-content">
+                  <p>
+                    Never played? Sing your heart out, and we’ll show you a few chords. Caution: you’ll end up buying your own ukulele.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="offer-row mt-24" id="where">
+            <h2 class="text-normal section-heading"
+                style="text-align: left;
+                       letter-spacing:0">Where to find us</h2>
+            <div class="offer-row__media">
+              <div class="col-content">
+                <figure class="offer-media">
+                  <div class="map-block img-border-maroon">
+                    <div class="map-wrapper">
+                      <iframe allowfullscreen
+                              height="450"
+                              loading="lazy"
+                              referrerpolicy="no-referrer-when-downgrade"
+                              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2381.9681305204795!2d-6.265847484194371!3d53.34382668260111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48670e9ce8919bf1%3A0x7310209e5b553be6!2sThe%20Stags%20Head!5e0!3m2!1sen!2sie!4v1657988132391!5m2!1sen!2sie"
+                              style="border:0"
+                              title="Map showing The Stag&#39;s Head location"
+                              width="600"></iframe>
+                    </div>
+                  </div>
+                  <figcaption>The Stag’s Head, 1 Dame Court, Dublin 2: we play upstairs in the parlour bar</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="offer-row__copy col-content">
+              <div class="text-block content-element text-normal">
+                <div class="col-content">
+                  <p>
+                    We’re upstairs in the <a href="https://stagshead.ie/the-parlour-bar/">Stag’s Head parlour bar</a>, on Dame Court just off Dame Street.
+                  </p>
+                  <p>
+                    If the session ever moves for a night, <a href="#next-session">the card at the top of this page</a> shows where, and our <a href="/whatsapp/">WhatsApp community</a> hears first.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="offer-row mt-24" id="video">
+            <h2 class="text-normal section-heading"
+                style="text-align: left;
+                       letter-spacing:0">See a Tuesday night</h2>
+            <div class="offer-row__media">
+              <div class="col-content">
+                <figure class="offer-media">
+                  <div class="video-embed youtube-embed">
+                    {{ youtube_video('Kiz21wokHu0', 'A Tuesday night of Ukulele Tuesday at The Stag’s Head') }}
+                  </div>
+                  <figcaption>A Tuesday night upstairs at The Stag’s Head</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="offer-row__copy col-content"></div>
+          </div>
+          {# One question per disclosure, closed except the first: the answers no longer
+             fill three phone screens, and the practical facts are above. #}
+          <section class="session-faq" id="faq" aria-labelledby="faq-title">
+            <h2 class="text-normal section-heading" id="faq-title">Frequently asked questions</h2>
+            <details class="offer-details" open>
+              <summary>Are you on this Tuesday?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  Yes, we’re on every Tuesday of the year. <a href="#next-session">The card at the top of this page</a> shows the next session from our calendar, including the venue if it ever moves.
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>How much is it? Where do I get tickets?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  Ukulele Tuesday is <strong>free and non-ticketed</strong>: you just show up. We’ll even hand you sweets and swag, sometimes.
+                </p>
+                <p>
+                  We’re 100% volunteer-run, so if you want to support us, we collect tips on the night. They cover the costs of running Tuesdays, maintaining the gear and organising special theme nights. We also have a <a href="https://buymeacoffee.com/ukuleletuesday">page on buymeacoffee</a>!
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>Can I bring my own ukulele and play along?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  Yes, absolutely! Any ukulele player is welcome, whatever your level, and you don’t need to contact us or ask first. P.S. it’s a noisy crowd: if you’re shy, no one will be able to hear you.
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>I can’t bring my ukulele. Can I borrow one?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  Yes, if your dog ate your ukulele (or you’re flying over and couldn’t bring your instrument), we have a bunch of <strong>house ukuleles</strong>. Send us a DM on <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and we’ll set one aside for you, depending on availability. Please give it back at the end of the night.
+                </p>
+                <p>
+                  If you end up coming back regularly (which we hope you will!), consider buying your own ukulele to free up the house ukes for new players.
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>I can’t play the ukulele. Can I still join you?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  Yes! Sing your heart out. And if you’re up for it, we’ll put a ukulele in your hands and show you some beginner chords.
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>Can you play a song I like?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  If it’s in our <a href="/songbook/">songbook</a>, then yes 😉 We take requests!
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>Can I bring my children? Can I come if I’m under 18?</summary>
+              <div class="session-faq-answer">
+                <p>We consider ourselves an 18 and over event. Some of our tunes have swears.</p>
+                <p>
+                  If you would like to attend with children, we won’t prevent you, but <strong>you assume all responsibility for them</strong>. We are hosted in a pub, and <a href="https://www.citizensinformation.ie/en/justice/criminal-law/criminal-offences/alcohol-and-the-law/#:~:text=Children%20in%20pubs,pm%20from%20May%20to%20September)">Irish law</a> applies. We <strong>strongly recommend</strong> asking the Stag’s Head for permission beforehand, as by law the owner can refuse access to children.
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>I have a disability. Can I attend?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  We’re striving to make Ukulele Tuesday inclusive and accessible for everyone, so if you need any accommodations to attend, <a href="/contact-us/">let us know through our contact form</a>!
+                </p>
+                <p>
+                  The session gets quite busy, so if you need seating, we recommend queuing early or <a href="/contact-us/">contacting us</a>. When it comes to <strong>wheelchair accessibility</strong>, we’re upstairs in the Stag’s Head: there is no lift and only very narrow stairs.
+                </p>
+              </div>
+            </details>
+            <details class="offer-details">
+              <summary>I want to buy a ukulele! Any recommendations?</summary>
+              <div class="session-faq-answer">
+                <p>
+                  You’ll find ukuleles in most online and physical shops, and a beginner instrument won’t cost you an arm and a leg: we’d recommend spending around 50 euros if you’re completely new to music. For specific recommendations and reviews, check Got A Ukulele’s list of <a href="https://www.gotaukulele.com/p/ukulele-reviews.html">recommendations between 0 and 50 pounds</a>.
+                </p>
+              </div>
+            </details>
+          </section>
+          {# The colour band that does something: where venue changes and news go first, entered through the wave. #}
+          <div class="full-bleed section-maroon home-band" id="community">
+            <div class="home-band-inner">
+              <div class="home-band-item">
+                <h2>Never miss a Tuesday</h2>
+                <p>Join our WhatsApp community for venue changes, theme nights and the odd gig, straight to your phone.</p>
+                <div class="session-band-actions">
+                  <a class="button button-light" href="/whatsapp/">Join on WhatsApp</a>
+                  <a class="button button-outline-light"
                      href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a>
                 </div>
               </div>
-            </section>
-            {# Each topic is one centred column, as on Book Us: heading, framed media and
-               caption, then the copy (.offer-row in site.css). #}
-            <div class="offer-row mt-24" id="how-it-works">
-              <h2 class="text-normal section-heading"
-                  style="text-align: left;
-                         letter-spacing:0">How a Tuesday works</h2>
-              <div class="offer-row__media">
-                <div class="col-content">
-                  <figure class="offer-media">
-                    <div class="image-block align-center img-border-green">
-                      <div class="image-wrapper">
-                        {{ content_picture("Ukulele-Tuesday-jam-crowd",
-                                                "A packed room upstairs at The Stag’s Head, people holding ukuleles up and singing along",
-                                                667,
-                                                "(max-width: 767px) 100vw, 790px") }}
-                      </div>
-                    </div>
-                    <figcaption>A full house upstairs at The Stag’s Head, ukes in the air</figcaption>
-                  </figure>
-                </div>
-              </div>
-              <div class="offer-row__copy col-content">
-                <div class="text-block content-element text-normal">
-                  <div class="col-content">
-                    <p>
-                      Beginner, expert or anything in between: bring your own instrument, or borrow one of our house ukes. Clapping, singing, kazoos and shaky eggs are all welcome too.
-                    </p>
-                    <p>
-                      We project every song on a giant screen, so you can follow the chords as we go. Want them in your hand as well? <a href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a> on your phone.
-                    </p>
-                    <p>Requests are welcome! Call out a song from the songbook and we’ll try to fit it in. We add new songs every week.</p>
-                  </div>
-                </div>
-                <details class="offer-details">
-                  <summary>Practical details</summary>
-                  <dl class="offer-facts">
-                    <div>
-                      <dt>When</dt>
-                      <dd>
-                        Every Tuesday of the year. Doors at 8pm, we start playing shortly after, until about 10:30pm.
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Cost</dt>
-                      <dd>
-                        Free and non-ticketed. We’re volunteer-run, so tips on the night help cover the gear and theme nights.
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Getting a seat</dt>
-                      <dd>
-                        It gets busy in summer: queue from about 7:45pm if you want to sit.
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Borrowing a uke</dt>
-                      <dd>
-                        DM us on <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and we’ll set one aside, depending on availability.
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Age</dt>
-                      <dd>
-                        18 and over. It’s a pub, and some of our tunes have swears.
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Access</dt>
-                      <dd>
-                        Upstairs, up narrow stairs, with no lift. Need a seat or anything else? <a href="/contact-us/">Let us know</a>.
-                      </dd>
-                    </div>
-                  </dl>
-                </details>
-                <div class="text-block content-element text-normal">
-                  <div class="col-content">
-                    <p>
-                      Never played? Sing your heart out, and we’ll show you a few chords. Caution: you’ll end up buying your own ukulele.
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
-            <div class="offer-row mt-24" id="where">
-              <h2 class="text-normal section-heading"
-                  style="text-align: left;
-                         letter-spacing:0">Where to find us</h2>
-              <div class="offer-row__media">
-                <div class="col-content">
-                  <figure class="offer-media">
-                    <div class="map-block img-border-maroon">
-                      <div class="map-wrapper">
-                        <iframe allowfullscreen
-                                height="450"
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade"
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2381.9681305204795!2d-6.265847484194371!3d53.34382668260111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48670e9ce8919bf1%3A0x7310209e5b553be6!2sThe%20Stags%20Head!5e0!3m2!1sen!2sie!4v1657988132391!5m2!1sen!2sie"
-                                style="border:0"
-                                title="Map showing The Stag&#39;s Head location"
-                                width="600"></iframe>
-                      </div>
-                    </div>
-                    <figcaption>The Stag’s Head, 1 Dame Court, Dublin 2: we play upstairs in the parlour bar</figcaption>
-                  </figure>
-                </div>
-              </div>
-              <div class="offer-row__copy col-content">
-                <div class="text-block content-element text-normal">
-                  <div class="col-content">
-                    <p>
-                      We’re upstairs in the <a href="https://stagshead.ie/the-parlour-bar/">Stag’s Head parlour bar</a>, on Dame Court just off Dame Street.
-                    </p>
-                    <p>
-                      If the session ever moves for a night, <a href="#next-session">the card at the top of this page</a> shows where, and our <a href="/whatsapp/">WhatsApp community</a> hears first.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="offer-row mt-24" id="video">
-              <h2 class="text-normal section-heading"
-                  style="text-align: left;
-                         letter-spacing:0">See a Tuesday night</h2>
-              <div class="offer-row__media">
-                <div class="col-content">
-                  <figure class="offer-media">
-                    <div class="video-embed youtube-embed">
-                      {{ youtube_video('Kiz21wokHu0', 'A Tuesday night of Ukulele Tuesday at The Stag’s Head') }}
-                    </div>
-                    <figcaption>A Tuesday night upstairs at The Stag’s Head</figcaption>
-                  </figure>
-                </div>
-              </div>
-              <div class="offer-row__copy col-content"></div>
-            </div>
-            {# One question per disclosure, closed except the first: the answers no longer
-               fill three phone screens, and the practical facts are above. #}
-            <section class="session-faq" id="faq" aria-labelledby="faq-title">
-              <h2 class="text-normal section-heading" id="faq-title">Frequently asked questions</h2>
-              <details class="offer-details" open>
-                <summary>Are you on this Tuesday?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    Yes, we’re on every Tuesday of the year. <a href="#next-session">The card at the top of this page</a> shows the next session from our calendar, including the venue if it ever moves.
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>How much is it? Where do I get tickets?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    Ukulele Tuesday is <strong>free and non-ticketed</strong>: you just show up. We’ll even hand you sweets and swag, sometimes.
-                  </p>
-                  <p>
-                    We’re 100% volunteer-run, so if you want to support us, we collect tips on the night. They cover the costs of running Tuesdays, maintaining the gear and organising special theme nights. We also have a <a href="https://buymeacoffee.com/ukuleletuesday">page on buymeacoffee</a>!
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>Can I bring my own ukulele and play along?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    Yes, absolutely! Any ukulele player is welcome, whatever your level, and you don’t need to contact us or ask first. P.S. it’s a noisy crowd: if you’re shy, no one will be able to hear you.
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>I can’t bring my ukulele. Can I borrow one?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    Yes, if your dog ate your ukulele (or you’re flying over and couldn’t bring your instrument), we have a bunch of <strong>house ukuleles</strong>. Send us a DM on <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and we’ll set one aside for you, depending on availability. Please give it back at the end of the night.
-                  </p>
-                  <p>
-                    If you end up coming back regularly (which we hope you will!), consider buying your own ukulele to free up the house ukes for new players.
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>I can’t play the ukulele. Can I still join you?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    Yes! Sing your heart out. And if you’re up for it, we’ll put a ukulele in your hands and show you some beginner chords.
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>Can you play a song I like?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    If it’s in our <a href="/songbook/">songbook</a>, then yes 😉 We take requests!
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>Can I bring my children? Can I come if I’m under 18?</summary>
-                <div class="session-faq-answer">
-                  <p>We consider ourselves an 18 and over event. Some of our tunes have swears.</p>
-                  <p>
-                    If you would like to attend with children, we won’t prevent you, but <strong>you assume all responsibility for them</strong>. We are hosted in a pub, and <a href="https://www.citizensinformation.ie/en/justice/criminal-law/criminal-offences/alcohol-and-the-law/#:~:text=Children%20in%20pubs,pm%20from%20May%20to%20September)">Irish law</a> applies. We <strong>strongly recommend</strong> asking the Stag’s Head for permission beforehand, as by law the owner can refuse access to children.
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>I have a disability. Can I attend?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    We’re striving to make Ukulele Tuesday inclusive and accessible for everyone, so if you need any accommodations to attend, <a href="/contact-us/">let us know through our contact form</a>!
-                  </p>
-                  <p>
-                    The session gets quite busy, so if you need seating, we recommend queuing early or <a href="/contact-us/">contacting us</a>. When it comes to <strong>wheelchair accessibility</strong>, we’re upstairs in the Stag’s Head: there is no lift and only very narrow stairs.
-                  </p>
-                </div>
-              </details>
-              <details class="offer-details">
-                <summary>I want to buy a ukulele! Any recommendations?</summary>
-                <div class="session-faq-answer">
-                  <p>
-                    You’ll find ukuleles in most online and physical shops, and a beginner instrument won’t cost you an arm and a leg: we’d recommend spending around 50 euros if you’re completely new to music. For specific recommendations and reviews, check Got A Ukulele’s list of <a href="https://www.gotaukulele.com/p/ukulele-reviews.html">recommendations between 0 and 50 pounds</a>.
-                  </p>
-                </div>
-              </details>
-            </section>
-            {# The colour band that does something: where venue changes and news go first, entered through the wave. #}
-            <div class="full-bleed section-maroon home-band" id="community">
-              <div class="home-band-inner">
-                <div class="home-band-item">
-                  <h2>Never miss a Tuesday</h2>
-                  <p>Join our WhatsApp community for venue changes, theme nights and the odd gig, straight to your phone.</p>
-                  <div class="session-band-actions">
-                    <a class="button button-light" href="/whatsapp/">Join on WhatsApp</a>
-                    <a class="button button-outline-light"
-                       href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a>
-                  </div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
-            </div>
+            <div class="tt-shape tt-shape-top" data-negative="false">{% include "_partials/shape-divider.html" %}</div>
           </div>
-          <!-- .entry-content -->
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
-    <!-- .container -->
   </main>
 {% endblock %}
 {% block extra_scripts %}
