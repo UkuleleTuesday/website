@@ -8,8 +8,17 @@ permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy to production even if the built site matches the live one
+        type: boolean
+        default: true
   push:
     branches: [main]
   pull_request:
@@ -343,7 +352,7 @@ jobs:
   deploy-production:
     needs: build
     runs-on: ubuntu-latest
-    if: "github.ref == 'refs/heads/main' && github.event_name == 'push'"
+    if: "github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -365,7 +374,29 @@ jobs:
             npm-global-${{ runner.os }}-
       - name: Install Netlify CLI
         run: npm install -g netlify-cli
+      - name: Check whether the live site matches this build
+        id: changes
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: |
+          HASH=$(find public netlify netlify.toml -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+          if [ "$FORCE" = "true" ]; then
+            echo "Forced run, deploying"
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          LIVE_TITLE=$(netlify api getSite --data "{\"site_id\":\"$NETLIFY_SITE_ID\"}" | jq -r '.published_deploy.title // ""')
+          if [[ "$LIVE_TITLE" == *"[site:$HASH]"* ]]; then
+            echo "Live site already matches this build, skipping deploy"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Set Netlify Env Var for Production
+        if: steps.changes.outputs.deploy == 'true'
         env:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -375,10 +406,12 @@ jobs:
           netlify env:set BMC_URL "https://buymeacoffee.com/ukuleletuesday" --context production
           netlify env:set BMC_DEFAULT_UTMS "utm_source=screen&utm_medium=qr&utm_campaign=donate" --context production
       - name: Deploy to Netlify
+        if: steps.changes.outputs.deploy == 'true'
         env:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          SITE_HASH: ${{ steps.changes.outputs.hash }}
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%s)
           COMMIT_MSG_SANITIZED=$(echo "$COMMIT_MSG" | sed "s/[^a-zA-Z0-9 :_.-]/ /g")
-          netlify deploy --dir=./public --prod-if-unlocked --message "Production deploy: ${COMMIT_MSG_SANITIZED}"
+          netlify deploy --dir=./public --prod-if-unlocked --message "Production deploy: ${COMMIT_MSG_SANITIZED} [site:${SITE_HASH}]"
