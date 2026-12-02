@@ -2005,29 +2005,30 @@ a:hover {
   color: #66023c;
 }
 
-/* Brand green, like .button-primary in part 2: white on the orange was 2.08:1.
-   White on the maroon band: see part 2. */
+/* Form submit (component.form-submit in the design tokens): brand green, like
+   .button-primary in part 2, since white on the orange was 2.08:1. White on the
+   maroon band: see part 2. */
 .contact-form-btn input[type='submit'] {
-  color: #ffffff;
-  background: #006566;
-  border-color: #006566;
-  border-radius: 100px;
-  font-family: Quicksand;
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--color-ink-on-color);
+  background: var(--color-brand-green);
+  border-color: var(--color-brand-green);
+  border-radius: var(--radius-pill);
+  font-family: var(--typography-submit-font-family);
+  font-size: var(--typography-submit-font-size);
+  font-weight: var(--typography-submit-font-weight);
   text-transform: none;
-  letter-spacing: 0px;
+  letter-spacing: var(--typography-submit-letter-spacing);
 }
 
 
 .contact-form-btn input[type='submit']:hover {
-  color: #ffffff;
-  background: #66023c;
-  border-color: #66023c;
+  color: var(--color-ink-on-color);
+  background: var(--color-brand-maroon);
+  border-color: var(--color-brand-maroon);
 }
 
 .contact-form-btn input[type='submit']:focus-visible {
-  outline: 2px solid #006566;
+  outline: var(--border-focus) solid var(--color-role-focus);
   outline-offset: 2px;
 }
 
@@ -2227,17 +2228,17 @@ Part 2: the site's own rules (formerly custom.css)
 /* On the maroon band the submit button is white, like .button-light: green
    would turn maroon on hover and vanish into the band. */
 .section-maroon .contact-form-btn input[type='submit'] {
-  border: 2px solid #ffffff;
-  background: #ffffff;
-  color: #66023c;
+  border: var(--border-button) solid var(--color-ink-on-color);
+  background: var(--color-surface-page);
+  color: var(--color-brand-maroon);
 }
 .section-maroon .contact-form-btn input[type='submit']:hover {
-  border: 2px solid #ffffff;
+  border: var(--border-button) solid var(--color-ink-on-color);
   background: transparent;
-  color: #ffffff;
+  color: var(--color-ink-on-color);
 }
 .section-maroon .contact-form-btn input[type='submit']:focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--color-role-focus-on-color);
 }
 
 /* Spacing */
@@ -2365,70 +2366,71 @@ Part 2: the site's own rules (formerly custom.css)
   letter-spacing: 0;
 }
 
-/* Buttons, on every page: pills in the brand green (white on it is 6.9:1),
-   white on the maroon band. White on the theme's orange is 2.08:1, so no
-   button uses orange. Form submit buttons get the same colours in part 1. */
+/* Buttons, on every page (component.button-* in the design tokens): pills in
+   the brand green (white on it is 6.9:1), white on the maroon band. White on
+   the theme's orange is 2.08:1, so no button uses orange. Form submit buttons
+   get the same colours in part 1. */
 .entry-content .button {
   display: inline-block;
   box-sizing: border-box;
-  padding: 14px 32px;
-  border: 2px solid transparent;
-  border-radius: 100px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 20px;
-  letter-spacing: 0.5px;
+  padding: var(--space-14) var(--space-32);
+  border: var(--border-button) solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--typography-button-font-family);
+  font-size: var(--typography-button-font-size);
+  font-weight: var(--typography-button-font-weight);
+  line-height: var(--typography-button-line-height);
+  letter-spacing: var(--typography-button-letter-spacing);
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  transition: background-color var(--transition-quick), border-color var(--transition-quick), color var(--transition-quick);
 }
 .entry-content .button:focus-visible {
-  outline: 2px solid #006566;
+  outline: var(--border-focus) solid var(--color-role-focus);
   outline-offset: 2px;
 }
 .entry-content .button-primary {
-  border-color: #006566;
-  background-color: #006566;
-  color: #ffffff;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.05), 0 10px 10px rgba(0, 0, 0, 0.05);
+  border-color: var(--color-brand-green);
+  background-color: var(--color-brand-green);
+  color: var(--color-ink-on-color);
+  box-shadow: var(--shadow-button);
 }
 .entry-content .button-primary:hover {
-  border-color: #66023c;
-  background-color: #66023c;
-  color: #ffffff;
+  border-color: var(--color-brand-maroon);
+  background-color: var(--color-brand-maroon);
+  color: var(--color-ink-on-color);
   box-shadow: none;
 }
 .entry-content .button-secondary {
-  border-color: #006566;
-  background-color: #ffffff;
-  color: #006566;
+  border-color: var(--color-brand-green);
+  background-color: var(--color-surface-page);
+  color: var(--color-brand-green);
 }
 .entry-content .button-secondary:hover {
-  background-color: #006566;
-  color: #ffffff;
+  background-color: var(--color-brand-green);
+  color: var(--color-ink-on-color);
 }
 .entry-content .button-light {
-  border-color: #ffffff;
-  background-color: #ffffff;
-  color: #66023c;
+  border-color: var(--color-ink-on-color);
+  background-color: var(--color-surface-page);
+  color: var(--color-brand-maroon);
 }
 .entry-content .button-light:hover {
   background-color: transparent;
-  color: #ffffff;
+  color: var(--color-ink-on-color);
 }
 .entry-content .button-outline-light {
-  border-color: #ffffff;
+  border-color: var(--color-ink-on-color);
   background-color: transparent;
-  color: #ffffff;
+  color: var(--color-ink-on-color);
 }
 .entry-content .button-outline-light:hover {
-  background-color: #ffffff;
-  color: #66023c;
+  background-color: var(--color-surface-page);
+  color: var(--color-brand-maroon);
 }
 .entry-content .home-band .button:focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--color-role-focus-on-color);
 }
 
 /* Homepage (#234). Under the page banner, a white panel overlaps it and groups
