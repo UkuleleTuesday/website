@@ -32,7 +32,7 @@ The rare dynamic parts of the site are handled via:
 * Netlify Forms for forms
 * Netlify functions/edge functions for everything else.
 
-The songbook itself is a separate site, `songbooks.ukuleletuesday.ie`, built weekly from [UkuleleTuesday/songbooks](https://github.com/UkuleleTuesday/songbooks); this site only links to it.
+The songbooks are listed on `/songbook/`, read at build time from the bucket the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes them to (see [Songbook page](#songbook-page)).
 
 ## Prerequisites
 
@@ -85,6 +85,29 @@ The calendar function needs `GOOGLE_CALENDAR_API_KEY`. CI copies it from the rep
 
 ```bash
 ENABLE_CALENDAR=false uv run python build.py
+```
+
+#### Songbook page
+
+`/songbook/` lists the songbooks that the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes to the public `ukulele-tuesday-songbooks` Google Cloud Storage bucket. At build time, `songbooks.py` lists the bucket's folders (one per edition) and reads each one's `latest.json` (PDF, cover, title, subject, and the publish settings `visibility`, `pinned` and `featured_until`) and `changes.json` (the songs each publish added or removed). No credentials are needed.
+
+To publish, feature, pin or retire an edition, set it in the edition's config in the songbook-generator. `OVERRIDES` in `songbooks.py` is only for editions the generator doesn't manage, or to pull a book off the page in a hurry. The page lists public editions in this order:
+
+1. editions on or before their `featured_until` day (Dublin time), the soonest-ending first;
+2. pinned editions, by name;
+3. the rest, the most recently updated first, where "updated" means the last publish that added or removed songs.
+
+Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days gets an "Updated" badge. Unlisted editions are not shown. `templates/songbook/index.html` renders the page, and `static/js/songbook.js` adds relative dates and the "Songbook Download" Mixpanel event.
+
+Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. Each card's Share link opens the phone's share sheet with that address, or copies it on a computer.
+
+The build also adds a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
+
+The bucket is read when the site is built, so the page shows the songbooks as they were at the last deploy. If the bucket can't be reached, the build still succeeds and the page links to the current songbook instead. To build from the test snapshot, or without songbooks:
+
+```bash
+SONGBOOKS_SOURCE=tests/fixtures/songbook-bucket.json uv run python build.py
+SONGBOOKS_SOURCE=false uv run python build.py
 ```
 
 #### Analytics (Mixpanel)

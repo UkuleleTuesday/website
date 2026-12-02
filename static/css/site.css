@@ -2328,7 +2328,8 @@ Part 2: the site's own rules (formerly custom.css)
 }
 /* The homepage panel and the Play-Along Session card overlap the banner's foot. */
 .hero-banner-home,
-.hero-banner-session {
+.hero-banner-session,
+.hero-banner-overlap {
   margin-bottom: 0;
 }
 .hero-banner-bg {
@@ -2359,7 +2360,8 @@ Part 2: the site's own rules (formerly custom.css)
   text-align: center;
 }
 .hero-banner-home .hero-banner-content,
-.hero-banner-session .hero-banner-content {
+.hero-banner-session .hero-banner-content,
+.hero-banner-overlap .hero-banner-content {
   padding: var(--space-80) var(--space-20) var(--space-128);
 }
 .hero-title {
@@ -2615,7 +2617,8 @@ Part 2: the site's own rules (formerly custom.css)
     padding: var(--space-40) var(--space-16);
   }
   .hero-banner-home .hero-banner-content,
-  .hero-banner-session .hero-banner-content {
+  .hero-banner-session .hero-banner-content,
+  .hero-banner-overlap .hero-banner-content {
     padding: var(--space-32) var(--space-16) var(--space-80);
   }
   .hero-title {
@@ -2665,6 +2668,176 @@ Part 2: the site's own rules (formerly custom.css)
     display: block;
     align-self: stretch;
     width: 100%;
+  }
+}
+
+/* Songbook page (templates/songbook/index.html). As on the homepage, a white
+   panel overlaps the banner's foot (hero-banner-overlap, above) so the covers
+   start on the first screen of a phone. Covers are A4 portrait (1242 x 1755),
+   flat, with a hairline edge. */
+.songbook-panel {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: var(--size-session-panel);
+  margin: calc(-1 * var(--space-80)) auto 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-page);
+  box-shadow: var(--shadow-raised);
+}
+.entry-content .songbook-panel-title {
+  margin: 0 0 var(--space-8);
+  color: var(--color-ink-heading);
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
+  text-align: left;
+}
+.entry-content .songbook-intro {
+  margin: 0 0 var(--space-24);
+}
+.entry-content .songbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-32) var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-content .songbook-card {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  /* /songbook/#<edition> lands a little below the top: the header scrolls
+     away with the page, so nothing covers the card. */
+  scroll-margin-top: var(--space-24);
+}
+/* The card is one link to the PDF: no text-link underline. */
+.entry-content .songbook-card-link,
+.entry-content .songbook-card-link:hover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-ink-heading);
+  text-decoration: none;
+}
+.entry-content .songbook-card-link:focus-visible {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: var(--border-thin);
+}
+.songbook-cover {
+  position: relative;
+  display: block;
+  margin-bottom: var(--space-8);
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--color-line-hairline);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface-subtle);
+  line-height: 0;
+}
+.songbook-cover-placeholder {
+  display: block;
+  aspect-ratio: 1242 / 1755;
+  background-color: var(--color-brand-green);
+}
+.songbook-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1242 / 1755;
+  object-fit: cover;
+}
+/* The book a /songbook/#<edition> link points at. */
+.songbook-card:target .songbook-cover {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: var(--border-thin);
+}
+.songbook-badge {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-green);
+  color: var(--color-ink-on-color);
+  font-size: var(--typography-label-s-font-size);
+  font-weight: var(--typography-label-s-font-weight);
+  line-height: var(--typography-label-s-line-height);
+}
+.songbook-title {
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--typography-body-line-height);
+  transition: color var(--transition-quick);
+}
+.songbook-card-link:hover .songbook-title {
+  color: var(--color-role-link-hover);
+}
+.songbook-updated {
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+.entry-content .songbook-subject {
+  display: -webkit-box;
+  margin: var(--space-4) 0 0;
+  overflow: hidden;
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+/* A text link like any other (colour and underline from the text link rules). */
+.entry-content .songbook-share {
+  display: inline-block;
+  margin-top: var(--space-8);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+.songbook-archive {
+  margin-top: var(--space-32);
+  padding-top: var(--space-20);
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+}
+.songbook-archive summary {
+  margin-bottom: var(--space-4);
+  color: var(--color-brand-green);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.songbook-archive[open] summary {
+  margin-bottom: var(--space-24);
+}
+.songbook-small-print {
+  padding-top: var(--space-48);
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+.entry-content .songbook-small-print p {
+  margin: 0 0 var(--space-8);
+}
+
+@media (max-width: 767px) {
+  .songbook-panel {
+    margin: calc(-1 * var(--space-48)) 0 0;
+    padding: var(--space-20) var(--space-16) var(--space-24);
+  }
+  .entry-content .songbook-panel-title {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
+  }
+  .entry-content .songbook-intro {
+    margin-bottom: var(--space-20);
+  }
+  /* Two covers side by side on a phone */
+  .entry-content .songbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--space-16);
   }
 }
 

@@ -1,0 +1,143 @@
+import { test, expect, Page } from '@playwright/test';
+import { readFileSync } from 'fs';
+import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
+
+/**
+ * The songbook page lists the songbooks read from the songbook-generator's
+ * bucket at build time (songbooks.py). When the bucket was unreachable it
+ * links to the current songbook instead, so both outcomes are checked
+ * against whatever the build produced. Covers live on another origin and are
+ * blocked here.
+ */
+test.beforeEach(async ({ page, baseURL }) => {
+  await blockOtherOrigins(page, new URL(baseURL!).origin);
+  await stubNetlifyEndpoints(page);
+});
+
+test('lists the songbooks, or links to the current one', async ({ page }) => {
+  await page.goto('/songbook/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Songbooks');
+
+  const cards = page.locator('.songbook-panel > .songbook-grid .songbook-card');
+  if ((await cards.count()) === 0) {
+    await expect(page.locator('.songbook-fallback')).toHaveAttribute(
+      'href',
+      'https://songbooks.ukuleletuesday.ie/current/',
+    );
+    return;
+  }
+
+  // Every card opens a PDF and has a title and a cover with fixed proportions.
+  for (const card of await page.locator('.songbook-card').all()) {
+    await expect(card.locator('.songbook-card-link')).toHaveAttribute('href', /^https:\/\/.+\.pdf$/);
+    await expect(card.locator('.songbook-title')).not.toBeEmpty();
+    await expect(card.locator('img')).toHaveAttribute('width', '1242');
+    await expect(card.locator('img')).toHaveAttribute('height', '1755');
+  }
+});
+
+test('older songbooks are behind "Show all songbooks"', async ({ page }) => {
+  await page.goto('/songbook/');
+  const archive = page.locator('.songbook-archive');
+  test.skip((await archive.count()) === 0, 'no older songbooks in this build');
+
+  const older = archive.locator('.songbook-card').first();
+  await expect(older).toBeHidden();
+  await archive.locator('summary').click();
+  await expect(older).toBeVisible();
+});
+
+test('opening a songbook is tracked as a Songbook Download', async ({ page }) => {
+  await page.goto('/songbook/');
+  const link = page.locator('.songbook-card-link').first();
+  test.skip((await link.count()) === 0, 'no songbooks in this build');
+
+  await page.evaluate(() => {
+    const calls: unknown[] = [];
+    (window as any).trackedEvents = calls;
+    (window as any).mixpanel = { track: (...args: unknown[]) => calls.push(args) };
+    // Keep the page: the test only needs the click handler to run.
+    document.addEventListener('click', (event) => event.preventDefault());
+  });
+  await link.click();
+
+  const [[name, properties]] = await page.evaluate(() => (window as any).trackedEvents);
+  expect(name).toBe('Songbook Download');
+  expect(properties.songbook_url).toBe(await link.getAttribute('href'));
+  expect(properties.songbook_title).toBeTruthy();
+});
+
+test('every edition has a stable /songbook/<edition>/ link', () => {
+  const redirects = readFileSync('public/_redirects', 'utf-8');
+  // The catch-all for editions the bucket did not have comes after the generated rules.
+  const rules = redirects.split('\n').filter((line) => line.startsWith('/songbook/'));
+  expect(rules.at(-1)).toBe('/songbook/:edition/ https://songbooks.ukuleletuesday.ie/:edition/ 302');
+  for (const rule of rules.slice(0, -1)) {
+    expect(rule).toMatch(/^\/songbook\/[\w-]+\/ https:\/\/\S+\.pdf 302$/);
+  }
+});
+
+test('/songbook/#<edition> opens "Show all songbooks" and scrolls to the book', async ({ page }) => {
+  await page.goto('/songbook/');
+  const older = page.locator('.songbook-archive .songbook-card').first();
+  test.skip((await older.count()) === 0, 'no older songbooks in this build');
+  const edition = await older.getAttribute('id');
+
+  await page.goto(`/songbook/#${edition}`);
+  await expect(page.locator('.songbook-archive')).toHaveAttribute('open', '');
+  await expectLandedOn(page, edition!);
+});
+
+test('/songbook/#<edition> shows the whole cover of a book listed first', async ({ page }) => {
+  await page.goto('/songbook/');
+  const first = page.locator('.songbook-panel > .songbook-grid .songbook-card').first();
+  test.skip((await first.count()) === 0, 'no songbooks in this build');
+  const edition = await first.getAttribute('id');
+
+  await page.goto(`/songbook/#${edition}`);
+  await expectLandedOn(page, edition!);
+});
+
+/** The book's whole cover is on screen, with its ring, and stays put once the covers above it load. */
+async function expectLandedOn(page: Page, edition: string) {
+  const cover = page.locator(`#${edition} .songbook-cover`);
+  await expect(cover).toBeInViewport({ ratio: 1 });
+  await expect(cover).toHaveCSS('outline-style', 'solid');
+  const top = await cover.evaluate((el) => el.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(4);
+  await page.waitForTimeout(500);
+  expect(await cover.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(top, 0);
+}
+
+test('every card is a link target, and no id on the page is repeated', async ({ page }) => {
+  await page.goto('/songbook/');
+  for (const card of await page.locator('.songbook-card').all()) {
+    const edition = await card.getAttribute('id');
+    expect(edition).toMatch(/^[\w-]+$/);
+    await expect(card.locator('.songbook-share')).toHaveAttribute('href', `#${edition}`);
+  }
+  // An edition named like another element on the page (say "support") would break its link.
+  const ids = await page.evaluate(() => [...document.querySelectorAll('[id]')].map((el) => el.id));
+  expect(ids.length).toBe(new Set(ids).size);
+});
+
+test('Share hands out the link to the book', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).shared = [];
+    Object.defineProperty(navigator, 'share', {
+      value: (data: unknown) => {
+        (window as any).shared.push(data);
+        return Promise.resolve();
+      },
+    });
+  });
+  await page.goto('/songbook/');
+  const share = page.locator('.songbook-share').first();
+  test.skip((await share.count()) === 0, 'no songbooks in this build');
+
+  await share.click();
+  const [data] = await page.evaluate(() => (window as any).shared);
+  const edition = await page.locator('.songbook-card').first().getAttribute('id');
+  expect(data.url).toBe(new URL(`/songbook/#${edition}`, page.url()).href);
+  expect(data.title).toBeTruthy();
+});
