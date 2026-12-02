@@ -537,6 +537,22 @@
       },
       "$description": "Page-banner subtitle under the H1: ink.on-color, at most 640px wide. 18/26px."
     },
+    "session-headline-large": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333
+      },
+      "$description": "The next-session card's headline on the Play-Along Session page, where it opens the page (typography.session-headline at 767px and below). 24/32px."
+    },
     "session-headline": {
       "$value": {
         "fontFamily": "{font.family.body}",
@@ -786,6 +802,13 @@
       },
       "$description": "Legend swatch to label; toggle to event title; gap in a section header."
     },
+    "9": {
+      "$value": {
+        "value": 9,
+        "unit": "px"
+      },
+      "$description": "Vertical padding of each row in the offer-details facts table."
+    },
     "10": {
       "$value": {
         "value": 10,
@@ -799,6 +822,13 @@
         "unit": "px"
       },
       "$description": "Between calendar cards; between the two panel buttons; next-session card vertical padding; under the banner H1."
+    },
+    "13": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "Between paragraphs in a Play-Along Session FAQ answer."
     },
     "14": {
       "$value": {
@@ -898,6 +928,13 @@
       },
       "$description": "Under the songbook button row (.mb-55)."
     },
+    "56": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Under the last homepage section and at the foot of the homepage band, on phones."
+    },
     "60": {
       "$value": {
         "value": 60,
@@ -911,6 +948,13 @@
         "unit": "px"
       },
       "$description": "Page-banner vertical padding; gap between the two band items."
+    },
+    "70": {
+      "$value": {
+        "value": 70,
+        "unit": "px"
+      },
+      "$description": "Under the Play-Along Session FAQ."
     },
     "72": {
       "$value": {
@@ -932,6 +976,34 @@
         "unit": "px"
       },
       "$description": "Under the last homepage section."
+    },
+    "90": {
+      "$value": {
+        "value": 90,
+        "unit": "px"
+      },
+      "$description": "Homepage band top padding on phones, leaving room for the wave."
+    },
+    "100": {
+      "$value": {
+        "value": 100,
+        "unit": "px"
+      },
+      "$description": "Book Us enquiry band top padding, leaving room for the wave."
+    },
+    "110": {
+      "$value": {
+        "value": 110,
+        "unit": "px"
+      },
+      "$description": "Homepage band top padding, leaving room for the wave."
+    },
+    "136": {
+      "$value": {
+        "value": 136,
+        "unit": "px"
+      },
+      "$description": "Home and Play-Along Session banners' bottom padding, leaving room for the overlapping panel (80px on phones)."
     }
   },
   "radius": {
@@ -1174,6 +1246,13 @@
       },
       "$description": "Max width of the homepage session panel, including its 20px side padding."
     },
+    "band": {
+      "$value": {
+        "value": 940,
+        "unit": "px"
+      },
+      "$description": "Max width of the homepage band's two items, including their 20px side padding."
+    },
     "home-column": {
       "$value": {
         "value": 900,
@@ -1187,6 +1266,20 @@
         "unit": "px"
       },
       "$description": "The single centred column on Book Us (offers and the enquiry form)."
+    },
+    "session-band": {
+      "$value": {
+        "value": 830,
+        "unit": "px"
+      },
+      "$description": "Max width of the band's items on the Play-Along Session page, lined up with the column above."
+    },
+    "session-column": {
+      "$value": {
+        "value": 790,
+        "unit": "px"
+      },
+      "$description": "The Play-Along Session page's column: the next-session card and the FAQ (the copy inside the 820px row)."
     },
     "lead": {
       "$value": {
