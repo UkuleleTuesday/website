@@ -55,165 +55,140 @@
               </div>
             </section>
             {# Each topic is one centred column, as on Book Us: heading, framed media and
-               caption, then the copy. The markup keeps the theme's two-column row for its
-               frames and spacing; site.css stacks it. #}
-            <div class="content-row mt-24 row-flex offer-row" id="how-it-works">
-              <div class="col col-6 col-copy">
-                <div class="col-inner">
+               caption, then the copy (.offer-row in site.css). #}
+            <div class="offer-row mt-24" id="how-it-works">
+              <h2 class="text-normal section-heading"
+                  style="text-align: left;
+                         letter-spacing:0">How a Tuesday works</h2>
+              <div class="offer-row__media">
+                <div class="col-content">
+                  <figure class="offer-media">
+                    <div class="image-block align-center img-border-green">
+                      <div class="image-wrapper">
+                        {{ content_picture("Ukulele-Tuesday-jam-crowd",
+                                                  "A packed room upstairs at The Stag’s Head, people holding ukuleles up and singing along",
+                                                  667,
+                                                  "(max-width: 767px) 100vw, 790px") }}
+                      </div>
+                    </div>
+                    <figcaption>A full house upstairs at The Stag’s Head, ukes in the air</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="offer-row__copy col-content">
+                <div class="text-block content-element text-normal">
                   <div class="col-content">
-                    <h2 class="text-normal section-heading"
-                        style="text-align: left;
-                               letter-spacing:0">How a Tuesday works</h2>
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p>
-                          Beginner, expert or anything in between: bring your own instrument, or borrow one of our house ukes. Clapping, singing, kazoos and shaky eggs are all welcome too.
-                        </p>
-                        <p>
-                          We project every song on a giant screen, so you can follow the chords as we go. Want them in your hand as well? <a href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a> on your phone.
-                        </p>
-                        <p>Requests are welcome! Call out a song from the songbook and we’ll try to fit it in. We add new songs every week.</p>
-                      </div>
+                    <p>
+                      Beginner, expert or anything in between: bring your own instrument, or borrow one of our house ukes. Clapping, singing, kazoos and shaky eggs are all welcome too.
+                    </p>
+                    <p>
+                      We project every song on a giant screen, so you can follow the chords as we go. Want them in your hand as well? <a href="https://songbooks.ukuleletuesday.ie/">Open the songbook</a> on your phone.
+                    </p>
+                    <p>Requests are welcome! Call out a song from the songbook and we’ll try to fit it in. We add new songs every week.</p>
+                  </div>
+                </div>
+                <details class="offer-details">
+                  <summary>Practical details</summary>
+                  <dl class="offer-facts">
+                    <div>
+                      <dt>When</dt>
+                      <dd>
+                        Every Tuesday of the year. Doors at 8pm, we start playing shortly after, until about 10:30pm.
+                      </dd>
                     </div>
-                    <details class="offer-details">
-                      <summary>Practical details</summary>
-                      <dl class="offer-facts">
-                        <div>
-                          <dt>When</dt>
-                          <dd>
-                            Every Tuesday of the year. Doors at 8pm, we start playing shortly after, until about 10:30pm.
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Cost</dt>
-                          <dd>
-                            Free and non-ticketed. We’re volunteer-run, so tips on the night help cover the gear and theme nights.
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Getting a seat</dt>
-                          <dd>
-                            It gets busy in summer: queue from about 7:45pm if you want to sit.
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Borrowing a uke</dt>
-                          <dd>
-                            DM us on <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and we’ll set one aside, depending on availability.
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Age</dt>
-                          <dd>
-                            18 and over. It’s a pub, and some of our tunes have swears.
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>Access</dt>
-                          <dd>
-                            Upstairs, up narrow stairs, with no lift. Need a seat or anything else? <a href="/contact-us/">Let us know</a>.
-                          </dd>
-                        </div>
-                      </dl>
-                    </details>
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p>
-                          Never played? Sing your heart out, and we’ll show you a few chords. Caution: you’ll end up buying your own ukulele.
-                        </p>
-                      </div>
+                    <div>
+                      <dt>Cost</dt>
+                      <dd>
+                        Free and non-ticketed. We’re volunteer-run, so tips on the night help cover the gear and theme nights.
+                      </dd>
                     </div>
+                    <div>
+                      <dt>Getting a seat</dt>
+                      <dd>
+                        It gets busy in summer: queue from about 7:45pm if you want to sit.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Borrowing a uke</dt>
+                      <dd>
+                        DM us on <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and we’ll set one aside, depending on availability.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Age</dt>
+                      <dd>
+                        18 and over. It’s a pub, and some of our tunes have swears.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Access</dt>
+                      <dd>
+                        Upstairs, up narrow stairs, with no lift. Need a seat or anything else? <a href="/contact-us/">Let us know</a>.
+                      </dd>
+                    </div>
+                  </dl>
+                </details>
+                <div class="text-block content-element text-normal">
+                  <div class="col-content">
+                    <p>
+                      Never played? Sing your heart out, and we’ll show you a few chords. Caution: you’ll end up buying your own ukulele.
+                    </p>
                   </div>
                 </div>
               </div>
-              <div class="col col-6 col-media">
-                <div class="col-inner mt-16">
-                  <div class="col-content">
-                    <figure class="offer-media">
-                      <div class="image-block align-center img-border-green">
-                        <div class="image-wrapper">
-                          {{ content_picture("Ukulele-Tuesday-jam-crowd",
-                                                    "A packed room upstairs at The Stag’s Head, people holding ukuleles up and singing along",
-                                                    667,
-                                                    "(max-width: 767px) 100vw, 790px") }}
-                        </div>
-                      </div>
-                      <figcaption>A full house upstairs at The Stag’s Head, ukes in the air</figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
             </div>
-            <div class="content-row mt-24 row-flex offer-row" id="where">
-              <div class="col col-6 col-copy">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <h2 class="text-normal section-heading"
-                        style="text-align: left;
-                               letter-spacing:0">Where to find us</h2>
-                    <div class="text-block content-element text-normal">
-                      <div class="col-content">
-                        <p>
-                          We’re upstairs in the <a href="https://stagshead.ie/the-parlour-bar/">Stag’s Head parlour bar</a>, on Dame Court just off Dame Street.
-                        </p>
-                        <p>
-                          If the session ever moves for a night, <a href="#next-session">the card at the top of this page</a> shows where, and our <a href="/whatsapp/">WhatsApp community</a> hears first.
-                        </p>
+            <div class="offer-row mt-24" id="where">
+              <h2 class="text-normal section-heading"
+                  style="text-align: left;
+                         letter-spacing:0">Where to find us</h2>
+              <div class="offer-row__media">
+                <div class="col-content">
+                  <figure class="offer-media">
+                    <div class="map-block img-border-maroon">
+                      <div class="map-wrapper">
+                        <iframe allowfullscreen
+                                height="450"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2381.9681305204795!2d-6.265847484194371!3d53.34382668260111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48670e9ce8919bf1%3A0x7310209e5b553be6!2sThe%20Stags%20Head!5e0!3m2!1sen!2sie!4v1657988132391!5m2!1sen!2sie"
+                                style="border:0"
+                                title="Map showing The Stag&#39;s Head location"
+                                width="600"></iframe>
                       </div>
                     </div>
-                  </div>
+                    <figcaption>The Stag’s Head, 1 Dame Court, Dublin 2: we play upstairs in the parlour bar</figcaption>
+                  </figure>
                 </div>
               </div>
-              <div class="col col-6 col-media">
-                <div class="col-inner mt-16">
+              <div class="offer-row__copy col-content">
+                <div class="text-block content-element text-normal">
                   <div class="col-content">
-                    <figure class="offer-media">
-                      <div class="map-block img-border-maroon">
-                        <div class="map-wrapper">
-                          <iframe allowfullscreen
-                                  height="450"
-                                  loading="lazy"
-                                  referrerpolicy="no-referrer-when-downgrade"
-                                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2381.9681305204795!2d-6.265847484194371!3d53.34382668260111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48670e9ce8919bf1%3A0x7310209e5b553be6!2sThe%20Stags%20Head!5e0!3m2!1sen!2sie!4v1657988132391!5m2!1sen!2sie"
-                                  style="border:0"
-                                  title="Map showing The Stag&#39;s Head location"
-                                  width="600"></iframe>
-                        </div>
-                      </div>
-                      <figcaption>The Stag’s Head, 1 Dame Court, Dublin 2: we play upstairs in the parlour bar</figcaption>
-                    </figure>
+                    <p>
+                      We’re upstairs in the <a href="https://stagshead.ie/the-parlour-bar/">Stag’s Head parlour bar</a>, on Dame Court just off Dame Street.
+                    </p>
+                    <p>
+                      If the session ever moves for a night, <a href="#next-session">the card at the top of this page</a> shows where, and our <a href="/whatsapp/">WhatsApp community</a> hears first.
+                    </p>
                   </div>
                 </div>
               </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
             </div>
-            <div class="content-row mt-24 row-flex offer-row" id="video">
-              <div class="col col-6 col-copy">
-                <div class="col-inner">
-                  <div class="col-content">
-                    <h2 class="text-normal section-heading"
-                        style="text-align: left;
-                               letter-spacing:0">See a Tuesday night</h2>
-                  </div>
+            <div class="offer-row mt-24" id="video">
+              <h2 class="text-normal section-heading"
+                  style="text-align: left;
+                         letter-spacing:0">See a Tuesday night</h2>
+              <div class="offer-row__media">
+                <div class="col-content">
+                  <figure class="offer-media">
+                    <div class="video-embed youtube-embed">
+                      {{ youtube_video('Kiz21wokHu0', 'A Tuesday night of Ukulele Tuesday at The Stag’s Head') }}
+                    </div>
+                    <figcaption>A Tuesday night upstairs at The Stag’s Head</figcaption>
+                  </figure>
                 </div>
               </div>
-              <div class="col col-6 col-media">
-                <div class="col-inner mt-16">
-                  <div class="col-content">
-                    <figure class="offer-media">
-                      <div class="video-embed youtube-embed">
-                        {{ youtube_video('Kiz21wokHu0', 'A Tuesday night of Ukulele Tuesday at The Stag’s Head') }}
-                      </div>
-                      <figcaption>A Tuesday night upstairs at The Stag’s Head</figcaption>
-                    </figure>
-                  </div>
-                </div>
+              <div class="offer-row__copy col-content">
               </div>
-              <div class="tt-shape tt-shape-top" data-negative="false"></div>
-              <div class="tt-shape tt-shape-bottom" data-negative="false"></div>
             </div>
             {# One question per disclosure, closed except the first: the answers no longer
                fill three phone screens, and the practical facts are above. #}
@@ -303,9 +278,7 @@
               </details>
             </section>
             {# The colour band that does something: where venue changes and news go first, entered through the wave. #}
-            <div class="content-row section-maroon row-fill home-band"
-                 data-vc-full-width="true"
-                 id="community">
+            <div class="full-bleed section-maroon home-band" id="community">
               <div class="home-band-inner">
                 <div class="home-band-item">
                   <h2>Never miss a Tuesday</h2>
