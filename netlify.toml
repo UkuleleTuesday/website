@@ -42,33 +42,29 @@
   force = true
 
 # --- Headers ---
-# HTML: short cache, revalidate in background
+# Pages, CSS and JS: the browser checks with Netlify on every use (a cheap 304
+# when nothing changed), so a page and the stylesheets and scripts it names
+# always come from the same deploy. Their URLs carry no version, so any stale
+# copy can pair a page with files from another deploy: with
+# stale-while-revalidate, browsers kept showing pre-deploy pages that asked
+# for main.css and custom.css after #258 removed them, and rendered unstyled.
 [[headers]]
   for = "/*"
   [headers.values]
-    Cache-Control = "public, max-age=60, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
-# CSS/JS: short cache to allow updates (5 minutes + stale-while-revalidate)
+# Images: an hour's cache, refreshed in the background. A stale image cannot
+# break a page the way a stale page or stylesheet can.
 [[headers]]
-  for = "/*.css"
-  [headers.values]
-    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
-
-[[headers]]
-  for = "/*.js"
-  [headers.values]
-    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
-
-# Static assets: moderate cache to avoid stale artifacts
-[[headers]]
-  for = "/images/*"
+  for = "/assets/images/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
+# Songbook covers, resized at build time: a new publish gets a new dated name.
 [[headers]]
-  for = "/fonts/*"
+  for = "/assets/songbook-covers/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 # Edge function endpoints: no caching
 [[headers]]

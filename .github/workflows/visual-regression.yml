@@ -71,6 +71,8 @@ jobs:
           node optimize-images.mjs
           mkdir -p .cache/optimized-images
           (cd public/assets/images && find . \( -name '*.webp' -o -name '*.avif' \) -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/.cache/optimized-images")
+      - name: Optimize songbook covers (resized AVIF + WebP, not cached)
+        run: node optimize-songbook-covers.mjs
       # No --project flag: all three browser projects run in one process so
       # update mode produces a single commit covering every baseline.
       - name: Run visual regression sweep
