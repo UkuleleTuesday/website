@@ -1,17 +1,17 @@
 /*--------------------------------------------------------------
 site.css: the site's one stylesheet (#249).
 
-Part 1 is the former main.css: the WordPress theme's CSS (Cesis and
-WPBakery), consolidated in #148. Part 2 is the former custom.css: the
-site's own rules, written since as overrides. Part 2 must stay after
-part 1, because many of its rules win only by coming later.
+Part 1 is the base: element defaults, forms and the page container. Part 2
+holds the components, written as overrides when part 1 was still the
+WordPress theme's CSS; part 2 must stay after part 1, because some of its
+rules win only by coming later.
 
 Colours, type, spacing and the other design values must match
 design/ukulele-tuesday.tokens.json; see DESIGN.md.
 --------------------------------------------------------------*/
 
 /*==============================================================
-Part 1: base and theme (formerly main.css)
+Part 1: base
 ==============================================================*/
 
 /*--------------------------------------------------------------
@@ -771,7 +771,7 @@ a:hover {
 }
 
 /*==============================================================
-Part 2: the site's own rules (formerly custom.css)
+Part 2: components
 ==============================================================*/
 
 /*--------------------------------------------------------------
@@ -1059,7 +1059,7 @@ The header scrolls away with the page.
 }
 
 /*--------------------------------------------------------------
-# Page layout (replaces the WPBakery grid)
+# Page layout
 
 .layout-row holds one column of page content: full width, or from 768px
 centred at two thirds (.layout-col--8) or half (.layout-col--6) of the row.
@@ -1240,8 +1240,6 @@ icons, side by side on wide screens and centred on phones.
 
 
 
-/* Full-width rows */
-/* Utility classes to replace vc_custom_* styles */
 
 /* Sections */
 
