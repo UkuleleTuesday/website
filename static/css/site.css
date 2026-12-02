@@ -2699,21 +2699,30 @@ Part 2: the site's own rules (formerly custom.css)
 .entry-content .songbook-intro {
   margin: 0 0 var(--space-24);
 }
+/* Each songbook is a row: its cover on the left, the title, date, subject
+   and Share beside it, rows between hairlines. Two rows side by side on
+   wider screens, one on phones. */
 .entry-content .songbook-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--space-32) var(--space-24);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-32);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .entry-content .songbook-card {
-  margin: 0;
-  padding: 0;
+  position: relative;
   min-width: 0;
+  margin: 0;
+  padding: var(--space-16) 0 var(--space-8);
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
   /* /songbook/#<edition> lands a little below the top: the header scrolls
      away with the page, so nothing covers the card. */
   scroll-margin-top: var(--space-24);
+}
+.songbook-card-main {
+  min-height: calc(var(--space-96) * 1755 / 1242);
+  padding-left: calc(var(--space-96) + var(--space-16));
 }
 /* The card is one link to the PDF: no text-link underline. */
 .entry-content .songbook-card-link,
@@ -2724,14 +2733,26 @@ Part 2: the site's own rules (formerly custom.css)
   color: var(--color-ink-heading);
   text-decoration: none;
 }
+/* The cover sits outside the link's box, so focus rings the cover and
+   underlines the title. */
 .entry-content .songbook-card-link:focus-visible {
+  outline: none;
+}
+.songbook-card-link:focus-visible .songbook-cover {
   outline: var(--border-thin) solid var(--color-role-focus);
   outline-offset: var(--border-thin);
 }
+.songbook-card-link:focus-visible .songbook-title {
+  text-decoration: underline var(--border-thin) var(--color-role-link-underline);
+  text-underline-offset: var(--size-link-underline-offset);
+}
+/* Still inside the card's link, so cover and title open the PDF together. */
 .songbook-cover {
-  position: relative;
+  position: absolute;
+  top: var(--space-16);
+  left: 0;
   display: block;
-  margin-bottom: var(--space-8);
+  width: var(--space-96);
   overflow: hidden;
   border: var(--border-hairline) solid var(--color-line-hairline);
   border-radius: var(--radius-small);
@@ -2782,7 +2803,7 @@ Part 2: the site's own rules (formerly custom.css)
   font-size: var(--typography-small-font-size);
   line-height: var(--typography-small-line-height);
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
 }
 /* A text link like any other (colour and underline from the text link
    rules), in a row tall enough to tap. */
@@ -2794,22 +2815,52 @@ Part 2: the site's own rules (formerly custom.css)
   font-size: var(--typography-small-font-size);
   line-height: var(--typography-small-line-height);
 }
-/* The current songbook's label and button are for the phone layout. */
-.entry-content .songbook-lead-label,
-.entry-content .songbook-open {
-  display: none;
+
+/* The current songbook leads, across the whole panel: a bigger cover, a
+   label, a larger title, then "Open the songbook" and Share under the text. */
+.entry-content .songbook-card-lead {
+  grid-column: 1 / -1;
+  min-height: calc(var(--space-128) * 1755 / 1242 + var(--space-24));
 }
+.songbook-card-lead .songbook-card-main {
+  min-height: 0;
+  padding-left: calc(var(--space-128) + var(--space-16));
+}
+.songbook-card-lead .songbook-cover {
+  width: var(--space-128);
+}
+.entry-content .songbook-lead-label {
+  margin: 0 0 var(--space-8);
+  color: var(--color-brand-green);
+  font-size: var(--typography-label-s-font-size);
+  font-weight: var(--typography-label-s-font-weight);
+  line-height: var(--typography-label-s-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  text-transform: uppercase;
+}
+.songbook-card-lead .songbook-title {
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+}
+.songbook-card-lead .songbook-subject {
+  max-width: var(--size-lead);
+  -webkit-line-clamp: 3;
+}
+.entry-content .songbook-open,
+.entry-content .songbook-card-lead .songbook-share {
+  margin-left: calc(var(--space-128) + var(--space-16));
+}
+.entry-content .songbook-open {
+  margin-top: var(--space-16);
+}
+
 /* A disclosure like Book Us's offer details (the summary's rules are shared
-   with .offer-details below). */
+   with .offer-details below). Its hairline rules off the last row. */
 .songbook-archive {
-  margin-top: var(--space-24);
   border-top: var(--border-hairline) solid var(--color-line-hairline);
 }
 .entry-content .songbook-archive summary {
   color: var(--color-ink-heading);
-}
-.songbook-archive[open] summary {
-  margin-bottom: var(--space-24);
 }
 .songbook-small-print {
   padding-top: var(--space-48);
@@ -2833,85 +2884,23 @@ Part 2: the site's own rules (formerly custom.css)
   .entry-content .songbook-intro {
     margin-bottom: var(--space-20);
   }
-  /* One songbook per row: a 96px cover on the left, the title, date,
-     subject and Share beside it, rows between hairlines. */
+  /* One row per line */
   .entry-content .songbook-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
   }
-  .entry-content .songbook-card {
-    position: relative;
-    padding: var(--space-16) 0 var(--space-8);
-    border-top: var(--border-hairline) solid var(--color-line-hairline);
+  /* The lead's button and Share run across the row, under the cover. */
+  .entry-content .songbook-card-lead {
+    min-height: 0;
   }
-  .songbook-card-main {
-    min-height: calc(var(--space-96) * 1755 / 1242);
-    padding-left: calc(var(--space-96) + var(--space-16));
-  }
-  /* The cover stays inside the card's link, so cover and title still open
-     the PDF together. */
-  .songbook-cover {
-    position: absolute;
-    top: var(--space-16);
-    left: 0;
-    width: var(--space-96);
-    margin: 0;
-  }
-  .entry-content .songbook-subject {
-    -webkit-line-clamp: 2;
-  }
-  /* The link's box no longer holds the cover: ring the cover and underline
-     the title instead. */
-  .entry-content .songbook-card-link:focus-visible {
-    outline: none;
-  }
-  .songbook-card-link:focus-visible .songbook-cover {
-    outline: var(--border-thin) solid var(--color-role-focus);
-    outline-offset: var(--border-thin);
-  }
-  .songbook-card-link:focus-visible .songbook-title {
-    text-decoration: underline var(--border-thin) var(--color-role-link-underline);
-    text-underline-offset: var(--size-link-underline-offset);
-  }
-  /* The current songbook leads: a bigger cover, a label, a larger title,
-     then "Open the songbook" and Share across the whole row. */
   .songbook-card-lead .songbook-card-main {
     min-height: calc(var(--space-128) * 1755 / 1242);
-    padding-left: calc(var(--space-128) + var(--space-16));
-  }
-  .songbook-card-lead .songbook-cover {
-    width: var(--space-128);
-  }
-  .entry-content .songbook-lead-label {
-    display: block;
-    margin: 0 0 var(--space-8);
-    color: var(--color-brand-green);
-    font-size: var(--typography-label-s-font-size);
-    font-weight: var(--typography-label-s-font-weight);
-    line-height: var(--typography-label-s-line-height);
-    letter-spacing: var(--typography-label-letter-spacing);
-    text-transform: uppercase;
-  }
-  .songbook-card-lead .songbook-title {
-    font-size: var(--typography-lead-font-size);
-    line-height: var(--typography-lead-line-height);
-  }
-  .songbook-card-lead .songbook-subject {
-    -webkit-line-clamp: 3;
   }
   .entry-content .songbook-open {
     display: block;
-    margin-top: var(--space-16);
+    margin-left: 0;
   }
   .entry-content .songbook-card-lead .songbook-share {
     margin: 0 auto;
-  }
-  /* The archive's hairline rules off the last row, like the rows themselves. */
-  .songbook-archive {
-    margin-top: 0;
-  }
-  .songbook-archive[open] summary {
-    margin-bottom: 0;
   }
 }
 

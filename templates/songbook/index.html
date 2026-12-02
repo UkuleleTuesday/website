@@ -24,9 +24,10 @@
   (songbooks.py). Each card opens the edition's PDF; covers are 1242 x 1755.
   Each card's id is its edition, so /songbook/#<edition> links to it, and its
   Share link hands that address out (static/js/songbook.js).
-  On phones each card is a row, its cover on the left of .songbook-card-main.
-  On phones the current songbook, when listed first, leads: a "This week's
-  songbook" label and an "Open the songbook" button under its row.
+  Each card is a row, its cover on the left of .songbook-card-main: two per
+  line on wider screens, one on phones. The current songbook, when listed
+  first, leads across the whole panel with a "This week's songbook" label
+  and an "Open the songbook" button.
 #}
 {% macro tracking(book) -%}
   data-songbook-title="{{ book.title }}" data-songbook-url="{{ book.pdf_url }}" data-songbook-filename="{{ book.pdf_filename }}" data-songbook-edition="{{ book.edition }}"

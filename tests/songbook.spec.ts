@@ -142,37 +142,47 @@ test('Share hands out the link to the book', async ({ page }) => {
   expect(data.title).toBeTruthy();
 });
 
-test('on a phone each songbook is a row, and the current songbook leads', async ({ page }) => {
-  const width = page.viewportSize()!.width;
-  test.skip(width > 767, 'phone layout only');
+test('each songbook is a row, one per line on a phone and two on wider screens', async ({ page }) => {
   await page.goto('/songbook/');
-  const cards = page.locator('.songbook-panel > .songbook-grid .songbook-card');
+  const cards = page.locator('.songbook-grid .songbook-card:not(.songbook-card-lead):visible');
   test.skip((await cards.count()) < 2, 'not enough songbooks in this build');
 
-  // Every row starts at the same x and spans the panel's width; each one sits below the last.
-  const boxes = await Promise.all((await cards.all()).map((card) => card.boundingBox()));
-  for (const box of boxes) {
-    expect(box!.x).toBeCloseTo(boxes[0]!.x, 0);
-    expect(box!.width).toBeCloseTo(boxes[0]!.width, 0);
-  }
-  for (let i = 1; i < boxes.length; i++) {
-    expect(boxes[i]!.y).toBeGreaterThanOrEqual(boxes[i - 1]!.y + boxes[i - 1]!.height - 1);
-  }
   // The cover is on the left of the title.
-  const first = cards.nth(1);
+  const first = cards.first();
   const cover = (await first.locator('.songbook-cover').boundingBox())!;
   const title = (await first.locator('.songbook-title').boundingBox())!;
   expect(title.x).toBeGreaterThan(cover.x + cover.width);
 
+  // Rows per line: one on a phone, two from 768px.
+  const [a, b] = await Promise.all([cards.nth(0).boundingBox(), cards.nth(1).boundingBox()]);
+  if (page.viewportSize()!.width <= 767) {
+    expect(b!.x).toBeCloseTo(a!.x, 0);
+    expect(b!.y).toBeGreaterThanOrEqual(a!.y + a!.height - 1);
+  } else {
+    expect(b!.y).toBeCloseTo(a!.y, 0);
+    expect(b!.x).toBeGreaterThan(a!.x + a!.width);
+  }
+});
+
+test('the current songbook leads, across the panel, with "Open the songbook"', async ({ page }) => {
+  await page.goto('/songbook/');
   const lead = page.locator('.songbook-card-lead');
-  if ((await lead.count()) > 0) {
-    await expect(lead).toHaveAttribute('id', 'current');
-    const open = lead.locator('.songbook-open');
-    await expect(open).toBeVisible();
-    await expect(open).toHaveAttribute('href', await lead.locator('.songbook-card-link').getAttribute('href') ?? '');
-    // The button starts below the cover.
-    const leadCover = (await lead.locator('.songbook-cover').boundingBox())!;
-    expect((await open.boundingBox())!.y).toBeGreaterThanOrEqual(leadCover.y + leadCover.height);
+  test.skip((await lead.count()) === 0, 'the current songbook is not listed first in this build');
+
+  await expect(lead).toHaveAttribute('id', 'current');
+  const grid = (await page.locator('.songbook-panel > .songbook-grid').boundingBox())!;
+  expect((await lead.boundingBox())!.width).toBeCloseTo(grid.width, 0);
+
+  const open = lead.locator('.songbook-open');
+  await expect(open).toBeVisible();
+  await expect(open).toHaveAttribute('href', (await lead.locator('.songbook-card-link').getAttribute('href'))!);
+  // On a phone the button runs under the cover; on wider screens it sits beside it, under the text.
+  const leadCover = (await lead.locator('.songbook-cover').boundingBox())!;
+  const button = (await open.boundingBox())!;
+  if (page.viewportSize()!.width <= 767) {
+    expect(button.y).toBeGreaterThanOrEqual(leadCover.y + leadCover.height);
+  } else {
+    expect(button.x).toBeGreaterThan(leadCover.x + leadCover.width);
   }
 });
 
@@ -184,7 +194,6 @@ test('Share is tall enough to tap', async ({ page }) => {
 });
 
 test('"Open the songbook" is tracked as a Songbook Download', async ({ page }) => {
-  test.skip(page.viewportSize()!.width > 767, 'the button is shown on phones only');
   await page.goto('/songbook/');
   const open = page.locator('.songbook-open');
   test.skip((await open.count()) === 0, 'the current songbook is not listed first in this build');

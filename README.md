@@ -97,7 +97,7 @@ To publish, feature, pin or retire an edition, set it in the edition's config in
 2. pinned editions, by name;
 3. the rest, the most recently updated first, where "updated" means the last publish that added or removed songs.
 
-Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. On phones each songbook is a row, and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `templates/songbook/index.html` renders the page, and `static/js/songbook.js` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
+Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. Each songbook is a row (two per line on wider screens, one on phones), and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `templates/songbook/index.html` renders the page, and `static/js/songbook.js` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
 
 Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. Each card's Share link opens the phone's share sheet with that address, or copies it on a computer.
 
