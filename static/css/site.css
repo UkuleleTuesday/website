@@ -2328,7 +2328,8 @@ Part 2: the site's own rules (formerly custom.css)
 }
 /* The homepage panel and the Play-Along Session card overlap the banner's foot. */
 .hero-banner-home,
-.hero-banner-session {
+.hero-banner-session,
+.hero-banner-overlap {
   margin-bottom: 0;
 }
 .hero-banner-bg {
@@ -2359,7 +2360,8 @@ Part 2: the site's own rules (formerly custom.css)
   text-align: center;
 }
 .hero-banner-home .hero-banner-content,
-.hero-banner-session .hero-banner-content {
+.hero-banner-session .hero-banner-content,
+.hero-banner-overlap .hero-banner-content {
   padding: var(--space-80) var(--space-20) var(--space-128);
 }
 .hero-title {
@@ -2615,7 +2617,8 @@ Part 2: the site's own rules (formerly custom.css)
     padding: var(--space-40) var(--space-16);
   }
   .hero-banner-home .hero-banner-content,
-  .hero-banner-session .hero-banner-content {
+  .hero-banner-session .hero-banner-content,
+  .hero-banner-overlap .hero-banner-content {
     padding: var(--space-32) var(--space-16) var(--space-80);
   }
   .hero-title {
@@ -2665,6 +2668,235 @@ Part 2: the site's own rules (formerly custom.css)
     display: block;
     align-self: stretch;
     width: 100%;
+  }
+}
+
+/* Songbook page (templates/songbook/index.html). As on the homepage, a white
+   panel overlaps the banner's foot (hero-banner-overlap, above) so the covers
+   start on the first screen of a phone. Covers are A4 portrait (1242 x 1755),
+   flat, with a hairline edge. */
+.songbook-panel {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: var(--size-session-panel);
+  margin: calc(-1 * var(--space-80)) auto 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-page);
+  box-shadow: var(--shadow-raised);
+}
+.entry-content .songbook-panel-title {
+  margin: 0 0 var(--space-8);
+  color: var(--color-ink-heading);
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
+  text-align: left;
+}
+.entry-content .songbook-intro {
+  margin: 0 0 var(--space-24);
+}
+/* Each songbook is a row: its cover on the left, the title, date, subject
+   and Share beside it, rows between hairlines. Two rows side by side on
+   wider screens, one on phones. */
+.entry-content .songbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-content .songbook-card {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-16) 0 var(--space-8);
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+  /* /songbook/#<edition> lands a little below the top: the header scrolls
+     away with the page, so nothing covers the card. */
+  scroll-margin-top: var(--space-24);
+}
+.songbook-card-main {
+  min-height: calc(var(--space-96) * 1755 / 1242);
+  padding-left: calc(var(--space-96) + var(--space-16));
+}
+/* The card is one link to the PDF: no text-link underline. */
+.entry-content .songbook-card-link,
+.entry-content .songbook-card-link:hover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-ink-heading);
+  text-decoration: none;
+}
+/* The cover sits outside the link's box, so focus rings the cover and
+   underlines the title. */
+.entry-content .songbook-card-link:focus-visible {
+  outline: none;
+}
+.songbook-card-link:focus-visible .songbook-cover {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: var(--border-thin);
+}
+.songbook-card-link:focus-visible .songbook-title {
+  text-decoration: underline var(--border-thin) var(--color-role-link-underline);
+  text-underline-offset: var(--size-link-underline-offset);
+}
+/* Still inside the card's link, so cover and title open the PDF together. */
+.songbook-cover {
+  position: absolute;
+  top: var(--space-16);
+  left: 0;
+  display: block;
+  width: var(--space-96);
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--color-line-hairline);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface-subtle);
+  line-height: 0;
+}
+.songbook-cover-placeholder {
+  display: block;
+  aspect-ratio: 1242 / 1755;
+  background-color: var(--color-brand-green);
+}
+.songbook-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1242 / 1755;
+  object-fit: cover;
+}
+/* The book a /songbook/#<edition> link points at. */
+.songbook-card:target .songbook-cover {
+  outline: var(--border-thin) solid var(--color-role-focus);
+  outline-offset: var(--border-thin);
+}
+.songbook-title {
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--typography-body-line-height);
+  transition: color var(--transition-quick);
+}
+.songbook-card-link:hover .songbook-title {
+  color: var(--color-role-link-hover);
+}
+.songbook-updated {
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+/* Updated in the last 7 days: the date line says so, in green. */
+.songbook-updated.is-recent {
+  color: var(--color-brand-green);
+  font-weight: var(--font-weight-semibold);
+}
+/* The subject in full: it's what tells editions apart. */
+.entry-content .songbook-subject {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+/* A text link like any other (colour and underline from the text link
+   rules), in a row tall enough to tap. */
+.entry-content .songbook-share {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--space-48);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+
+/* The current songbook leads, across the whole panel: a bigger cover, a
+   label, a larger title, then "Open the songbook" and Share under the text. */
+.entry-content .songbook-card-lead {
+  grid-column: 1 / -1;
+  min-height: calc(var(--space-128) * 1755 / 1242 + var(--space-24));
+}
+.songbook-card-lead .songbook-card-main {
+  min-height: 0;
+  padding-left: calc(var(--space-128) + var(--space-16));
+}
+.songbook-card-lead .songbook-cover {
+  width: var(--space-128);
+}
+.entry-content .songbook-lead-label {
+  margin: 0 0 var(--space-8);
+  color: var(--color-brand-green);
+  font-size: var(--typography-label-s-font-size);
+  font-weight: var(--typography-label-s-font-weight);
+  line-height: var(--typography-label-s-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  text-transform: uppercase;
+}
+.songbook-card-lead .songbook-title {
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+}
+.songbook-card-lead .songbook-subject {
+  max-width: var(--size-lead);
+}
+.entry-content .songbook-open,
+.entry-content .songbook-card-lead .songbook-share {
+  margin-left: calc(var(--space-128) + var(--space-16));
+}
+.entry-content .songbook-open {
+  margin-top: var(--space-16);
+}
+
+/* A disclosure like Book Us's offer details (the summary's rules are shared
+   with .offer-details below). Its hairline rules off the last row. */
+.songbook-archive {
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+}
+.entry-content .songbook-archive summary {
+  color: var(--color-ink-heading);
+}
+.songbook-small-print {
+  padding-top: var(--space-48);
+  color: var(--color-ink-body);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+.entry-content .songbook-small-print p {
+  margin: 0 0 var(--space-8);
+}
+
+@media (max-width: 767px) {
+  .songbook-panel {
+    margin: calc(-1 * var(--space-48)) 0 0;
+    padding: var(--space-20) var(--space-16) var(--space-24);
+  }
+  .entry-content .songbook-panel-title {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
+  }
+  .entry-content .songbook-intro {
+    margin-bottom: var(--space-20);
+  }
+  /* One row per line */
+  .entry-content .songbook-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The lead's button and Share run across the row, under the cover. */
+  .entry-content .songbook-card-lead {
+    min-height: 0;
+  }
+  .songbook-card-lead .songbook-card-main {
+    min-height: calc(var(--space-128) * 1755 / 1242);
+  }
+  .entry-content .songbook-open {
+    display: block;
+    margin-left: 0;
+  }
+  .entry-content .songbook-card-lead .songbook-share {
+    margin: 0 auto;
   }
 }
 
@@ -3121,6 +3353,7 @@ Part 2: the site's own rules (formerly custom.css)
   border-bottom: var(--border-hairline) solid var(--color-line-hairline);
 }
 
+.entry-content .songbook-archive summary,
 .entry-content .offer-details summary {
   display: flex;
   align-items: center;
@@ -3131,12 +3364,14 @@ Part 2: the site's own rules (formerly custom.css)
   list-style: none;
 }
 
+.entry-content .songbook-archive summary::-webkit-details-marker,
 .entry-content .offer-details summary::-webkit-details-marker {
   display: none;
 }
 
 /* The disclosure's own marker does not survive the theme's resets: a plus that
    becomes a minus says what the row does. */
+.entry-content .songbook-archive summary::after,
 .entry-content .offer-details summary::after {
   content: "+";
   margin-left: var(--space-16);
@@ -3146,14 +3381,17 @@ Part 2: the site's own rules (formerly custom.css)
   color: var(--color-brand-green);
 }
 
+.entry-content .songbook-archive[open] summary::after,
 .entry-content .offer-details[open] summary::after {
   content: "\2212";
 }
 
+.entry-content .songbook-archive summary:hover,
 .entry-content .offer-details summary:hover {
   color: var(--color-brand-green);
 }
 
+.entry-content .songbook-archive summary:focus-visible,
 .entry-content .offer-details summary:focus-visible {
   outline: var(--border-thin) solid var(--color-role-focus);
   outline-offset: 2px;

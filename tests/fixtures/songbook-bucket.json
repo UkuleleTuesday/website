@@ -1,0 +1,221 @@
+{
+  "1sab406s2TUo6jb624RvHJRfBOnxuNDY0": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-1sab406s2TUo6jb624RvHJRfBOnxuNDY0-2026-03-31.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-1sab406s2TUo6jb624RvHJRfBOnxuNDY0-2026-03-31.manifest.json",
+      "generated_at": "2026-03-31T11:03:16+00:00",
+      "cover_filename": "ukulele-tuesday-songbook-1sab406s2TUo6jb624RvHJRfBOnxuNDY0-2026-03-31.cover.png",
+      "title": "Ukulele Tuesday - Current Songbook (April Fool's Edition)",
+      "subject": "The current edition of the Ukulele Tuesday  (with an April Fools twist)\n"
+    },
+    "changes": null
+  },
+  "april-fools-2026": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-april-fools-2026-2026-03-31.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-april-fools-2026-2026-03-31.manifest.json",
+      "generated_at": "2026-03-31T17:29:45+00:00",
+      "cover_filename": "ukulele-tuesday-songbook-april-fools-2026-2026-03-31.cover.png",
+      "title": "Ukulele Tuesday - Current Songbook (April Fool's Edition)",
+      "subject": "The current edition of the Ukulele Tuesday  (with an April Fools twist)\n"
+    },
+    "changes": null
+  },
+  "complete": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-complete-2026-11-27.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-complete-2026-11-27.manifest.json",
+      "cover_filename": "ukulele-tuesday-songbook-complete-2026-11-27.cover.png",
+      "title": "Ukulele Tuesday - Complete Songbook",
+      "subject": "The complete collection of all available Ukulele Tuesday songs sheets.\n",
+      "generated_at": "2026-11-27T13:22:42+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "featured_until": null
+    },
+    "changes": {
+      "entries": [
+        {
+          "generated_at": "2026-11-25T13:45:14.878956+00:00",
+          "added": [
+            "Fairytale Of New York (feat. Kirsty MacColl) (Edit) - The Pogues"
+          ],
+          "removed": [
+            "Fairytale Of New York (feat. Kirsty MacColl) - The Pogues"
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-current-2026-11-29.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-current-2026-11-29.manifest.json",
+      "cover_filename": "ukulele-tuesday-songbook-current-2026-11-29.cover.png",
+      "title": "Ukulele Tuesday - Current Songbook",
+      "subject": "The current edition of the Ukulele Tuesday songbook, containing the songs used during our Tuesday sessions.\nWe rotate the songs we play on Tuesday sessions frequently, so make sure to download the latest version!\n",
+      "generated_at": "2026-11-29T21:58:06+00:00",
+      "visibility": "public",
+      "pinned": true,
+      "featured_until": null
+    },
+    "changes": {
+      "entries": [
+        {
+          "generated_at": "2026-11-29T21:57:01.238908+00:00",
+          "added": [
+            "Don't Be a Dick at Christmas - Ukulele Tuesday",
+            "Last Christmas - Wham!"
+          ],
+          "removed": [
+            "You've Got The Love - Florence + The Machine"
+          ]
+        }
+      ]
+    }
+  },
+  "monopolele-2026": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-monopolele-2026-2026-05-26.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-monopolele-2026-2026-05-26.manifest.json",
+      "cover_filename": "ukulele-tuesday-songbook-monopolele-2026-2026-05-26.cover.png",
+      "title": "Monopolele 2026",
+      "subject": "The official songbook for the 2026 Monopolele event.",
+      "generated_at": "2026-05-26T17:38:48.590858+00:00",
+      "visibility": "unlisted",
+      "pinned": false,
+      "featured_until": null
+    },
+    "changes": {
+      "entries": []
+    }
+  },
+  "oktoberfest-2026": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-oktoberfest-2026-2026-10-06.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-oktoberfest-2026-2026-10-06.manifest.json",
+      "generated_at": "2026-10-06T16:53:02+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "cover_filename": "ukulele-tuesday-songbook-oktoberfest-2026-2026-10-06.cover.png",
+      "title": "Ukulele Tuesday - Oktoberfest 2026",
+      "subject": "Our Oktoberfest special for Tuesday 6 October 2026: the current Tuesday songbook plus a handful of songs from German(-ish) artists, marked with a 🍺 in the table of contents. Prost!\n"
+    },
+    "changes": {
+      "entries": [
+        {
+          "generated_at": "2026-10-05T21:43:30.032559+00:00",
+          "added": [],
+          "removed": [
+            "Macarena (Bayside Boys Remix) - Los Del Rio"
+          ]
+        }
+      ]
+    }
+  },
+  "pride-2026": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-pride-2026-2026-06-30.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-pride-2026-2026-06-30.manifest.json",
+      "generated_at": "2026-06-30T16:49:25+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "cover_filename": "ukulele-tuesday-songbook-pride-2026-2026-06-30.cover.png",
+      "title": "Ukulele Tuesday - Pride 2026",
+      "subject": "A dedicated Pride edition: every song flagged as Pride in the current Tuesday songbook, and only those. Happy Pride! 🏳️‍🌈\n"
+    },
+    "changes": {
+      "entries": []
+    }
+  },
+  "pride-candidates": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-pride-candidates-2026-08-24.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-pride-candidates-2026-08-24.manifest.json",
+      "generated_at": "2026-08-24T19:59:59+00:00",
+      "visibility": "unlisted",
+      "pinned": false,
+      "cover_filename": "ukulele-tuesday-songbook-pride-candidates-2026-08-24.cover.png",
+      "title": "Ukulele Tuesday - Pride Candidates",
+      "subject": "All Pride-relevant songs from the Ukulele Tuesday catalogue. Songs already confirmed for the Pride special edition are shown in grey (✓). The remaining songs are the voteable candidates for the curation poll.\n"
+    },
+    "changes": {
+      "entries": []
+    }
+  },
+  "travel-songbook": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-travel-songbook-2026-11-03.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-travel-songbook-2026-11-03.manifest.json",
+      "cover_filename": "ukulele-tuesday-songbook-travel-songbook-2026-11-03.cover.png",
+      "title": "Travel Songbook",
+      "subject": "We packed a bunch of ukulele Tuesday classics in this songbook. Download it and play along with us wherever your travels take you!",
+      "generated_at": "2026-11-03T01:15:52+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "featured_until": null
+    },
+    "changes": {
+      "entries": []
+    }
+  },
+  "ukulele-hooley-2025": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-ukulele-hooley-2025-2026-05-04.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-ukulele-hooley-2025-2026-05-04.manifest.json",
+      "generated_at": "2026-05-04T19:47:02+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "cover_filename": "ukulele-tuesday-songbook-ukulele-hooley-2025-2026-05-04.cover.png",
+      "title": "Ukulele Hooley 2025",
+      "subject": "The official songbook for the 2025 Ukulele Hooley Friday jam."
+    },
+    "changes": null
+  },
+  "ukulele-hooley-2026": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-ukulele-hooley-2026-2026-08-21.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-ukulele-hooley-2026-2026-08-21.manifest.json",
+      "generated_at": "2026-08-21T14:04:03+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "cover_filename": "ukulele-tuesday-songbook-ukulele-hooley-2026-2026-08-21.cover.png",
+      "title": "Ukulele Hooley 2026",
+      "subject": "The official songbook for the 2026 Ukulele Hooley Friday jam."
+    },
+    "changes": {
+      "entries": []
+    }
+  },
+  "wexford-2026": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-wexford-2026-2026-05-04.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-wexford-2026-2026-05-04.manifest.json",
+      "cover_filename": "ukulele-tuesday-songbook-wexford-2026-2026-05-04.cover.png",
+      "title": "Wexford 2026",
+      "subject": "We packed a bunch of ukulele Tuesday classics in this songbook. Download it and play along with us at the Wexford uke fest Sunday jam!",
+      "generated_at": "2026-05-04T19:46:23.740902+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "featured_until": null
+    },
+    "changes": {
+      "entries": []
+    }
+  },
+  "womens-2026": {
+    "latest": {
+      "pdf_filename": "ukulele-tuesday-songbook-womens-2026-2026-06-20.pdf",
+      "manifest_filename": "ukulele-tuesday-songbook-womens-2026-2026-06-20.manifest.json",
+      "generated_at": "2026-06-20T11:42:56+00:00",
+      "visibility": "public",
+      "pinned": false,
+      "cover_filename": "ukulele-tuesday-songbook-womens-2026-2026-06-20.cover.png",
+      "title": "Women's Songbook 2026",
+      "subject": "A curated collection of songs by female-identified artists for the 2026 women's edition.\n"
+    },
+    "changes": {
+      "entries": []
+    }
+  }
+}
