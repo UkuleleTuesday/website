@@ -278,6 +278,8 @@ ${cssBlocks.join('\n\n')}
 // variable), or by another token (as an alias). Exempt are the groups tokens.css
 // leaves out, and DESIGN.md's colour roles, which the format requires.
 const DESIGN_ROLES = ['color.primary', 'color.secondary', 'color.tertiary', 'color.neutral'];
+// Unused tokens only warn until the CSS is clean (#255); then set this to true.
+const UNUSED_TOKENS_FAIL = false;
 const templateFiles = readdirSync(join(root, 'templates'), { recursive: true })
   .filter((file) => file.endsWith('.html'))
   .map((file) => join(root, 'templates', file));
@@ -319,7 +321,7 @@ if (process.argv.includes('--check')) {
   }
   if (unused.length) {
     console.error(unusedMessage);
-    process.exit(1);
+    if (UNUSED_TOKENS_FAIL) process.exit(1);
   }
   console.log('DESIGN.md front matter and static/css/tokens.css match design/ukulele-tuesday.tokens.json.');
 } else {

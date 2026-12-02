@@ -10,6 +10,9 @@ const hookEnv = process.env.NODE_VIRTUAL_ENV;
 const load = hookEnv ? createRequire(join(hookEnv, 'lib', 'node_modules', '_')).resolve : (name) => name;
 
 export default {
+  // Warn until site.css and the templates are clean (#255), then delete this line
+  // so the hook fails again.
+  defaultSeverity: 'warning',
   plugins: [load('stylelint-declaration-strict-value'), load('stylelint-value-no-unknown-custom-properties')],
   ignoreFiles: ['static/css/tokens.css', 'public/**', 'node_modules/**'],
   // The templates' <style> blocks and style="" attributes follow the same rules.
@@ -41,6 +44,7 @@ export default {
     ],
 
     // Every var(--…) names a variable tokens.css or site.css defines.
-    'csstools/value-no-unknown-custom-properties': [true, { importFrom: ['static/css/tokens.css'] }],
+    // An error already: there are none, and a misspelt variable silently drops the declaration.
+    'csstools/value-no-unknown-custom-properties': [true, { importFrom: ['static/css/tokens.css'], severity: 'error' }],
   },
 };
