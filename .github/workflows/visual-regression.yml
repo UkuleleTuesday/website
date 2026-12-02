@@ -56,8 +56,21 @@ jobs:
         run: npm install -g pnpm && pnpm install --ignore-scripts
       - name: Optimize CSS
         run: node optimize-css.mjs
+      - name: Cache optimized images
+        id: image-cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/optimized-images
+          key: optimized-images-${{ runner.os }}-${{ hashFiles('static/assets/images/**', 'optimize-images.mjs', 'pnpm-lock.yaml') }}
+      - name: Restore optimized images from cache
+        if: steps.image-cache.outputs.cache-hit == 'true'
+        run: cp -a .cache/optimized-images/. public/assets/images/
       - name: Optimize images (WebP + AVIF conversion)
-        run: node optimize-images.mjs
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        run: |
+          node optimize-images.mjs
+          mkdir -p .cache/optimized-images
+          (cd public/assets/images && find . \( -name '*.webp' -o -name '*.avif' \) -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/.cache/optimized-images")
       # No --project flag: all three browser projects run in one process so
       # update mode produces a single commit covering every baseline.
       - name: Run visual regression sweep
