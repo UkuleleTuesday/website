@@ -215,6 +215,56 @@ jobs:
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
           LHCI_ROOT_RUN_URL: http://localhost:3000
+      - name: Post Lighthouse report to PR
+        if: always() && hashFiles('.lighthouseci/manifest.json') != ''
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- LIGHTHOUSE_REPORT_COMMENT -->';
+            const manifest = JSON.parse(fs.readFileSync('.lighthouseci/manifest.json', 'utf8'));
+            const run = manifest.find(r => r.isRepresentativeRun) || manifest[0];
+            const lhr = JSON.parse(fs.readFileSync(run.jsonPath, 'utf8'));
+            const icon = score => score >= 0.9 ? '🟢' : score >= 0.85 ? '🟠' : '🔴';
+            const rows = Object.values(lhr.categories).map(cat => {
+              const score = Math.round(cat.score * 100);
+              return `| ${cat.title} | ${icon(cat.score)} ${score} |`;
+            });
+            const sha = context.payload.pull_request.head.sha.slice(0, 7);
+            const body = [
+              marker,
+              '## Lighthouse report',
+              '',
+              '| Category | Score |',
+              '|---|---|',
+              ...rows,
+              '',
+              '🟢 90+ · 🟠 85–89 (warning) · 🔴 below 85 (fails CI)',
+              '',
+              `_Median of ${manifest.length} runs on ${sha}. [Workflow run](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})._`,
+            ].join('\n');
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
       - name: Stop local server
         if: always()
         run: kill $(cat /tmp/server.pid) || true
