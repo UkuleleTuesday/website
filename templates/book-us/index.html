@@ -25,7 +25,7 @@
   <link href="/vendor/lite-youtube-embed/lite-yt-embed.css" rel="stylesheet">
   <style>
   #contact-form-wrapper input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-        #contact-form-wrapper textarea,#contact-form-wrapper select{border-radius:20px;}#contact-form-wrapper input[type="submit"]{border-radius:100px;}
+        #contact-form-wrapper textarea,#contact-form-wrapper select{border-radius:20px;}#contact-form-wrapper input[type="submit"]{border-radius:var(--radius-pill);}
   </style>
 {% endblock %}
 {% block content %}
@@ -50,7 +50,7 @@
                   <div class="col-content">
                     <h2 class="text-normal section-heading"
                         style="text-align: left;
-                               letter-spacing:0px">Festivals and other gigs</h2>
+                               letter-spacing:0">Festivals and other gigs</h2>
                     <div class="text-block content-element text-normal">
                       <div class="col-content">
                         <p>
@@ -156,7 +156,7 @@
                   <div class="col-content">
                     <h2 class="text-normal section-heading"
                         style="text-align: left;
-                               letter-spacing:0px">A play-along session for your crowd</h2>
+                               letter-spacing:0">A play-along session for your crowd</h2>
                     <div class="text-block content-element text-normal">
                       <div class="col-content">
                         <p>
@@ -225,7 +225,7 @@
                   <div class="col-content">
                     <h2 class="text-normal section-heading"
                         style="text-align: left;
-                               letter-spacing:0px">Live music for charity and community events</h2>
+                               letter-spacing:0">Live music for charity and community events</h2>
                     <div class="text-block content-element text-normal">
                       <div class="col-content">
                         <p>
@@ -327,7 +327,7 @@
                   <div class="col-content">
                     <h2 class="text-normal section-heading"
                         style="text-align: left;
-                               letter-spacing:0px">Workshops</h2>
+                               letter-spacing:0">Workshops</h2>
                     <div class="text-block content-element text-normal">
                       <div class="col-content">
                         <p>
@@ -348,11 +348,11 @@
                 <div class="col-inner">
                   <div class="col-content">
                     <h2 class="text-normal section-heading"
-                        style="font-size: 36px;
-                               color: #ffffff;
+                        style="font-size: var(--typography-heading-xl-font-size);
+                               color: var(--color-ink-on-color);
                                line-height: 42px;
                                text-align: left;
-                               letter-spacing:0px">Tell us about your event</h2>
+                               letter-spacing:0">Tell us about your event</h2>
                     {% include "_partials/contact_form.html" %}
                   </div>
                 </div>
