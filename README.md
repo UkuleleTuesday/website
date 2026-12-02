@@ -106,6 +106,8 @@ YouTube videos are embedded with [lite-youtube-embed](https://github.com/pauliri
 
 GitHub Actions (`.github/workflows/ci.yml`) runs these stages:
 
+Runs are grouped by workflow and branch or pull request. Only the latest run for a ref is kept; a new run cancels an older run still in progress.
+
 1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation. Optimised images are cached, keyed on the source images, `optimize-images.mjs` and `pnpm-lock.yaml`, so unchanged images aren't re-encoded
 2. **Test:** the functional Playwright tests in three browser projects, on pull requests (see [Running the Tests](#running-the-tests))
 3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment
