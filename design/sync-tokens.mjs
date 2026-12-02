@@ -311,7 +311,7 @@ const read = (path) => {
   }
 };
 
-const unusedMessage = `${unused.length} token(s) that neither site.css, a template nor another token uses; use them or delete them:\n  ${unused.join('\n  ')}`;
+const unusedMessage = `${unused.length} token(s) that neither site.css, a template nor another token uses; use them or delete them${UNUSED_TOKENS_FAIL ? '' : ' (a warning for now, an error once #255 is done)'}:\n  ${unused.join('\n  ')}`;
 
 const stale = outputs.filter((output) => read(output.path) !== output.content);
 if (process.argv.includes('--check')) {

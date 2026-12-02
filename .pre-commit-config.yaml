@@ -17,7 +17,7 @@ repos:
         pass_filenames: false
       - id: stylelint
         verbose: true # show warnings even when the hook passes
-        name: CSS uses the design tokens (Stylelint)
+        name: CSS uses the design tokens (Stylelint; warnings become errors soon, fix the ones you touch)
         entry: stylelint
         language: node
         files: ^(static/css/site\.css|templates/.*\.html)$

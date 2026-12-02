@@ -319,7 +319,7 @@ Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). Th
 - **Do** frame and caption every content photo, and rotate frame colours down a page.
 - **Do** add the focus ring back to any control you style.
 - **Do** use the `tokens.css` variables in new CSS, at the nearest step of each scale. Change a value in `design/ukulele-tuesday.tokens.json`, then run `node design/sync-tokens.mjs`; never edit `tokens.css` by hand.
-- **Don't** write a raw colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow in `site.css` or a template: the Stylelint pre-commit hook fails on it. A new value means a new token first, on purpose, and a token nothing uses fails the hook too.
+- **Don't** write a raw colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow in `site.css` or a template: the Stylelint pre-commit hook flags it, and so does `design-tokens-sync` for a token nothing uses. A new value means a new token first, on purpose. Both are warnings while the existing CSS is cleaned up and will become errors: resolve every one in what you change (see [Design System](README.md#design-system) in the README).
 - **Don't** add a token for a one-off value: snap to the scale.
 - **Don't** put white text on orange or teal, or `color.ink.body` on grey or tints.
 - **Don't** use Pattaya for anything but the banner H1.

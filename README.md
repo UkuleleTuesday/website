@@ -168,15 +168,23 @@ To change a token, edit the tokens file, update any value `site.css` still repea
 node design/sync-tokens.mjs
 ```
 
-The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid, a generated file is out of date or edited by hand, or a token is unused: neither `site.css`, a template nor another token refers to it (for now unused tokens only warn, until [#255](https://github.com/UkuleleTuesday/website/issues/255) is done). Breakpoints, component tokens and DESIGN.md's colour roles (`color.primary` and its siblings) are exempt. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
+The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid, a generated file is out of date or edited by hand, or a token is unused: neither `site.css`, a template nor another token refers to it. Breakpoints, component tokens and DESIGN.md's colour roles (`color.primary` and its siblings) are exempt. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
 
-The `stylelint` pre-commit hook keeps `site.css` and the templates' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. Until the existing CSS is clean ([#255](https://github.com/UkuleleTuesday/website/issues/255)), it reports these as warnings and passes; deleting `defaultSeverity` from the config makes it fail again. To check one file by hand:
+The `stylelint` pre-commit hook keeps `site.css` and the templates' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. To check one file by hand:
 
 ```bash
 pnpm exec stylelint static/css/site.css
 ```
 
 For a value that has to stay literal, add a `/* stylelint-disable-next-line <rule> -- reason */` comment above it.
+
+**For now, hard-coded values and unused tokens are warnings, not errors.** The existing CSS still has about 130 hard-coded values and a few unused tokens ([#255](https://github.com/UkuleleTuesday/website/issues/255)), and failing on them would block every pull request. Both hooks print their warnings and pass. They will become errors once the backlog is cleared, so treat them as errors already:
+
+- Before you open a pull request, run the hooks (`uvx pre-commit run --all-files`) and read the warnings.
+- Resolve every warning in the rules, templates and tokens you add or change: use the token, snap to the nearest step, or add a token on purpose. Don't add new ones.
+- Fixing warnings in code you happen to be near is welcome; say so in the pull request.
+
+Misspelt variable names, invalid tokens and stale generated files already fail. When the warnings reach zero, delete `defaultSeverity` from `stylelint.config.mjs` and set `UNUSED_TOKENS_FAIL` to `true` in `design/sync-tokens.mjs`.
 
 ## Development
 
