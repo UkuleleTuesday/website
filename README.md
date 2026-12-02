@@ -118,11 +118,18 @@ Playwright jobs run in the `mcr.microsoft.com/playwright` image matching the `@p
 
 ### Lighthouse CI
 
-Every pull request automatically runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) against the built site, measuring performance, accessibility, best practices, and SEO.
+Every pull request that affects an important page runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) against the built site, measuring performance, accessibility, best practices, and SEO.
+
+**Which pages are audited:** the important pages are `/`, `/tuesday-session/`, `/songbook/` and `/book-us/`, which serve the top tasks. The `lighthouse` job compares the PR with its base branch and picks the pages:
+
+- A shared file (`templates/_layouts/`, `templates/_partials/`, `templates/_macros/`, `static/css/`, `static/js/mixpanel.js`, `static/js/mobile-menu.js`, `build.py`, `optimize-*.mjs`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
+- A page's own template (`templates/<page>/index.html`, `templates/index.html`) audits that page, if it is important.
+- Any other file under `static/` audits the important pages whose built HTML refers to it.
+- Anything else (docs, tests, other pages) audits nothing: the Lighthouse steps are skipped and the PR comment says so.
 
 **Configuration:**
 
-Lighthouse CI is configured in `.lighthouserc.json` at the project root. Performance, accessibility, best practices and SEO fail CI (`error`) below a score of 0.85 and show a warning below 0.9. The workflow also posts the scores as a PR comment, which is updated in place on every new commit.
+Lighthouse CI is configured in `.lighthouserc.json` at the project root. Performance, accessibility, best practices and SEO fail CI (`error`) below a score of 0.85 and show a warning below 0.9. The workflow passes the selected pages to `lhci autorun` with `--collect.url`, and posts a PR comment with one row per audited page (its representative run), which is updated in place on every new commit.
 
 ## Design System
 
