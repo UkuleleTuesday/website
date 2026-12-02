@@ -15,7 +15,9 @@ This file steers every coding agent working in this repository (Claude Code, Git
 
 | Before you… | Read |
 |---|---|
-| change copy, navigation or page structure | [Purpose](README.md#purpose) |
+| change copy, navigation or page structure | [Purpose](README.md#purpose), then [Voice & Content Strategy](DESIGN.md#voice--content-strategy) |
+| change styling, a component, colours, type or spacing | [DESIGN.md](DESIGN.md) |
+| add or change a design token | [Design System](README.md#design-system) |
 | build the site | [Building the Site](README.md#building-the-site) |
 | lint or format | [Pre-commit Hooks](README.md#pre-commit-hooks) |
 | run the tests | [Running the Tests](README.md#running-the-tests) |
