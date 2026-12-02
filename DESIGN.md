@@ -46,9 +46,9 @@ colors:
     ink: "#aeb7c1"
     icon: "#6d7783"
   role:
-    link: "#efa537"
+    link: "#293340"
+    link-underline: "#efa537"
     link-hover: "#66023c"
-    link-strong: "#006566"
     focus: "#006566"
     focus-on-color: "#ffffff"
     selection: "#efa537"
@@ -379,10 +379,10 @@ The Songbook, Play-Along Session, WhatsApp, Contact and Code of Conduct pages st
 
 ## Colors
 
-- **Brand:** `color.brand.green` is the primary colour: the header, the phone menu, every button and the focus ring. `color.brand.maroon` is the secondary: banners, bands, the promo bar and hover states. `color.brand.orange` is an accent: link text, input focus, the orange photo frame and play-along events. `color.brand.teal` is the logo mark's colour and now only marks "Other" events and the desktop nav hover.
+- **Brand:** `color.brand.green` is the primary colour: the header, the phone menu, every button and the focus ring. `color.brand.maroon` is the secondary: banners, bands, the promo bar and hover states. `color.brand.orange` is an accent: the link underline, input focus, the orange photo frame and play-along events. `color.brand.teal` is the logo mark's colour and now only marks "Other" events and the desktop nav hover.
 - **Grounds:** the page is `color.surface.page` (white). Colour comes in full-width areas only: the green header, the tinted page banner, maroon bands, the dark footer, and the photo frames. Tints sit only behind live calendar facts: `color.tint.orange` for the next session, `color.tint.maroon` when there's no session this Tuesday.
 - **Text:** headings in `color.ink.heading`, running text in `color.ink.body` (on white only), calendar text in `color.ink.strong`, `color.ink.muted` and `color.ink.description`, and `color.ink.on-color` (white) on green, maroon, the footer and photos.
-- **Links:** running-text links are `color.role.link` (orange) and turn `color.role.link-hover` (maroon), always underlined. Links that have to pass contrast on their own, such as "Directions" and links in event descriptions, use `color.role.link-strong` (green).
+- **Links:** every text link is dark `color.role.link` (`color.ink.heading`) with a `color.role.link-underline` (orange) underline, `border.link-underline` (2px) thick and `size.link-underline-offset` (3px) below the text. On hover the text and underline both turn `color.role.link-hover` (maroon). The orange marks the link; the dark text carries the contrast (12.79:1 on white), so links read on white, tints and grey alike. This covers links in paragraphs, lists, FAQ answers, form labels, event descriptions and the next-session card. Buttons, the nav, the footer and the promo bar have their own link styles.
 - **Events** are coded `color.event.play-along` (orange), `color.event.concert` (maroon) and `color.event.other` (teal), and always carry a legend and a title, so colour is never the only cue.
 - **Footer:** `color.footer.ground` and `color.footer.sub-ground`, with `color.footer.ink` text.
 
@@ -431,7 +431,7 @@ Shadows are black and soft. Don't add new ones, coloured shadows or text shadows
 ## Motion & Micro-interaction
 
 - `transition.quick` (200ms ease-in-out) for buttons, links and inputs; `transition.card` (300ms ease) for calendar cards and the menu button's turn into an X; `transition.header` (950ms) for the sticky header hiding on scroll. No entrance animations.
-- **Hover:** `button-primary` goes green → maroon and loses its shadow; `button-secondary` fills green; `button-light` and `button-outline-light` swap fill and outline on the maroon band. Links go orange → maroon (green → maroon for strong links). Nav labels go white → teal. The offer-details summary goes green.
+- **Hover:** `button-primary` goes green → maroon and loses its shadow; `button-secondary` fills green; `button-light` and `button-outline-light` swap fill and outline on the maroon band. Text links turn maroon, text and underline together. Nav labels go white → teal. The offer-details summary goes green.
 - **Focus:** a 2px solid outline offset by 2px, in `color.role.focus` (green) on white and `color.role.focus-on-color` (white) on green, maroon or the footer. The base theme removes outlines, so add the focus ring back wherever you touch a control. Inputs also turn their border orange on focus.
 - **Disclosures:** offer details show "+"/"−"; expandable events show "▸"/"▾" and work with Enter and Space.
 
@@ -460,7 +460,7 @@ Each component is Jinja markup plus CSS: there's no component library. Names in 
 
 - **Page banner** (`page-banner`): `page_banner()` in `templates/_macros/banner.html`, on every page. A full-bleed responsive `<picture>` under a gradient from `color.overlay.banner-top` to `color.overlay.banner-bottom`, on a maroon fallback. The H1 in `typography.h1`, centred and white, with an optional `.banner-subtitle` in `typography.lead`. Pass the image, its height and `sizes`, and add `banner_preload()` to the `lcp_preload` block. The homepage adds the `hero-banner-home` modifier for more room under the H1, where the session panel overlaps.
 - **Session panel** (`session-panel`): the homepage's first-screen answer. A white panel with `radius.frame` and `shadow.raised` holding the next-session card, two stacked buttons ("Open the songbook" as primary, "What to expect" as secondary) and the first-timer's facts under a hairline. On phones the facts come first, above the card.
-- **Next-session card** (`next-session`, `next-session-skipped`): `.next-event.next-session`, filled by `static/js/calendar.js` (homepage and Play-Along Session page). A `typography.session-headline` line, a `typography.session-detail` line and a green link ("Directions", or "This week’s venue is on WhatsApp" until the calendar answers), on `color.tint.orange` with a 4px orange bar, at least 78px high so filling it doesn't move the page. When there's no session this Tuesday it turns maroon (`data-state="skipped"`). Its built-in text must always read true without JavaScript.
+- **Next-session card** (`next-session`, `next-session-skipped`): `.next-event.next-session`, filled by `static/js/calendar.js` (homepage and Play-Along Session page). A `typography.session-headline` line, a `typography.session-detail` line and a text link ("Directions", or "This week’s venue is on WhatsApp" until the calendar answers), on `color.tint.orange` with a 4px orange bar, at least 78px high so filling it doesn't move the page. When there's no session this Tuesday it turns maroon (`data-state="skipped"`). Its built-in text must always read true without JavaScript.
 - **Buttons** (`button-primary`, `button-secondary`, `button-light`, `button-outline-light`): `.button` plus one kind. Primary is green with white text; secondary is white with a green outline, for the second action beside a primary; light and outline-light are for the maroon band, white-filled and white-outlined. All are pills in `typography.button` with 14px × 32px padding, full width at 767px and below. Use one primary per block. Never put white text on orange or teal.
 - **Form submit** (`form-submit`): the contact and WhatsApp forms' "Send", a green pill in `typography.submit` that turns maroon on hover. On the maroon band it's white with maroon text instead (`.section-maroon` rules in `site.css`).
 - **Section header**: `.home-section-header`, an H2 over a hairline with an optional legend or link on the right. Use it to open every homepage-style section.
@@ -477,7 +477,6 @@ Each component is Jinja markup plus CSS: there's no component library. Names in 
 
 Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). These pairs fall short and are kept as the site has them; fix them deliberately:
 
-- `color.role.link` (orange) on white: 2.08:1. Running-text links are underlined, so colour isn't the only cue.
 - `color.brand.teal` nav hover on green: 2.60:1.
 - `color.event.other` (teal) and `color.event.play-along` (orange) bars on `color.surface.event`: 2.51:1 and 1.97:1. The legend and title carry the type.
 - `color.line.input` control borders on white: 1.14:1 (needs 3:1).

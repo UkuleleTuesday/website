@@ -38,9 +38,9 @@
   --color-footer-sub-ground: #191a1b;
   --color-footer-ink: #aeb7c1;
   --color-footer-icon: var(--color-ink-body);
-  --color-role-link: var(--color-brand-orange);
+  --color-role-link: var(--color-ink-heading);
+  --color-role-link-underline: var(--color-brand-orange);
   --color-role-link-hover: var(--color-brand-maroon);
-  --color-role-link-strong: var(--color-brand-green);
   --color-role-focus: var(--color-brand-green);
   --color-role-focus-on-color: var(--color-ink-on-color);
   --color-role-selection: var(--color-brand-orange);
@@ -241,6 +241,7 @@
   --border-accent: 4px;
   --border-button: 2px;
   --border-focus: 2px;
+  --border-link-underline: 2px;
   --border-hairline: 1px;
 
   /* shadow */
@@ -266,6 +267,7 @@
   --size-logo: 250px;
   --size-logo-phone: 200px;
   --size-wave: 50px;
+  --size-link-underline-offset: 3px;
 
   /* transition */
   --transition-quick: 200ms cubic-bezier(0.42, 0, 0.58, 1);

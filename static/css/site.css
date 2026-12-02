@@ -1975,9 +1975,12 @@ body,
 
 /* accent color one */
 
-a,
+a {
+  color: var(--color-role-link);
+}
+
 .site-main input[type='checkbox']:checked:before {
-  color: #efa537;
+  color: var(--color-brand-orange);
 }
 
 .site-main input[type='radio']:checked:before {
@@ -2002,7 +2005,7 @@ textarea:focus {
 /* accent color two */
 
 a:hover {
-  color: #66023c;
+  color: var(--color-role-link-hover);
 }
 
 /* Form submit (component.form-submit in the design tokens): brand green, like
@@ -2936,15 +2939,6 @@ Part 2: the site's own rules (formerly custom.css)
   display: none;
 }
 
-.event-description a {
-  color: #006566;
-  text-decoration: underline;
-}
-
-.event-description a:hover {
-  color: #66023c;
-}
-
 .loading-events,
 .error-events,
 .no-events {
@@ -3011,16 +3005,12 @@ Part 2: the site's own rules (formerly custom.css)
   font-size: 15px;
   line-height: 22px;
 }
+/* Coloured and underlined as a text link: see the text-link rule. */
 .next-event-link {
   display: inline-block;
   padding: 8px 0 2px;
-  color: #006566;
   font-size: 15px;
   font-weight: 600;
-  text-decoration: underline;
-}
-.next-event-link:hover {
-  color: #66023c;
 }
 .next-event-link[hidden] {
   display: none;
@@ -3059,11 +3049,34 @@ Part 2: the site's own rules (formerly custom.css)
   }
 }
 
-/* Ensure inline links in content are distinguishable by more than colour */
+/* Text links, on every page (color.role.link in the design tokens): dark text
+   with an orange underline, so the orange marks the link without carrying the
+   text (orange text on white is 2.08:1). On hover the text and underline turn
+   maroon. Buttons, the nav, the footer and the promo bar style their own links. */
 .col-content p a,
 .entry-content p a,
-.textwidget p a {
+.entry-content li a,
+.entry-content dd a,
+.entry-content label a,
+.textwidget p a,
+.event-description a,
+.next-event-link {
+  color: var(--color-role-link);
   text-decoration: underline;
+  text-decoration-color: var(--color-role-link-underline);
+  text-decoration-thickness: var(--border-link-underline);
+  text-underline-offset: var(--size-link-underline-offset);
+}
+.col-content p a:hover,
+.entry-content p a:hover,
+.entry-content li a:hover,
+.entry-content dd a:hover,
+.entry-content label a:hover,
+.textwidget p a:hover,
+.event-description a:hover,
+.next-event-link:hover {
+  color: var(--color-role-link-hover);
+  text-decoration-color: var(--color-role-link-hover);
 }
 
 .hidden {
@@ -3320,22 +3333,6 @@ Part 2: the site's own rules (formerly custom.css)
 }
 .entry-content .session-faq-answer p {
   margin: 0 0 var(--space-13);
-}
-
-/* Links in the page's copy: dark text with the orange as an underline, since
-   orange text on white is 2.08:1. */
-.session-page .entry-content p a,
-.session-page .entry-content dd a {
-  color: #293340;
-  text-decoration: underline;
-  text-decoration-color: #efa537;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-.session-page .entry-content p a:hover,
-.session-page .entry-content dd a:hover {
-  color: #66023c;
-  text-decoration-color: #66023c;
 }
 
 /* The closing band's copy lines up with the column above it. */
