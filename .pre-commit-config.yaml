@@ -6,3 +6,11 @@ repos:
         files: ^templates/.*\.html$
         types_or: ["html"]
         args: ["--indent", "2"]
+  - repo: local
+    hooks:
+      - id: design-md-sync
+        name: DESIGN.md front matter matches the design tokens
+        entry: node design/sync-design-md.mjs --check
+        language: system
+        files: ^(DESIGN\.md|design/.*)$
+        pass_filenames: false
