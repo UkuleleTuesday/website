@@ -434,14 +434,24 @@ embed, iframe, object {
   padding-top: var(--space-20); /* the space the theme's empty status paragraph held */
   font-weight: var(--font-weight-regular);
 }
-/* On the WhatsApp page the gate sits 32px under the introduction. */
+/* On the WhatsApp page the gate sits 32px under the introduction, below a hairline. */
 .whatsapp-gate {
   margin-top: var(--space-32);
+  border-top: var(--border-hairline) solid var(--color-line-hairline);
+}
+.whatsapp-gate .form__check {
+  color: var(--color-ink-heading);
+}
+/* Set by /js/whatsapp.js when the box isn't ticked or the gate refuses. */
+.whatsapp-gate .form-error {
+  margin-top: var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-small);
+  background: var(--color-tint-maroon);
+  color: var(--color-brand-maroon);
+  font-weight: var(--font-weight-semibold);
 }
 
-.enquiry-form--spaced {
-  margin-bottom: var(--space-40);
-}
 .form p {
   margin: 0 0 var(--space-20) 0;
 }
@@ -494,8 +504,8 @@ embed, iframe, object {
   height: var(--space-48);
 }
 .whatsapp-gate input[type="submit"] {
-  min-width: 150px;
-  height: 40px;
+  min-width: 180px;
+  height: var(--space-48);
 }
 
 /* The wave (templates/_partials/shape-divider.html) along the top of a band. */
@@ -2386,6 +2396,68 @@ icons, side by side on wide screens and centred on phones.
 
 /* Footer link lists: one link per line, in the footer's own grey, underlined so
    they read as links on the dark ground. */
+
+/* Contact us, WhatsApp and Code of Conduct: one centred column under the
+   banner, in Book Us's 820px, with the homepage's section headers. */
+.page-column {
+  max-width: var(--size-offer-column);
+  margin: 0 auto;
+  padding-bottom: var(--space-64);
+}
+.page-column > * + .home-section-header {
+  margin-top: var(--space-48);
+}
+.entry-content .page-column > :last-child {
+  margin-bottom: 0;
+}
+
+/* Rows of facts between hairlines: a bold question or rule, then the answer.
+   A <dl> puts them side by side and stacks them on a phone; a <ul> runs the
+   bold lead-in into the sentence. */
+.entry-content .fact-list {
+  margin: 0 0 var(--space-32);
+  padding: 0;
+  list-style: none;
+}
+.entry-content .fact-list > div,
+.entry-content .fact-list > li {
+  margin: 0;
+  padding: var(--space-16) 0;
+  border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+}
+.entry-content .fact-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-32);
+}
+.entry-content .fact-list dt {
+  flex: 0 0 15em;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-heading);
+}
+.entry-content .fact-list dd {
+  flex: 1 1 20em;
+  margin: 0;
+}
+.entry-content .fact-list strong {
+  color: var(--color-ink-heading);
+}
+
+/* The Contact us form's band: a line under the heading, then the form. */
+.entry-content #enquire .band-intro {
+  margin: 0;
+  color: var(--color-ink-on-color);
+}
+
+/* Code of Conduct: the PDF under its download button, on wider screens only. */
+.page-column .pdf-embed {
+  margin: var(--space-32) 0 0;
+}
+@media (max-width: 767px) {
+  .page-column .pdf-embed {
+    display: none;
+  }
+}
 
 /* Read by screen readers, not shown */
 .screen-reader-text {

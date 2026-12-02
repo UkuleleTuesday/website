@@ -1,5 +1,5 @@
 {# enquiry_options: set it before including this partial to offer other choices; the field name stays enquiry-type on every form.
-   form_spaced_below: set it to true for space.40 under the form, above the footer (Contact Us); none inside a coloured band (Book Us). #}
+   Both pages put the form in the maroon band at the foot of the page. #}
 {% set enquiry_options = enquiry_options | default(["A festival or gig", "A play-along session", "A charity or community event", "Something else"]) %}
 {#
   contact_form — the Netlify "contact" form shared by the Book Us and Contact
@@ -13,7 +13,7 @@
   dropdown and the sender's name when the form is sent. Without JavaScript the
   static value stays, and the submission ID keeps each email in its own thread.
 #}
-<div class="enquiry-form{% if form_spaced_below %} enquiry-form--spaced{% endif %}">
+<div class="enquiry-form">
   <form aria-label="Contact form"
         class="form"
         data-netlify="true"

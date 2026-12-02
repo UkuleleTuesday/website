@@ -8,8 +8,21 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  const checkbox = form.querySelector('input[name="test-accept"]');
+  const submitLabel = submitButton ? submitButton.value : '';
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    resultDiv.classList.remove('form-error');
+
+    // Say what's missing here rather than waiting for the gate to refuse it.
+    if (checkbox && !checkbox.checked) {
+      resultDiv.textContent = 'Tick the box to agree to the Code of Conduct first.';
+      resultDiv.classList.add('form-error');
+      checkbox.focus();
+      return;
+    }
+
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.value = 'Submitting...';
@@ -45,10 +58,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     } catch (error) {
       resultDiv.textContent = `Error: ${error.message}`;
-      resultDiv.style.color = 'red';
+      resultDiv.classList.add('form-error');
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.value = 'Join Community';
+        submitButton.value = submitLabel;
       }
     }
   });
