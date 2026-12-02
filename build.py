@@ -165,6 +165,10 @@ def build():
     else:
         print("Songbooks unavailable: the songbook page links to the current songbook only.")
 
+    cover_count = songbook_listing.download_covers(songbooks)
+    if cover_count:
+        print(f"Downloaded {cover_count} songbook covers for optimize-songbook-covers.mjs.")
+
     errors = []
     for template_file in template_files:
         print(f"  - Rendering: {template_file}")

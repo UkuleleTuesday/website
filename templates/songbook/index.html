@@ -23,7 +23,8 @@
 {% endblock %}
 {#
   The songbooks are read from the songbook-generator's bucket at build time
-  (songbooks.py). Each card opens the edition's PDF; covers are 1242 x 1755.
+  (songbooks.py). Each card opens the edition's PDF; covers are 1242 x 1755,
+  served resized from /assets/songbook-covers/ (#289).
   Each card's id is its edition, so /songbook/#<edition> links to it, and the
   Share link on its date line hands that address out (static/js/songbook.js).
   Each card is a row, its cover on the left of .songbook-card-main: two per
@@ -46,7 +47,24 @@
       {% if lead %}<p class="songbook-lead-label">This week’s songbook</p>{% endif %}
       <a class="songbook-card-link" href="{{ book.pdf_url }}" {{ tracking(book) }}>
         <span class="songbook-cover">
-          {% if book.cover_url %}
+          {% if book.cover_srcset %}
+            {# Resized at build time (optimize-songbook-covers.mjs); the cover is 96px wide, 128px when it leads. #}
+            {% set sizes = '128px' if lead else '96px' %}
+            <picture>
+              <source sizes="{{ sizes }}"
+                      srcset="{{ book.cover_srcset.avif }}"
+                      type="image/avif">
+              <img alt=""
+                   decoding="async"
+                   height="1755"
+                   loading="{{ 'eager' if eager else 'lazy' }}"
+                   sizes="{{ sizes }}"
+                   src="{{ book.cover_src }}"
+                   srcset="{{ book.cover_srcset.webp }}"
+                   width="1242">
+            </picture>
+          {% elif book.cover_url %}
+            {# The cover couldn't be downloaded at build time: the bucket's full-size PNG. #}
             <img alt=""
                  decoding="async"
                  height="1755"

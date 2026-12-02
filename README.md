@@ -103,6 +103,8 @@ Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#uk
 
 The build also adds a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
 
+The bucket's covers are 1242 × 1755 PNGs of about 350 kB each, so they aren't hotlinked. The build downloads each listed edition's cover to `.cache/songbook-covers/`, and `optimize-songbook-covers.mjs` resizes them to 96, 128, 192 and 256 px wide, as AVIF and WebP, into `public/assets/songbook-covers/<edition>/` (about 10 kB each). The page picks the size with `srcset` and `sizes`. A cover that fails to download is hotlinked from the bucket as before.
+
 The bucket is read when the site is built, so the page shows the songbooks as they were at the last deploy. If the bucket can't be reached, the build still succeeds and the page links to the current songbook instead. To build from the test snapshot, or without songbooks:
 
 ```bash
@@ -131,7 +133,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs these stages:
 
 Runs are grouped by workflow and branch or pull request. Only the latest run for a ref is kept; a new run cancels an older run still in progress.
 
-1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation. Optimised images are cached, keyed on the source images, `optimize-images.mjs` and `pnpm-lock.yaml`, so unchanged images aren't re-encoded
+1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation. Optimised images are cached, keyed on the source images, `optimize-images.mjs` and `pnpm-lock.yaml`, so unchanged images aren't re-encoded. Songbook covers change with each publish, so `optimize-songbook-covers.mjs` resizes them on every build
 2. **Test:** the functional Playwright tests in three browser projects, on pull requests (see [Running the Tests](#running-the-tests))
 3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment
 4. **Lighthouse:** Lighthouse CI against the built site, on pull requests (see below)
@@ -207,10 +209,11 @@ pnpm install                  # also installs the Playwright browsers
 uv run python build.py
 node optimize-css.mjs
 node optimize-images.mjs
+node optimize-songbook-covers.mjs
 pnpm playwright test
 ```
 
-`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` generates the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
+`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` and `optimize-songbook-covers.mjs` generate the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
 
 To run one project, one file or one page:
 
@@ -261,6 +264,8 @@ Edit `.env` with the required API keys (ask a team member for secret values). Th
 uv run poe build
 ```
 
+Then run `node optimize-images.mjs` and `node optimize-songbook-covers.mjs`, or the pages' AVIF and WebP images and the songbook covers won't load.
+
 **3. Start Netlify Dev:**
 
 ```bash
@@ -297,7 +302,7 @@ The site will be available at `http://localhost:8000`.
 
 ### Troubleshooting
 
-- **Tests fail with 404s for `.avif` or `.webp` images:** the image variants weren't generated; run `node optimize-images.mjs` after the build (see [Running the Tests](#running-the-tests)).
+- **Tests fail with 404s for `.avif` or `.webp` images:** the image variants weren't generated; run `node optimize-images.mjs` and `node optimize-songbook-covers.mjs` after the build (see [Running the Tests](#running-the-tests)).
 - **Tests or the local server can't find pages:** `public/` is missing or stale; rebuild the site.
 - **Pre-commit fails:** run `uvx pre-commit run --all-files` to see the formatting issues; the djLint hook reformats templates in place.
 - **Server won't start:** check that port 8888 (Netlify Dev) or 8000 (static server) is free.

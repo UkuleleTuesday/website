@@ -19,6 +19,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -47,6 +48,12 @@ RECENT_DAYS = 7
 SITE_TZ = ZoneInfo('Europe/Dublin')
 VISIBILITIES = ('public', 'unlisted')
 TIMEOUT_SECONDS = 15
+
+# Covers are shown 96 px wide, 128 px for the current songbook when it leads;
+# these are those widths at 1x and 2x (download_covers).
+COVER_WIDTHS = [96, 128, 192, 256]
+COVERS_SOURCE_DIR = os.path.join('.cache', 'songbook-covers')
+COVERS_PATH = 'assets/songbook-covers'
 
 
 def _get_json(url):
@@ -153,6 +160,7 @@ def edition_card(name, latest, changes, now):
         'pdf_filename': latest['pdf_filename'],
         # Every edition published since mid-2026 has a cover; older ones show a placeholder.
         'cover_url': f'{BUCKET_URL}/{name}/{cover}' if cover else '',
+        'cover_filename': cover or '',
         # A latest.json from before the visibility field is treated as unlisted.
         'visibility': visibility if visibility in VISIBILITIES else 'unlisted',
         'pinned': bool(override.get('pinned', latest.get('pinned', False))),
@@ -219,6 +227,68 @@ def load_songbooks(source=None):
         print(f"WARNING: could not read the songbooks from {source or BUCKET_URL}: {e}")
         return None
     return build_listing(bucket)
+
+
+def _download(url, path):
+    request = urllib.request.Request(url, headers={'User-Agent': 'ukuleletuesday-website-build'})
+    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        data = response.read()
+    with open(path, 'wb') as f:
+        f.write(data)
+
+
+def download_covers(listing, source_dir=COVERS_SOURCE_DIR):
+    """Downloads the listed editions' covers for optimize-songbook-covers.mjs.
+
+    The bucket's covers are 1242 x 1755 PNGs of about 350 kB, shown 96 or 128
+    px wide (#289). Each listed cover is saved to source_dir, and
+    source_dir/covers.json tells optimize-songbook-covers.mjs which to resize
+    to COVER_WIDTHS, as AVIF and WebP, into public/COVERS_PATH/<edition>/.
+    Each card that got its cover gains 'cover_srcset' (by format) and
+    'cover_src' for the template; a cover that fails to download stays
+    hotlinked from the bucket. Returns the number of covers downloaded.
+    """
+    os.makedirs(source_dir, exist_ok=True)
+    if not listing:
+        # Nothing to resize: drop a manifest left by an earlier build.
+        shutil.rmtree(source_dir)
+        return 0
+    cards = [c for c in listing['featured'] + listing['more']
+             if c['cover_filename'] and re.fullmatch(r'[A-Za-z0-9_-]+', c['edition'])
+             and re.fullmatch(r'[A-Za-z0-9._-]+\.(png|jpe?g|webp)', c['cover_filename'], re.IGNORECASE)]
+
+    def fetch(card):
+        path = os.path.join(source_dir, f"{card['edition']}--{card['cover_filename']}")
+        try:
+            _download(card['cover_url'], path)
+        except OSError as e:
+            print(f"WARNING: could not download the {card['edition']} cover, hotlinking it: {e}")
+            return None
+        return path
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        paths = list(pool.map(fetch, cards))
+
+    covers = []
+    for card, path in zip(cards, paths):
+        if not path:
+            continue
+        name = f"{card['edition']}/{os.path.splitext(card['cover_filename'])[0]}"
+        url = f'/{COVERS_PATH}/{name}'
+        card['cover_srcset'] = {
+            fmt: ', '.join(f'{url}-{w}w.{fmt} {w}w' for w in COVER_WIDTHS) for fmt in ('avif', 'webp')
+        }
+        card['cover_src'] = f'{url}-{COVER_WIDTHS[0]}w.webp'
+        covers.append({'source': path, 'name': name})
+
+    # Drop covers left from earlier builds, so they aren't resized again.
+    keep = {os.path.basename(c['source']) for c in covers} | {'covers.json'}
+    for leftover in set(os.listdir(source_dir)) - keep:
+        os.remove(os.path.join(source_dir, leftover))
+    with open(os.path.join(source_dir, 'covers.json'), 'w', encoding='utf-8') as f:
+        json.dump({'output_dir': os.path.join('public', COVERS_PATH), 'widths': COVER_WIDTHS,
+                   'covers': covers}, f, indent=2)
+    return len(covers)
 
 
 def write_redirects(listing, output_dir):

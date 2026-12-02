@@ -65,6 +65,12 @@
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
+# Songbook covers, resized at build time: a new publish gets a new dated name.
+[[headers]]
+  for = "/assets/songbook-covers/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]
