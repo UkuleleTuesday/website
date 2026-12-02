@@ -127,19 +127,21 @@ Lighthouse CI is configured in `.lighthouserc.json` at the project root. Accessi
 
 [`DESIGN.md`](DESIGN.md) is the site's design system: colours, type, layout, components, voice and the rules for new pages, in the [DESIGN.md format](https://github.com/google-labs-code/design.md) that design and coding tools read. Its tokens live in [`design/ukulele-tuesday.tokens.json`](design/ukulele-tuesday.tokens.json), in the [W3C Design Tokens Format](https://www.designtokens.org/TR/2025.10/format/), which design tools such as Figma plugins, Style Dictionary and Tokens Studio can import.
 
-The tokens file is the source. To change a token, edit it, update the matching values in `static/css/` (the CSS doesn't read the tokens yet), then regenerate DESIGN.md's front matter:
+The tokens file is the source. Two files are generated from it: DESIGN.md's front matter, and [`static/css/tokens.css`](static/css/tokens.css), which defines every token as a CSS variable named after its path (`color.brand.green` is `--color-brand-green`). Every page loads `tokens.css` before `site.css`. `site.css` is moving onto the variables component by component ([#248](https://github.com/UkuleleTuesday/website/issues/248)); until a rule uses them, it repeats the value by hand.
+
+To change a token, edit the tokens file, update any value `site.css` still repeats, then regenerate both files:
 
 ```bash
-node design/sync-design-md.mjs
+node design/sync-tokens.mjs
 ```
 
-The `design-md-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid or the front matter is out of date.
+The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid or a generated file is out of date or edited by hand. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
 
 ## Development
 
 ### Pre-commit Hooks
 
-This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, and `design-md-sync` checks [the design tokens](#design-system). The second needs Node.
+This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, and `design-tokens-sync` checks [the design tokens](#design-system). The second needs Node.
 
 To install the hooks:
 

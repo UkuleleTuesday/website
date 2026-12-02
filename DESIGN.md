@@ -1,6 +1,6 @@
 ---
-# Generated from design/ukulele-tuesday.tokens.json by design/sync-design-md.mjs.
-# Edit the tokens file, then run: node design/sync-design-md.mjs
+# Generated from design/ukulele-tuesday.tokens.json by design/sync-tokens.mjs.
+# Edit the tokens file, then run: node design/sync-tokens.mjs
 version: "alpha"
 name: "Ukulele Tuesday"
 description: "Ukulele Tuesday website: a warm, photo-led community site in brand green and maroon, with a script H1 and pill buttons."
@@ -343,9 +343,9 @@ components:
 
 # Ukulele Tuesday Design System
 
-The look and rules of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/), in the [DESIGN.md format](https://github.com/google-labs-code/design.md). The front matter above is generated from `design/ukulele-tuesday.tokens.json`, the same tokens in the [W3C Design Tokens Format](https://www.designtokens.org/TR/2025.10/format/) (2025.10). That file is the source: edit it, then run `node design/sync-design-md.mjs`. Token names below are the tokens file's paths, such as `color.brand.green` or `typography.h2`.
+The look and rules of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/), in the [DESIGN.md format](https://github.com/google-labs-code/design.md). The front matter above is generated from `design/ukulele-tuesday.tokens.json`, the same tokens in the [W3C Design Tokens Format](https://www.designtokens.org/TR/2025.10/format/) (2025.10). That file is the source: edit it, then run `node design/sync-tokens.mjs`. Token names below are the tokens file's paths, such as `color.brand.green` or `typography.h2`.
 
-The CSS doesn't read the tokens yet. `static/css/site.css` uses the same values written out, so when you change a token, change the CSS to match, and the other way round.
+The same script writes `static/css/tokens.css`, every token as a CSS variable named after its path: `color.brand.green` is `var(--color-brand-green)`, `typography.h2` is `--typography-h2-font-size` and its siblings, `shadow.raised` is `var(--shadow-raised)`. Use the variables in new CSS. `static/css/site.css` is moving onto them component by component; until a rule does, it repeats the value by hand, so when you change a token, change those copies too.
 
 ## Overview
 
@@ -392,7 +392,7 @@ Buttons, the nav and footer titles are uppercased by CSS: write them in normal c
 - **Container:** `size.container` (1250px), with 40px side padding, or 15px (`space.15`, the gutter) at 767px and below.
 - **Columns:** the homepage's sections sit in `size.home-column` (900px), its session panel in `size.session-panel` (980px), Book Us in `size.offer-column` (820px). Banner text is at most `size.banner-content` (1040px) wide, and a subtitle at most `size.lead` (640px).
 - **Rhythm:** a page banner has 64px of padding top and bottom (40px on phones) and 48px under it (32px). Homepage sections start 72px apart (48px on phones). Content elements are 35px apart, offers 40px. Bands pad 50px on top and 60px below, plus room for the wave: the homepage band starts 110px down (90px on phones), the enquiry band 100px.
-- **Breakpoints** (max-width): `breakpoint.header-icons` 1180px (the header's social icons step out), `breakpoint.banner-type` 1080px (the H1 shrinks), `breakpoint.nav` 978px (phone header and menu), `breakpoint.columns` 767px (columns stack, buttons go full width, the session panel reorders). Design for the phone first.
+- **Breakpoints** (max-width): `breakpoint.header-icons` 1180px (the header's social icons step out), `breakpoint.banner-type` 1080px (the H1 shrinks), `breakpoint.nav` 978px (phone header and menu), `breakpoint.columns` 767px (columns stack, buttons go full width, the session panel reorders). Design for the phone first. Breakpoints have no CSS variables, because variables don't work in `@media` queries: write the px value.
 - **Spacing** uses the site's own pixel values (`space.*`), with no grid. Reuse an existing value before adding one.
 
 ## Elevation & Depth
@@ -479,7 +479,7 @@ Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). Th
 - **Do** use green buttons on white and white buttons on maroon, with one primary per block.
 - **Do** frame and caption every content photo, and rotate frame colours down a page.
 - **Do** add the focus ring back to any control you style.
-- **Do** change `design/ukulele-tuesday.tokens.json` and the CSS together, then run `node design/sync-design-md.mjs`.
+- **Do** use the `tokens.css` variables in new CSS, and change a value in `design/ukulele-tuesday.tokens.json`, then run `node design/sync-tokens.mjs`. Never edit `tokens.css` by hand.
 - **Don't** put white text on orange or teal, or `color.ink.body` on tints.
 - **Don't** use Pattaya for anything but the banner H1.
 - **Don't** name the session venue in fixed copy.
