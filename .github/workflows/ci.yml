@@ -193,63 +193,115 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
           name: public-site
           path: public/
+      - name: Select pages to audit
+        id: pages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          important="/ /tuesday-session/ /songbook/ /book-us/"
+          page_file() { if [ "$1" = "/" ]; then echo public/index.html; else echo "public${1}index.html"; fi; }
+          shared='^(templates/_(layouts|partials|macros)/|static/css/|static/js/(mixpanel|mobile-menu)\.js$|build\.py$|optimize-[^/]*\.mjs$|package\.json$|pnpm-lock\.yaml$|\.lighthouserc\.json$|\.github/workflows/ci\.yml$)'
+          selected=""
+          add() { case " $selected " in *" $1 "*) ;; *) selected="$selected $1";; esac; }
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            if echo "$f" | grep -Eq "$shared"; then
+              for p in $important; do add "$p"; done
+            elif [ "$f" = "templates/index.html" ]; then
+              add "/"
+            elif echo "$f" | grep -Eq '^templates/[^/]+/index\.html$'; then
+              p="/$(echo "$f" | cut -d/ -f2)/"
+              case " $important " in *" $p "*) add "$p";; esac
+            elif echo "$f" | grep -q '^static/'; then
+              ref="/${f#static/}"
+              for p in $important; do
+                if grep -qF -- "$ref" "$(page_file "$p")"; then add "$p"; fi
+              done
+            fi
+          done < <(git diff --name-only "$BASE_SHA"...HEAD)
+          args=""
+          for p in $selected; do args="$args --collect.url=http://localhost:3000$p"; done
+          echo "Pages to audit:${selected:- none}"
+          echo "args=$args" >> "$GITHUB_OUTPUT"
+          if [ -n "$selected" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
       - name: Setup Node.js
+        if: steps.pages.outputs.any == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
       - name: Install dependencies and http-server
+        if: steps.pages.outputs.any == 'true'
         run: npm install -g @lhci/cli@0.15.1 http-server
       - name: Start local server
+        if: steps.pages.outputs.any == 'true'
         run: |
           http-server ./public -p 3000 --gzip &
           echo $! > /tmp/server.pid
           sleep 2
       - name: Run Lighthouse CI
+        if: steps.pages.outputs.any == 'true'
         id: lhci
-        run: lhci autorun
+        run: lhci autorun ${{ steps.pages.outputs.args }}
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
           LHCI_ROOT_RUN_URL: http://localhost:3000
       - name: Save Lighthouse results for the report
-        if: always()
+        if: always() && steps.pages.outputs.any == 'true'
         run: lhci upload --target=filesystem --outputDir=.lighthouseci/report
       - name: Post Lighthouse report to PR
-        if: always() && hashFiles('.lighthouseci/report/manifest.json') != ''
+        if: always() && (steps.pages.outputs.any == 'false' || hashFiles('.lighthouseci/report/manifest.json') != '')
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const fs = require('fs');
             const marker = '<!-- LIGHTHOUSE_REPORT_COMMENT -->';
-            const manifest = JSON.parse(fs.readFileSync('.lighthouseci/report/manifest.json', 'utf8'));
-            const run = manifest.find(r => r.isRepresentativeRun) || manifest[0];
-            const lhr = JSON.parse(fs.readFileSync(run.jsonPath, 'utf8'));
-            const icon = score => score >= 0.9 ? '🟢' : score >= 0.85 ? '🟠' : '🔴';
-            const rows = Object.values(lhr.categories).map(cat => {
-              const score = Math.round(cat.score * 100);
-              return `| ${cat.title} | ${icon(cat.score)} ${score} |`;
-            });
-            const linksPath = '.lighthouseci/links.json';
-            const links = fs.existsSync(linksPath) ? Object.values(JSON.parse(fs.readFileSync(linksPath, 'utf8'))) : [];
-            const reportLink = links.length ? ` [Full report](${links[0]}).` : '';
             const sha = context.payload.pull_request.head.sha.slice(0, 7);
-            const body = [
-              marker,
-              '## Lighthouse report',
-              '',
-              '| Category | Score |',
-              '|---|---|',
-              ...rows,
-              '',
-              '🟢 90+ · 🟠 85–89 (warning) · 🔴 below 85 (fails CI)',
-              '',
-              `_Median of ${manifest.length} runs on ${sha}.${reportLink} [Workflow run](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})._`,
-            ].join('\n');
+            const runLink = `[Workflow run](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
+            let body;
+            if ('${{ steps.pages.outputs.any }}' !== 'true') {
+              body = [
+                marker,
+                '## Lighthouse report',
+                '',
+                `No audited page changed on ${sha}, so Lighthouse was skipped. ${runLink}.`,
+              ].join('\n');
+            } else {
+              const manifest = JSON.parse(fs.readFileSync('.lighthouseci/report/manifest.json', 'utf8'));
+              const icon = score => score >= 0.9 ? '🟢' : score >= 0.85 ? '🟠' : '🔴';
+              const cell = score => `${icon(score)} ${Math.round(score * 100)}`;
+              const byUrl = new Map();
+              for (const r of manifest) {
+                if (!byUrl.has(r.url) || r.isRepresentativeRun) byUrl.set(r.url, r);
+              }
+              const rows = [...byUrl.values()].map(run => {
+                const c = JSON.parse(fs.readFileSync(run.jsonPath, 'utf8')).categories;
+                const path = new URL(run.url).pathname;
+                return `| \`${path}\` | ${cell(c.performance.score)} | ${cell(c.accessibility.score)} | ${cell(c['best-practices'].score)} | ${cell(c.seo.score)} |`;
+              });
+              const linksPath = '.lighthouseci/links.json';
+              const links = fs.existsSync(linksPath) ? Object.values(JSON.parse(fs.readFileSync(linksPath, 'utf8'))) : [];
+              const reportLink = links.length ? ` [Full report](${links[0]}).` : '';
+              body = [
+                marker,
+                '## Lighthouse report',
+                '',
+                '| Page | Performance | Accessibility | Best practices | SEO |',
+                '|---|---|---|---|---|',
+                ...rows,
+                '',
+                '🟢 90+ · 🟠 85–89 (warning) · 🔴 below 85 (fails CI)',
+                '',
+                `_Median of ${manifest.length / byUrl.size} runs per page on ${sha}.${reportLink} ${runLink}._`,
+              ].join('\n');
+            }
             const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -272,7 +324,7 @@ jobs:
               });
             }
       - name: Stop local server
-        if: always()
+        if: always() && steps.pages.outputs.any == 'true'
         run: kill $(cat /tmp/server.pid) || true
 
   deploy-production:
