@@ -2319,8 +2319,9 @@ Part 2: the site's own rules (formerly custom.css)
   margin-bottom: 48px;
   background-color: #66023c;
 }
-/* The homepage panel overlaps the banner's foot. */
-.hero-banner-home {
+/* The homepage panel and the Play-Along Session card overlap the banner's foot. */
+.hero-banner-home,
+.hero-banner-session {
   margin-bottom: 0;
 }
 .hero-banner-bg {
@@ -2350,7 +2351,8 @@ Part 2: the site's own rules (formerly custom.css)
   padding: 64px 20px;
   text-align: center;
 }
-.hero-banner-home .hero-banner-content {
+.hero-banner-home .hero-banner-content,
+.hero-banner-session .hero-banner-content {
   padding: 72px 20px 136px;
 }
 .hero-title {
@@ -2597,13 +2599,15 @@ Part 2: the site's own rules (formerly custom.css)
   .hero-banner {
     margin-bottom: 32px;
   }
-  .hero-banner-home {
+  .hero-banner-home,
+  .hero-banner-session {
     margin-bottom: 0;
   }
   .hero-banner-content {
     padding: 40px 16px;
   }
-  .hero-banner-home .hero-banner-content {
+  .hero-banner-home .hero-banner-content,
+  .hero-banner-session .hero-banner-content {
     padding: 32px 16px 80px;
   }
   .hero-title {
@@ -3264,10 +3268,104 @@ Part 2: the site's own rules (formerly custom.css)
   white-space: nowrap;
 }
 
-/* Play-Along Session page: this week's session above the map */
-.session-next-event {
-  max-width: 600px;
-  margin: 0 auto 24px;
+/* Play-Along Session page. The next session overlaps the banner's foot, in the
+   Book Us column (790px of copy inside the 820px row), with its two buttons. */
+.session-next {
+  position: relative;
+  z-index: 2;
+  max-width: 790px;
+  margin: -80px auto 40px;
+}
+.session-next .next-event {
+  min-height: 0;
+  margin: 0;
+  padding: 24px 28px;
+  box-shadow: 2px 2px 6px 0 rgba(0, 0, 0, 0.2);
+}
+.session-next .next-event-headline {
+  font-size: 24px;
+  line-height: 32px;
+}
+.session-next-actions,
+.session-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.session-band-actions {
+  margin-top: 0;
+}
+
+/* The FAQ: one Book Us disclosure per question, stacked between hairlines. */
+.session-faq {
+  max-width: 790px;
+  margin: 0 auto 70px;
+}
+.entry-content .session-faq .section-heading {
+  margin-bottom: 20px;
+  text-align: left;
+  letter-spacing: 0;
+}
+.entry-content .session-faq .offer-details {
+  margin: 0;
+}
+.entry-content .session-faq .offer-details + .offer-details {
+  border-top: 0;
+}
+.session-faq-answer {
+  padding: 12px 0 0;
+}
+.entry-content .session-faq-answer p {
+  margin: 0 0 13px;
+}
+
+/* Links in the page's copy: dark text with the orange as an underline, since
+   orange text on white is 2.08:1. */
+.session-page .entry-content p a,
+.session-page .entry-content dd a {
+  color: #293340;
+  text-decoration: underline;
+  text-decoration-color: #efa537;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.session-page .entry-content p a:hover,
+.session-page .entry-content dd a:hover {
+  color: #66023c;
+  text-decoration-color: #66023c;
+}
+
+/* The closing band's copy lines up with the column above it. */
+.session-page .home-band-inner {
+  max-width: 830px;
+}
+
+@media (max-width: 767px) {
+  /* Inset like the rows' copy, which sits 15px inside the site container. */
+  .session-next {
+    margin: -48px 15px 32px;
+  }
+  .session-faq {
+    margin-left: 15px;
+    margin-right: 15px;
+  }
+  .session-next .next-event {
+    padding: 20px;
+  }
+  .session-next .next-event-headline {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+/* The menu marks the page you're on with an orange underline. */
+.main-menu a[aria-current="page"] span,
+.header_mobile li a[aria-current="page"] span {
+  text-decoration: underline;
+  text-decoration-color: #efa537;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
 }
 
 /* Header menu button: a real button, reset to look like the theme's icon */
