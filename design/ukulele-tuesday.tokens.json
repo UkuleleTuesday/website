@@ -50,15 +50,7 @@
           "components": [0.1137, 0.6941, 0.6784],
           "hex": "#1db1ad"
         },
-        "$description": "The logo mark's teal. Left in the system for 'Other' events and the desktop nav hover. White on it is 2.64:1, so it never carries text."
-      },
-      "teal-bright": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.1137, 0.7686, 0.702],
-          "hex": "#1dc4b3"
-        },
-        "$description": "Header social icons on the green bar (3.14:1, passes the 3:1 floor for icons)."
+        "$description": "The logo mark's teal, and the 'Other' event bar. Nothing else: white on it is 2.64:1 and it is 2.60:1 on the green header, so it never carries text or icons."
       }
     },
     "tint": {
@@ -86,7 +78,7 @@
           "components": [0.1608, 0.2, 0.251],
           "hex": "#293340"
         },
-        "$description": "H1 to H5 on white, the next-session headline, the event day number and bold lead-ins (12.79:1 on white)."
+        "$description": "Headings, bold lead-ins, the next-session headline, event titles and dates, and text links (12.79:1 on white, 12.15:1 on surface.subtle)."
       },
       "body": {
         "$value": {
@@ -94,31 +86,15 @@
           "components": [0.4275, 0.4667, 0.5137],
           "hex": "#6d7783"
         },
-        "$description": "Running text, form labels on white, captions and fact labels. 4.55:1 on white only: don't put it on tints or grey."
-      },
-      "strong": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.2, 0.2, 0.2],
-          "hex": "#333333"
-        },
-        "$description": "Event titles, the next-session detail line and calendar weekday labels (12.00:1 on surface.event)."
+        "$description": "Running text, form labels on white, captions and fact labels. 4.55:1 on white only: on grey or a tint use ink.muted."
       },
       "muted": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.4, 0.4, 0.4],
-          "hex": "#666666"
-        },
-        "$description": "Event location and the loading and empty calendar messages (5.45:1 on surface.event)."
-      },
-      "description": {
         "$value": {
           "colorSpace": "srgb",
           "components": [0.3333, 0.3333, 0.3333],
           "hex": "#555555"
         },
-        "$description": "Event time, month, expanded descriptions and the calendar error message (7.08:1 on surface.event)."
+        "$description": "Secondary text on surface.subtle and tints: event time, location, descriptions and the calendar's loading, empty and error messages (7.08:1 on surface.subtle)."
       },
       "on-color": {
         "$value": {
@@ -136,39 +112,15 @@
           "components": [1, 1, 1],
           "hex": "#ffffff"
         },
-        "$description": "The page, the session panel, inputs and light buttons."
+        "$description": "The page, the session panel, inputs and light buttons. The body behind it is brand.green."
       },
-      "event": {
+      "subtle": {
         "$value": {
           "colorSpace": "srgb",
           "components": [0.9765, 0.9765, 0.9765],
           "hex": "#f9f9f9"
         },
-        "$description": "Calendar event cards, the calendar error box and the hover of homepage event rows."
-      },
-      "event-hover": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.9412, 0.9412, 0.9412],
-          "hex": "#f0f0f0"
-        },
-        "$description": "Calendar event cards on hover (outside the homepage)."
-      },
-      "map": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.9686, 0.9686, 0.9686],
-          "hex": "#f7f7f7"
-        },
-        "$description": "The 5px frame round the embedded Google map."
-      },
-      "backdrop": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0, 0.4078, 0.3765],
-          "hex": "#006860"
-        },
-        "$description": "Body background behind the white page. Only shows on overscroll."
+        "$description": "The one grey ground: calendar event cards and the error box, the hover of homepage event rows, and the frame round the embedded map."
       }
     },
     "line": {
@@ -178,32 +130,15 @@
           "components": [0.8745, 0.8902, 0.902],
           "hex": "#dfe3e6"
         },
-        "$description": "Section-header rules, homepage event rows, the session-panel divider and the disclosure and fact rules. Structure only: 1.29:1, never a control border."
+        "$description": "Every structural rule: section headers, homepage event rows, the session-panel divider, offer details, tables and the rule under the header. Structure only (1.29:1), never a control border."
       },
-      "input": {
+      "control": {
         "$value": {
           "colorSpace": "srgb",
-          "components": [0.9294, 0.9412, 0.9686],
-          "hex": "#edf0f7"
+          "components": [0.5412, 0.5804, 0.6275],
+          "hex": "#8a94a0"
         },
-        "$description": "Borders of inputs, selects and textareas. 1.14:1 on white, below the 3:1 control-border floor (flagged)."
-      },
-      "table": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.9216, 0.9216, 0.9216],
-          "hex": "#ebebeb"
-        },
-        "$description": "Table cell borders in post content and the header social-icon rings."
-      },
-      "header": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.9216, 0.9216, 0.9216],
-          "alpha": 0.5,
-          "hex": "#ebebeb"
-        },
-        "$description": "The 1px rule under the header bar."
+        "$description": "Borders of inputs, selects and textareas: 3.08:1 on white, above the 3:1 floor for controls (#141). Inputs turn brand.orange on focus."
       },
       "on-color": {
         "$value": {
@@ -315,15 +250,15 @@
       },
       "heading": {
         "$value": ["Quicksand", "sans-serif"],
-        "$description": "H2s, the nav, the phone menu, form submit and the event day number. Google Fonts, weights 600 and 700."
+        "$description": "Headings: typography.heading-xl and heading-l (H2s, the calendar day number). Google Fonts, weights 600 and 700."
       },
       "body": {
         "$value": ["Poppins", "sans-serif"],
-        "$description": "Everything else, including buttons. Google Fonts, weights 400, 500, 600 and 700."
+        "$description": "Everything else, including buttons, labels, the nav and the next-session headline. Google Fonts, weights 400, 500, 600 and 700."
       },
       "mono": {
         "$value": ["Monaco", "Consolas", "Andale Mono", "DejaVu Sans Mono", "monospace"],
-        "$description": "code, tt and var in content."
+        "$description": "code, tt and var in content, at typography.body size."
       }
     },
     "weight": {
@@ -344,8 +279,8 @@
   },
   "typography": {
     "$type": "typography",
-    "$description": "Text styles. lineHeight is a multiple of fontSize (W3C typography type); the px value is in the description where it matters. Uppercase and italic are set in CSS, which the format can't express.",
-    "h1": {
+    "$description": "The type scale: nine styles, two of which step down on smaller screens. lineHeight is a multiple of fontSize (W3C typography type); tokens.css gives it in px. Uppercase, italic and weight variants are set in CSS.",
+    "display": {
       "$value": {
         "fontFamily": "{font.family.display}",
         "fontSize": {
@@ -359,9 +294,9 @@
         },
         "lineHeight": 1.2
       },
-      "$description": "Page-banner H1 on desktop: ink.on-color, centred, on the tinted photo. 60/72px."
+      "$description": "The page-banner H1, white on the tinted photo. Never anything else. 60/72px."
     },
-    "h1-tablet": {
+    "display-tablet": {
       "$value": {
         "fontFamily": "{font.family.display}",
         "fontSize": {
@@ -375,9 +310,9 @@
         },
         "lineHeight": 1.1667
       },
-      "$description": "Page-banner H1 at breakpoint.banner-type (1080px) and below. 48/56px."
+      "$description": "display at breakpoint.banner-type (1080px) and below. 48/56px."
     },
-    "h1-phone": {
+    "display-phone": {
       "$value": {
         "fontFamily": "{font.family.display}",
         "fontSize": {
@@ -389,11 +324,11 @@
           "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.1667
+        "lineHeight": 1.2222
       },
-      "$description": "Page-banner H1 at breakpoint.columns (767px) and below. 36/42px."
+      "$description": "display at breakpoint.columns (767px) and below. 36/44px."
     },
-    "h2-band": {
+    "heading-xl": {
       "$value": {
         "fontFamily": "{font.family.heading}",
         "fontSize": {
@@ -405,11 +340,11 @@
           "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.1667
+        "lineHeight": 1.2222
       },
-      "$description": "The heading of the Book Us enquiry band: ink.on-color on brand.maroon. 36/42px."
+      "$description": "The Book Us enquiry band heading. 36/44px."
     },
-    "h2": {
+    "heading-l": {
       "$value": {
         "fontFamily": "{font.family.heading}",
         "fontSize": {
@@ -423,13 +358,13 @@
         },
         "lineHeight": 1.2
       },
-      "$description": "Section headings in ink.heading, and band headings in ink.on-color. 31px below in running content. 30/36px."
+      "$description": "H2: section, offer and band headings. 30/36px."
     },
-    "h2-phone": {
+    "heading-l-phone": {
       "$value": {
         "fontFamily": "{font.family.heading}",
         "fontSize": {
-          "value": 26,
+          "value": 24,
           "unit": "px"
         },
         "fontWeight": "{font.weight.bold}",
@@ -437,45 +372,13 @@
           "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.2308
+        "lineHeight": 1.3333
       },
-      "$description": "Homepage section and band headings at breakpoint.columns and below. 26/32px."
+      "$description": "heading-l at breakpoint.columns and below, and the Play-Along card headline. 24/32px."
     },
-    "event-day": {
+    "heading-m": {
       "$value": {
-        "fontFamily": "{font.family.heading}",
-        "fontSize": {
-          "value": 26,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.bold}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.1538
-      },
-      "$description": "The day number in a calendar event's date block, ink.heading. 26/30px."
-    },
-    "nav": {
-      "$value": {
-        "fontFamily": "{font.family.heading}",
-        "fontSize": {
-          "value": 13,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.semibold}",
-        "letterSpacing": {
-          "value": 1,
-          "unit": "px"
-        },
-        "lineHeight": 1.8462
-      },
-      "$description": "Desktop nav labels: uppercase, ink.on-color on brand.green, brand.teal on hover. 13px, inheriting the body's 24px line height."
-    },
-    "mobile-nav": {
-      "$value": {
-        "fontFamily": "{font.family.heading}",
+        "fontFamily": "{font.family.body}",
         "fontSize": {
           "value": 20,
           "unit": "px"
@@ -487,39 +390,7 @@
         },
         "lineHeight": 1.4
       },
-      "$description": "Phone-menu items: ink.on-color on brand.green, not uppercased. 20/28px."
-    },
-    "submit": {
-      "$value": {
-        "fontFamily": "{font.family.heading}",
-        "fontSize": {
-          "value": 15,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.semibold}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.6
-      },
-      "$description": "Form submit label (\"Send\"), not uppercased. 15px, inheriting the body's 24px line height."
-    },
-    "h5": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 18,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.bold}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.5
-      },
-      "$description": "Minor headings. 19px below. 18/27px."
+      "$description": "The next-session headline and the phone-menu items. 20/28px."
     },
     "lead": {
       "$value": {
@@ -533,153 +404,25 @@
           "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.4444
+        "lineHeight": 1.5556
       },
-      "$description": "Page-banner subtitle under the H1: ink.on-color, at most 640px wide. 18/26px."
-    },
-    "session-headline-large": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 24,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.bold}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.3333
-      },
-      "$description": "The next-session card's headline on the Play-Along Session page, where it opens the page (typography.session-headline at 767px and below). 24/32px."
-    },
-    "session-headline": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 20,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.bold}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.4
-      },
-      "$description": "First line of the next-session card, ink.heading (brand.maroon when there's no session). 20/28px."
-    },
-    "event-title": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 18,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.medium}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.3333
-      },
-      "$description": "Calendar event title, ink.strong (16px at 768px and below). 18/24px."
-    },
-    "body-large": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 16,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.regular}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.625
-      },
-      "$description": "The first-timer's facts in the homepage session panel. 16/26px."
+      "$description": "Banner subtitles; in bold for minor headings (H5), in medium for event titles. 18/28px."
     },
     "body": {
       "$value": {
         "fontFamily": "{font.family.body}",
         "fontSize": {
-          "value": 15,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.regular}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.6
-      },
-      "$description": "All running text, in ink.body. Paragraphs are 17px apart. 15/24px."
-    },
-    "session-detail": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 15,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.regular}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.4667
-      },
-      "$description": "Second line of the next-session card, ink.strong. 15/22px."
-    },
-    "link-strong": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 15,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.semibold}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.6
-      },
-      "$description": "Next-session card links (\"Directions\"): a text link (color.role.link) in semibold. 15px, inheriting the body's 24px line height."
-    },
-    "button": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 15,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.bold}",
-        "letterSpacing": {
-          "value": 0.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.3333
-      },
-      "$description": "Every .button: uppercase by CSS, written in sentence case. 15/20px."
-    },
-    "footer-title": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
           "value": 16,
           "unit": "px"
         },
-        "fontWeight": "{font.weight.bold}",
+        "fontWeight": "{font.weight.regular}",
         "letterSpacing": {
-          "value": 1,
+          "value": 0,
           "unit": "px"
         },
         "lineHeight": 1.5
       },
-      "$description": "Footer column headings: uppercase, ink.on-color, 40px below. 16px, inheriting the body's 24px line height."
+      "$description": "All running text, in ink.body. Paragraphs are 16px apart. 16/24px."
     },
     "small": {
       "$value": {
@@ -693,59 +436,27 @@
           "value": 0,
           "unit": "px"
         },
-        "lineHeight": 1.7143
+        "lineHeight": 1.4286
       },
-      "$description": "Promo bar, calendar legend and event location (13px at 768px and below). 14/24px."
+      "$description": "Secondary lines: the promo bar, legend, event time and location, copyright; italic for captions. 14/20px."
     },
-    "event-time": {
+    "label": {
       "$value": {
         "fontFamily": "{font.family.body}",
         "fontSize": {
           "value": 14,
           "unit": "px"
         },
-        "fontWeight": "{font.weight.regular}",
+        "fontWeight": "{font.weight.bold}",
         "letterSpacing": {
-          "value": 0,
+          "value": 0.5,
           "unit": "px"
         },
         "lineHeight": 1.4286
       },
-      "$description": "Event time and expanded description, ink.description. 14/20px."
+      "$description": "Buttons, form submit, nav and footer titles, uppercase (the nav and footer titles in semibold with 1px tracking). 14/20px."
     },
-    "caption": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 13,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.regular}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.4615
-      },
-      "$description": "Figure captions: italic, ink.body. 13/19px."
-    },
-    "footer-meta": {
-      "$value": {
-        "fontFamily": "{font.family.body}",
-        "fontSize": {
-          "value": 13,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.regular}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.8462
-      },
-      "$description": "Copyright in the footer strip, footer.ink. 13px, inheriting the body's 24px line height."
-    },
-    "label": {
+    "label-s": {
       "$value": {
         "fontFamily": "{font.family.body}",
         "fontSize": {
@@ -759,283 +470,120 @@
         },
         "lineHeight": 1.3333
       },
-      "$description": "Weekday and month in a calendar date block: uppercase (the month in regular weight, ink.description). 12/16px."
-    },
-    "code": {
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 15,
-          "unit": "px"
-        },
-        "fontWeight": "{font.weight.regular}",
-        "letterSpacing": {
-          "value": 0,
-          "unit": "px"
-        },
-        "lineHeight": 1.6
-      },
-      "$description": "code, tt and var in content. 15/24px."
+      "$description": "The weekday and month in a calendar date block, uppercase. 12/16px."
     }
   },
   "space": {
     "$type": "dimension",
-    "$description": "The site's own pixel values: there is no grid. 15px is the gutter; sections and bands use 48 to 110px.",
-    "2": {
+    "$description": "The spacing scale: 13 steps on a 4px grid. Use the nearest step; add a step only if a layout truly needs it.",
+    "4": {
       "$value": {
-        "value": 2,
+        "value": 4,
         "unit": "px"
       },
-      "$description": "Space under an event title."
-    },
-    "6": {
-      "$value": {
-        "value": 6,
-        "unit": "px"
-      },
-      "$description": "Under the event location; footer-link vertical padding."
+      "$description": "Hairline gaps: under an event title."
     },
     "8": {
       "$value": {
         "value": 8,
         "unit": "px"
       },
-      "$description": "Legend swatch to label; toggle to event title; gap in a section header."
-    },
-    "9": {
-      "$value": {
-        "value": 9,
-        "unit": "px"
-      },
-      "$description": "Vertical padding of each row in the offer-details facts table."
-    },
-    "10": {
-      "$value": {
-        "value": 10,
-        "unit": "px"
-      },
-      "$description": "Promo-bar padding, above captions, disclosure-summary padding."
+      "$description": "Tight gaps: legend swatch to label, toggle to title, inside a section header."
     },
     "12": {
       "$value": {
         "value": 12,
         "unit": "px"
       },
-      "$description": "Between calendar cards; between the two panel buttons; next-session card vertical padding; under the banner H1."
-    },
-    "13": {
-      "$value": {
-        "value": 13,
-        "unit": "px"
-      },
-      "$description": "Between paragraphs in a Play-Along Session FAQ answer."
-    },
-    "14": {
-      "$value": {
-        "value": 14,
-        "unit": "px"
-      },
-      "$description": "Button vertical padding."
-    },
-    "15": {
-      "$value": {
-        "value": 15,
-        "unit": "px"
-      },
-      "$description": "The gutter: column padding, phone container padding, offer-column side padding."
+      "$description": "Between related lines and stacked buttons; card vertical padding; under the banner H1."
     },
     "16": {
       "$value": {
         "value": 16,
         "unit": "px"
       },
-      "$description": "Section-header padding; gap inside band items and the Book Us block; phone banner side padding; homepage event-row padding."
-    },
-    "18": {
-      "$value": {
-        "value": 18,
-        "unit": "px"
-      },
-      "$description": "Next-session card side padding; above the session-panel facts."
+      "$description": "The gutter and the default gap: column and phone padding, button vertical padding, paragraph spacing, section-header padding."
     },
     "20": {
       "$value": {
         "value": 20,
         "unit": "px"
       },
-      "$description": "Legend gap, event-card side padding and date-block gap, phone session-panel padding, banner side padding, fact-column gap."
+      "$description": "Banner side padding, phone panel padding, card side padding, fact-column gap."
     },
     "24": {
       "$value": {
         "value": 24,
         "unit": "px"
       },
-      "$description": "Session-panel and Book Us block gaps; above the \"Show more events\" button."
-    },
-    "25": {
-      "$value": {
-        "value": 25,
-        "unit": "px"
-      },
-      "$description": "Under framed media on Book Us; between content rows."
-    },
-    "28": {
-      "$value": {
-        "value": 28,
-        "unit": "px"
-      },
-      "$description": "Session-panel vertical padding; above the Book Us block."
+      "$description": "Between blocks inside a panel or section; under framed media."
     },
     "32": {
       "$value": {
         "value": 32,
         "unit": "px"
       },
-      "$description": "Button horizontal padding; session-panel side padding; banner margin on phones."
-    },
-    "35": {
-      "$value": {
-        "value": 35,
-        "unit": "px"
-      },
-      "$description": "Under each content element and the offer details."
+      "$description": "Button side padding, panel side padding, under content elements, phone banner margin."
     },
     "40": {
       "$value": {
         "value": 40,
         "unit": "px"
       },
-      "$description": "Desktop container side padding; between offers; gap between session-panel columns and band items."
+      "$description": "Desktop container padding, between offers, between panel columns and band items."
     },
     "48": {
       "$value": {
         "value": 48,
         "unit": "px"
       },
-      "$description": "Under a page banner; homepage section top padding on phones."
-    },
-    "50": {
-      "$value": {
-        "value": 50,
-        "unit": "px"
-      },
-      "$description": "Top padding of a colour band (before the wave adds more)."
-    },
-    "55": {
-      "$value": {
-        "value": 55,
-        "unit": "px"
-      },
-      "$description": "Under the songbook button row (.mb-55)."
-    },
-    "56": {
-      "$value": {
-        "value": 56,
-        "unit": "px"
-      },
-      "$description": "Under the last homepage section and at the foot of the homepage band, on phones."
-    },
-    "60": {
-      "$value": {
-        "value": 60,
-        "unit": "px"
-      },
-      "$description": "Bottom padding of a colour band; footer vertical padding."
+      "$description": "Under a page banner, top padding of a colour band, homepage sections on phones."
     },
     "64": {
       "$value": {
         "value": 64,
         "unit": "px"
       },
-      "$description": "Page-banner vertical padding; gap between the two band items."
-    },
-    "70": {
-      "$value": {
-        "value": 70,
-        "unit": "px"
-      },
-      "$description": "Under the Play-Along Session FAQ."
-    },
-    "72": {
-      "$value": {
-        "value": 72,
-        "unit": "px"
-      },
-      "$description": "Homepage section top padding; homepage band bottom padding; home banner top padding."
+      "$description": "Page-banner padding, between band items, bottom padding of a colour band, under the Play-Along FAQ."
     },
     "80": {
       "$value": {
         "value": 80,
         "unit": "px"
       },
-      "$description": "How far the session panel overlaps the home banner (48px on phones)."
+      "$description": "Homepage section top padding, how far a panel overlaps the banner."
     },
-    "88": {
+    "96": {
       "$value": {
-        "value": 88,
+        "value": 96,
         "unit": "px"
       },
-      "$description": "Under the last homepage section."
+      "$description": "Colour-band top padding (with the wave), under the last homepage section."
     },
-    "90": {
+    "128": {
       "$value": {
-        "value": 90,
+        "value": 128,
         "unit": "px"
       },
-      "$description": "Homepage band top padding on phones, leaving room for the wave."
-    },
-    "100": {
-      "$value": {
-        "value": 100,
-        "unit": "px"
-      },
-      "$description": "Book Us enquiry band top padding, leaving room for the wave."
-    },
-    "110": {
-      "$value": {
-        "value": 110,
-        "unit": "px"
-      },
-      "$description": "Homepage band top padding, leaving room for the wave."
-    },
-    "136": {
-      "$value": {
-        "value": 136,
-        "unit": "px"
-      },
-      "$description": "Home and Play-Along Session banners' bottom padding, leaving room for the overlapping panel (80px on phones)."
+      "$description": "Home and Play-Along banners’ bottom padding, leaving room for the overlapping panel."
     }
   },
   "radius": {
     "$type": "dimension",
-    "$description": "Pills for actions, 10px for frames and panels, 4px for calendar facts.",
-    "bar": {
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      },
-      "$description": "Calendar legend swatches (20 × 4px)."
-    },
-    "card": {
+    "$description": "Three radii: small for calendar facts, large for frames and panels, pill for actions.",
+    "small": {
       "$value": {
         "value": 4,
         "unit": "px"
       },
-      "$description": "Calendar event cards, the next-session card and the error box."
+      "$description": "Calendar event cards and legend swatches, the next-session card, the error box."
     },
-    "frame": {
-      "$value": {
-        "value": 10,
-        "unit": "px"
-      },
-      "$description": "Framed photos and videos, and the homepage session panel."
-    },
-    "embed": {
+    "large": {
       "$value": {
         "value": 12,
         "unit": "px"
       },
-      "$description": "The Spotify embed on the Songbook page."
+      "$description": "Framed photos and videos, the homepage session panel, embeds."
     },
     "pill": {
       "$value": {
@@ -1047,13 +595,20 @@
   },
   "border": {
     "$type": "dimension",
-    "$description": "Border widths.",
-    "frame": {
+    "$description": "Four border widths.",
+    "hairline": {
       "$value": {
-        "value": 15,
+        "value": 1,
         "unit": "px"
       },
-      "$description": "The coloured frame round photos and videos: brand.green, brand.orange or brand.maroon."
+      "$description": "Every line.* rule and control border."
+    },
+    "thin": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Button borders, the focus ring (offset 2px) and the text-link underline."
     },
     "accent": {
       "$value": {
@@ -1062,96 +617,22 @@
       },
       "$description": "The coloured left bar of calendar events and the next-session card."
     },
-    "button": {
+    "frame": {
       "$value": {
-        "value": 2,
+        "value": 16,
         "unit": "px"
       },
-      "$description": "Every button's border, so filled and outline buttons are the same size."
-    },
-    "focus": {
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      },
-      "$description": "Focus outline width, offset 2px."
-    },
-    "link-underline": {
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      },
-      "$description": "Thickness of the text-link underline."
-    },
-    "hairline": {
-      "$value": {
-        "value": 1,
-        "unit": "px"
-      },
-      "$description": "Inputs, the header rule and every line.* rule."
+      "$description": "The coloured frame round photos and videos: brand.green, brand.orange or brand.maroon."
     }
   },
   "shadow": {
     "$type": "shadow",
-    "$description": "Soft, black-only shadows.",
-    "button": {
-      "$value": [
-        {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [0, 0, 0],
-            "alpha": 0.05,
-            "hex": "#000000"
-          },
-          "offsetX": {
-            "value": 0,
-            "unit": "px"
-          },
-          "offsetY": {
-            "value": 14,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 28,
-            "unit": "px"
-          },
-          "spread": {
-            "value": 0,
-            "unit": "px"
-          }
-        },
-        {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [0, 0, 0],
-            "alpha": 0.05,
-            "hex": "#000000"
-          },
-          "offsetX": {
-            "value": 0,
-            "unit": "px"
-          },
-          "offsetY": {
-            "value": 10,
-            "unit": "px"
-          },
-          "blur": {
-            "value": 10,
-            "unit": "px"
-          },
-          "spread": {
-            "value": 0,
-            "unit": "px"
-          }
-        }
-      ],
-      "$description": "button-primary at rest; it goes on hover."
-    },
+    "$description": "Two soft, black shadows.",
     "raised": {
       "$value": {
         "color": {
           "colorSpace": "srgb",
-          "components": [0, 0, 0],
+          "components": [0.0, 0.0, 0.0],
           "alpha": 0.2,
           "hex": "#000000"
         },
@@ -1172,41 +653,14 @@
           "unit": "px"
         }
       },
-      "$description": "The homepage session panel, lifted over the banner."
+      "$description": "Panels lifted over the banner: the homepage session panel and the Play-Along card."
     },
-    "header": {
+    "subtle": {
       "$value": {
         "color": {
           "colorSpace": "srgb",
-          "components": [0, 0, 0],
-          "alpha": 0.07,
-          "hex": "#000000"
-        },
-        "offsetX": {
-          "value": 0,
-          "unit": "px"
-        },
-        "offsetY": {
-          "value": 0,
-          "unit": "px"
-        },
-        "blur": {
-          "value": 8,
-          "unit": "px"
-        },
-        "spread": {
-          "value": 0,
-          "unit": "px"
-        }
-      },
-      "$description": "Under the sticky header bar."
-    },
-    "event-hover": {
-      "$value": {
-        "color": {
-          "colorSpace": "srgb",
-          "components": [0, 0, 0],
-          "alpha": 0.1,
+          "components": [0.0, 0.0, 0.0],
+          "alpha": 0.08,
           "hex": "#000000"
         },
         "offsetX": {
@@ -1226,7 +680,7 @@
           "unit": "px"
         }
       },
-      "$description": "Calendar event cards on hover (outside the homepage)."
+      "$description": "A primary button at rest (it goes on hover), the sticky header, a calendar card on hover."
     }
   },
   "size": {
@@ -1295,16 +749,9 @@
       },
       "$description": "Max width of a banner subtitle."
     },
-    "session-card": {
-      "$value": {
-        "value": 600,
-        "unit": "px"
-      },
-      "$description": "Max width of the next-session card on the Play-Along Session page."
-    },
     "session-card-min-height": {
       "$value": {
-        "value": 78,
+        "value": 80,
         "unit": "px"
       },
       "$description": "Min height of the next-session card, so filling it from the calendar doesn't shift the page."
@@ -1431,7 +878,7 @@
     }
   },
   "component": {
-    "$description": "Component tokens, as aliases of the tokens above. DESIGN.md describes each component in full.",
+    "$description": "A few component tokens, as aliases of the tokens above. DESIGN.md describes every component in full.",
     "button-primary": {
       "backgroundColor": {
         "$type": "color",
@@ -1443,7 +890,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$value": "{typography.button}"
+        "$value": "{typography.label}"
       },
       "rounded": {
         "$type": "dimension",
@@ -1451,17 +898,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{space.14}"
-      }
-    },
-    "button-primary-hover": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
+        "$value": "{space.16}"
       }
     },
     "button-secondary": {
@@ -1473,13 +910,9 @@
         "$type": "color",
         "$value": "{color.brand.green}"
       },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.brand.green}"
-      },
       "typography": {
         "$type": "typography",
-        "$value": "{typography.button}"
+        "$value": "{typography.label}"
       },
       "rounded": {
         "$type": "dimension",
@@ -1487,20 +920,10 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{space.14}"
+        "$value": "{space.16}"
       }
     },
-    "button-secondary-hover": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.green}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      }
-    },
-    "button-light": {
+    "button-on-color": {
       "backgroundColor": {
         "$type": "color",
         "$value": "{color.surface.page}"
@@ -1511,7 +934,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$value": "{typography.button}"
+        "$value": "{typography.label}"
       },
       "rounded": {
         "$type": "dimension",
@@ -1519,283 +942,47 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{space.14}"
+        "$value": "{space.16}"
       }
     },
-    "button-light-hover": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      }
-    },
-    "button-outline-light": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.button}"
-      },
-      "rounded": {
-        "$type": "dimension",
-        "$value": "{radius.pill}"
-      },
-      "padding": {
-        "$type": "dimension",
-        "$value": "{space.14}"
-      }
-    },
-    "button-outline-light-hover": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.surface.page}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      }
-    },
-    "form-submit": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.green}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.submit}"
-      },
-      "rounded": {
-        "$type": "dimension",
-        "$value": "{radius.pill}"
-      }
-    },
-    "page-banner": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.h1}"
-      },
-      "padding": {
-        "$type": "dimension",
-        "$value": "{space.64}"
-      }
-    },
-    "session-panel": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.surface.page}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.body}"
-      },
-      "rounded": {
-        "$type": "dimension",
-        "$value": "{radius.frame}"
-      },
-      "padding": {
-        "$type": "dimension",
-        "$value": "{space.28}"
-      },
-      "width": {
-        "$type": "dimension",
-        "$value": "{size.session-panel}"
-      }
-    },
-    "next-session": {
+    "card": {
       "backgroundColor": {
         "$type": "color",
         "$value": "{color.tint.orange}"
       },
       "textColor": {
         "$type": "color",
-        "$value": "{color.ink.strong}"
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.brand.orange}"
+        "$value": "{color.ink.heading}"
       },
       "typography": {
         "$type": "typography",
-        "$value": "{typography.session-headline}"
+        "$value": "{typography.heading-m}"
       },
       "rounded": {
         "$type": "dimension",
-        "$value": "{radius.card}"
+        "$value": "{radius.small}"
       },
       "padding": {
         "$type": "dimension",
         "$value": "{space.12}"
       }
     },
-    "next-session-skipped": {
+    "band": {
       "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.tint.maroon}"
-      },
-      "textColor": {
         "$type": "color",
         "$value": "{color.brand.maroon}"
       },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      }
-    },
-    "calendar-event": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.surface.event}"
-      },
       "textColor": {
         "$type": "color",
-        "$value": "{color.ink.strong}"
+        "$value": "{color.ink.on-color}"
       },
       "typography": {
         "$type": "typography",
-        "$value": "{typography.event-title}"
-      },
-      "rounded": {
-        "$type": "dimension",
-        "$value": "{radius.card}"
+        "$value": "{typography.heading-l}"
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{space.15}"
-      }
-    },
-    "framed-media": {
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      },
-      "rounded": {
-        "$type": "dimension",
-        "$value": "{radius.frame}"
-      }
-    },
-    "colour-band": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.h2}"
-      },
-      "padding": {
-        "$type": "dimension",
-        "$value": "{space.50}"
-      }
-    },
-    "header": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.green}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.nav}"
-      },
-      "height": {
-        "$type": "dimension",
-        "$value": "{size.header}"
-      }
-    },
-    "mobile-menu": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.green}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.mobile-nav}"
-      }
-    },
-    "promo-bar": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.brand.maroon}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.ink.on-color}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.small}"
-      },
-      "padding": {
-        "$type": "dimension",
-        "$value": "{space.10}"
-      }
-    },
-    "footer": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.footer.ground}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.footer.ink}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.body}"
-      }
-    },
-    "footer-strip": {
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{color.footer.sub-ground}"
-      },
-      "textColor": {
-        "$type": "color",
-        "$value": "{color.footer.ink}"
-      },
-      "typography": {
-        "$type": "typography",
-        "$value": "{typography.footer-meta}"
+        "$value": "{space.48}"
       }
     },
     "input": {
@@ -1806,10 +993,6 @@
       "textColor": {
         "$type": "color",
         "$value": "{color.ink.body}"
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.line.input}"
       },
       "typography": {
         "$type": "typography",

@@ -1617,39 +1617,40 @@ body {
 #1 Fonts / Typography
 --------------------------------------------------------------*/
 
+/* The type scale: typography.* in the design tokens. */
 body {
-  font-family: Poppins;
-  font-size: 15px;
-  line-height: 24px;
-  letter-spacing: 0px;
-  font-weight: 400;
+  font-family: var(--typography-body-font-family);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  font-weight: var(--typography-body-font-weight);
 }
 p {
-  margin: 0 0 17px 0;
+  margin: 0 0 var(--space-16) 0;
 }
 h1 {
-  font-family: Pattaya;
-  font-size: 60px;
-  line-height: 72px;
-  letter-spacing: 0px;
-  font-weight: 400;
-  margin-bottom: 28px;
+  font-family: var(--typography-display-font-family);
+  font-size: var(--typography-display-font-size);
+  line-height: var(--typography-display-line-height);
+  letter-spacing: var(--typography-display-letter-spacing);
+  font-weight: var(--typography-display-font-weight);
+  margin-bottom: var(--space-32);
 }
 h2 {
-  font-family: Quicksand;
-  font-size: 30px;
-  line-height: 36px;
-  letter-spacing: 0px;
-  font-weight: 700;
-  margin-bottom: 31px;
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
+  font-weight: var(--typography-heading-l-font-weight);
+  margin-bottom: var(--space-32);
 }
 h5 {
-  font-family: Poppins;
-  font-size: 18px;
-  line-height: 27px;
-  letter-spacing: 0px;
-  font-weight: 700;
-  margin-bottom: 19px;
+  font-family: var(--typography-lead-font-family);
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+  letter-spacing: var(--typography-lead-letter-spacing);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-20);
 }
 
 .main_font,
@@ -2008,19 +2009,20 @@ a:hover {
   color: var(--color-role-link-hover);
 }
 
-/* Form submit (component.form-submit in the design tokens): brand green, like
-   .button-primary in part 2, since white on the orange was 2.08:1. White on the
+/* Form submit: styled like .button-primary in part 2 (component.button-primary
+   in the design tokens), brand green with an uppercase label. White on the
    maroon band: see part 2. */
 .contact-form-btn input[type='submit'] {
   color: var(--color-ink-on-color);
   background: var(--color-brand-green);
   border-color: var(--color-brand-green);
   border-radius: var(--radius-pill);
-  font-family: var(--typography-submit-font-family);
-  font-size: var(--typography-submit-font-size);
-  font-weight: var(--typography-submit-font-weight);
-  text-transform: none;
-  letter-spacing: var(--typography-submit-letter-spacing);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  line-height: var(--typography-label-line-height);
+  text-transform: uppercase;
+  letter-spacing: var(--typography-label-letter-spacing);
 }
 
 
@@ -2031,7 +2033,7 @@ a:hover {
 }
 
 .contact-form-btn input[type='submit']:focus-visible {
-  outline: var(--border-focus) solid var(--color-role-focus);
+  outline: var(--border-thin) solid var(--color-role-focus);
   outline-offset: 2px;
 }
 
@@ -2219,8 +2221,8 @@ Part 2: the site's own rules (formerly custom.css)
 
 .section-maroon {
   background-color: var(--color-brand-maroon) !important;
-  padding-top: var(--space-50) !important;
-  padding-bottom: var(--space-60) !important;
+  padding-top: var(--space-48) !important;
+  padding-bottom: var(--space-64) !important;
 }
 
 /* Form labels sit on the maroon background: the default grey (#6d7783) is unreadable there. */
@@ -2231,12 +2233,12 @@ Part 2: the site's own rules (formerly custom.css)
 /* On the maroon band the submit button is white, like .button-light: green
    would turn maroon on hover and vanish into the band. */
 .section-maroon .contact-form-btn input[type='submit'] {
-  border: var(--border-button) solid var(--color-ink-on-color);
+  border: var(--border-thin) solid var(--color-ink-on-color);
   background: var(--color-surface-page);
   color: var(--color-brand-maroon);
 }
 .section-maroon .contact-form-btn input[type='submit']:hover {
-  border: var(--border-button) solid var(--color-ink-on-color);
+  border: var(--border-thin) solid var(--color-ink-on-color);
   background: transparent;
   color: var(--color-ink-on-color);
 }
@@ -2268,17 +2270,17 @@ Part 2: the site's own rules (formerly custom.css)
 /* Images & Borders */
 .img-border-green {
   border: var(--border-frame) solid var(--color-brand-green) !important;
-  border-radius: var(--radius-frame) !important;
+  border-radius: var(--radius-large) !important;
 }
 
 .img-border-yellow {
   border: var(--border-frame) solid var(--color-brand-orange) !important;
-  border-radius: var(--radius-frame) !important;
+  border-radius: var(--radius-large) !important;
 }
 
 .img-border-maroon {
   border: var(--border-frame) solid var(--color-brand-maroon) !important;
-  border-radius: var(--radius-frame) !important;
+  border-radius: var(--radius-large) !important;
 }
 
 /* Testimonials */
@@ -2295,7 +2297,7 @@ Part 2: the site's own rules (formerly custom.css)
 /* Misc */
 .youtube-embed {
   border: var(--border-frame) solid var(--color-brand-orange) !important;
-  border-radius: var(--radius-frame) !important;
+  border-radius: var(--radius-large) !important;
 }
 
 /* Responsive 16:9 video embeds. Wrap a YouTube <iframe> in .video-embed so it
@@ -2357,16 +2359,16 @@ Part 2: the site's own rules (formerly custom.css)
 }
 .hero-banner-home .hero-banner-content,
 .hero-banner-session .hero-banner-content {
-  padding: var(--space-72) var(--space-20) var(--space-136);
+  padding: var(--space-80) var(--space-20) var(--space-128);
 }
 .hero-title {
   margin: 0;
   color: var(--color-ink-on-color);
-  font-family: var(--typography-h1-font-family);
-  font-size: var(--typography-h1-font-size);
-  font-weight: var(--typography-h1-font-weight);
-  line-height: var(--typography-h1-line-height);
-  letter-spacing: var(--typography-h1-letter-spacing);
+  font-family: var(--typography-display-font-family);
+  font-size: var(--typography-display-font-size);
+  font-weight: var(--typography-display-font-weight);
+  line-height: var(--typography-display-line-height);
+  letter-spacing: var(--typography-display-letter-spacing);
 }
 
 /* Buttons, on every page (component.button-* in the design tokens): pills in
@@ -2376,28 +2378,28 @@ Part 2: the site's own rules (formerly custom.css)
 .entry-content .button {
   display: inline-block;
   box-sizing: border-box;
-  padding: var(--space-14) var(--space-32);
-  border: var(--border-button) solid transparent;
+  padding: var(--space-16) var(--space-32);
+  border: var(--border-thin) solid transparent;
   border-radius: var(--radius-pill);
-  font-family: var(--typography-button-font-family);
-  font-size: var(--typography-button-font-size);
-  font-weight: var(--typography-button-font-weight);
-  line-height: var(--typography-button-line-height);
-  letter-spacing: var(--typography-button-letter-spacing);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
   transition: background-color var(--transition-quick), border-color var(--transition-quick), color var(--transition-quick);
 }
 .entry-content .button:focus-visible {
-  outline: var(--border-focus) solid var(--color-role-focus);
+  outline: var(--border-thin) solid var(--color-role-focus);
   outline-offset: 2px;
 }
 .entry-content .button-primary {
   border-color: var(--color-brand-green);
   background-color: var(--color-brand-green);
   color: var(--color-ink-on-color);
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-subtle);
 }
 .entry-content .button-primary:hover {
   border-color: var(--color-brand-maroon);
@@ -2453,8 +2455,8 @@ Part 2: the site's own rules (formerly custom.css)
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-24) var(--space-40);
-  padding: var(--space-28) var(--space-32);
-  border-radius: var(--radius-frame);
+  padding: var(--space-32) var(--space-32);
+  border-radius: var(--radius-large);
   background-color: var(--color-surface-page);
   box-shadow: var(--shadow-raised);
 }
@@ -2473,10 +2475,10 @@ Part 2: the site's own rules (formerly custom.css)
 .entry-content .home-session-summary {
   flex: 1 1 100%;
   margin: 0;
-  padding-top: var(--space-18);
+  padding-top: var(--space-20);
   border-top: var(--border-hairline) solid var(--color-line-hairline);
-  font-size: var(--typography-body-large-font-size);
-  line-height: var(--typography-body-large-line-height);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
 }
 .home-session-summary strong {
   color: var(--color-ink-heading);
@@ -2485,10 +2487,10 @@ Part 2: the site's own rules (formerly custom.css)
 .home-section {
   max-width: var(--size-home-column);
   margin: 0 auto;
-  padding-top: var(--space-72);
+  padding-top: var(--space-80);
 }
 .home-section-last {
-  padding-bottom: var(--space-88);
+  padding-bottom: var(--space-96);
 }
 .home-section-header {
   display: flex;
@@ -2503,11 +2505,11 @@ Part 2: the site's own rules (formerly custom.css)
 .entry-content .home-section-title {
   margin: 0;
   color: var(--color-ink-heading);
-  font-family: var(--typography-h2-font-family);
-  font-size: var(--typography-h2-font-size);
-  font-weight: var(--typography-h2-font-weight);
-  line-height: var(--typography-h2-line-height);
-  letter-spacing: var(--typography-h2-letter-spacing);
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
 }
 .home-section .calendar-legend {
   margin: 0;
@@ -2518,7 +2520,7 @@ Part 2: the site's own rules (formerly custom.css)
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-24) var(--space-40);
-  margin-top: var(--space-28);
+  margin-top: var(--space-32);
 }
 .home-book-media {
   flex: 1 1 400px;
@@ -2529,7 +2531,7 @@ Part 2: the site's own rules (formerly custom.css)
 .home-frame {
   overflow: hidden;
   border: var(--border-frame) solid var(--color-brand-maroon);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-large);
   line-height: 0;
 }
 .home-frame img {
@@ -2540,11 +2542,11 @@ Part 2: the site's own rules (formerly custom.css)
   object-fit: cover;
 }
 .home-book-media figcaption {
-  margin-top: var(--space-10);
+  margin-top: var(--space-12);
   color: var(--color-ink-body);
-  font-size: var(--typography-caption-font-size);
+  font-size: var(--typography-small-font-size);
   font-style: italic;
-  line-height: var(--typography-caption-line-height);
+  line-height: var(--typography-small-line-height);
 }
 .home-book-copy {
   display: flex;
@@ -2560,8 +2562,8 @@ Part 2: the site's own rules (formerly custom.css)
 
 /* The wave sits in the band's top 50px; keep the headings clear of it. */
 .entry-content .home-band {
-  padding-top: var(--space-110) !important;
-  padding-bottom: var(--space-72) !important;
+  padding-top: var(--space-96) !important;
+  padding-bottom: var(--space-80) !important;
 }
 .home-band-inner {
   display: flex;
@@ -2582,11 +2584,11 @@ Part 2: the site's own rules (formerly custom.css)
 .entry-content .home-band h2 {
   margin: 0;
   color: var(--color-ink-on-color);
-  font-family: var(--typography-h2-font-family);
-  font-size: var(--typography-h2-font-size);
-  font-weight: var(--typography-h2-font-weight);
-  line-height: var(--typography-h2-line-height);
-  letter-spacing: var(--typography-h2-letter-spacing);
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+  letter-spacing: var(--typography-heading-l-letter-spacing);
   text-align: left;
 }
 .entry-content .home-band p {
@@ -2596,8 +2598,8 @@ Part 2: the site's own rules (formerly custom.css)
 
 @media (max-width: 1080px) {
   .hero-title {
-    font-size: var(--typography-h1-tablet-font-size);
-    line-height: var(--typography-h1-tablet-line-height);
+    font-size: var(--typography-display-tablet-font-size);
+    line-height: var(--typography-display-tablet-line-height);
   }
 }
 @media (max-width: 767px) {
@@ -2616,8 +2618,8 @@ Part 2: the site's own rules (formerly custom.css)
     padding: var(--space-32) var(--space-16) var(--space-80);
   }
   .hero-title {
-    font-size: var(--typography-h1-phone-font-size);
-    line-height: var(--typography-h1-phone-line-height);
+    font-size: var(--typography-display-phone-font-size);
+    line-height: var(--typography-display-phone-line-height);
   }
   .home-session {
     margin-top: calc(-1 * var(--space-48));
@@ -2642,19 +2644,19 @@ Part 2: the site's own rules (formerly custom.css)
     padding-top: var(--space-48);
   }
   .home-section-last {
-    padding-bottom: var(--space-56);
+    padding-bottom: var(--space-64);
   }
   .entry-content .home-section-title,
   .entry-content .home-band h2 {
-    font-size: var(--typography-h2-phone-font-size);
-    line-height: var(--typography-h2-phone-line-height);
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
   }
   .entry-content .home-band {
-    padding-top: var(--space-90) !important;
-    padding-bottom: var(--space-56) !important;
+    padding-top: var(--space-96) !important;
+    padding-bottom: var(--space-64) !important;
   }
   .home-band-inner {
-    padding: 0 var(--space-15);
+    padding: 0 var(--space-16);
   }
   /* On a phone every button is full width; on wider screens they keep
      their own width. */
@@ -3064,7 +3066,7 @@ Part 2: the site's own rules (formerly custom.css)
   color: var(--color-role-link);
   text-decoration: underline;
   text-decoration-color: var(--color-role-link-underline);
-  text-decoration-thickness: var(--border-link-underline);
+  text-decoration-thickness: var(--border-thin);
   text-underline-offset: var(--size-link-underline-offset);
 }
 .col-content p a:hover,
@@ -3094,16 +3096,16 @@ Part 2: the site's own rules (formerly custom.css)
 }
 
 .offer-media {
-  margin: 0 0 var(--space-25);
+  margin: 0 0 var(--space-24);
 }
 
 /* Captions read as captions: smaller, italic, centred under the frame, in the theme's label grey. */
 .offer-media figcaption {
-  margin-top: var(--space-10);
-  padding: 0 var(--space-15);
-  font-size: var(--typography-caption-font-size);
+  margin-top: var(--space-12);
+  padding: 0 var(--space-16);
+  font-size: var(--typography-small-font-size);
   font-style: italic;
-  line-height: var(--typography-caption-line-height);
+  line-height: var(--typography-small-line-height);
   color: var(--color-ink-body);
   text-align: center;
 }
@@ -3112,7 +3114,7 @@ Part 2: the site's own rules (formerly custom.css)
    the label and value pairs as a small table. Labels in the theme's label grey,
    hairline rules between rows; nothing else. */
 .entry-content .offer-details {
-  margin: 0 0 var(--space-35);
+  margin: 0 0 var(--space-32);
   border-top: var(--border-hairline) solid var(--color-line-hairline);
   border-bottom: var(--border-hairline) solid var(--color-line-hairline);
 }
@@ -3121,7 +3123,7 @@ Part 2: the site's own rules (formerly custom.css)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-10) 0;
+  padding: var(--space-12) 0;
   font-weight: var(--font-weight-bold);
   cursor: pointer;
   list-style: none;
@@ -3135,7 +3137,7 @@ Part 2: the site's own rules (formerly custom.css)
    becomes a minus says what the row does. */
 .entry-content .offer-details summary::after {
   content: "+";
-  margin-left: var(--space-15);
+  margin-left: var(--space-16);
   font-size: 22px;
   font-weight: var(--font-weight-regular);
   line-height: 1;
@@ -3151,7 +3153,7 @@ Part 2: the site's own rules (formerly custom.css)
 }
 
 .entry-content .offer-details summary:focus-visible {
-  outline: var(--border-focus) solid var(--color-role-focus);
+  outline: var(--border-thin) solid var(--color-role-focus);
   outline-offset: 2px;
 }
 
@@ -3178,7 +3180,7 @@ Part 2: the site's own rules (formerly custom.css)
 .entry-content .offer-facts dt,
 .entry-content .offer-facts dd {
   margin: 0;
-  padding: var(--space-9) 0;
+  padding: var(--space-8) 0;
   border-bottom: var(--border-hairline) solid var(--color-line-hairline);
 }
 
@@ -3203,8 +3205,8 @@ Part 2: the site's own rules (formerly custom.css)
 
 .content-row.row-flex.offer-row > .col.col-copy > .col-inner > .col-content > * {
   width: 100%;
-  padding-left: var(--space-15);
-  padding-right: var(--space-15);
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
   box-sizing: border-box;
   order: 3;
 }
@@ -3236,7 +3238,7 @@ Part 2: the site's own rules (formerly custom.css)
 
 /* The wave sits in the band's top 50px; keep the heading clear of it. */
 .entry-content #enquire.section-maroon {
-  padding-top: var(--space-100) !important;
+  padding-top: var(--space-96) !important;
 }
 
 .entry-content .banner-subtitle {
@@ -3294,12 +3296,12 @@ Part 2: the site's own rules (formerly custom.css)
 .session-next .next-event {
   min-height: 0;
   margin: 0;
-  padding: var(--space-24) var(--space-28);
+  padding: var(--space-24) var(--space-32);
   box-shadow: var(--shadow-raised);
 }
 .session-next .next-event-headline {
-  font-size: var(--typography-session-headline-large-font-size);
-  line-height: var(--typography-session-headline-large-line-height);
+  font-size: var(--typography-heading-l-phone-font-size);
+  line-height: var(--typography-heading-l-phone-line-height);
 }
 .session-next-actions,
 .session-band-actions {
@@ -3315,7 +3317,7 @@ Part 2: the site's own rules (formerly custom.css)
 /* The FAQ: one Book Us disclosure per question, stacked between hairlines. */
 .session-faq {
   max-width: var(--size-session-column);
-  margin: 0 auto var(--space-70);
+  margin: 0 auto var(--space-64);
 }
 .entry-content .session-faq .section-heading {
   margin-bottom: var(--space-20);
@@ -3332,7 +3334,7 @@ Part 2: the site's own rules (formerly custom.css)
   padding: var(--space-12) 0 0;
 }
 .entry-content .session-faq-answer p {
-  margin: 0 0 var(--space-13);
+  margin: 0 0 var(--space-12);
 }
 
 /* The closing band's copy lines up with the column above it. */
@@ -3343,18 +3345,18 @@ Part 2: the site's own rules (formerly custom.css)
 @media (max-width: 767px) {
   /* Inset like the rows' copy, which sits 15px inside the site container. */
   .session-next {
-    margin: calc(-1 * var(--space-48)) var(--space-15) var(--space-32);
+    margin: calc(-1 * var(--space-48)) var(--space-16) var(--space-32);
   }
   .session-faq {
-    margin-left: var(--space-15);
-    margin-right: var(--space-15);
+    margin-left: var(--space-16);
+    margin-right: var(--space-16);
   }
   .session-next .next-event {
     padding: var(--space-20);
   }
   .session-next .next-event-headline {
-    font-size: var(--typography-session-headline-font-size);
-    line-height: var(--typography-session-headline-line-height);
+    font-size: var(--typography-heading-m-font-size);
+    line-height: var(--typography-heading-m-line-height);
   }
 }
 
