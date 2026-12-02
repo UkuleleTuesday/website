@@ -168,13 +168,21 @@ To change a token, edit the tokens file, update any value `site.css` still repea
 node design/sync-tokens.mjs
 ```
 
-The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid or a generated file is out of date or edited by hand. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
+The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid, a generated file is out of date or edited by hand, or a token is unused: neither `site.css`, a template nor another token refers to it. Breakpoints, component tokens and DESIGN.md's colour roles (`color.primary` and its siblings) are exempt. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
+
+The `stylelint` pre-commit hook keeps `site.css` and the templates' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. To check one file by hand:
+
+```bash
+pnpm exec stylelint static/css/site.css
+```
+
+For a value that has to stay literal, add a `/* stylelint-disable-next-line <rule> -- reason */` comment above it.
 
 ## Development
 
 ### Pre-commit Hooks
 
-This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, and `design-tokens-sync` checks [the design tokens](#design-system). The second needs Node.
+This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, `design-tokens-sync` checks [the design tokens](#design-system), and `stylelint` checks that the CSS uses them. The last two need Node.
 
 To install the hooks:
 
