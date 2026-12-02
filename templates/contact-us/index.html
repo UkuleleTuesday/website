@@ -22,7 +22,7 @@
 {% block extra_head %}
   <style>
   #contact-form-wrapper input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-        #contact-form-wrapper textarea,#contact-form-wrapper select{border-radius:20px;}#contact-form-wrapper input[type="submit"]{border-radius:var(--radius-pill);}
+        #contact-form-wrapper textarea,#contact-form-wrapper select{border-radius:var(--radius-large);}#contact-form-wrapper input[type="submit"]{border-radius:var(--radius-pill);}
   #contact-form-wrapper select{width:100%;}
   </style>
 {% endblock %}
@@ -85,7 +85,7 @@
                       "Press",
                       "Other"
                     ] %}
-                    {% set form_margin_bottom = "40px" %}
+                    {% set form_spaced_below = true %}
                     {% include "_partials/contact_form.html" %}
                   </div>
                 </div>
