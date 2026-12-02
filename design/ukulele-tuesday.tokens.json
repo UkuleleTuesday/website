@@ -42,7 +42,7 @@
           "components": [0.9373, 0.6471, 0.2157],
           "hex": "#efa537"
         },
-        "$description": "Accent only: inline link text, input focus borders, text selection, play-along events, the orange photo frame and video frame, and the promo-bar link hover on maroon (6.17:1). Never a fill under white text (2.08:1)."
+        "$description": "Accent only: the text-link underline, input focus borders, text selection, play-along events, the orange photo frame and video frame, and the promo-bar link hover on maroon (6.17:1). Never a fill under white text (2.08:1)."
       },
       "teal": {
         "$value": {
@@ -267,16 +267,16 @@
     },
     "role": {
       "link": {
+        "$value": "{color.ink.heading}",
+        "$description": "Text links: dark text, so links pass contrast on white (12.79:1), tints and grey, always underlined in role.link-underline. Buttons, the nav, the footer and the promo bar have their own link styles."
+      },
+      "link-underline": {
         "$value": "{color.brand.orange}",
-        "$description": "Inline links in running text, always underlined (2.08:1 on white, so the underline carries them)."
+        "$description": "The underline of text links (border.link-underline thick, size.link-underline-offset below the text). The orange marks the link; the dark text carries the contrast."
       },
       "link-hover": {
         "$value": "{color.brand.maroon}",
-        "$description": "Links on hover."
-      },
-      "link-strong": {
-        "$value": "{color.brand.green}",
-        "$description": "Links that must pass contrast on their own: the next-session links and calendar descriptions."
+        "$description": "Text links on hover: text and underline both turn maroon (12.81:1 on white)."
       },
       "focus": {
         "$value": "{color.brand.green}",
@@ -647,7 +647,7 @@
         },
         "lineHeight": 1.6
       },
-      "$description": "Next-session card links (\"Directions\"), brand.green, underlined. 15px, inheriting the body's 24px line height."
+      "$description": "Next-session card links (\"Directions\"): a text link (color.role.link) in semibold. 15px, inheriting the body's 24px line height."
     },
     "button": {
       "$value": {
@@ -1076,6 +1076,13 @@
       },
       "$description": "Focus outline width, offset 2px."
     },
+    "link-underline": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Thickness of the text-link underline."
+    },
     "hairline": {
       "$value": {
         "value": 1,
@@ -1336,6 +1343,13 @@
         "unit": "px"
       },
       "$description": "Height of the wave divider at the top of a colour band."
+    },
+    "link-underline-offset": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Gap between a text link and its underline, so the orange clears descenders."
     }
   },
   "breakpoint": {
