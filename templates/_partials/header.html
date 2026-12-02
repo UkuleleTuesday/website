@@ -29,19 +29,22 @@
           <div class="menu-main-ct">
             <ul class="main-menu sm smart_menu" id="main-menu">
               <li class="menu-item">
-                <a href="/tuesday-session/"><span>Play-Along Session</span></a>
+                <a href="/tuesday-session/"
+                   {% if page_url == '/tuesday-session/' %}aria-current="page"{% endif %}><span>Play-Along Session</span></a>
               </li>
               <li class="menu-item">
                 <a href="https://songbooks.ukuleletuesday.ie/"><span>Songbook</span></a>
               </li>
               <li class="menu-item">
-                <a href="/book-us/"><span>Book Us</span></a>
+                <a href="/book-us/"
+                   {% if page_url == '/book-us/' %}aria-current="page"{% endif %}><span>Book Us</span></a>
               </li>
               <li class="menu-item">
                 <a href="/support-us"><span>Support Us</span></a>
               </li>
               <li class="menu-item">
-                <a href="/whatsapp/"><span>Community</span></a>
+                <a href="/whatsapp/"
+                   {% if page_url == '/whatsapp/' %}aria-current="page"{% endif %}><span>Community</span></a>
               </li>
             </ul>
           </div>
@@ -56,22 +59,26 @@
         <div class="menu-mobile-ct">
           <ul class="mobile-menu sm smart_menu" id="mobile-menu">
             <li class="menu-item">
-              <a href="/tuesday-session/"><span>Play-Along Session</span></a>
+              <a href="/tuesday-session/"
+                 {% if page_url == '/tuesday-session/' %}aria-current="page"{% endif %}><span>Play-Along Session</span></a>
             </li>
             <li class="menu-item">
               <a href="https://songbooks.ukuleletuesday.ie/"><span>Songbook</span></a>
             </li>
             <li class="menu-item">
-              <a href="/book-us/"><span>Book Us</span></a>
+              <a href="/book-us/"
+                 {% if page_url == '/book-us/' %}aria-current="page"{% endif %}><span>Book Us</span></a>
             </li>
             <li class="menu-item">
               <a href="/support-us"><span>Support Us</span></a>
             </li>
             <li class="menu-item">
-              <a href="/whatsapp/"><span>WhatsApp community</span></a>
+              <a href="/whatsapp/"
+                 {% if page_url == '/whatsapp/' %}aria-current="page"{% endif %}><span>WhatsApp community</span></a>
             </li>
             <li class="menu-item">
-              <a href="/contact-us/"><span>Contact us</span></a>
+              <a href="/contact-us/"
+                 {% if page_url == '/contact-us/' %}aria-current="page"{% endif %}><span>Contact us</span></a>
             </li>
           </ul>
         </div>
