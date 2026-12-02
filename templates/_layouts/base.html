@@ -44,7 +44,7 @@
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
     <!-- Canonical Google Fonts import - consolidated from multiple legacy imports -->
     <!-- Loaded asynchronously (media=print → media=all) to avoid render-blocking -->
-    <!-- Only the weights actually used in main.css / custom.css are requested -->
+    <!-- Only the weights actually used in site.css are requested -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Pattaya:wght@400&family=Quicksand:wght@600;700&display=swap"
           id="canonical-google-fonts-css"
           media="print"
@@ -56,13 +56,7 @@
             rel="stylesheet"
             type="text/css">
     </noscript>
-    <link href="/css/main.css"
-          id="dynamic-css-css"
-          media="all"
-          rel="stylesheet"
-          type="text/css">
-    <!-- Renamed to force cache reloads due to incorrect caching config: https://github.com/UkuleleTuesday/website/issues/77 -->
-    <link href="/css/custom.css?v=2" rel="stylesheet" type="text/css">
+    <link href="/css/site.css" rel="stylesheet" type="text/css">
     {% block extra_head %}{% endblock %}
     {% block lcp_preload %}{% endblock %}
     {% if analytics_enabled %}

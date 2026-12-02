@@ -67,7 +67,7 @@ Edit `templates/_partials/promo_banner.html` and add your desired HTML content.
 
 Remove all content from `templates/_partials/promo_banner.html`, or comment it out.
 
-**Styling:** The banner uses the `.promo-bar` CSS class defined in `static/css/custom.css` with the site's maroon color scheme (#66023c).
+**Styling:** The banner uses the `.promo-bar` CSS class defined in `static/css/site.css` with the site's maroon color scheme (#66023c).
 
 #### Events Calendar
 

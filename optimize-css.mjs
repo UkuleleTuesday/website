@@ -35,10 +35,10 @@ const jsFiles = collectFiles('public', ['.js']);
 const contentFiles = [...htmlFiles, ...jsFiles];
 
 // CSS source files (read from static/) mapped to their output paths (written to public/).
-// All legacy Cesis/WPBakery CSS has been consolidated into main.css (Task 9).
+// The site has one stylesheet: the legacy theme CSS (#148) and the site's own
+// rules were merged into site.css in #249.
 const cssFiles = [
-  { src: 'static/css/main.css', dest: 'public/css/main.css' },
-  { src: 'static/css/custom.css', dest: 'public/css/custom.css' },
+  { src: 'static/css/site.css', dest: 'public/css/site.css' },
 ];
 
 // Safelist: classes added dynamically by JavaScript that won't appear

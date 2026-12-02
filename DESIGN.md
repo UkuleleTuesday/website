@@ -345,7 +345,7 @@ components:
 
 The look and rules of [ukuleletuesday.ie](https://www.ukuleletuesday.ie/), in the [DESIGN.md format](https://github.com/google-labs-code/design.md). The front matter above is generated from `design/ukulele-tuesday.tokens.json`, the same tokens in the [W3C Design Tokens Format](https://www.designtokens.org/TR/2025.10/format/) (2025.10). That file is the source: edit it, then run `node design/sync-design-md.mjs`. Token names below are the tokens file's paths, such as `color.brand.green` or `typography.h2`.
 
-The CSS doesn't read the tokens yet. `static/css/custom.css` and `static/css/main.css` use the same values written out, so when you change a token, change the CSS to match, and the other way round.
+The CSS doesn't read the tokens yet. `static/css/site.css` uses the same values written out, so when you change a token, change the CSS to match, and the other way round.
 
 ## Overview
 
@@ -375,7 +375,7 @@ The Songbook, Play-Along Session, WhatsApp, Contact and Code of Conduct pages st
 
 White on orange is 2.08:1, so orange never sits under white text. Buttons moved from orange to green in December 2026 for this reason.
 
-One colour in `custom.css` has no token: `#1eb0ad`, a near-copy of teal on the unused `.testimonial-box`. Remove it rather than tokenising it.
+One colour in `site.css` has no token: `#1eb0ad`, a near-copy of teal on the unused `.testimonial-box`. Remove it rather than tokenising it.
 
 ## Typography
 
@@ -449,7 +449,7 @@ Each component is Jinja markup plus CSS: there's no component library. Names in 
 - **Session panel** (`session-panel`): the homepage's first-screen answer. A white panel with `radius.frame` and `shadow.raised` holding the next-session card, two stacked buttons ("Open the songbook" as primary, "What to expect" as secondary) and the first-timer's facts under a hairline. On phones the facts come first, above the card.
 - **Next-session card** (`next-session`, `next-session-skipped`): `.next-event.next-session`, filled by `static/js/calendar.js` (homepage and Play-Along Session page). A `typography.session-headline` line, a `typography.session-detail` line and a green link ("Directions", or "This week’s venue is on WhatsApp" until the calendar answers), on `color.tint.orange` with a 4px orange bar, at least 78px high so filling it doesn't move the page. When there's no session this Tuesday it turns maroon (`data-state="skipped"`). Its built-in text must always read true without JavaScript.
 - **Buttons** (`button-primary`, `button-secondary`, `button-light`, `button-outline-light`): `.button` plus one kind. Primary is green with white text; secondary is white with a green outline, for the second action beside a primary; light and outline-light are for the maroon band, white-filled and white-outlined. All are pills in `typography.button` with 14px × 32px padding, full width at 767px and below. Use one primary per block. Never put white text on orange or teal.
-- **Form submit** (`form-submit`): the contact and WhatsApp forms' "Send", a green pill in `typography.submit` that turns maroon on hover. On the maroon band it's white with maroon text instead (`.section-maroon` rules in `custom.css`).
+- **Form submit** (`form-submit`): the contact and WhatsApp forms' "Send", a green pill in `typography.submit` that turns maroon on hover. On the maroon band it's white with maroon text instead (`.section-maroon` rules in `site.css`).
 - **Section header**: `.home-section-header`, an H2 over a hairline with an optional legend or link on the right. Use it to open every homepage-style section.
 - **Calendar event** (`calendar-event`): `.calendar-event`, built by `calendar.js` from the public Google Calendar: a date block (weekday and month in `typography.label`, day in `typography.event-day`) beside the title, time, location and an expandable description, with a 4px left bar in the event colour and a legend (`.calendar-legend`, 20 × 4px swatches) above the list. On the homepage the events are hairline-ruled rows rather than grey cards. "Show more events" is a `button-secondary`.
 - **Framed media** (`framed-media`): a photo through `content_picture()` (`templates/_macros/images.html`) or a video through `youtube_video()` (`templates/_macros/video.html`) inside a coloured frame (`.home-frame`, `.img-border-green`, `.img-border-yellow`, `.img-border-maroon`, `.youtube-embed`), with an italic caption under it. Don't frame logos or decorative images.
