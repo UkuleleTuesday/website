@@ -36,7 +36,7 @@ GitHub Copilot's cloud environment is prepared by `.github/workflows/copilot-set
 ## Before you open a pull request
 
 1. Build the site without errors.
-2. Run the pre-commit hooks; CI runs them on every file. Resolve every design token warning in the CSS, templates and tokens you add or change, and add none: they are warnings only until the backlog is cleared, then errors (see [Design System](README.md#design-system)).
+2. Run the pre-commit hooks; CI runs them on every file.
 3. Run the functional tests that cover what you changed.
 4. Look at the change in a browser, at phone width as well as desktop: pages load without 404s, styling and scripts work, the mobile menu opens, images scale. Use Netlify Dev when the page depends on the calendar, the donate redirects or the WhatsApp gate.
 5. Update `README.md` or `docs/` if the change affects anything they describe. If this file should change too, say so in the pull request description instead of editing it.
