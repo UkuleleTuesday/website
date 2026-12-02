@@ -797,11 +797,6 @@ position: static;}
 .footer_sub_right > div{
 	width: 100%;
 }
-.footer_sub_left > div:last-child,.footer_sub_left > div,
-.footer_sub_center > div:last-child,.footer_sub_center > div,
-.footer_sub_right > div:last-child,.footer_sub_right > div{
-	padding-top:10px;
-}
 .footer_sub_left > div:first-child,.footer_sub_left > div:only-child,
 .footer_sub_center > div:first-child,.footer_sub_center > div:only-child,
 .footer_sub_right > div:first-child,.footer_sub_right > div:only-child {
@@ -974,9 +969,6 @@ span.wpcf7-list-item {
 span.wpcf7-list-item input[type="checkbox"] {
     margin: 0 10px -2px 0;
 }
-span.wpcf7-list-item input[type="radio"] {
-    margin: 0 10px 0 0;
-}
 .contact-form label textarea,.contact-form label select {
     margin-top: var(--space-4);
 }
@@ -995,12 +987,6 @@ span.wpcf7-list-item input[type="radio"] {
 .contact-form-horizontal.contact-form-md p:nth-of-type(1),
 .contact-form-horizontal.contact-form-md p:nth-of-type(2){
 	width:calc(50% - 10px);
-}
-.contact-form.contact-form-dark input:not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='file']),
-.contact-form.contact-form-dark textarea {
-	background: rgba(23, 33, 45, 0.65);
-	border:1px solid rgba(23, 33, 45, 0.65);
-	color: #878c93;
 }
 
 .contact-form.contact-form-dark input:not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='file']):focus,
@@ -1643,9 +1629,6 @@ legend {
 .tt-main-navigation > div > ul > li > a {
   padding: 0 10px;
 }
-.tt-main-additional.logo_left {
-  padding-left: 10px;
-}
 .tt-main-additional.logo_left:not(.edge_border):not(.nav_line_separator) {
   padding-left: var(--space-20);
 }
@@ -1708,9 +1691,6 @@ body:not(.rtl) .tt-header-additional > span:first-child {
 body:not(.rtl) .tt-header-additional .social-icons a:last-child,
 body:not(.rtl) .tt-header-additional > span:last-child {
   margin: 0 0 0 10px;
-}
-.header_mobile {
-  background: #1db1ac;
 }
 .header_mobile span {
   font-family: var(--font-family-body);
@@ -1999,10 +1979,6 @@ a:hover {
 
 /* widget space */
 
-.footer-widget {
-  padding-bottom: 70px;
-}
-
 /* accent color */
 
 .footer_main a {
@@ -2024,17 +2000,6 @@ a:hover {
 }
 
 /* border color */
-
-.footer_main input[type='checkbox'],
-.footer_main input[type='radio'],
-.footer_main select,
-.footer_main input[type='text'],
-.footer_main input[type='email'],
-.footer_main input[type='url'],
-.footer_main input[type='password'],
-.footer_main textarea {
-  border-color: #331933;
-}
 
 /*--------
    SUB
