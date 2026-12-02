@@ -24,3 +24,5 @@ repos:
           - stylelint-declaration-strict-value@1.13.0
           - stylelint-value-no-unknown-custom-properties@6.1.1
           - postcss-html@2.0.1
+          # The plugins import postcss themselves; Stylelint's copy is nested out of their reach.
+          - postcss@8.5.34

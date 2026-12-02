@@ -1,13 +1,19 @@
 // Stylelint keeps site.css on the design tokens (design/ukulele-tuesday.tokens.json,
 // generated into static/css/tokens.css). See README.md, Design System.
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
+// Stylelint looks for plugins and syntaxes only beside this file or in the working
+// directory. The pre-commit hook installs them in its own environment instead
+// (CI runs it before pnpm install), so load them from there when it's set.
+const hookEnv = process.env.NODE_VIRTUAL_ENV;
+const load = hookEnv ? createRequire(join(hookEnv, 'lib', 'node_modules', '_')).resolve : (name) => name;
+
 export default {
-  plugins: [
-    'stylelint-declaration-strict-value',
-    'stylelint-value-no-unknown-custom-properties',
-  ],
+  plugins: [load('stylelint-declaration-strict-value'), load('stylelint-value-no-unknown-custom-properties')],
   ignoreFiles: ['static/css/tokens.css', 'public/**', 'node_modules/**'],
   // The templates' <style> blocks and style="" attributes follow the same rules.
-  overrides: [{ files: ['**/*.html'], customSyntax: 'postcss-html' }],
+  overrides: [{ files: ['**/*.html'], customSyntax: load('postcss-html') }],
   rules: {
     // Colours come from tokens: no hex, named colours or colour functions.
     'color-no-hex': true,
