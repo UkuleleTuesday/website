@@ -155,19 +155,19 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [0.4, 0.0078, 0.2353],
-          "alpha": 0.55,
+          "alpha": 0.72,
           "hex": "#66023c"
         },
-        "$description": "Top stop of the page-banner tint: maroon at 55%."
+        "$description": "Top stop of the page-banner tint: maroon at 72%."
       },
       "banner-bottom": {
         "$value": {
           "colorSpace": "srgb",
           "components": [0, 0, 0],
-          "alpha": 0.65,
+          "alpha": 0.8,
           "hex": "#000000"
         },
-        "$description": "Bottom stop of the page-banner tint: black at 65%, so the white H1 passes without a text shadow."
+        "$description": "Bottom stop of the page-banner tint: black at 80%, so the white H1 and subtitle pass 4.5:1 even over busy photos (8:1 at worst on the current banners) without a text shadow."
       }
     },
     "footer": {

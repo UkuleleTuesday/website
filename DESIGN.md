@@ -30,8 +30,8 @@ colors:
     control: "#8a94a0"
     on-color: "rgba(255, 255, 255, 0.2)"
   overlay:
-    banner-top: "rgba(102, 2, 60, 0.55)"
-    banner-bottom: "rgba(0, 0, 0, 0.65)"
+    banner-top: "rgba(102, 2, 60, 0.72)"
+    banner-bottom: "rgba(0, 0, 0, 0.8)"
   footer:
     ground: "#1e2228"
     sub-ground: "#191a1b"
