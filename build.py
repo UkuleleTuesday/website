@@ -1,13 +1,13 @@
 import datetime
-import json
 import os
 import re
 import shutil
 import sys
-import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 from jinja2 import Environment, FileSystemLoader
+
+import songbooks as songbook_listing
 
 # --- Configuration ---
 STATIC_DIR = 'static'
@@ -19,73 +19,6 @@ ARTICLE_MODIFIED_TIME_PATTERN = re.compile(
     r'{%\s*block article_modified_time\s*%}\s*(.*?)\s*{%\s*endblock\s*%}',
     re.DOTALL,
 )
-
-
-# The songbook listing is published as data by the songbooks repo
-# (UkuleleTuesday/songbooks), which owns the rules for what is listed and in
-# what order. SONGBOOKS_FEED overrides it with another URL or a local file;
-# 'false' builds the page without it.
-DEFAULT_SONGBOOKS_FEED = 'https://songbooks.ukuleletuesday.ie/songbooks.json'
-SONGBOOKS_FEED_VERSION = 1
-
-
-def format_short_date(iso_timestamp):
-    """'2026-11-29T21:57:01+00:00' -> '29 Nov 2026'; '' when missing or invalid."""
-    if not iso_timestamp:
-        return ''
-    try:
-        dt = datetime.datetime.fromisoformat(iso_timestamp.replace('Z', '+00:00'))
-    except (ValueError, AttributeError):
-        return ''
-    return f"{dt.day} {dt:%b %Y}"
-
-
-def load_songbooks_feed(source):
-    """Reads the songbooks feed from a URL or a file.
-
-    Returns None when it is disabled, unreachable or of an unknown version: the
-    songbook page then falls back to a link to the current songbook, so an
-    outage of the songbooks site never blocks a deploy of this one.
-    """
-    if not source or source == 'false':
-        return None
-    try:
-        if source.startswith(('http://', 'https://')):
-            request = urllib.request.Request(source, headers={'User-Agent': 'ukuleletuesday-website-build'})
-            with urllib.request.urlopen(request, timeout=15) as response:
-                feed = json.load(response)
-        else:
-            with open(source, encoding='utf-8') as f:
-                feed = json.load(f)
-    except (OSError, ValueError) as e:
-        print(f"WARNING: could not load the songbooks feed from {source}: {e}")
-        return None
-    if feed.get('version') != SONGBOOKS_FEED_VERSION or not feed.get('featured'):
-        print(f"WARNING: ignoring the songbooks feed from {source}: unknown version or no songbooks")
-        return None
-    for edition in feed.get('featured', []) + feed.get('more', []):
-        edition['updated_display'] = format_short_date(edition.get('updated_at'))
-    feed['last_updated_display'] = format_short_date(feed.get('last_updated'))
-    return feed
-
-
-def write_songbook_redirects(feed):
-    """Appends the songbook edition rules to public/_redirects.
-
-    Each edition in the feed gets /songbook/<edition>/, a 302 to its current
-    PDF, so it has a stable link on this site. Any other edition, or every
-    edition when the feed was unavailable, falls through to the songbooks
-    site's own /<edition>/ page. Netlify applies the first matching rule.
-    """
-    redirects = (feed or {}).get('redirects') or {}
-    safe = {name: url for name, url in redirects.items()
-            if re.fullmatch(r'[A-Za-z0-9_-]+', name) and url.startswith('https://') and not re.search(r'\s', url)}
-    lines = ['', '# Songbook editions, from the songbooks feed (build.py)']
-    lines += [f"/songbook/{name}/ {url} 302" for name, url in sorted(safe.items())]
-    lines.append('/songbook/:edition/ https://songbooks.ukuleletuesday.ie/:edition/ 302')
-    with open(os.path.join(OUTPUT_DIR, '_redirects'), 'a', encoding='utf-8') as f:
-        f.write('\n'.join(lines) + '\n')
-    return len(safe)
 
 
 def generate_breadcrumbs(path):
@@ -226,12 +159,11 @@ def build():
     base_url = os.environ.get('BASE_URL', 'https://www.ukuleletuesday.ie')
     print(f"Using base URL: {base_url}")
 
-    songbooks_source = os.environ.get('SONGBOOKS_FEED', DEFAULT_SONGBOOKS_FEED)
-    songbooks = load_songbooks_feed(songbooks_source)
+    songbooks = songbook_listing.load_songbooks(os.environ.get('SONGBOOKS_SOURCE'))
     if songbooks:
-        print(f"Songbooks feed: {len(songbooks['featured'])} featured, {len(songbooks.get('more', []))} more, from {songbooks_source}")
+        print(f"Songbooks: {len(songbooks['featured'])} listed first, {len(songbooks['more'])} under Show all")
     else:
-        print("Songbooks feed unavailable: the songbook page links to the current songbook only.")
+        print("Songbooks unavailable: the songbook page links to the current songbook only.")
 
     errors = []
     for template_file in template_files:
@@ -271,7 +203,7 @@ def build():
         sys.exit(1)
 
     generate_sitemaps(template_files, base_url)
-    redirect_count = write_songbook_redirects(songbooks)
+    redirect_count = songbook_listing.write_redirects(songbooks, OUTPUT_DIR)
     if redirect_count:
         print(f"Added {redirect_count} songbook edition redirects to _redirects.")
     print("Templates rendered successfully.")

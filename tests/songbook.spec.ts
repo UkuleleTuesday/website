@@ -3,9 +3,9 @@ import { readFileSync } from 'fs';
 import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
 
 /**
- * The songbook page lists the songbooks from the songbooks feed
- * (load_songbooks_feed in build.py). When the feed was unavailable at build
- * time it links to the current songbook instead, so both outcomes are checked
+ * The songbook page lists the songbooks read from the songbook-generator's
+ * bucket at build time (songbooks.py). When the bucket was unreachable it
+ * links to the current songbook instead, so both outcomes are checked
  * against whatever the build produced. Covers live on another origin and are
  * blocked here.
  */
@@ -69,7 +69,7 @@ test('opening a songbook is tracked as a Songbook Download', async ({ page }) =>
 
 test('every edition has a stable /songbook/<edition>/ link', () => {
   const redirects = readFileSync('public/_redirects', 'utf-8');
-  // The catch-all for editions the feed did not list comes after the generated rules.
+  // The catch-all for editions the bucket did not have comes after the generated rules.
   const rules = redirects.split('\n').filter((line) => line.startsWith('/songbook/'));
   expect(rules.at(-1)).toBe('/songbook/:edition/ https://songbooks.ukuleletuesday.ie/:edition/ 302');
   for (const rule of rules.slice(0, -1)) {

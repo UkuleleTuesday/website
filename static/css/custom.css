@@ -524,6 +524,11 @@
   line-height: 0;
   transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
+.songbook-cover-placeholder {
+  display: block;
+  aspect-ratio: 1242 / 1755;
+  background-color: #006566;
+}
 .songbook-cover img {
   display: block;
   width: 100%;
@@ -599,14 +604,6 @@
 }
 .entry-content .songbook-support-body p {
   margin: 0;
-}
-.entry-content .songbook-proof {
-  color: #293340;
-  font-weight: 600;
-}
-.entry-content .songbook-supporters {
-  font-size: 14px;
-  line-height: 22px;
 }
 .songbook-small-print {
   padding-top: 48px;
