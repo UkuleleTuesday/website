@@ -184,7 +184,7 @@ The same script writes `static/css/tokens.css`, every token as a CSS variable na
 
 ## Overview
 
-Ukulele Tuesday runs a free weekly play-along in central Dublin and plays as a band at concerts and festivals. The site is built around five top tasks: come to a session, use the songbook, book us, support us, join the community. Every page and component exists to get a visitor through one of them, starting on a phone in the pub.
+Ukulele Tuesday runs a free weekly play-along in central Dublin and plays as a band at concerts and festivals. The site is built around five top tasks: come to a session, use the songbook, book us, support us, join the community. Every page and component exists to get a visitor through one of them, starting on a phone in the pub. What goes on the site, and where, is decided by the README's [Purpose](README.md#purpose); this file covers how it looks and reads.
 
 The look is a warm, photo-led community site: real photos of people playing, a script H1 over a maroon-tinted photo, white pages with one centred column, brand-green pill buttons, thick coloured frames round photos, hairlines for structure, and a maroon band with a hand-drawn wave at the foot of the page.
 
@@ -272,7 +272,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 - **Sentence case** for new headings and buttons: "Upcoming sessions and gigs", "Book us for your event", "Help keep Tuesdays free". Buttons start with a verb: "Open the songbook", "Support us", "Join on WhatsApp". Older pages still use title case; change it when you rework them.
 - **Captions** say who, where and when: "Ukulele Tuesday on stage at Galway Uke Fest 2024".
 - **Emoji:** rare, at most one, never in headings or buttons. 📍 marks event locations.
-- **Don't** add a page, section or menu item just because the content exists, and don't greet or try to be clever where the visitor needs a literal answer.
+- **Don't** greet or try to be clever where the visitor needs a literal answer: the H1, a page title, a button label.
 
 ## Imagery and Iconography
 
@@ -323,4 +323,3 @@ Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). Th
 - **Don't** use Pattaya for anything but the banner H1.
 - **Don't** name the session venue in fixed copy.
 - **Don't** add icons, shadows, gradients or shapes beyond the ones above.
-- **Don't** add a menu item, page or section just because the content exists.
