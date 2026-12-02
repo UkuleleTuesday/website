@@ -836,47 +836,30 @@ text-align:left;
 	width:100%;
 }
 
-.tt-shape {
-    overflow: hidden;
-    position: absolute;
-    left: 0;
-    width: 100%;
-    line-height: 0;
-		z-index: 1;
-    direction: ltr
+/* The wave (templates/_partials/shape-divider.html) along the top of a band. */
+.wave {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  direction: ltr;
 }
 
-.tt-shape-top {
-    top: -1px
+.wave svg {
+  display: block;
+  position: relative;
+  left: 50%;
+  width: calc(100% + 1.3px);
+  transform: translateX(-50%);
 }
 
-.tt-shape-bottom {
-    bottom: -1px
-}
-
-.tt-shape[data-negative=false].tt-shape-bottom,.tt-shape[data-negative=true].tt-shape-top {
-    -webkit-transform: rotate(180deg);
-    -ms-transform: rotate(180deg);
-    transform: rotate(180deg)
-}
-
-.tt-shape svg {
-    display: block;
-    width: calc(100% + 1.3px);
-    position: relative;
-    left: 50%;
-    -webkit-transform: translateX(-50%);
-    -ms-transform: translateX(-50%);
-    transform: translateX(-50%)
-}
-
-.tt-shape .tt-shape-fill {
-    fill: var(--color-surface-page);
-    -webkit-transform-origin: center;
-    -ms-transform-origin: center;
-    transform-origin: center;
-    -webkit-transform: rotateY(0deg);
-    transform: rotateY(0deg)
+.wave__fill {
+  fill: var(--color-surface-page);
+  transform: rotateY(0deg); /* draws the wave on its own layer: keeps its edges as before */
+  transform-origin: center;
 }
 
 /* Animations */
@@ -1168,27 +1151,18 @@ text-align:left;
   width: 100%;
   border: none;
 }
-.image-block a {
-  border: none;
-  outline: 0;
+/* A photo in a coloured frame (.img-border-*), centred. */
+.photo {
+  text-align: center;
 }
-.image-block img {
+.photo img {
   height: auto;
   max-width: 100%;
   vertical-align: top;
 }
-.image-block .image-wrapper {
+.photo__inner {
   display: inline-block;
   vertical-align: top;
-  max-width: 100%;
-}
-.image-block.align-center {
-  text-align: center;
-}
-.image-block .image-figure {
-  display: inline-block;
-  vertical-align: top;
-  margin: 0;
   max-width: 100%;
 }
 
