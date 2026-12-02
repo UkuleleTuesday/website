@@ -1,17 +1,17 @@
 /*--------------------------------------------------------------
 site.css: the site's one stylesheet (#249).
 
-Part 1 is the former main.css: the WordPress theme's CSS (Cesis and
-WPBakery), consolidated in #148. Part 2 is the former custom.css: the
-site's own rules, written since as overrides. Part 2 must stay after
-part 1, because many of its rules win only by coming later.
+Part 1 is the base: element defaults, forms and the page container. Part 2
+holds the components, written as overrides when part 1 was still the
+WordPress theme's CSS; part 2 must stay after part 1, because some of its
+rules win only by coming later.
 
 Colours, type, spacing and the other design values must match
 design/ukulele-tuesday.tokens.json; see DESIGN.md.
 --------------------------------------------------------------*/
 
 /*==============================================================
-Part 1: base and theme (formerly main.css)
+Part 1: base
 ==============================================================*/
 
 /*--------------------------------------------------------------
@@ -387,36 +387,13 @@ a:hover, a:active {
 	outline: 0;
 }
 /*--------------------------------------------------------------
-# Accessibility
+# Page container
 --------------------------------------------------------------*/
-/* Text meant only for screen readers. */
-/*--------------------------------------------------------------
-# Alignments
---------------------------------------------------------------*/
-/*--------------------------------------------------------------
-# Clearings
---------------------------------------------------------------*/
-.clear:before, .clear:after, .entry-content:before, .entry-content:after {
-	content: "";
-	display: table;
-}
-.clear:after, .entry-content:after {
-	clear: both;
-}
-/*--------------------------------------------------------------
-## Posts and pages
---------------------------------------------------------------*/
- .updated:not(.published) {
-	display: none;
-}
 /* Make sure embeds and iframes fit their containers. */
 embed, iframe, object {
 	max-width: 100%;
 }
 
-/*--------------------------------------------------------------
-#0 Reset, Container, Global animations
---------------------------------------------------------------*/
 .site-main{
 	overflow: hidden;
 }
@@ -432,190 +409,25 @@ embed, iframe, object {
 	display: table;
 	clear:both;
 }
-.main-container a,.main-container input{
--webkit-transition: all 0.2s ease-in-out;
- -moz-transition: all 0.2s ease-in-out;
- -o-transition: all 0.2s ease-in-out;
- transition: all 0.2s ease-in-out;
- }
-/*--------------------------------------------------------------
-#1 Header and Navigation
---------------------------------------------------------------*/
-/* transparent & sticky header */
-
-/* Top bar */
-
-/* header container */
-/* logo */
-
-/* nav */
-/* vertical nav */
-
-/* Offcanvas nav */
-
-/* Overlay nav */
-
-/* Additional elements */
-.social-icons .fa:before {
-    display: inline-block;
-    width: 16px !important;
-		position: relative;
-		z-index: 1;
+.site-content a,
+.site-content input {
+  transition: all var(--transition-quick);
 }
-/* Mobile menu */
-/* Dropdown */
-
-
-/* Mobile, Overlay, Offcanvas Menu button */
-
-
-/* Search form */
-
-/* One page, page dots navigation */
-/*--------------------------------------------------------------
-#2 Title and Breadcrumbs
---------------------------------------------------------------*/
-
-
-/* container */
-/* title, sub-title container */
-
-/* breadcrumbs */
+/* Holds the page's floats and keeps its children's margins inside. */
+.entry-content {
+  display: flow-root;
+}
+@media only screen and (max-width: 768px) {
+  .site-container {
+    padding: 0 var(--space-16);
+  }
+}
 
 /*--------------------------------------------------------------
-#3 Blog / Single Post / Navigation settings
+# Enquiry form and WhatsApp gate
 --------------------------------------------------------------*/
-/* Single post Casual  */
-/* Single post Classic ( Writer style ) */
-/* Single post Classic ( Boxes style ) */
-
-/* Single post Agency */
-
-/* Single post Business */
-
-/* Careers style */
-/* LIfestyle style */
-
-/* New Classic Container  */
-
-
-/*--------------------------------------------------------------
-#4 Widgets / sidebar settings ( additional widget settins in Footer section )
---------------------------------------------------------------*/
-/* style 1 */
-/* style 2 */
-/* style 3 */
-
-/* megamenu style */
-
-/*--------------------------------------------------------------
-#5 Footer
---------------------------------------------------------------*/
-
-/* Footer widgets */
-/*--------------------------------------------------------------
-#6 Footer sub bar
---------------------------------------------------------------*/
-/*--------------------------------------------------------------
-#7 Comments
---------------------------------------------------------------*/
-/* classic style */
-/* Classic writer / boxes styles */
-/* Classic boxes style */
-/* Agency Style */
-
-/* Careers style */
-
-/* LifeStyle style */
-/* Redesign Classic */
-
-/*--------------------------------------------------------------
-#8 Shortcodes
---------------------------------------------------------------*/
-
-/*------------------/
-    Line Divider   /
------------------*/
-
-/*------------------/
-  Content slider   /
------------------*/
-/*------------------/
-      Gallery      /
------------------*/
-
-
-/*------------------/
-    Share icons    /
------------------*/
-
-/* part used in single blog posts */
-
-/* mainly shortcode part */
-
-/*------------------/
-   Price Tables    /
------------------*/
-
-
-/* Style 1 */
-
-/* Style  2*/
-
-/* Style  3*/
-
-
-/* Style 4 */
-
-
-				/* Style 5 */
-
-/* Style 6 */
-
-
-/* Style 7 */
-
-
-
-/* Style 8 */
-
-
-
-/* Style  */
-
-/*------------------/
-    Testimonials   /
------------------*/
-
-/* Block 1 */
-/* Block 2 */
-/* Block 3 */
-/* Block 4 */
-/* Block 5 */
-/* Block 6 */
-/* Block 7 */
-/* Block 8 */
-
-/* Block 9 */
-
-/* Block 10 */
-/* Block 11 */
-/* Block 12 */
-/* Block 13 */
-/* Block 14 */
-/* Block 15 */
-/* Block 16 */
-/* Block 17 */
-/* Block 18 */
-/* Block 19 */
-
-/* Block 20 */
-
-/*------------------/
-       CF7         /
------------------*/
-/* Forms: the enquiry form (templates/_partials/contact_form.html, on Book Us
-   and Contact Us) and the WhatsApp gate (templates/whatsapp/index.html). */
+/* templates/_partials/contact_form.html (Book Us, Contact Us) and
+   templates/whatsapp/index.html. */
 .enquiry-form,
 .whatsapp-gate {
   display: flow-root;
@@ -686,156 +498,6 @@ embed, iframe, object {
   height: 40px;
 }
 
-/* The shared contact form: no space under it, except where the page asks
-   for it (Contact Us, above the footer). */
-/*------------------/
-     Count to      /
------------------*/
-
-/*------------------/
-      Button       /
------------------*/
-
-.btn {
-	text-align: center;
-	position: relative;
-	display: inline-block;
-	vertical-align:top;
-}
-.btn i {
-    letter-spacing: normal !important;
-    font-weight: normal !important;
-}
-.btn-center {
-	width: 100%;
-	text-align: center;
-}
-.btn-left {
-text-align:left;
-}
-.btn-text {
-	-webkit-transition: all 0.2s ease, color 0s;
-	-moz-transition: all 0.2s ease, color 0s;
-	-o-transition: all 0.2s ease, color 0s;
-	transition: all 0.2s ease, color 0s;
-}
-.btn-icon-hover.btn-icon-right:not(.btn-icon-boxed) i {
-	max-width:0;
-	opacity:0;
-	padding:0;
-}
-
-
-/*------------------/
-       Icon        /
------------------*/
-/*------------------/
-    Icon list      /
------------------*/
-
-/* small icon */
-
-/* small rounded icon */
-
-/* medium icon */
-
-
-/* medium rounded icon */
-
-/* big icon */
-
-
-/* big rounded icon */
-
-
-/*-------------------------------/
-       Paragraph & Icon        /
-----------------------------*/
-
-/*----------------------/
-       Flip box        /
----------------------*/
-
-/*--------------------/
-      Timeline       /
--------------------*/
-/*---------------------------/
-    Circular Progress Bar   /
---------------------------*/
-
-
-
-/*------------------/
-    Progress Bar   /
------------------*/
-/* title in bar 1 */
-/* title in bar 2 */
-/* title in bar 3 */
-/* thin bar 1 */
-/* thin bar 2 */
-/* thin bar 3 */
-/* thin bar 4 */
-/* thin bar 5 */
-
-/* thick bar 1 */
-/* thick bar 2 */
-/* thick bar 3 */
-
-/*------------------/
-    Single image   /
------------------*/
-
-/*-------------------------------------------------------------/
-                          Tabs / Tour                         /
-------------------------------------------------------------*/
-
-/* default settings */
-
-/** vertical tab **/
-
-/*** Type 1 ***/
-
-/*** Type 2 ***/
-
-/** horizontal tab **/
-/*** Type 1 ***/
-/*** Type 2 ***/
-/*** Type 3 ***/
-/*** Type 4 ***/
-
-
-/*** Type 5 ***/
-/*-------------------------------------------------------------/
-                            Accordion                         /
-------------------------------------------------------------*/
-.collapse {
-	display:none;
-}
-.collapse.in      { display: block; }
-
-.collapsing {
-    position: relative;
-    height: 0;
-    overflow: hidden;
-    -webkit-transition: height 0.35s ease;
-    -moz-transition: height 0.35s ease;
-    -o-transition: height 0.35s ease;
-    transition: height 0.35s ease;
-}
-
-
-.plus-minus-toggle {
-  height:4px;
-  position:absolute;
-  width: 10px;
-  right:19px;
-  top:18px;
-}
-
-.full{
-	width:100%;
-}
-
 /* The wave (templates/_partials/shape-divider.html) along the top of a band. */
 .wave {
   position: absolute;
@@ -862,254 +524,6 @@ text-align:left;
   transform-origin: center;
 }
 
-/* Animations */
-
-.animated {
-    -webkit-animation-duration: 1s;
-    animation-duration: 1s;
-    -webkit-animation-fill-mode: both;
-    animation-fill-mode: both
-}
-
-@-webkit-keyframes swing {
-    20% {
-        -webkit-transform: rotate3d(0,0,1,15deg);
-        transform: rotate3d(0,0,1,15deg)
-    }
-
-    40% {
-        -webkit-transform: rotate3d(0,0,1,-10deg);
-        transform: rotate3d(0,0,1,-10deg)
-    }
-
-    60% {
-        -webkit-transform: rotate3d(0,0,1,5deg);
-        transform: rotate3d(0,0,1,5deg)
-    }
-
-    80% {
-        -webkit-transform: rotate3d(0,0,1,-5deg);
-        transform: rotate3d(0,0,1,-5deg)
-    }
-
-    100% {
-        -webkit-transform: rotate3d(0,0,1,0deg);
-        transform: rotate3d(0,0,1,0deg)
-    }
-}
-
-@keyframes swing {
-    20% {
-        -webkit-transform: rotate3d(0,0,1,15deg);
-        transform: rotate3d(0,0,1,15deg)
-    }
-
-    40% {
-        -webkit-transform: rotate3d(0,0,1,-10deg);
-        transform: rotate3d(0,0,1,-10deg)
-    }
-
-    60% {
-        -webkit-transform: rotate3d(0,0,1,5deg);
-        transform: rotate3d(0,0,1,5deg)
-    }
-
-    80% {
-        -webkit-transform: rotate3d(0,0,1,-5deg);
-        transform: rotate3d(0,0,1,-5deg)
-    }
-
-    100% {
-        -webkit-transform: rotate3d(0,0,1,0deg);
-        transform: rotate3d(0,0,1,0deg)
-    }
-}
-
-.swing {
-    -webkit-transform-origin: top center;
-    -ms-transform-origin: top center;
-    transform-origin: top center;
-    -webkit-animation-name: swing;
-    animation-name: swing
-}
-
-@-webkit-keyframes fadeIn {
-    0% {
-        opacity: 0
-    }
-
-    100% {
-        opacity: 1
-    }
-}
-
-@keyframes fadeIn {
-    0% {
-        opacity: 0
-    }
-
-    100% {
-        opacity: 1
-    }
-}
-
-.fadeIn {
-    -webkit-animation-name: fadeIn;
-    animation-name: fadeIn
-}
-
-@-webkit-keyframes fadeOut {
-    0% {
-        opacity: 1
-    }
-
-    100% {
-        opacity: 0
-    }
-}
-
-@keyframes fadeOut {
-    0% {
-        opacity: 1
-    }
-
-    100% {
-        opacity: 0
-    }
-}
-
-.fadeOut {
-    -webkit-animation-name: fadeOut;
-    animation-name: fadeOut
-}
-
-@-webkit-keyframes zoomIn {
-    0% {
-        opacity: 0;
-        -webkit-transform: scale3d(.3,.3,.3);
-        transform: scale3d(.3,.3,.3)
-    }
-
-    50% {
-        opacity: 1
-    }
-}
-
-@keyframes zoomIn {
-    0% {
-        opacity: 0;
-        -webkit-transform: scale3d(.3,.3,.3);
-        transform: scale3d(.3,.3,.3)
-    }
-
-    50% {
-        opacity: 1
-    }
-}
-
-.zoomIn {
-    -webkit-animation-name: zoomIn;
-    animation-name: zoomIn
-}
-
-@-webkit-keyframes slideInRight {
-    0% {
-        -webkit-transform: translateX(100%);
-        transform: translateX(100%);
-        visibility: visible
-    }
-
-    100% {
-        -webkit-transform: translateX(0);
-        transform: translateX(0)
-    }
-}
-
-@keyframes slideInRight {
-    0% {
-        -webkit-transform: translateX(100%);
-        transform: translateX(100%);
-        visibility: visible
-    }
-
-    100% {
-        -webkit-transform: translateX(0);
-        transform: translateX(0)
-    }
-}
-
-.slideInRight {
-    -webkit-animation-name: slideInRight;
-    animation-name: slideInRight
-}
-
-
-@-webkit-keyframes fadeOut {
-  0% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes fadeOut {
-  0% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-.group:after {
-  content: "";
-  display: table;
-  clear: both;
-}
-
-
-/* Menu */
-
-/* Mobile first layout SmartMenus Core CSS (it's not recommended editing these rules)
-   You need this once per page no matter how many menu trees or different themes you use.
--------------------------------------------------------------------------------------------*/
-
-
-	/* Switch to desktop layout
-	-----------------------------------------------
-	   These transform the menu tree from
-	   collapsible to desktop (navbar + dropdowns)
-	-----------------------------------------------*/
-	/* start... (it's not recommended editing these rules) */
-	/* ...end */
-
-
-	/* Your rules to style the menu in desktop view here... */
-
-
-/* MAX WIDTH ADJUST */
-
-@media only screen and (max-width: 768px) {
-#wrap_all { margin-bottom: 0 !important;}
-
-/* header */
-
-/* Main content */
-
-.site-container {
-		padding: 0 var(--space-16);
-}
-
-
-/* footer */
-
-}
-
-/* MIN WIDTH ADJUST */
-
-
 .social-icon {
   display: inline-block;
   text-decoration: none;
@@ -1135,7 +549,7 @@ text-align:left;
   color: inherit;
 }
 
-/* Header desktop social icons */
+/* Text blocks, embeds and photos in the page content. */
 .text-block :last-child,
 .text-block p:last-child {
   margin-bottom: 0;
@@ -1167,7 +581,7 @@ text-align:left;
 }
 
 /*--------------------------------------------------------------
-#0 Body settings
+# Body
 --------------------------------------------------------------*/
 
 body {
@@ -1175,7 +589,7 @@ body {
 }
 
 /*--------------------------------------------------------------
-#1 Fonts / Typography
+# Type
 --------------------------------------------------------------*/
 
 /* The type scale: typography.* in the design tokens. */
@@ -1214,7 +628,6 @@ h5 {
   margin-bottom: var(--space-20);
 }
 
-.main_font,
 input[type='text'],
 input[type='email'],
 input[type='url'],
@@ -1230,14 +643,7 @@ legend {
   font-family: var(--font-family-body);
 }
 /*--------------------------------------------------------------
-#2 Header and Navigation
---------------------------------------------------------------*/
-
-/* mobile breakpoint */
-/* end mobile breakpoint */
-
-/*--------------------------------------------------------------
-#4 Main Content
+# Colours: page, controls, headings, text and links
 --------------------------------------------------------------*/
 
 /* background */
@@ -1249,7 +655,7 @@ legend {
 .site-main input[type='number'],
 .site-main textarea,
 .site-main select,
-.main-container {
+.site-content {
   background-color: var(--color-surface-page);
 }
 
@@ -1302,9 +708,8 @@ body,
   color: var(--color-ink-body);
 }
 
-/* light text color */
 
-/* accent color one */
+/* links */
 
 a {
   color: var(--color-role-link);
@@ -1334,7 +739,7 @@ textarea:focus {
   border-color: var(--color-brand-orange) !important;
 }
 
-/* accent color two */
+/* link hover */
 
 a:hover {
   color: var(--color-role-link-hover);
@@ -1365,53 +770,8 @@ a:hover {
   outline-offset: 2px;
 }
 
-/*--------------------------------------------------------------
-#5 Footer main and sub area
---------------------------------------------------------------*/
-
-/*--------
-  MAIN
--------*/
-
-/* container settings */
-
-/* Footer main settings */
-
-/* heading */
-
-/* widget space */
-
-/* accent color */
-
-/* hover color */
-
-/* border color */
-
-/*--------
-   SUB
--------*/
-
-/* container settings */
-
-/* Footer sub main settings */
-
-/* accent color */
-
-/* hover color */
-
-/* footer menu settings */
-
-
-/*--------------------------------------------------------------
-#7 Page Settings
---------------------------------------------------------------*/
-
-/* width settings */
-
-/* top and bottom padding settings */
-
 /*==============================================================
-Part 2: the site's own rules (formerly custom.css)
+Part 2: components
 ==============================================================*/
 
 /*--------------------------------------------------------------
@@ -1699,7 +1059,7 @@ The header scrolls away with the page.
 }
 
 /*--------------------------------------------------------------
-# Page layout (replaces the WPBakery grid)
+# Page layout
 
 .layout-row holds one column of page content: full width, or from 768px
 centred at two thirds (.layout-col--8) or half (.layout-col--6) of the row.
@@ -1880,8 +1240,6 @@ icons, side by side on wide screens and centred on phones.
 
 
 
-/* Full-width rows */
-/* Utility classes to replace vc_custom_* styles */
 
 /* Sections */
 
