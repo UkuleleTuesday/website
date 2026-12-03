@@ -328,9 +328,9 @@ jobs:
                 '|---|---|---|---|---|',
                 ...rows,
                 '',
-                '🟢 90+ · 🟠 85–89 (warning) · 🔴 below 85 in every run (fails CI)',
+                '🟢 90+ · 🟠 85–89 (warning) · 🔴 below 85 in all runs (fails CI)',
                 '',
-                `_Best score of ${manifest.length / byUrl.size} runs per page, as CI passes if any one run reaches 85. Built on ${sha}.${reportLink} ${runLink}._`,
+                `_Best of ${manifest.length / byUrl.size} runs per page; CI passes if any run reaches 85. Commit ${sha}.${reportLink} ${runLink}._`,
               ].join('\n');
             }
             const { data: comments } = await github.rest.issues.listComments({
