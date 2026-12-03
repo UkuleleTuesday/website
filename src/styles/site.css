@@ -441,7 +441,7 @@ embed, iframe, object {
 .whatsapp-gate .form__check {
   color: var(--color-ink-heading);
 }
-/* Set by src/scripts/whatsapp.js when the box isn't ticked or the gate refuses. */
+/* Set by src/scripts/whatsapp.ts when the box isn't ticked or the gate refuses. */
 .whatsapp-gate .form-error {
   margin-top: var(--space-16);
   padding: var(--space-12) var(--space-16);
@@ -798,7 +798,7 @@ Part 2: components
 ==============================================================*/
 
 /*--------------------------------------------------------------
-# Site header (src/components/Header.astro, src/scripts/mobile-menu.js)
+# Site header (src/components/Header.astro, src/scripts/mobile-menu.ts)
 
 A 90px green bar: the wordmark, the main navigation centred between it and
 the social icons, which show from 1181px. At 978px and below it's a 60px bar
@@ -2158,7 +2158,7 @@ icons, side by side on wide screens and centred on phones.
   margin-top: 0;
 }
 
-/* Next session card: filled from the calendar by src/scripts/calendar.js. A bold
+/* Next session card: filled from the calendar by src/scripts/calendar.ts. A bold
    headline with the date and time, a detail line with where, and a link to
    directions. The card keeps the design system's tint for live calendar facts:
    orange-tint normally, maroon-tint when there is no session this Tuesday. */

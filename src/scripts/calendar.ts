@@ -21,6 +21,33 @@ const SESSION_VENUE_PATTERN = /stag/i;
 // ("Cancelled", "No session") or tagged #cancelled. All of these count as off.
 const CANCELLED_TITLE_PATTERN = /\b(cancell?ed|no session)\b/i;
 
+/** An event as the calendar function returns it: the Google Calendar fields it asks for. */
+interface CalendarEvent {
+  summary?: string;
+  description?: string;
+  location?: string;
+  /** dateTime for a timed event, date (YYYY-MM-DD) for an all-day one. */
+  start: { dateTime?: string; date?: string };
+  end?: { dateTime?: string; date?: string };
+}
+
+type EventType = 'jam-session' | 'concert' | 'other';
+type SessionState = 'now' | 'tonight' | 'skipped' | 'upcoming';
+
+interface NextSession {
+  state: SessionState;
+  event: CalendarEvent;
+}
+
+/** The parts Intl.DateTimeFormat#formatToParts gives, by type. */
+type DateParts = Partial<Record<Intl.DateTimeFormatPartTypes, string>>;
+
+function dateParts(format: Intl.DateTimeFormat, date: Date): DateParts {
+  const parts: DateParts = {};
+  format.formatToParts(date).forEach(part => { parts[part.type] = part.value; });
+  return parts;
+}
+
 /**
  * Determine event type from hashtags in the description or summary
  *
@@ -28,7 +55,7 @@ const CANCELLED_TITLE_PATTERN = /\b(cancell?ed|no session)\b/i;
  * - #concert → concert
  * - anything else → other (community group practices, etc.)
  */
-function getEventType(event) {
+function getEventType(event: CalendarEvent): EventType {
   const description = (event.description || '').toLowerCase();
   const summary = (event.summary || '').toLowerCase();
   const text = `${description} ${summary}`;
@@ -49,22 +76,19 @@ function getEventType(event) {
  * All-day events carry a bare date, so read it as that date rather than as
  * midnight in Dublin.
  */
-function dayParts(date, isAllDay) {
-  const parts = {};
-  new Intl.DateTimeFormat('en-IE', {
+function dayParts(date: Date, isAllDay: boolean) {
+  const parts = dateParts(new Intl.DateTimeFormat('en-IE', {
     weekday: 'short', day: 'numeric', month: 'short',
     timeZone: isAllDay ? 'UTC' : TIME_ZONE
-  })
-    .formatToParts(date)
-    .forEach(part => { parts[part.type] = part.value; });
-  return { weekday: parts.weekday, day: parts.day, month: parts.month };
+  }), date);
+  return { weekday: parts.weekday ?? '', day: parts.day ?? '', month: parts.month ?? '' };
 }
 
 /**
  * A sortable day key for a moment: in Dublin for timed events, as a bare date
  * (UTC) for all-day ones.
  */
-function dublinDayKey(date, isAllDay) {
+function dublinDayKey(date: Date, isAllDay: boolean) {
   return isAllDay ? date.toISOString().slice(0, 10) : dublinDate(date).key;
 }
 
@@ -73,7 +97,7 @@ function dublinDayKey(date, isAllDay) {
  * days shows its range ("4–6"): "All day" when it is all-day, otherwise its
  * start and its last day's end ("10am to Sun 6pm").
  */
-function describeEventDate(event) {
+function describeEventDate(event: CalendarEvent) {
   const isAllDay = !event.start.dateTime;
   const start = eventStart(event);
   const first = dayParts(start, isAllDay);
@@ -82,14 +106,14 @@ function describeEventDate(event) {
 
   // The last day the event runs: an all-day end date is the day after it
   // finishes, and a timed event ending at midnight belongs to the day before.
-  let last = null;
+  let last: Date | null = null;
   if (isAllDay && event.end && event.end.date) {
     last = new Date(new Date(event.end.date).getTime() - 24 * 60 * 60 * 1000);
   } else if (!isAllDay && event.end && event.end.dateTime) {
     last = new Date(eventEnd(event).getTime() - 60 * 1000);
   }
   const lastParts = last && last > start ? dayParts(last, isAllDay) : null;
-  const spansDays = lastParts !== null && dublinDayKey(last, isAllDay) !== dublinDayKey(start, isAllDay);
+  const spansDays = last !== null && lastParts !== null && dublinDayKey(last, isAllDay) !== dublinDayKey(start, isAllDay);
 
   if (spansDays) {
     day = `${first.day}–${lastParts.day}`;
@@ -107,19 +131,19 @@ function describeEventDate(event) {
     }
   }
 
-  return { weekday: first.weekday, day, month, time, iso: event.start.dateTime || event.start.date };
+  return { weekday: first.weekday, day, month, time, iso: startValue(event) };
 }
 
 /**
  * The events that have not finished yet, in start order.
  */
-async function fetchCalendarEvents() {
+async function fetchCalendarEvents(): Promise<CalendarEvent[]> {
   try {
     const response = await fetch(CALENDAR_API_URL);
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
-    const data = await response.json();
+    const data: { items?: CalendarEvent[] } = await response.json();
     let events = data.items || [];
     
     // Keep events that have not finished yet: a session in progress still answers
@@ -129,9 +153,7 @@ async function fetchCalendarEvents() {
     
     // In start order, whatever order the response lists them in.
     events.sort((a, b) => {
-      const aStart = a.start.dateTime || a.start.date;
-      const bStart = b.start.dateTime || b.start.date;
-      return new Date(aStart) - new Date(bStart);
+      return eventStart(a).getTime() - eventStart(b).getTime();
     });
     
     return events;
@@ -141,19 +163,24 @@ async function fetchCalendarEvents() {
   }
 }
 
-function eventStart(event) {
-  return new Date(event.start.dateTime || event.start.date);
+/** The event's start as the API gives it: a date-time, or a date for an all-day event. */
+function startValue(event: CalendarEvent): string {
+  return event.start.dateTime || event.start.date || '';
+}
+
+function eventStart(event: CalendarEvent) {
+  return new Date(startValue(event));
 }
 
 /**
  * When an event ends. Events without an end are treated as ending when they start.
  */
-function eventEnd(event) {
+function eventEnd(event: CalendarEvent) {
   const end = event.end && (event.end.dateTime || event.end.date);
   return end ? new Date(end) : eventStart(event);
 }
 
-function hasStarted(event, now) {
+function hasStarted(event: CalendarEvent, now: Date) {
   return eventStart(event) <= now;
 }
 
@@ -161,7 +188,7 @@ function hasStarted(event, now) {
  * A session: any timed play-along that is not cancelled, whatever its venue or
  * day, so sessions moved to another pub or another night still count.
  */
-function isSession(event) {
+function isSession(event: CalendarEvent) {
   return Boolean(event.start.dateTime) &&
     getEventType(event) === 'jam-session' &&
     !isCancelled(event);
@@ -170,7 +197,7 @@ function isSession(event) {
 /**
  * An event kept in the calendar but marked as not happening
  */
-function isCancelled(event) {
+function isCancelled(event: CalendarEvent) {
   return CANCELLED_TITLE_PATTERN.test(event.summary || '') ||
     (event.description || '').toLowerCase().includes('#cancelled');
 }
@@ -178,11 +205,11 @@ function isCancelled(event) {
 /**
  * Calendar date of a moment in Dublin, as { year, month, day } plus a sortable YYYY-MM-DD key
  */
-function dublinDate(date) {
-  const parts = {};
-  new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
-    .formatToParts(date)
-    .forEach(part => { parts[part.type] = part.value; });
+function dublinDate(date: Date) {
+  const parts = dateParts(
+    new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }),
+    date
+  );
   return {
     year: Number(parts.year),
     month: Number(parts.month),
@@ -196,7 +223,7 @@ function dublinDate(date) {
  * The Tuesday the next session is expected on: today if it is Tuesday and the
  * session has not started yet, otherwise the next Tuesday.
  */
-function expectedSessionTuesday(now) {
+function expectedSessionTuesday(now: Date) {
   const today = dublinDate(now);
   const todayUtc = Date.UTC(today.year, today.month - 1, today.day);
   const weekday = new Date(todayUtc).getUTCDay(); // 0 = Sunday, 2 = Tuesday
@@ -213,7 +240,7 @@ function expectedSessionTuesday(now) {
  * 'now' (in progress), 'tonight', 'skipped' (none on the expected Tuesday) or 'upcoming'.
  * Returns null when the calendar has no upcoming routine session.
  */
-function findNextSession(events, now) {
+function findNextSession(events: CalendarEvent[], now: Date): NextSession | null {
   const event = events.find(isSession);
   if (!event) {
     return null;
@@ -236,11 +263,11 @@ function findNextSession(events, now) {
 /**
  * "8pm", "10:30pm"
  */
-function formatClockTime(date) {
-  const parts = {};
-  new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
-    .formatToParts(date)
-    .forEach(part => { parts[part.type] = part.value; });
+function formatClockTime(date: Date) {
+  const parts = dateParts(
+    new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }),
+    date
+  );
   const hour = Number(parts.hour);
   const suffix = hour < 12 ? 'am' : 'pm';
   const hour12 = hour % 12 === 0 ? 12 : hour % 12;
@@ -250,16 +277,13 @@ function formatClockTime(date) {
 /**
  * "Tuesday 6 October" (long) or "Tue 6 Oct" (short)
  */
-function formatDay(date, style) {
-  const options = style === 'long'
+function formatDay(date: Date, style: 'long' | 'short') {
+  const options: Intl.DateTimeFormatOptions = style === 'long'
     ? { weekday: 'long', day: 'numeric', month: 'long' }
     : { weekday: 'short', day: 'numeric', month: 'short' };
   options.timeZone = TIME_ZONE;
   // Assemble the parts ourselves: browsers disagree on the punctuation ("Tue, 6 Oct")
-  const parts = {};
-  new Intl.DateTimeFormat('en-IE', options)
-    .formatToParts(date)
-    .forEach(part => { parts[part.type] = part.value; });
+  const parts = dateParts(new Intl.DateTimeFormat('en-IE', options), date);
   return `${parts.weekday} ${parts.day} ${parts.month}`;
 }
 
@@ -267,25 +291,25 @@ function formatDay(date, style) {
  * Where a session is held: "Upstairs at The Stag's Head" at the usual venue,
  * otherwise the place name from the event's location ("The Wild Duck Dublin").
  */
-function sessionVenue(event) {
+function sessionVenue(event: CalendarEvent) {
   const location = event.location || '';
   if (SESSION_VENUE_PATTERN.test(location)) {
     return 'Upstairs at The Stag\'s Head';
   }
-  return location.split(',')[0].trim();
+  return (location.split(',')[0] ?? '').trim();
 }
 
 /**
  * Join the non-empty parts of a detail line with middle dots
  */
-function joinDetail(...parts) {
+function joinDetail(...parts: string[]) {
   return parts.filter(Boolean).join(' · ');
 }
 
 /**
  * Wording for the next-session card: a bold headline and a detail line.
  */
-function describeNextSession(next) {
+function describeNextSession(next: NextSession) {
   const start = eventStart(next.event);
   const time = formatClockTime(start);
   const venue = sessionVenue(next.event);
@@ -320,7 +344,7 @@ function describeNextSession(next) {
  * Fill every [data-next-session] slot. Slots keep their built-in "every Tuesday"
  * text, which names no venue, when the calendar has no upcoming session.
  */
-function renderNextSession(events, now) {
+function renderNextSession(events: CalendarEvent[], now: Date) {
   const next = findNextSession(events, now);
   if (!next) {
     return;
@@ -332,8 +356,8 @@ function renderNextSession(events, now) {
     fillNextEvent(slot, text);
     // The card's colour follows its state: a week off is called out in maroon.
     slot.setAttribute('data-state', next.state);
-    const link = slot.querySelector('[data-next-session-directions]');
-    const fallback = slot.querySelector('[data-next-session-fallback]');
+    const link = slot.querySelector<HTMLAnchorElement>('[data-next-session-directions]');
+    const fallback = slot.querySelector<HTMLElement>('[data-next-session-fallback]');
     if (link && directions) {
       link.href = directions.href;
       // The homepage's link keeps its pin icon: only its label changes.
@@ -349,7 +373,7 @@ function renderNextSession(events, now) {
  * A Google Maps link to the session's location, or null when the event has none.
  * "Directions to The Stag's Head" at the usual venue, otherwise the place name.
  */
-function directionsLink(event) {
+function directionsLink(event: CalendarEvent) {
   const location = (event.location || '').trim();
   if (!location) {
     return null;
@@ -364,7 +388,7 @@ function directionsLink(event) {
 /**
  * Write a headline and a detail line into a next-event box
  */
-function fillNextEvent(slot, text) {
+function fillNextEvent(slot: Element, text: { headline: string; detail: string }) {
   const headline = slot.querySelector('.next-event-headline');
   const detail = slot.querySelector('.next-event-detail');
   if (headline) headline.textContent = text.headline;
@@ -374,13 +398,13 @@ function fillNextEvent(slot, text) {
 /**
  * "Show more events" reveals the next few hidden events, and goes once none are left.
  */
-function bindShowMore(container) {
+function bindShowMore(container: HTMLElement) {
   const button = container.querySelector('.events-more');
   if (!button) {
     return;
   }
   button.addEventListener('click', () => {
-    const hiddenEvents = container.querySelectorAll('.calendar-event[hidden]');
+    const hiddenEvents = container.querySelectorAll<HTMLElement>('.calendar-event[hidden]');
     const revealed = Array.from(hiddenEvents).slice(0, EVENT_LIST_STEP);
     revealed.forEach(event => { event.hidden = false; });
     if (hiddenEvents.length <= EVENT_LIST_STEP) {
@@ -403,8 +427,8 @@ function bindShowMore(container) {
  * to its markup, or to '' when the page has no such icon.
  */
 function calendarIcons() {
-  const template = document.getElementById('calendar-icons');
-  return (name) => {
+  const template = document.querySelector<HTMLTemplateElement>('template#calendar-icons');
+  return (name: string) => {
     const svg = template && template.content.querySelector(`[data-icon="${name}"]`);
     return svg ? svg.outerHTML : '';
   };
@@ -413,7 +437,7 @@ function calendarIcons() {
 /**
  * Render events to the DOM
  */
-function renderEvents(events, containerId) {
+function renderEvents(events: CalendarEvent[], containerId: string) {
   const container = document.getElementById(containerId);
   if (!container) {
     console.error(`Container with id "${containerId}" not found`);
@@ -461,7 +485,7 @@ function renderEvents(events, containerId) {
   bindShowMore(container);
   
   // Add click/touch handlers for events with descriptions
-  const eventElements = container.querySelectorAll('.calendar-event');
+  const eventElements = container.querySelectorAll<HTMLElement>('.calendar-event');
   events.forEach((event, index) => {
     if (event.description) {
       const eventElement = eventElements[index];
@@ -480,7 +504,7 @@ function renderEvents(events, containerId) {
         };
         
         eventElement.addEventListener('click', toggleDescription);
-        eventElement.addEventListener('keydown', (e) => {
+        eventElement.addEventListener('keydown', (e: KeyboardEvent) => {
           if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
             e.preventDefault();
             toggleDescription();
@@ -494,7 +518,7 @@ function renderEvents(events, containerId) {
 /**
  * Escape HTML to prevent XSS
  */
-function escapeHtml(text) {
+function escapeHtml(text: string) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
@@ -504,7 +528,7 @@ function escapeHtml(text) {
  * Sanitize HTML content to allow safe basic HTML tags
  * Allows: <a>, <b>, <i>, <strong>, <em>, <br>, <p>
  */
-function sanitizeHtml(html) {
+function sanitizeHtml(html: string) {
   const div = document.createElement('div');
   div.innerHTML = html;
   
@@ -512,8 +536,8 @@ function sanitizeHtml(html) {
   const allowedTags = ['A', 'B', 'I', 'STRONG', 'EM', 'BR', 'P', 'UL', 'OL', 'LI'];
   const allowedAttributes = ['href', 'title'];
   
-  function cleanNode(node) {
-    if (node.nodeType === Node.ELEMENT_NODE) {
+  function cleanNode(node: Node) {
+    if (node instanceof Element) {
       // Remove disallowed tags but preserve their text content
       if (!allowedTags.includes(node.tagName)) {
         // First, recursively clean all children
@@ -524,7 +548,7 @@ function sanitizeHtml(html) {
         while (node.firstChild) {
           fragment.appendChild(node.firstChild);
         }
-        node.parentNode.replaceChild(fragment, node);
+        node.parentNode?.replaceChild(fragment, node);
         return;
       }
       
@@ -537,7 +561,7 @@ function sanitizeHtml(html) {
       
       // For links, ensure they don't have dangerous protocols
       if (node.tagName === 'A' && node.hasAttribute('href')) {
-        const href = node.getAttribute('href').toLowerCase();
+        const href = (node.getAttribute('href') ?? '').toLowerCase();
         const dangerousProtocols = ['javascript:', 'data:', 'vbscript:'];
         
         // Check if href starts with any dangerous protocol
@@ -563,7 +587,7 @@ function sanitizeHtml(html) {
  * Initialize the calendar: the event list when the page has one, the next-session
  * card wherever it appears.
  */
-async function initCalendar(containerId) {
+async function initCalendar(containerId: string) {
   const container = document.getElementById(containerId);
 
   if (container) {
