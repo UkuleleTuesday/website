@@ -13,9 +13,8 @@
 //   tokens file, and DESIGN.md's prose names them by path.
 // - src/styles/tokens.css: every token as a CSS variable named after its path
 //   (color.brand.green → --color-brand-green), for site.css and the Astro
-//   components to use. Breakpoints
-//   are left out (variables don't work in @media queries) and so are component
-//   tokens (they only alias the others).
+//   components to use. Breakpoints are left out (variables don't work in
+//   @media queries) and so are component tokens (they only alias the others).
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -276,8 +275,9 @@ ${cssBlocks.join('\n\n')}
 // --- Unused tokens ------------------------------------------------------------------
 
 // A token earns its place by being used: by site.css or an Astro page, layout
-// or component (as its CSS variable), or by another token (as an alias). Exempt are the groups tokens.css
-// leaves out, and DESIGN.md's colour roles, which the format requires.
+// or component (as its CSS variable), or by another token (as an alias).
+// Exempt are the groups tokens.css leaves out, and DESIGN.md's colour roles,
+// which the format requires.
 const DESIGN_ROLES = ['color.primary', 'color.secondary', 'color.tertiary', 'color.neutral'];
 const astroFiles = readdirSync(join(root, 'src'), { recursive: true })
   .filter((file) => file.endsWith('.astro'))

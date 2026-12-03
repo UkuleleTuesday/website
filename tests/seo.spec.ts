@@ -23,10 +23,7 @@ for (const pageFile of pageFiles) {
         test.beforeEach(async ({ page }) => {
             await page.goto(pageFile, { waitUntil: 'domcontentloaded' });
             
-            // 1. Verify the old Yoast schema is gone.
-            await expect(page.locator('script.yoast-schema-graph')).toHaveCount(0);
-
-            // 2. Find and parse the new JSON-LD schema.
+            // Find and parse the JSON-LD schema.
             const jsonLdElement = page.locator('script[type="application/ld+json"]');
             await expect(jsonLdElement).toHaveCount(1, 'Expected one JSON-LD script tag per page.');
             
@@ -105,7 +102,7 @@ for (const pageFile of pageFiles) {
             expect(band.name).toBe('Ukulele Tuesday');
             expect(band.url).toBe(`${baseUrl}/book-us/`);
             expect(band.parentOrganization).toEqual({ '@id': `${baseUrl}/#organization` });
-            // The band links the same profiles as the Organization (one list, in _macros/social-icons.html).
+            // The band links the same profiles as the Organization (one list, in src/data/site.ts).
             const organization = jsonLdContent['@graph'].find(item => item['@type'] === 'Organization');
             expect(band.sameAs).toEqual(organization.sameAs);
             expect(band.sameAs).toContain('https://open.spotify.com/artist/1I58ohDDrb0BK55KuVvtjM');

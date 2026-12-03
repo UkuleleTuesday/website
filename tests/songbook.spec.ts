@@ -4,7 +4,7 @@ import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
 
 /**
  * The songbook page lists the songbooks read from the songbook-generator's
- * bucket at build time (songbooks.py). When the bucket was unreachable it
+ * bucket at build time (src/lib/songbooks.ts). When the bucket was unreachable it
  * links to the current songbook instead, so both outcomes are checked
  * against whatever the build produced. Covers live on another origin and are
  * blocked here.

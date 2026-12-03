@@ -5,9 +5,9 @@
 // unmodified copy of node_modules/mixpanel-browser/dist/mixpanel-jslib-snippet.min.js,
 // version 2.83.0) followed by mixpanel.init(). The two proxy settings Mixpanel
 // documents keep every request on our own origin, because tracking protection
-// and ad blockers refuse Mixpanel's own hosts and logged a CORS error on every
-// page (issue #125): netlify.toml forwards /mp-lib/* to cdn.mxpnl.com/libs/
-// and /mp/* to api-eu.mixpanel.com (EU data residency).
+// and ad blockers refuse Mixpanel's own hosts (issue #125): netlify.toml
+// forwards /mp-lib/* to cdn.mxpnl.com/libs/ and /mp/* to api-eu.mixpanel.com
+// (EU data residency).
 
 // Read by the snippet: where to load the SDK from.
 var MIXPANEL_CUSTOM_LIB_URL = '/mp-lib/mixpanel-2-latest.min.js';

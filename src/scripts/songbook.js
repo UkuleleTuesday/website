@@ -6,9 +6,9 @@
  *    Without JavaScript the date stays.
  * 2. Opening a songbook (its card, or the current songbook's "Open the
  *    songbook" button) is counted as a "Songbook Download" Mixpanel event,
- *    the event the songbooks site has sent since it launched, so the
- *    numbers carry on after the move. The PDF opens in the same tab, so the
- *    event is sent with sendBeacon. Mixpanel is only on production builds.
+ *    the same event the songbooks site sends. The PDF opens in the same
+ *    tab, so the event is sent with sendBeacon. Mixpanel is only on
+ *    production builds.
  * 3. /songbook/#<edition> links to a card: one under "Show all songbooks" has
  *    its disclosure opened so the browser can scroll to it.
  * 4. A card's Share link opens the phone's share sheet with that address, or

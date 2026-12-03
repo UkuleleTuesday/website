@@ -5,8 +5,8 @@
 
 /* YouTube iframes and lite-youtube-embed players (posters from i.ytimg.com)
    paint third-party, nondeterministic content (and are often blank on CI).
-   Keep the layout box, hide the pixels. The previous ::before "placeholder"
-   rule never rendered: pseudo-elements do not apply to <iframe>. */
+   Keep the layout box, hide the pixels. (A ::before placeholder would not
+   render: pseudo-elements do not apply to <iframe>.) */
 iframe[src*="youtube.com"],
 iframe[src*="youtube-nocookie.com"],
 iframe[src*="youtu.be"],

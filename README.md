@@ -24,15 +24,14 @@ How pages look and read (layout, components, colour, type and voice) is in [DESI
 
 ## Overview
 
-The initial version of this site was created on WordPress.
+[Astro](https://astro.build/) builds every page to plain HTML at build time, from the TypeScript and `.astro` sources in `src/`, and Netlify serves the result. No page is rendered on request. The few features that need a server run on Netlify:
 
-After being exported from its WordPress install, it became a static site for better performance, security, and cost-effectiveness: first built with Jinja2 templates, and since December 2026 with [Astro](https://astro.build/) and TypeScript ([#336](https://github.com/UkuleleTuesday/website/issues/336); the reasons are in the [spike write-up](docs/spikes/2026-12-03-astro.md)). The WordPress-style URL structure is kept for SEO, and image files keep their WordPress names, flattened out of the date hierarchy. The legacy theme and plugin files were removed in [#147](https://github.com/UkuleleTuesday/website/pull/147); nothing under `static/` comes from WordPress any more.
+- **Contact form:** Netlify Forms receives the messages (`src/components/ContactForm.astro`).
+- **Events calendar:** `netlify/functions/calendar.js` reads the upcoming events from Google Calendar, so the API key stays off the page (see [Events Calendar](#events-calendar)).
+- **WhatsApp community:** `netlify/functions/whatsapp-gate.js` returns the invite link only once the visitor has agreed to the Code of Conduct.
+- **Donations:** the `donate` edge function sends `/donate`, `/donate-qr` and `/support-us` to Buy Me a Coffee, tagged with where the visitor came from.
 
-The rare dynamic parts of the site are handled via:
-* Netlify Forms for forms
-* Netlify functions/edge functions for everything else.
-
-The songbooks are listed on `/songbook/`, read at build time from the bucket the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes them to (see [Songbook page](#songbook-page)).
+The songbooks on `/songbook/` are read at build time from the bucket the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes them to (see [Songbook page](#songbook-page)).
 
 ## Prerequisites
 

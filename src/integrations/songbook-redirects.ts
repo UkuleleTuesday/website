@@ -5,8 +5,7 @@ import { buildListing, editionSchema, readBucket, type Edition } from '../lib/so
 /**
  * Appends a /songbook/<edition>/ rule per edition to dist/_redirects: a 302 to
  * that edition's current PDF, so every edition has a stable link (QR codes,
- * event pages). Other editions fall through to the songbooks microsite. The
- * port of songbooks.write_redirects().
+ * event pages). Other editions fall through to the songbooks microsite.
  */
 export default function songbookRedirects(): AstroIntegration {
   return {

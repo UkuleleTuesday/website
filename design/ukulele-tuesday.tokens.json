@@ -680,7 +680,7 @@
           "unit": "px"
         }
       },
-      "$description": "A primary button at rest (it goes on hover), the sticky header, a calendar card on hover."
+      "$description": "A primary button at rest (it goes on hover), the header bar, a calendar card on hover."
     }
   },
   "size": {
@@ -814,7 +814,7 @@
         "value": 1080,
         "unit": "px"
       },
-      "$description": "At and below: the banner H1 drops to typography.h1-tablet."
+      "$description": "At and below: the banner H1 drops to typography.display-tablet."
     },
     "nav": {
       "$value": {

@@ -1,5 +1,9 @@
+/**
+ * The WhatsApp page's gate (src/scripts/whatsapp.js): returns the community's
+ * invite link, kept out of the page in WHATSAPP_JOIN_LINK, once the visitor
+ * has agreed to the Code of Conduct.
+ */
 exports.handler = async (event) => {
-  // Only allow POST requests.
   if (event.httpMethod !== 'POST') {
     return {
       statusCode: 405,
@@ -30,7 +34,6 @@ exports.handler = async (event) => {
     };
   }
 
-  // The request is valid, return the join link.
   return {
     statusCode: 200,
     body: JSON.stringify({ link: WHATSAPP_JOIN_LINK }),
