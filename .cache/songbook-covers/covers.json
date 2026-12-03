@@ -1,0 +1,51 @@
+{
+  "output_dir": "public/assets/songbook-covers",
+  "widths": [
+    96,
+    128,
+    192,
+    256
+  ],
+  "covers": [
+    {
+      "source": ".cache/songbook-covers/current--ukulele-tuesday-songbook-current-2026-11-29.cover.png",
+      "name": "current/ukulele-tuesday-songbook-current-2026-11-29.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/complete--ukulele-tuesday-songbook-complete-2026-11-27.cover.png",
+      "name": "complete/ukulele-tuesday-songbook-complete-2026-11-27.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/travel-songbook--ukulele-tuesday-songbook-travel-songbook-2026-11-03.cover.png",
+      "name": "travel-songbook/ukulele-tuesday-songbook-travel-songbook-2026-11-03.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/oktoberfest-2026--ukulele-tuesday-songbook-oktoberfest-2026-2026-10-06.cover.png",
+      "name": "oktoberfest-2026/ukulele-tuesday-songbook-oktoberfest-2026-2026-10-06.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/ukulele-hooley-2026--ukulele-tuesday-songbook-ukulele-hooley-2026-2026-08-21.cover.png",
+      "name": "ukulele-hooley-2026/ukulele-tuesday-songbook-ukulele-hooley-2026-2026-08-21.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/pride-2026--ukulele-tuesday-songbook-pride-2026-2026-06-30.cover.png",
+      "name": "pride-2026/ukulele-tuesday-songbook-pride-2026-2026-06-30.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/womens-2026--ukulele-tuesday-songbook-womens-2026-2026-06-20.cover.png",
+      "name": "womens-2026/ukulele-tuesday-songbook-womens-2026-2026-06-20.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/ukulele-hooley-2025--ukulele-tuesday-songbook-ukulele-hooley-2025-2026-05-04.cover.png",
+      "name": "ukulele-hooley-2025/ukulele-tuesday-songbook-ukulele-hooley-2025-2026-05-04.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/wexford-2026--ukulele-tuesday-songbook-wexford-2026-2026-05-04.cover.png",
+      "name": "wexford-2026/ukulele-tuesday-songbook-wexford-2026-2026-05-04.cover"
+    },
+    {
+      "source": ".cache/songbook-covers/april-fools-2026--ukulele-tuesday-songbook-april-fools-2026-2026-03-31.cover.png",
+      "name": "april-fools-2026/ukulele-tuesday-songbook-april-fools-2026-2026-03-31.cover"
+    }
+  ]
+}

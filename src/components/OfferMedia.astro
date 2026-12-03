@@ -1,0 +1,31 @@
+---
+/**
+ * An offer's framed photo, map or video with its caption. A photo or a map
+ * goes in a coloured frame; a video in the 16:9 YouTube frame.
+ */
+interface Props {
+  caption: string;
+  /** The frame colour for a photo; leave it out for a video. */
+  frame?: 'green' | 'maroon' | 'yellow';
+  /** An embedded map rather than a photo: the frame holds an <iframe>. */
+  map?: boolean;
+}
+const { caption, frame, map = false } = Astro.props;
+---
+
+<figure class="offer-media">
+  {
+    frame ? (
+      <div class={`${map ? 'map-block' : 'photo'} img-border-${frame}`}>
+        <div class={map ? 'map-wrapper' : 'photo__inner'}>
+          <slot />
+        </div>
+      </div>
+    ) : (
+      <div class="video-embed youtube-embed">
+        <slot />
+      </div>
+    )
+  }
+  <figcaption>{caption}</figcaption>
+</figure>

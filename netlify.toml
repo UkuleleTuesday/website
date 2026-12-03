@@ -1,7 +1,15 @@
 [build]
-  publish = "public"
+  # CI builds dist/ (pnpm build) and deploys it with `netlify deploy`, which
+  # still runs Netlify's build to bundle the functions and edge functions.
+  # Without a command it would detect Astro and run pnpm build itself, which
+  # the deploy jobs don't install: this only checks that dist/ is there.
+  command = "test -f dist/index.html"
+  publish = "dist"
 
 [dev]
+  # Serve the built dist/ rather than detect Astro and run its dev server, so
+  # redirects (the songbook rules in dist/_redirects) and headers apply.
+  framework = "#static"
   port = 8888
 
 [[edge_functions]]
@@ -42,29 +50,32 @@
   force = true
 
 # --- Headers ---
-# Pages, CSS and JS: the browser checks with Netlify on every use (a cheap 304
-# when nothing changed), so a page and the stylesheets and scripts it names
-# always come from the same deploy. Their URLs carry no version, so any stale
-# copy can pair a page with files from another deploy: with
-# stale-while-revalidate, browsers kept showing pre-deploy pages that asked
-# for main.css and custom.css after #258 removed them, and rendered unstyled.
+# Where rules overlap, the later one wins.
+# Pages: the browser checks with Netlify on every use (a cheap 304 when nothing
+# changed), so a visitor always gets the current deploy. Before Astro, the CSS
+# and JS had unversioned URLs and this rule kept them in step with the pages:
+# with stale-while-revalidate, browsers kept showing pre-deploy pages that
+# asked for main.css and custom.css after #258 removed them.
 [[headers]]
   for = "/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# Images: an hour's cache, refreshed in the background. A stale image cannot
+# Astro's build output: the CSS, JS, fonts and resized images. Each file's
+# name carries a hash of its content, so a changed file gets a new URL and a
+# cached copy can never be stale.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Images served as they are (static/assets/images/: sharing images, the
+# favicon): an hour's cache, refreshed in the background. A stale image cannot
 # break a page the way a stale page or stylesheet can.
 [[headers]]
   for = "/assets/images/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
-
-# Songbook covers, resized at build time: a new publish gets a new dated name.
-[[headers]]
-  for = "/assets/songbook-covers/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 # Edge function endpoints: no caching
 [[headers]]

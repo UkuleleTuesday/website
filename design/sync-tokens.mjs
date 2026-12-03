@@ -11,8 +11,9 @@
 //   colors, typography, rounded, spacing, motion and components. Tokens the
 //   format has no group for (shadows, borders, sizes, breakpoints) stay in the
 //   tokens file, and DESIGN.md's prose names them by path.
-// - static/css/tokens.css: every token as a CSS variable named after its path
-//   (color.brand.green → --color-brand-green), for site.css to use. Breakpoints
+// - src/styles/tokens.css: every token as a CSS variable named after its path
+//   (color.brand.green → --color-brand-green), for site.css and the Astro
+//   components to use. Breakpoints
 //   are left out (variables don't work in @media queries) and so are component
 //   tokens (they only alias the others).
 
@@ -23,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TOKENS_PATH = join(root, 'design', 'ukulele-tuesday.tokens.json');
 const DESIGN_PATH = join(root, 'DESIGN.md');
-const CSS_PATH = join(root, 'static', 'css', 'tokens.css');
+const CSS_PATH = join(root, 'src', 'styles', 'tokens.css');
 const COMMAND = 'node design/sync-tokens.mjs';
 
 const tokens = JSON.parse(readFileSync(TOKENS_PATH, 'utf8'));
@@ -274,14 +275,14 @@ ${cssBlocks.join('\n\n')}
 
 // --- Unused tokens ------------------------------------------------------------------
 
-// A token earns its place by being used: by site.css or a template (as its CSS
-// variable), or by another token (as an alias). Exempt are the groups tokens.css
+// A token earns its place by being used: by site.css or an Astro page, layout
+// or component (as its CSS variable), or by another token (as an alias). Exempt are the groups tokens.css
 // leaves out, and DESIGN.md's colour roles, which the format requires.
 const DESIGN_ROLES = ['color.primary', 'color.secondary', 'color.tertiary', 'color.neutral'];
-const templateFiles = readdirSync(join(root, 'templates'), { recursive: true })
-  .filter((file) => file.endsWith('.html'))
-  .map((file) => join(root, 'templates', file));
-const usage = [join(root, 'static', 'css', 'site.css'), ...templateFiles].map((file) => readFileSync(file, 'utf8')).join('\n');
+const astroFiles = readdirSync(join(root, 'src'), { recursive: true })
+  .filter((file) => file.endsWith('.astro'))
+  .map((file) => join(root, 'src', file));
+const usage = [join(root, 'src', 'styles', 'site.css'), ...astroFiles].map((file) => readFileSync(file, 'utf8')).join('\n');
 const aliases = [...flat.values()].map((token) => JSON.stringify(token.$value)).join('\n');
 const usesVariable = (name) => new RegExp(`${name}(?![\\w-])`).test(usage);
 const variablesOf = (path, token) =>
@@ -298,7 +299,7 @@ const unused = [...flat]
 
 const outputs = [
   { label: 'DESIGN.md front matter', path: DESIGN_PATH, content: designMd },
-  { label: 'static/css/tokens.css', path: CSS_PATH, content: tokensCss },
+  { label: 'src/styles/tokens.css', path: CSS_PATH, content: tokensCss },
 ];
 
 const read = (path) => {
@@ -309,7 +310,7 @@ const read = (path) => {
   }
 };
 
-const unusedMessage = `${unused.length} token(s) that neither site.css, a template nor another token uses; use them or delete them:\n  ${unused.join('\n  ')}`;
+const unusedMessage = `${unused.length} token(s) that neither site.css, an Astro file nor another token uses; use them or delete them:\n  ${unused.join('\n  ')}`;
 
 const stale = outputs.filter((output) => read(output.path) !== output.content);
 if (process.argv.includes('--check')) {
@@ -321,7 +322,7 @@ if (process.argv.includes('--check')) {
     console.error(unusedMessage);
     process.exit(1);
   }
-  console.log('DESIGN.md front matter and static/css/tokens.css match design/ukulele-tuesday.tokens.json.');
+  console.log('DESIGN.md front matter and src/styles/tokens.css match design/ukulele-tuesday.tokens.json.');
 } else {
   for (const output of stale) {
     writeFileSync(output.path, output.content);

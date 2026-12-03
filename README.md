@@ -26,7 +26,7 @@ How pages look and read (layout, components, colour, type and voice) is in [DESI
 
 The initial version of this site was created on WordPress.
 
-After being exported from its WordPress install, it is now maintained as a static site built with [Jinja2](https://pypi.org/project/Jinja2/) for better performance, security, and cost-effectiveness. The WordPress-style URL structure is kept for SEO, and image files keep their WordPress names, flattened out of the date hierarchy. The legacy theme and plugin files were removed in [#147](https://github.com/UkuleleTuesday/website/pull/147); nothing under `static/` comes from WordPress any more.
+After being exported from its WordPress install, it became a static site for better performance, security, and cost-effectiveness: first built with Jinja2 templates, and since December 2026 with [Astro](https://astro.build/) and TypeScript ([#336](https://github.com/UkuleleTuesday/website/issues/336); the reasons are in the [spike write-up](docs/spikes/2026-12-03-astro.md)). The WordPress-style URL structure is kept for SEO, and image files keep their WordPress names, flattened out of the date hierarchy. The legacy theme and plugin files were removed in [#147](https://github.com/UkuleleTuesday/website/pull/147); nothing under `static/` comes from WordPress any more.
 
 The rare dynamic parts of the site are handled via:
 * Netlify Forms for forms
@@ -36,39 +36,52 @@ The songbooks are listed on `/songbook/`, read at build time from the bucket the
 
 ## Prerequisites
 
-- Python 3.12+ with [uv](https://github.com/astral-sh/uv) package manager
-- Node + `pnpm` to run the regression test suite.
+- Node 22.23.4 or later (Astro's minimum) and `pnpm`, to build and test the site.
+- [uv](https://github.com/astral-sh/uv), only to run the pre-commit hooks with `uvx`.
 
 ## Usage
 
 ### Building the Site
 
-To build the static site from the Jinja templates:
+The site is built with [Astro](https://docs.astro.build/) from `src/` into `dist/`:
 
 ```bash
-uv run python build.py
+pnpm install    # also installs the Playwright browsers
+pnpm build      # builds the site into dist/
+pnpm check      # type-checks the pages, components and TypeScript
+pnpm dev        # dev server with hot reload on http://localhost:4321
 ```
 
-This will generate the static HTML files in the `public/` directory.
+- `src/pages/` holds one `.astro` file per page; its path is the page's URL (`src/pages/book-us/index.astro` is `/book-us/`). `src/pages/sitemaps/` generates the sitemaps.
+- `src/data/pages.ts` holds every page's title, description, sharing image and last-modified date. The layout and the sitemaps read it, and `pnpm check` fails for a page that isn't listed.
+- `src/layouts/Base.astro` is the page shell; `src/components/` holds the shared parts (header, footer, banner, offer rows, contact form…).
+- `src/styles/` holds `site.css` and the generated `tokens.css`; `src/scripts/` the browser scripts. Astro bundles and minifies both, with a content hash in each file name.
+- `src/assets/images/` holds the photos the pages show. Astro resizes them into AVIF, WebP and JPEG at build time; see [Images](#images).
+- Files in `static/` are copied to `dist/` as they are: `_redirects`, `robots.txt`, the Code of Conduct PDF, the sharing images and favicon, and `js/mixpanel.js`.
 
-* Files in `./templates/` are processed as jinja2 templates before being copied to `public/`
-* Files in `./static/` are copied as is to `public/`
+The fonts (Poppins, Quicksand, Pattaya) are downloaded from Google Fonts at build time and self-hosted, with metric-matched fallbacks (`fonts` in `astro.config.ts`). Astro caches them, and the resized images, in `node_modules/.astro/`, so a rebuild takes seconds; a first build takes about a minute.
+
+#### Images
+
+Import a photo from `src/assets/images/` (or a sharing image from `static/assets/images/`) and pass it to a component rather than writing an `<img>`: Astro reads its size from the file and writes the resized copies.
+
+- `PageBanner` and `BannerPreload` for a page's banner: AVIF and WebP at 480, 768, 1200 and 1800 px wide, preloaded.
+- `ContentPicture` for a photo in the content: AVIF, WebP and JPEG at 300, 500, 768 px and full size, lazy-loaded.
+- `StaticPicture` for a logo or icon shown at a fixed size.
+
+The encoder settings are `QUALITY` in `src/lib/images.ts`. Set them there and not in `astro.config.ts`: Astro's cache doesn't notice a change to the image service's settings and would keep serving the old files.
 
 ### Configuration
 
 #### Promo Banner
 
-The site supports an optional promotional banner that appears at the very top of every page. This banner's content is controlled by the file `templates/_partials/promo_banner.html`.
+The site supports an optional promotional banner that appears at the very top of every page. Its content is in `src/components/PromoBanner.astro`.
 
-**To display a promo banner:**
+**To display a promo banner:** uncomment the `<p class="promo-bar">` in `src/components/PromoBanner.astro` and write your message in it.
 
-Edit `templates/_partials/promo_banner.html` and add your desired HTML content.
+**To hide the banner:** comment it out again.
 
-**To hide the banner:**
-
-Remove all content from `templates/_partials/promo_banner.html`, or comment it out.
-
-**Styling:** The banner uses the `.promo-bar` CSS class defined in `static/css/site.css` with the site's maroon color scheme (#66023c).
+**Styling:** The banner uses the `.promo-bar` CSS class defined in `src/styles/site.css` with the site's maroon color scheme (#66023c).
 
 #### Events Calendar
 
@@ -84,32 +97,32 @@ When adding an event:
 The calendar function needs `GOOGLE_CALENDAR_API_KEY`. CI copies it from the repository secret into Netlify; for Netlify Dev, set it in `.env`. To build without the calendar, for example on a plain static server:
 
 ```bash
-ENABLE_CALENDAR=false uv run python build.py
+ENABLE_CALENDAR=false pnpm build
 ```
 
 #### Songbook page
 
-`/songbook/` lists the songbooks that the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes to the public `ukulele-tuesday-songbooks` Google Cloud Storage bucket. At build time, `songbooks.py` lists the bucket's folders (one per edition) and reads each one's `latest.json` (PDF, cover, title, subject, and the publish settings `visibility`, `pinned` and `featured_until`) and `changes.json` (the songs each publish added or removed). No credentials are needed.
+`/songbook/` lists the songbooks that the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes to the public `ukulele-tuesday-songbooks` Google Cloud Storage bucket. At build time, `src/lib/songbooks.ts` lists the bucket's folders (one per edition) and reads each one's `latest.json` (PDF, cover, title, subject, and the publish settings `visibility`, `pinned` and `featured_until`) and `changes.json` (the songs each publish added or removed). No credentials are needed. The records are validated against a schema, so a malformed `latest.json` fails the build with the edition and the field in the message (`src/content.config.ts`).
 
-To publish, feature, pin or retire an edition, set it in the edition's config in the songbook-generator. `OVERRIDES` in `songbooks.py` is only for editions the generator doesn't manage, or to pull a book off the page in a hurry. The page lists public editions in this order:
+To publish, feature, pin or retire an edition, set it in the edition's config in the songbook-generator. `OVERRIDES` in `src/lib/songbooks.ts` is only for editions the generator doesn't manage, or to pull a book off the page in a hurry. The page lists public editions in this order:
 
 1. editions on or before their `featured_until` day (Dublin time), the soonest-ending first;
 2. pinned editions, by name;
 3. the rest, the most recently updated first, where "updated" means the last publish that added or removed songs.
 
-Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. Each songbook is a row (two per line on wider screens, one on phones), and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `templates/songbook/index.html` renders the page, and `static/js/songbook.js` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
+Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. Each songbook is a row (two per line on wider screens, one on phones), and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `src/pages/songbook/index.astro` renders the page, and `src/scripts/songbook.js` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
 
 Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. The Share link on each card's date line opens the phone's share sheet with that address, or copies it on a computer.
 
-The build also adds a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
+The build also adds (`src/integrations/songbook-redirects.ts`) a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
 
-The bucket's covers are 1242 × 1755 PNGs of about 350 kB each, so they aren't hotlinked. The build downloads each listed edition's cover to `.cache/songbook-covers/`, and `optimize-songbook-covers.mjs` resizes them to 96, 128, 192 and 256 px wide, as AVIF and WebP, into `public/assets/songbook-covers/<edition>/` (about 10 kB each). The page picks the size with `srcset` and `sizes`. A cover that fails to download is hotlinked from the bucket as before.
+The bucket's covers are 1242 × 1755 PNGs of about 350 kB each, so they aren't hotlinked. Astro downloads each listed edition's cover and resizes it to 96, 128, 192 and 256 px wide, as AVIF and WebP (about 10 kB each; `src/components/SongbookCard.astro`). The page picks the size with `srcset` and `sizes`. A cover that fails to download is hotlinked from the bucket.
 
 The bucket is read when the site is built, so the page shows the songbooks as they were at the last deploy. If the bucket can't be reached, the build still succeeds and the page links to the current songbook instead. To build from the test snapshot, or without songbooks:
 
 ```bash
-SONGBOOKS_SOURCE=tests/fixtures/songbook-bucket.json uv run python build.py
-SONGBOOKS_SOURCE=false uv run python build.py
+SONGBOOKS_SOURCE=tests/fixtures/songbook-bucket.json pnpm build
+SONGBOOKS_SOURCE=false pnpm build
 ```
 
 #### Analytics (Mixpanel)
@@ -125,7 +138,7 @@ Neither proxy exists on the local static server, so `tests/analytics.spec.ts` an
 
 #### YouTube embeds
 
-YouTube videos are embedded with [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (`<lite-youtube>`, v0.3.4, copied unmodified to `static/vendor/lite-youtube-embed/` together with its licence). The page shows only the video's poster and a play button; the real player is created on the privacy-enhanced `youtube-nocookie.com` domain when the visitor presses play. A full YouTube player costs about 1 MB of third-party JavaScript per video and logs a stream of console warnings before anyone has pressed play ([#125](https://github.com/UkuleleTuesday/website/issues/125)). Use the `youtube_video(video_id, title)` macro from `templates/_macros/video.html` and include the library's stylesheet and script on the page (see the `extra_head` and `extra_scripts` blocks of `templates/book-us/index.html`). Without JavaScript the play button is a plain link to the video on YouTube. To upgrade the library, copy `src/lite-yt-embed.js`, `src/lite-yt-embed.css` and `LICENSE` from the new release and update the version here. If a video really has to autoplay, use a plain `<iframe>` on `https://www.youtube-nocookie.com/embed/...`.
+YouTube videos are embedded with [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) (`<lite-youtube>`, v0.3.4, copied unmodified to `src/vendor/lite-youtube-embed/` together with its licence). The page shows only the video's poster and a play button; the real player is created on the privacy-enhanced `youtube-nocookie.com` domain when the visitor presses play. A full YouTube player costs about 1 MB of third-party JavaScript per video and logs a stream of console warnings before anyone has pressed play ([#125](https://github.com/UkuleleTuesday/website/issues/125)). Use the `YouTube` component (`src/components/YouTube.astro`) with the video's ID and title: it bundles the library's stylesheet and script with the pages that use it, and only those. Without JavaScript the play button is a plain link to the video on YouTube. To upgrade the library, copy `src/lite-yt-embed.js`, `src/lite-yt-embed.css` and `LICENSE` from the new release and update the version here. If a video really has to autoplay, use a plain `<iframe>` on `https://www.youtube-nocookie.com/embed/...`.
 
 ### CI and Deployment
 
@@ -133,11 +146,11 @@ GitHub Actions (`.github/workflows/ci.yml`) runs these stages:
 
 Runs are grouped by workflow and branch or pull request. Only the latest run for a ref is kept; a new run cancels an older run still in progress.
 
-1. **Build:** the pre-commit hooks on all files, `build.py`, then CSS and image optimisation. Optimised images are cached, keyed on the source images, `optimize-images.mjs` and `pnpm-lock.yaml`, so unchanged images aren't re-encoded. Songbook covers change with each publish, so `optimize-songbook-covers.mjs` resizes them on every build
+1. **Build:** the pre-commit hooks on all files, `pnpm check`, then `pnpm build`. Astro's cache of resized images and fonts (`node_modules/.astro/`) is saved after every build and restored by the next one, so unchanged images aren't re-encoded; a change to `pnpm-lock.yaml` starts it afresh
 2. **Test:** the functional Playwright tests in three browser projects, on pull requests (see [Running the Tests](#running-the-tests))
-3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment
+3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment. `netlify deploy` still runs Netlify's build, which bundles the functions and edge functions; its build command in `netlify.toml` only checks that `dist/` exists, or Netlify would detect Astro and try to build the site again
 4. **Lighthouse:** Lighthouse CI against the built site, on pull requests (see below)
-5. **Deploy Production:** every push to `main` is built, but deployed to Netlify only if what it would ship (`public/`, `netlify/`, `netlify.toml`) differs from the live site. The job hashes those files and tags the deploy title with `[site:<hash>]`; if the live deploy's title already has the hash, the deploy is skipped and the log says so. To force a deploy (for example after changing only a secret or env var), run the CI workflow manually with `workflow_dispatch`; its `force` input defaults to true
+5. **Deploy Production:** every push to `main` is built, but deployed to Netlify only if what it would ship (`dist/`, `netlify/`, `netlify.toml`) differs from the live site. The job hashes those files and tags the deploy title with `[site:<hash>]`; if the live deploy's title already has the hash, the deploy is skipped and the log says so. To force a deploy (for example after changing only a secret or env var), run the CI workflow manually with `workflow_dispatch`; its `force` input defaults to true
 
 The visual regression sweep runs on demand only (see [Visual Regression Testing](#visual-regression-testing-on-demand)).
 
@@ -149,8 +162,9 @@ Every pull request that affects an important page runs [Lighthouse CI](https://g
 
 **Which pages are audited:** the important pages are `/`, `/tuesday-session/`, `/songbook/` and `/book-us/`, which serve the top tasks. The `lighthouse` job compares the PR with its base branch and picks the pages:
 
-- A shared file (`templates/_layouts/`, `templates/_partials/`, `templates/_macros/`, `static/css/`, `static/js/mixpanel.js`, `static/js/mobile-menu.js`, `build.py`, `optimize-*.mjs`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
-- A page's own template (`templates/<page>/index.html`, `templates/index.html`) audits that page, if it is important.
+- A shared file (`src/layouts/`, `src/components/`, `src/styles/`, `src/lib/`, `src/data/`, `src/vendor/`, `src/scripts/mobile-menu.js`, `static/js/mixpanel.js`, `astro.config.ts`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
+- A page's own file (`src/pages/<page>/index.astro`, `src/pages/index.astro`) audits that page, if it is important.
+- A script or image under `src/scripts/` or `src/assets/` audits the important pages whose source names it.
 - Any other file under `static/` audits the important pages whose built HTML refers to it.
 - Anything else (docs, tests, other pages) audits nothing: the Lighthouse steps are skipped and the PR comment says so.
 
@@ -162,7 +176,7 @@ Lighthouse CI is configured in `.lighthouserc.json` at the project root. Perform
 
 [`DESIGN.md`](DESIGN.md) is the site's design system: colours, type, layout, components, voice and the rules for new pages, in the [DESIGN.md format](https://github.com/google-labs-code/design.md) that design and coding tools read. Its tokens live in [`design/ukulele-tuesday.tokens.json`](design/ukulele-tuesday.tokens.json), in the [W3C Design Tokens Format](https://www.designtokens.org/TR/2025.10/format/), which design tools such as Figma plugins, Style Dictionary and Tokens Studio can import.
 
-The tokens file is the source. Two files are generated from it: DESIGN.md's front matter, and [`static/css/tokens.css`](static/css/tokens.css), which defines every token as a CSS variable named after its path (`color.brand.green` is `--color-brand-green`). Every page loads `tokens.css` before `site.css`. `site.css` is moving onto the variables component by component ([#248](https://github.com/UkuleleTuesday/website/issues/248)); until a rule uses them, it repeats the value by hand.
+The tokens file is the source. Two files are generated from it: DESIGN.md's front matter, and [`src/styles/tokens.css`](src/styles/tokens.css), which defines every token as a CSS variable named after its path (`color.brand.green` is `--color-brand-green`). The layout imports `tokens.css` before `site.css`. The font tokens name the plain families; the layout points them at Astro's self-hosted faces. `site.css` is moving onto the variables component by component ([#248](https://github.com/UkuleleTuesday/website/issues/248)); until a rule uses them, it repeats the value by hand.
 
 To change a token, edit the tokens file, update any value `site.css` still repeats, then regenerate both files:
 
@@ -170,12 +184,12 @@ To change a token, edit the tokens file, update any value `site.css` still repea
 node design/sync-tokens.mjs
 ```
 
-The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid, a generated file is out of date or edited by hand, or a token is unused: neither `site.css`, a template nor another token refers to it. Breakpoints, component tokens and DESIGN.md's colour roles (`color.primary` and its siblings) are exempt. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
+The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid, a generated file is out of date or edited by hand, or a token is unused: neither `site.css`, an `.astro` file nor another token refers to it. Breakpoints, component tokens and DESIGN.md's colour roles (`color.primary` and its siblings) are exempt.
 
-The `stylelint` pre-commit hook keeps `site.css` and the templates' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. To check one file by hand:
+The `stylelint` pre-commit hook keeps `site.css` and the `.astro` files' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. To check one file by hand:
 
 ```bash
-pnpm exec stylelint static/css/site.css
+pnpm exec stylelint src/styles/site.css
 ```
 
 For a value that has to stay literal, add a `/* stylelint-disable-next-line <rule> -- reason */` comment above it.
@@ -184,7 +198,7 @@ For a value that has to stay literal, add a `/* stylelint-disable-next-line <rul
 
 ### Pre-commit Hooks
 
-This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: djLint formats the templates, `design-tokens-sync` checks [the design tokens](#design-system), and `stylelint` checks that the CSS uses them. The last two need Node.
+This project uses `pre-commit` for code linting and formatting. The hooks are defined in `.pre-commit-config.yaml` and run automatically on every commit after they have been installed: `design-tokens-sync` checks [the design tokens](#design-system), and `stylelint` checks that the CSS uses them. Both need Node. Type errors in the pages and components are caught by `pnpm check` instead, which CI runs too.
 
 To install the hooks:
 
@@ -202,18 +216,15 @@ uvx pre-commit run --all-files
 
 The functional [Playwright](https://playwright.dev/) suites in `tests/` cover SEO data, mobile navigation, the calendar, the donate flow, the contact form, the WhatsApp gate, YouTube embeds, analytics and a console-errors check on every page. CI runs them on every pull request in three projects: `chromium`, `Android (Chrome, Pixel 7)` and `iOS (Mobile Safari, iPhone 13)`.
 
-They test the built site in `public/`, so build it the way CI does first:
+They test the built site in `dist/`, so build it first:
 
 ```bash
 pnpm install                  # also installs the Playwright browsers
-uv run python build.py
-node optimize-css.mjs
-node optimize-images.mjs
-node optimize-songbook-covers.mjs
+pnpm build
 pnpm playwright test
 ```
 
-`optimize-css.mjs` strips unused CSS with PurgeCSS as CI does, so a rule whose selector only JavaScript produces (a class or attribute that appears in neither the HTML nor the JS source) fails here as it would in CI. `optimize-images.mjs` and `optimize-songbook-covers.mjs` generate the AVIF and WebP variants the pages ask for; without them the console-errors and analytics tests fail on 404s. Playwright serves `public/` on port 8000 itself (see `playwright.config.ts`), or reuses a server already running there.
+Playwright serves `dist/` on port 8000 itself with `astro preview` (see `playwright.config.ts`), or reuses a server already running there. The tests list the pages from `src/pages/`, so a new page is covered by the SEO, sitemap and console-errors checks without editing them.
 
 To run one project, one file or one page:
 
@@ -261,10 +272,8 @@ Edit `.env` with the required API keys (ask a team member for secret values). Th
 **2. Build the site:**
 
 ```bash
-uv run python build.py
+pnpm build
 ```
-
-Then run `node optimize-images.mjs` and `node optimize-songbook-covers.mjs`, or the pages' AVIF and WebP images and the songbook covers won't load.
 
 **3. Start Netlify Dev:**
 
@@ -285,25 +294,26 @@ The site will be available at `http://localhost:8888`.
 **Limitations and caveats:**
 
 - Edge Functions run in a Deno runtime; minor behavioural differences from production are possible.
-- The site is not rebuilt automatically when template or static files change — re-run `uv run python build.py` after any source changes.
+- Netlify Dev serves the built `dist/` (`framework = "#static"` in `netlify.toml`), so it does not rebuild when a file changes: re-run `pnpm build`. For quick edits to pages and styles, `pnpm dev` reloads as you type, but without the functions, edge functions and redirects.
 
 #### Fallback: Simple Static Server
 
-If you only need to check static content (HTML, CSS, JS) without dynamic features, you can use the simpler built-in server instead:
+If you only need to check static content (HTML, CSS, JS) without dynamic features, Astro's own server is enough, either the dev server with hot reload or a preview of the build:
 
 ```bash
-uv run python build.py
-uv run python -m http.server --directory public
+pnpm dev                       # http://localhost:4321, rebuilds as you edit
+pnpm build && pnpm preview     # the built dist/, on http://localhost:4321
 ```
 
-The site will be available at `http://localhost:8000`.
-
-> **Note:** This server does **not** run Netlify Functions or Edge Functions, so features like the Events Calendar, WhatsApp gate, and donate redirects will **not** work.
+> **Note:** These servers do **not** run Netlify Functions or Edge Functions, so features like the Events Calendar, WhatsApp gate, and donate redirects will **not** work.
 
 ### Troubleshooting
 
-- **Tests fail with 404s for `.avif` or `.webp` images:** the image variants weren't generated; run `node optimize-images.mjs` and `node optimize-songbook-covers.mjs` after the build (see [Running the Tests](#running-the-tests)).
-- **Tests or the local server can't find pages:** `public/` is missing or stale; rebuild the site.
-- **Pre-commit fails:** run `uvx pre-commit run --all-files` to see the formatting issues; the djLint hook reformats templates in place.
-- **Server won't start:** check that port 8888 (Netlify Dev) or 8000 (static server) is free.
+- **Tests or the local server can't find pages, or serve old ones:** `dist/` is missing or stale; run `pnpm build`.
+- **The build fails on a songbook:** the message names the edition and the field of its `latest.json` that doesn't match the schema in `src/lib/songbooks.ts`. Fix the record in the songbook-generator, or build without the bucket (`SONGBOOKS_SOURCE=false`).
+- **A changed image still shows the old version:** Astro's image cache keys on the transform, not on the service settings; delete `node_modules/.astro/` and rebuild.
+- **The build fails to fetch the fonts:** they are downloaded from Google Fonts on the first build; check the network, or reuse a `node_modules/.astro/` from an earlier build.
+- **Pre-commit fails:** run `uvx pre-commit run --all-files` to see the issues.
+- **Server won't start:** check that port 8888 (Netlify Dev), 4321 (Astro) or 8000 (the test server) is free. `astro preview` refuses to start while another preview runs: `pnpm exec astro preview stop` stops it.
+- **Astro refuses to run:** it needs Node 22.23.4 or later (`node -v`).
 - **Netlify Dev: calendar not loading:** set `GOOGLE_CALENDAR_API_KEY` in `.env` and check the browser console for errors from `/.netlify/functions/calendar`.

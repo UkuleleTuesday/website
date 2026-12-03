@@ -79,10 +79,11 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-     command: 'python3 -m http.server -d public',
+     /* Serves the built site in dist/: run `pnpm build` first. */
+     command: 'pnpm exec astro preview --port 8000 --ignore-lock',
      url: 'http://localhost:8000',
      reuseExistingServer: !process.env.CI,
      stdout: 'ignore',
-     stderr: 'ignore', // python -m http.server is verbose and prints a line for every request on stderr...
+     stderr: 'pipe',
   },
 });

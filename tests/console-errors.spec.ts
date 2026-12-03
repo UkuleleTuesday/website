@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { getAllHtmlFiles, templatesDir } from './utils/pages';
+import { getPageFiles } from './utils/pages';
 import { collectConsoleProblems } from './utils/console';
 import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
 
@@ -14,14 +14,14 @@ import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
  * Calendar function, the Mixpanel proxy) is stubbed.
  */
 test.describe('Browser console', () => {
-  for (const templateFile of getAllHtmlFiles(templatesDir)) {
-    test(`${templateFile} loads without console errors`, async ({ page, baseURL }) => {
+  for (const pageFile of getPageFiles()) {
+    test(`${pageFile} loads without console errors`, async ({ page, baseURL }) => {
       const origin = new URL(baseURL!).origin;
       await blockOtherOrigins(page, origin);
       await stubNetlifyEndpoints(page);
       const problems = collectConsoleProblems(page, origin);
 
-      await page.goto(templateFile, { waitUntil: 'networkidle' });
+      await page.goto(pageFile, { waitUntil: 'networkidle' });
 
       expect(problems).toEqual([]);
     });

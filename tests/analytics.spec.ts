@@ -10,7 +10,7 @@ import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
  *
  * Production builds include /js/mixpanel.js in every page; a build with
  * ENABLE_ANALYTICS unset does not, so the script is added here the same way
- * base.html does (unless the page already has it) and its requests are
+ * src/layouts/Base.astro does (unless the page already has it) and its requests are
  * inspected.
  */
 test('Mixpanel loads through our origin and only talks to the Netlify proxies', async ({ page, baseURL }) => {

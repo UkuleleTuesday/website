@@ -1,0 +1,43 @@
+---
+/**
+ * The site footer: two link lists and the "T" mark on the dark ground, then a
+ * strip with the copyright and the social icons.
+ */
+import SocialIcons from './SocialIcons.astro';
+import StaticPicture from './StaticPicture.astro';
+import mark from '../assets/images/ut-icon-white-green-header-1.png';
+---
+
+<footer class="site-footer">
+  <div class="site-footer__main">
+    <div class="site-footer__columns">
+      {/* Every page's way to the five top tasks and the things every page needs. */}
+      <section>
+        <h2 class="site-footer__title">Ukulele Tuesday</h2>
+        <ul class="footer-links">
+          <li><a href="/tuesday-session/">Play-Along Session</a></li>
+          <li><a href="/songbook/">Songbook</a></li>
+          <li><a href="/book-us/">Book Us</a></li>
+          <li><a href="/support-us">Support Us</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="site-footer__title">Get In Touch</h2>
+        <ul class="footer-links">
+          <li><a href="/contact-us/">Contact us</a></li>
+          <li><a href="/whatsapp/">WhatsApp community</a></li>
+          <li><a href="/code-of-conduct/">Code of Conduct</a></li>
+        </ul>
+      </section>
+      <p class="site-footer__mark">
+        <a href="/"><StaticPicture image={mark} width={80} alt="Ukulele Tuesday icon" loading="lazy" /></a>
+      </p>
+    </div>
+  </div>
+  <div class="site-footer__sub">
+    <div class="site-footer__sub-inner">
+      <p class="site-footer__copyright">© {new Date().getFullYear()} Ukulele Tuesday</p>
+      <div class="site-footer__social"><SocialIcons variant="simple" /></div>
+    </div>
+  </div>
+</footer>

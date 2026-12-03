@@ -1,0 +1,15 @@
+---
+/** A full-width maroon band with the wave along its top (colour band in DESIGN.md). */
+import ShapeDivider from './ShapeDivider.astro';
+
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+---
+
+<div class:list={['full-bleed section-maroon', className]} id={id}>
+  <slot />
+  <div class="wave"><ShapeDivider /></div>
+</div>

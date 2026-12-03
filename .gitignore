@@ -1,7 +1,5 @@
 .aider*
 .env
-/public/
-__pycache__/
 
 # Playwright
 node_modules/
@@ -16,4 +14,7 @@ node_modules/
 
 # Local Netlify folder
 .netlify
-/.cache/
+
+# Astro: the built site and generated types
+/dist/
+.astro/

@@ -18,7 +18,8 @@ This file steers every coding agent working in this repository (Claude Code, Git
 | change copy, navigation or page structure | [Purpose](README.md#purpose), then [Voice & Content Strategy](DESIGN.md#voice--content-strategy) |
 | change styling, a component, colours, type or spacing | [DESIGN.md](DESIGN.md) |
 | add or change a design token | [Design System](README.md#design-system) |
-| build the site | [Building the Site](README.md#building-the-site) |
+| build or type-check the site, add a page or change a page's title, description or sharing image | [Building the Site](README.md#building-the-site) |
+| add or change a photo, banner or logo | [Images](README.md#images) |
 | lint or format | [Pre-commit Hooks](README.md#pre-commit-hooks) |
 | run the tests | [Running the Tests](README.md#running-the-tests) |
 | update or check screenshot baselines | [Visual Regression Testing](README.md#visual-regression-testing-on-demand) |
@@ -29,13 +30,13 @@ This file steers every coding agent working in this repository (Claude Code, Git
 
 If a README command is wrong or missing, fix the README in the same pull request rather than working around it here.
 
-The build takes under a second, the pre-commit hooks about 24 seconds on their first run and the functional tests a few minutes. Let them finish: don't cancel them, and give test runs a timeout of 300 seconds or more.
+The build takes about 40 seconds from cold, while Astro resizes every image, and a few seconds once its cache in `node_modules/.astro/` is warm. The pre-commit hooks take about 24 seconds on their first run and the functional tests a few minutes. Let them finish: don't cancel them, and give test runs a timeout of 300 seconds or more.
 
 GitHub Copilot's cloud environment is prepared by `.github/workflows/copilot-setup-steps.yml` (uv, Node, pnpm, dependencies and Playwright browsers). Elsewhere, install what [Prerequisites](README.md#prerequisites) lists.
 
 ## Before you open a pull request
 
-1. Build the site without errors.
+1. Build the site and run `pnpm check`, both without errors.
 2. Run the pre-commit hooks; CI runs them on every file.
 3. Run the functional tests that cover what you changed.
 4. Look at the change in a browser, at phone width as well as desktop: pages load without 404s, styling and scripts work, the mobile menu opens, images scale. Use Netlify Dev when the page depends on the calendar, the donate redirects or the WhatsApp gate.

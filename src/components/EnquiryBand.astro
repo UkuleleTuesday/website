@@ -1,0 +1,34 @@
+---
+/**
+ * The maroon band at the foot of Book Us and Contact us: a heading, an
+ * optional intro line and the shared contact form, entered through the wave.
+ */
+import ColourBand from './ColourBand.astro';
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  heading: string;
+  intro?: string;
+  /** The "What are you enquiring about?" choices; see ContactForm. */
+  enquiryOptions?: string[];
+}
+const { heading, intro, enquiryOptions } = Astro.props;
+---
+
+<ColourBand id="enquire">
+  <div class="layout-col">
+    <h2 class="section-heading enquire-heading">{heading}</h2>
+    {intro && <p class="band-intro">{intro}</p>}
+    <ContactForm enquiryOptions={enquiryOptions} />
+  </div>
+</ColourBand>
+
+<style>
+  .enquire-heading {
+    font-size: var(--typography-heading-xl-font-size);
+    color: var(--color-ink-on-color);
+    line-height: var(--typography-heading-xl-line-height);
+    text-align: left;
+    letter-spacing: 0;
+  }
+</style>

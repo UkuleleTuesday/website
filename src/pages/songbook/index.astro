@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import BannerPreload from '../../components/BannerPreload.astro';
+import ColourBand from '../../components/ColourBand.astro';
+import SongbookCard from '../../components/SongbookCard.astro';
+import { buildListing } from '../../lib/songbooks';
+import banner from '../../assets/images/banner-ukulele-tuesday-songbook-big-screen.jpg';
+import wideBanner from '../../assets/images/banner-ukulele-tuesday-songbook-lyrics.jpg';
+
+// Read from the songbook-generator's bucket at build time (src/content.config.ts).
+const editions = Object.fromEntries((await getCollection('songbooks')).map((entry) => [entry.id, entry.data]));
+const songbooks = buildListing(editions);
+---
+
+<Base path="/songbook/">
+  <BannerPreload slot="head" image={banner} wideImage={wideBanner} />
+  <main class="site-main" id="page-main" role="main">
+    <div class="site-container">
+      <article>
+        <div class="entry-content">
+          <PageBanner
+            title="Songbooks"
+            image={banner}
+            wideImage={wideBanner}
+            subtitle="Free PDF songbooks with ukulele chords, updated every week."
+            modifier="hero-banner-overlap"
+          />
+          <section class="songbook-panel" aria-labelledby="songbooks-title">
+            <h2 class="songbook-panel-title" id="songbooks-title">Download a songbook</h2>
+            {
+              songbooks ? (
+                <>
+                  <p class="songbook-intro">Open a cover to read the PDF. At the session the songs are also on a big screen.</p>
+                  <ul class="songbook-grid">
+                    {songbooks.featured.map((book, i) => (
+                      <SongbookCard book={book} eager={i < 2} lead={i === 0 && book.edition === 'current'} />
+                    ))}
+                  </ul>
+                  {songbooks.more.length > 0 && (
+                    <details class="songbook-archive">
+                      <summary>Show all songbooks ({songbooks.more.length} more)</summary>
+                      <ul class="songbook-grid">
+                        {songbooks.more.map((book) => (
+                          <SongbookCard book={book} />
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                  <p class="screen-reader-text" role="status" data-songbook-status />
+                </>
+              ) : (
+                <>
+                  {/* The bucket was unreachable at build time: link to the current edition. */}
+                  <p class="songbook-intro">
+                    The current songbook has the songs we play on Tuesdays. At the session they are on a big screen, and you can follow on your phone too.
+                  </p>
+                  <a class="button button-primary songbook-fallback" href="https://songbooks.ukuleletuesday.ie/current/">
+                    Download the current songbook
+                  </a>
+                </>
+              )
+            }
+          </section>
+          <section class="home-section home-section-last songbook-small-print" aria-label="About the songbooks">
+            <p>
+              We claim no copyright on the songs in these songbooks, except our own. If someone charged you for a digital or printed copy, please <a href="/contact-us/">contact us</a>.
+            </p>
+            <p>
+              Looking for an older songbook? We uploaded them to our <a href="https://buymeacoffee.com/ukuleletuesday/extras">Buy Me a Coffee page</a>, and they’re still free to download.
+            </p>
+          </section>
+          {/* The page ends in the maroon band, as the homepage does (colour band in DESIGN.md). */}
+          <ColourBand id="support" class="home-band">
+            <div class="home-band-inner">
+              <div class="home-band-item">
+                <h2>Free, and always will be</h2>
+                <p>Volunteers tab every song and rebuild the songbook each week. If it helps you play, pitch in €3 to keep it free and fresh.</p>
+                <a class="button button-light" href="/support-us">Support us</a>
+              </div>
+            </div>
+          </ColourBand>
+        </div>
+      </article>
+    </div>
+  </main>
+</Base>
+
+{
+  songbooks && (
+    <script>
+      import '../../scripts/songbook.js';
+    </script>
+  )
+}

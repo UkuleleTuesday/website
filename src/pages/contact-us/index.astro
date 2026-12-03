@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import BannerPreload from '../../components/BannerPreload.astro';
+import EnquiryBand from '../../components/EnquiryBand.astro';
+import banner from '../../assets/images/banner-ukulele-tuesday-mic-crowd.jpg';
+---
+
+<Base path="/contact-us/">
+  <BannerPreload slot="head" image={banner} />
+  <main class="site-main" id="page-main" role="main">
+    <div class="site-container">
+      <article>
+        <div class="entry-content">
+          <PageBanner
+            title="Contact us"
+            image={banner}
+            subtitle="Bookings, questions about Tuesdays, press, or anything else. One of our volunteers reads every message."
+          />
+          {/* Quick answers first: most visitors who reach this page need a link, not an email. */}
+          <section class="page-column" aria-labelledby="before-you-write">
+            <div class="home-section-header">
+              <h2 class="home-section-title" id="before-you-write">Before you write</h2>
+              <a href="#enquire">Skip to the form</a>
+            </div>
+            <div class="text-block">
+              <p>Most questions have a quicker answer than an email.</p>
+            </div>
+            <dl class="fact-list">
+              <div>
+                <dt>Coming on a Tuesday?</dt>
+                <dd>
+                  No need to book or get in touch: just turn up. It’s free and all levels are welcome. <a href="/tuesday-session/">This week’s session</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Booking us for an event?</dt>
+                <dd>
+                  Our band, a play-along jam or a workshop, with set lengths and what we need from you. <a href="/book-us/">What we offer</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Need a ukulele on the night?</dt>
+                <dd>
+                  Send us a DM on <a href="https://www.instagram.com/ukuleletuesday/">Instagram</a> or <a href="https://www.facebook.com/UkuleleTuesday/">Facebook</a> and we’ll set a house uke aside for you.
+                </dd>
+              </div>
+              <div>
+                <dt>Want session news first?</dt>
+                <dd>
+                  Join 100+ members in our WhatsApp community for this week’s venue, gigs and chat. <a href="/whatsapp/">Join on WhatsApp</a>
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <EnquiryBand
+            heading="Send us a message"
+            intro="We usually reply by email within a few days. If your event is soon, or you have access needs, say so in your message."
+            enquiryOptions={['Performance booking', 'Jam session or workshop at my event', 'Tuesday session question', 'Accessibility', 'Press', 'Other']}
+          />
+        </div>
+      </article>
+    </div>
+  </main>
+</Base>

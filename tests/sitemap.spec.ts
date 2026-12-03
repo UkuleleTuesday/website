@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { getAllHtmlFiles, templatesDir } from './utils/pages';
+import { getPageFiles } from './utils/pages';
 
 const baseUrl = process.env.BASE_URL || 'https://www.ukuleletuesday.ie';
-const expectedPageUrls = getAllHtmlFiles(templatesDir)
+const expectedPageUrls = getPageFiles()
     .sort()
-    .map(templateFile => templateFile === 'index.html'
+    .map(pageFile => pageFile === 'index.html'
         ? `${baseUrl}/`
-        : `${baseUrl}/${templateFile.replace(/\/index\.html$/, '/')}`);
+        : `${baseUrl}/${pageFile.replace(/\/index\.html$/, '/')}`);
 
 test('robots.txt advertises the generated sitemap', async ({ request }) => {
     const response = await request.get('/robots.txt');

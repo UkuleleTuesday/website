@@ -1,0 +1,29 @@
+---
+/**
+ * A content photo as AVIF and WebP at 300, 500 and 768 w and full size, with
+ * JPEGs as the fallback. Import the photo and pass it in: its size comes from
+ * the file.
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { QUALITY } from '../lib/images';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  sizes: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const { image, alt, sizes, loading = 'lazy' } = Astro.props;
+const widths = [300, 500, 768, image.width];
+const [avif, webp, jpg] = await Promise.all(
+  (['avif', 'webp', 'jpg'] as const).map((format) => getImage({ src: image, widths, format, quality: QUALITY[format] })),
+);
+---
+
+<picture>
+  <source sizes={sizes} srcset={avif!.srcSet.attribute} type="image/avif" />
+  <source sizes={sizes} srcset={webp!.srcSet.attribute} type="image/webp" />
+  <img alt={alt} decoding="async" height={image.height} loading={loading} sizes={sizes} src={image.src} srcset={jpg!.srcSet.attribute} width={image.width} />
+</picture>

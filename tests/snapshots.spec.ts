@@ -1,14 +1,14 @@
 import { test, expect, Page } from '@playwright/test';
 import * as path from 'path';
 import { waitForFonts } from './utils/fontDiagnostics';
-import { getAllHtmlFiles, templatesDir } from './utils/pages';
+import { getPageFiles } from './utils/pages';
 
 /*
  * This suite is not part of pull request CI: playwright.config.ts ignores it
  * unless VRT=1 is set. It runs on demand via the "Visual Regression" workflow,
  * which also regenerates the committed baselines on the CI runners.
  */
-const templateFiles = getAllHtmlFiles(templatesDir);
+const pageFiles = getPageFiles();
 
 
 async function waitForImages(page: Page): Promise<void> {
@@ -44,32 +44,32 @@ async function waitForImages(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
 }
 
-async function setupPageForSnapshot(page: Page, templateFile: string): Promise<Error | null> {
+async function setupPageForSnapshot(page: Page, pageFile: string): Promise<Error | null> {
     try {
-        await page.goto(templateFile, { waitUntil: 'networkidle', timeout: 20000 });
+        await page.goto(pageFile, { waitUntil: 'networkidle', timeout: 20000 });
         await waitForImages(page);
         await waitForFonts(page);
         return null;
     } catch (e) {
-        console.log(`Navigation issue on ${templateFile}: ${e}`);
+        console.log(`Navigation issue on ${pageFile}: ${e}`);
         return e as Error;
     }
 }
 
 test.describe('Visual Regression Tests', () => {
-    for (const templateFile of templateFiles) {
-        test.describe(templateFile, () => {
+    for (const pageFile of pageFiles) {
+        test.describe(pageFile, () => {
             let navigationError: Error | null = null;
 
             test.beforeEach(async ({ page }) => {
-                navigationError = await setupPageForSnapshot(page, templateFile);
+                navigationError = await setupPageForSnapshot(page, pageFile);
             });
 
             test(`default state`, async ({ page }) => {
                 test.slow();
-                await expect(page).toHaveScreenshot(`${templateFile}.png`, { animations: 'disabled', fullPage: true, maxDiffPixelRatio: 0.05, timeout: 10000, stylePath: path.join(__dirname, 'utils', 'snapshot.css') });
+                await expect(page).toHaveScreenshot(`${pageFile}.png`, { animations: 'disabled', fullPage: true, maxDiffPixelRatio: 0.05, timeout: 10000, stylePath: path.join(__dirname, 'utils', 'snapshot.css') });
                 if (navigationError) {
-                    console.log(`(Non-fatal) navigation error recorded for ${templateFile}:`, navigationError);
+                    console.log(`(Non-fatal) navigation error recorded for ${pageFile}:`, navigationError);
                 }
             });
         });

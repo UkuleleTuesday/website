@@ -1,0 +1,115 @@
+---
+/**
+ * The page shell: the head metadata (from src/data/pages.ts), the promo bar,
+ * the header, the footer and the JSON-LD.
+ */
+import { Font } from 'astro:assets';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import PromoBanner from '../components/PromoBanner.astro';
+import { analyticsEnabled } from '../data/site';
+import { pages, type PageMeta, type PagePath } from '../data/pages';
+
+interface Props {
+  /** The page's URL path; its title, description and so on come from src/data/pages.ts. */
+  path: PagePath;
+  robots?: string;
+  /** Extra JSON-LD nodes for the @graph, e.g. Book Us's MusicGroup. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  path,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  jsonLd = [],
+} = Astro.props;
+const page: PageMeta = pages[path];
+const { title, description, ogImage, readingTime } = page;
+const base = Astro.site!.href.replace(/\/$/, '');
+
+const speculationRules = {
+  prefetch: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: ['/assets/*', '/*\\?(.+)'] } },
+          { not: { selector_matches: 'a[rel~="nofollow"]' } },
+          { not: { selector_matches: '.no-prefetch, .no-prefetch a' } },
+        ],
+      },
+      eagerness: 'conservative',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="/assets/images/ut-icon-white-green.png" rel="shortcut icon" />
+    <meta content={robots} name="robots" />
+    <title>{title}</title>
+    <meta content={description} name="description" />
+    <link href={`${base}${path}`} rel="canonical" />
+    <meta content="en_GB" property="og:locale" />
+    <meta content="article" property="og:type" />
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={`${base}${path}`} property="og:url" />
+    <meta content="Ukulele Tuesday" property="og:site_name" />
+    {page.modified && <meta content={page.modified} property="article:modified_time" />}
+    <meta content={`${base}${ogImage}`} property="og:image" />
+    <meta content="1000" property="og:image:width" />
+    <meta content="667" property="og:image:height" />
+    <meta content="image/jpeg" property="og:image:type" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={title} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={`${base}${ogImage}`} name="twitter:image" />
+    <meta content="Estimated reading time" name="twitter:label1" />
+    <meta content={readingTime} name="twitter:data1" />
+    <JsonLd base={base} path={path} title={title} extra={jsonLd} />
+    {/* Self-hosted fonts (astro.config.ts). Only the faces above the fold are preloaded. */}
+    <Font cssVariable="--font-poppins" preload={[{ weight: '400' }]} />
+    <Font cssVariable="--font-quicksand" />
+    <Font cssVariable="--font-pattaya" preload />
+    <slot name="head" />
+    {
+      analyticsEnabled && (
+        <script is:inline defer src="/js/mixpanel.js" />
+      )
+    }
+  </head>
+  <body>
+    <PromoBanner />
+    <Header path={path} />
+    <div class="site-content" id="main-content">
+      <slot />
+    </div>
+    <Footer />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
+    <script>
+      import '../scripts/mobile-menu.js';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* The self-hosted faces get generated family names (with metric-matched
+     fallbacks): point the font tokens at them. tokens.css keeps the plain
+     family names, which DESIGN.md documents. */
+  :root:root {
+    /* stylelint-disable csstools/value-no-unknown-custom-properties -- defined by <Font> */
+    --font-family-display: var(--font-pattaya);
+    --font-family-heading: var(--font-quicksand);
+    --font-family-body: var(--font-poppins);
+    /* stylelint-enable csstools/value-no-unknown-custom-properties */
+  }
+</style>

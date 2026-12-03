@@ -1,5 +1,5 @@
 // Mixpanel analytics. Included in production builds only (ENABLE_ANALYTICS=true,
-// see build.py).
+// see src/layouts/Base.astro).
 //
 // This is Mixpanel's standard integration: its official loader snippet (an
 // unmodified copy of node_modules/mixpanel-browser/dist/mixpanel-jslib-snippet.min.js,

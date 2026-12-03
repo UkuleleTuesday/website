@@ -18,7 +18,7 @@ Never close issues, act on pull requests, or edit other issues. Human override w
 [`.github/labels.yml`](../labels.yml) is canonical; this is how to choose. Replace prior type/readiness labels; add the areas that apply and drop those that don't.
 
 - **Type — exactly one**, matching the best-fit template in `.github/ISSUE_TEMPLATE/`: `enhancement` (Task), `bug` (Bug report), `discussion` (idea/exploration — also a `needs-shaping` signal).
-- **Area — zero or more** `area:*`, each whose scope a change would actually touch (confirm against `templates/`, `static/`, `netlify/`, `tests/`, `build.py`, the workflows).
+- **Area — zero or more** `area:*`, each whose scope a change would actually touch (confirm against `src/`, `static/`, `netlify/`, `tests/`, `astro.config.ts`, `netlify.toml`, the workflows).
 - **Readiness — exactly one:** `ready-to-pull` (an unsupervised agent could ship a mergeable PR, no questions), `needs-detail` (one clear deliverable, but missing target/approach/acceptance or needing a human asset or decision), `needs-shaping` (ideation, epic/bundle, blocked, or open design questions).
 - **`needs-triage`** — the inbox label new issues arrive with. Remove it when you set readiness.
 - **`quickfix` — zero or one, only on `ready-to-pull`:** small, self-contained, few files, low-risk, quick to verify. Remove it otherwise.

@@ -68,7 +68,7 @@ test('opening a songbook is tracked as a Songbook Download', async ({ page }) =>
 });
 
 test('every edition has a stable /songbook/<edition>/ link', () => {
-  const redirects = readFileSync('public/_redirects', 'utf-8');
+  const redirects = readFileSync('dist/_redirects', 'utf-8');
   // The catch-all for editions the bucket did not have comes after the generated rules.
   const rules = redirects.split('\n').filter((line) => line.startsWith('/songbook/'));
   expect(rules.at(-1)).toBe('/songbook/:edition/ https://songbooks.ukuleletuesday.ie/:edition/ 302');

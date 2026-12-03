@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { getAllHtmlFiles, templatesDir } from './utils/pages';
+import { getPageFiles } from './utils/pages';
 
-const templateFiles = getAllHtmlFiles(templatesDir);
+const pageFiles = getPageFiles();
 const baseUrl = process.env.BASE_URL || 'https://www.ukuleletuesday.ie';
 
 // Define expected breadcrumbs for each page to verify against.
-// This logic mirrors the `generate_breadcrumbs` function in `build.py`.
+// This logic mirrors the breadcrumbs in src/components/JsonLd.astro.
 const expectedBreadcrumbs = {
     'index.html': [{ name: 'Home', url: '/' }],
     'code-of-conduct/index.html': [{ name: 'Home', url: '/' }, { name: 'Code Of Conduct', url: '/code-of-conduct/' }],
@@ -16,12 +16,12 @@ const expectedBreadcrumbs = {
     'whatsapp/index.html': [{ name: 'Home', url: '/' }, { name: 'Whatsapp', url: '/whatsapp/' }],
 };
 
-for (const templateFile of templateFiles) {
-    test.describe(`SEO tests for ${templateFile}`, () => {
+for (const pageFile of pageFiles) {
+    test.describe(`SEO tests for ${pageFile}`, () => {
         let jsonLdContent: any;
 
         test.beforeEach(async ({ page }) => {
-            await page.goto(templateFile, { waitUntil: 'domcontentloaded' });
+            await page.goto(pageFile, { waitUntil: 'domcontentloaded' });
             
             // 1. Verify the old Yoast schema is gone.
             await expect(page.locator('script.yoast-schema-graph')).toHaveCount(0);
@@ -49,7 +49,7 @@ for (const templateFile of templateFiles) {
                 url: new URL(item.item).pathname, // Compare pathnames to ignore domain differences.
             }));
             
-            const expectedCrumbs = expectedBreadcrumbs[templateFile];
+            const expectedCrumbs = expectedBreadcrumbs[pageFile];
             expect(actualCrumbs).toEqual(expectedCrumbs);
         });
 
@@ -96,7 +96,7 @@ for (const templateFile of templateFiles) {
 
         test('should carry the MusicGroup schema on the Book Us page only', () => {
             const band = jsonLdContent['@graph'].find(item => item['@type'] === 'MusicGroup');
-            if (templateFile !== 'book-us/index.html') {
+            if (pageFile !== 'book-us/index.html') {
                 expect(band, 'Only the Book Us page describes the band.').toBeUndefined();
                 return;
             }

@@ -52,10 +52,10 @@
 # --- Area (zero or more per issue; uniform colour so the namespace groups) ---
 - name: area:content
   color: 1d76db
-  description: "Page copy, headings, menu labels, page structure and what belongs where (templates/, README Purpose)"
+  description: "Page copy, headings, menu labels, page structure and what belongs where (src/pages/, README Purpose)"
 - name: area:design
   color: 1d76db
-  description: "Layout, CSS, responsive/mobile behaviour, images and visual polish (static/css, static/assets)"
+  description: "Layout, CSS, responsive/mobile behaviour, images and visual polish (src/styles, src/components, src/assets)"
 - name: area:netlify
   color: 1d76db
   description: "Netlify Functions & Edge Functions (calendar, WhatsApp gate, donate redirects), Forms, _redirects, netlify.toml"
@@ -73,7 +73,7 @@
   description: "Page weight, lazy-loading, asset optimisation, Lighthouse performance"
 - name: area:infra
   color: 1d76db
-  description: "CI/CD workflows, Netlify config and deploys, build.py and the asset pipeline, dependency bumps"
+  description: "CI/CD workflows, Netlify config and deploys, the Astro build, dependency bumps"
 - name: area:testing
   color: 1d76db
   description: "Playwright functional tests, visual regression snapshots, Lighthouse CI gates"

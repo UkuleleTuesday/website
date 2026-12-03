@@ -21,8 +21,8 @@ Purpose section of README.md first — that's the yardstick for what goes on the
 
 ## Affected files / area
 
-<!-- Where the change lives — concrete paths help a lot, e.g. templates/index.html,
-templates/_partials/promo_banner.html, static/css/site.css,
+<!-- Where the change lives — concrete paths help a lot, e.g. src/pages/index.astro,
+src/components/PromoBanner.astro, src/styles/site.css,
 netlify/functions/calendar.js. "I'm not sure" is a sign this may not be ready yet. -->
 
 ## Proposed approach

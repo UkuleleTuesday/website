@@ -1,24 +1,17 @@
 repos:
-  - repo: https://github.com/djlint/djlint
-    rev: v1.34.1
-    hooks:
-      - id: djlint-reformat-jinja
-        files: ^templates/.*\.html$
-        types_or: ["html"]
-        args: ["--indent", "2"]
   - repo: local
     hooks:
       - id: design-tokens-sync
         name: DESIGN.md and tokens.css match the design tokens, and every token is used
         entry: node design/sync-tokens.mjs --check
         language: system
-        files: ^(DESIGN\.md|design/.*|static/css/(tokens|site)\.css|templates/.*\.html)$
+        files: ^(DESIGN\.md|design/.*|src/styles/(tokens|site)\.css|src/.*\.astro)$
         pass_filenames: false
       - id: stylelint
         name: CSS uses the design tokens (Stylelint)
         entry: stylelint
         language: node
-        files: ^(static/css/site\.css|templates/.*\.html)$
+        files: ^(src/styles/site\.css|src/.*\.astro)$
         additional_dependencies:
           - stylelint@18.2.0
           - stylelint-declaration-strict-value@1.13.0

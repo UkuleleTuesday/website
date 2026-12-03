@@ -1,0 +1,58 @@
+---
+/**
+ * The site header: the wordmark, the main navigation and the social icons on a
+ * green bar. At 978px and below the navigation and icons move into the phone
+ * menu, which the menu button opens (src/scripts/mobile-menu.js).
+ */
+import SocialIcons from './SocialIcons.astro';
+import StaticPicture from './StaticPicture.astro';
+import { navLinks } from '../data/site';
+import logo from '../assets/images/ut-logo-white-green.png';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const phoneLinks = [...navLinks, { href: '/contact-us/', label: '', phoneLabel: 'Contact us' }];
+---
+
+<header class="site-header" id="site-header">
+  <div class="site-header__bar">
+    <a class="site-header__logo" href="/">
+      <StaticPicture image={logo} alt="Ukulele Tuesday" class="site-header__logo-img" title="Ukulele Tuesday" />
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a class="site-nav__link" href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="site-header__social"><SocialIcons /></div>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="phone-menu">
+      <span class="menu-toggle__bars"></span>
+    </button>
+  </div>
+  <div class="phone-menu" id="phone-menu" hidden>
+    <nav aria-label="Main">
+      <ul class="phone-menu__list">
+        {
+          phoneLinks.map((link) => (
+            <li>
+              <a class="phone-menu__link" href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+                {link.phoneLabel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="phone-menu__social"><SocialIcons variant="simple" /></div>
+  </div>
+</header>

@@ -1,9 +1,0 @@
-[project]
-name = "ukulele-tuesday-website"
-version = "0.1.0"
-description = "Static website for Ukulele Tuesday"
-readme = "README.md"
-requires-python = ">=3.12"
-dependencies = [
-    "jinja2>=3.1.4",
-]

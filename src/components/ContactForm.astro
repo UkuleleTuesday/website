@@ -1,0 +1,65 @@
+---
+/**
+ * The Netlify "contact" form shared by Book Us and Contact us. Netlify Forms
+ * registers the fields from the built HTML, so every page posts the same field
+ * names. The "enquiry-type" select counts booking demand by offer (#178, #191).
+ * The hidden "subject" sets the notification email's subject line; the script
+ * fills it in from the dropdown and the sender's name.
+ */
+interface Props {
+  enquiryOptions?: string[];
+}
+const {
+  enquiryOptions = ['A festival or gig', 'A play-along session', 'A charity or community event', 'Something else'],
+} = Astro.props;
+---
+
+<div class="enquiry-form">
+  <form aria-label="Contact form" class="form" data-netlify="true" method="post" name="contact" netlify-honeypot="bot-field" id="contact">
+    <input name="form-name" type="hidden" value="contact" />
+    <input name="subject" type="hidden" value="Website enquiry (%{submissionId})" />
+    <p class="form__field form__field--half">
+      <label>
+        Your name
+        <br />
+        <input aria-required="true" maxlength="400" name="your-name" required size="40" type="text" />
+      </label>
+    </p>
+    <p class="form__field form__field--half">
+      <label>
+        Your email
+        <br />
+        <input aria-required="true" maxlength="400" name="your-email" required size="40" type="email" />
+      </label>
+    </p>
+    <p class="form__field">
+      <label>
+        What are you enquiring about?
+        <br />
+        <select aria-required="true" name="enquiry-type" required>
+          <option value="">Please choose…</option>
+          {enquiryOptions.map((option) => <option>{option}</option>)}
+        </select>
+      </label>
+    </p>
+    <p class="form__field">
+      <label>
+        Your message
+        <br />
+        <textarea aria-required="true" cols="40" maxlength="2000" name="your-message" required rows="10"></textarea>
+      </label>
+    </p>
+    <br />
+    <input type="submit" value="Send" />
+    <p class="hidden">
+      <label>
+        Don’t fill this out if you’re human:
+        <input name="bot-field" type="text" />
+      </label>
+    </p>
+  </form>
+</div>
+
+<script>
+  import '../scripts/contact-form.js';
+</script>

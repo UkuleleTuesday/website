@@ -1,0 +1,28 @@
+---
+/**
+ * A click-to-load YouTube player (lite-youtube-embed, see README "YouTube
+ * embeds"). Its stylesheet and script are bundled with the pages that use
+ * this component, and only those.
+ */
+interface Props {
+  /** The YouTube video ID, e.g. 't7B2ez6Uodk'. */
+  videoId: string;
+  /** What the video is: the play button's accessible name. */
+  title: string;
+}
+const { videoId, title } = Astro.props;
+---
+
+<lite-youtube videoid={videoId} style={`background-image: url('https://i.ytimg.com/vi/${videoId}/hqdefault.jpg')`}>
+  <a class="lyt-playbtn" href={`https://www.youtube.com/watch?v=${videoId}`}>
+    <span class="lyt-visually-hidden">Play video: {title}</span>
+  </a>
+</lite-youtube>
+
+<style is:global>
+  @import '../vendor/lite-youtube-embed/lite-yt-embed.css';
+</style>
+
+<script>
+  import '../vendor/lite-youtube-embed/lite-yt-embed.js';
+</script>
