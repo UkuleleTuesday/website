@@ -2078,7 +2078,6 @@ icons, side by side on wide screens and centred on phones.
 .event-title-wrapper {
   display: flex;
   align-items: baseline;
-  gap: var(--space-8);
   margin-bottom: var(--space-4);
 }
 
@@ -2091,9 +2090,9 @@ icons, side by side on wide screens and centred on phones.
   flex: 1;
 }
 
+/* The "+"/"−" glyph itself is styled with the other disclosures' (see
+   .offer-details summary::after). */
 .toggle-indicator {
-  color: var(--color-ink-heading);
-  font-size: var(--typography-label-s-font-size);
   flex-shrink: 0;
 }
 
@@ -2303,15 +2302,22 @@ icons, side by side on wide screens and centred on phones.
 }
 
 /* The disclosure's own marker does not survive the theme's resets: a plus that
-   becomes a minus says what the row does. */
+   becomes a minus says what the row does. Every disclosure on the site uses
+   this glyph, at the right of its row: the native ones below, and the
+   expandable calendar events (.toggle-indicator, swapped by calendar.js). */
 .entry-content .songbook-archive summary::after,
-.entry-content .offer-details summary::after {
-  content: "+";
+.entry-content .offer-details summary::after,
+.toggle-indicator {
   margin-left: var(--space-16);
   font-size: var(--typography-heading-m-font-size);
   font-weight: var(--font-weight-regular);
   line-height: 1;
   color: var(--color-brand-green);
+}
+
+.entry-content .songbook-archive summary::after,
+.entry-content .offer-details summary::after {
+  content: "+";
 }
 
 .entry-content .songbook-archive[open] summary::after,
