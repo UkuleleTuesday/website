@@ -162,7 +162,7 @@ Every pull request that affects an important page runs [Lighthouse CI](https://g
 
 **Which pages are audited:** the important pages are `/`, `/tuesday-session/`, `/songbook/` and `/book-us/`, which serve the top tasks. The `lighthouse` job compares the PR with its base branch and picks the pages:
 
-- A shared file (`src/layouts/`, `src/components/`, `src/styles/`, `src/lib/`, `src/data/`, `src/vendor/`, `src/scripts/mobile-menu.js`, `static/js/mixpanel.js`, `astro.config.ts`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
+- A shared file (`src/layouts/`, `src/components/`, `src/styles/`, `src/lib/`, `src/data/`, `src/vendor/`, `src/integrations/`, `src/content.config.ts`, `src/scripts/mobile-menu.js`, `static/js/mixpanel.js`, `astro.config.ts`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
 - A page's own file (`src/pages/<page>/index.astro`, `src/pages/index.astro`) audits that page, if it is important.
 - A script or image under `src/scripts/` or `src/assets/` audits the important pages whose source names it.
 - Any other file under `static/` audits the important pages whose built HTML refers to it.
