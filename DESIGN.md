@@ -192,7 +192,7 @@ The look is a warm, photo-led community site: real photos of people playing, a s
 - **Facts as facts.** Short lines joined with "·", or rows behind a disclosure, drawn with hairlines rather than boxes.
 - **End in a colour band that does something.** The `color.brand.maroon` band, entered through the wave, holds the page's last calls to action (homepage) or the enquiry form (Book Us).
 
-The Play-Along Session, WhatsApp, Contact and Code of Conduct pages still use the WordPress-era float grid (`.col-2`, `.col-8`) and title-case headings. They share the banner, header, footer and buttons. Move them toward the reference pages when you rework them.
+The Play-Along Session, WhatsApp, Contact and Code of Conduct pages still use the older float grid (`.col-2`, `.col-8`) and title-case headings. They share the banner, header, footer and buttons. Move them toward the reference pages when you rework them.
 
 ## Colors
 

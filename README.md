@@ -24,9 +24,7 @@ How pages look and read (layout, components, colour, type and voice) is in [DESI
 
 ## Overview
 
-The initial version of this site was created on WordPress.
-
-After being exported from its WordPress install, it became a static site for better performance, security, and cost-effectiveness: first built with Jinja2 templates, and since December 2026 with [Astro](https://astro.build/) and TypeScript ([#336](https://github.com/UkuleleTuesday/website/issues/336); the reasons are in the [spike write-up](docs/spikes/2026-12-03-astro.md)). The WordPress-style URL structure is kept for SEO, and image files keep their WordPress names, flattened out of the date hierarchy. The legacy theme and plugin files were removed in [#147](https://github.com/UkuleleTuesday/website/pull/147); nothing under `static/` comes from WordPress any more.
+The site is static, built with [Astro](https://astro.build/) and TypeScript and hosted on Netlify.
 
 The rare dynamic parts of the site are handled via:
 * Netlify Forms for forms

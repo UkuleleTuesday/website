@@ -7,7 +7,7 @@ export default defineConfig({
   site: process.env.BASE_URL ?? 'https://www.ukuleletuesday.ie',
   publicDir: './static',
   outDir: './dist',
-  // The WordPress-era URLs: /book-us/, built as book-us/index.html.
+  // Page URLs end in a slash: /book-us/, built as book-us/index.html.
   trailingSlash: 'always',
   build: { format: 'directory' },
   image: {

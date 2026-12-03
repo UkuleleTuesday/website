@@ -1,7 +1,7 @@
 /**
  * The sitemaps (src/pages/sitemaps/), built from the page registry: one page
  * sitemap, and an index listing it, served as both sitemap.xml (what
- * robots.txt advertises) and sitemap_index.xml (the old WordPress URL).
+ * robots.txt advertises) and sitemap_index.xml.
  */
 import { pages, type PagePath } from '../data/pages';
 

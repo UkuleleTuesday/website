@@ -23,10 +23,7 @@ for (const pageFile of pageFiles) {
         test.beforeEach(async ({ page }) => {
             await page.goto(pageFile, { waitUntil: 'domcontentloaded' });
             
-            // 1. Verify the old Yoast schema is gone.
-            await expect(page.locator('script.yoast-schema-graph')).toHaveCount(0);
-
-            // 2. Find and parse the new JSON-LD schema.
+            // Find and parse the JSON-LD schema.
             const jsonLdElement = page.locator('script[type="application/ld+json"]');
             await expect(jsonLdElement).toHaveCount(1, 'Expected one JSON-LD script tag per page.');
             

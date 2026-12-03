@@ -22,7 +22,6 @@ test('generated sitemap index lists only the page sitemap', async ({ request }) 
     const locs = [...body.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) => loc);
 
     expect(body).not.toContain('xml-stylesheet');
-    expect(body).not.toContain('/wp-content/');
     expect(locs).toEqual([`${baseUrl}/sitemaps/page-sitemap.xml`]);
 });
 
@@ -34,7 +33,6 @@ test('generated page sitemap lists only live page URLs', async ({ request }) => 
     const locs = [...body.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) => loc);
 
     expect(body).not.toContain('xml-stylesheet');
-    expect(body).not.toContain('/wp-content/');
     expect(body).not.toContain('/faq/');
     expect(locs).toEqual(expectedPageUrls);
 

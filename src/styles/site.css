@@ -2,9 +2,8 @@
 site.css: the site's one stylesheet (#249).
 
 Part 1 is the base: element defaults, forms and the page container. Part 2
-holds the components, written as overrides when part 1 was still the
-WordPress theme's CSS; part 2 must stay after part 1, because some of its
-rules win only by coming later.
+holds the components; it must stay after part 1, because some of its rules
+win only by coming later.
 
 Colours, type, spacing and the other design values must match
 design/ukulele-tuesday.tokens.json; see DESIGN.md.
