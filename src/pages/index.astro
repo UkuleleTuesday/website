@@ -5,6 +5,7 @@ import BannerPreload from '../components/BannerPreload.astro';
 import ContentPicture from '../components/ContentPicture.astro';
 import ColourBand from '../components/ColourBand.astro';
 import Icon from '../components/Icon.astro';
+import RowMark from '../components/RowMark.astro';
 import { calendarEnabled } from '../data/site';
 import banner from '../assets/images/banner-ukulele-tuesday-showcase.jpg';
 import bandPhoto from '../assets/images/Ukulele-Tuesday-Band-new.jpg';
@@ -69,6 +70,7 @@ const bannerSizes = '(max-width: 359px) 410px, 100vw';
                 <template id="calendar-icons">
                   <Icon name="clock" data-icon="clock" />
                   <Icon name="map-pin" data-icon="map-pin" />
+                  <RowMark kind="disclosure" class="toggle-indicator" data-icon="row-mark" />
                 </template>
               </section>
             )

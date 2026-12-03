@@ -45,9 +45,9 @@ export const pages = {
     title: "Ukulele band for events in Ireland | Ukulele Tuesday",
     description:
       "Book Ukulele Tuesday for live ukulele at festivals and events across Ireland: our band, a play-along jam, or a workshop.",
-    modified: '2026-12-02T00:00:00+00:00',
+    modified: '2026-12-03T00:00:00+00:00',
     ogImage: '/assets/images/Ukulele-Tuesday-Band-playing.jpg',
-    readingTime: '3 minutes',
+    readingTime: '2 minutes',
   },
   '/contact-us/': {
     title: "Contact Ukulele Tuesday",

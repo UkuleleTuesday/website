@@ -8,23 +8,31 @@
  * (aria-hidden): the words next to it carry the meaning. It takes its colour
  * from the text (currentColor) and its size from .icon in site.css.
  */
+import ArrowDown from '@lucide/astro/icons/arrow-down';
 import Clock from '@lucide/astro/icons/clock';
 import MapPin from '@lucide/astro/icons/map-pin';
+import Minus from '@lucide/astro/icons/minus';
+import Plus from '@lucide/astro/icons/plus';
 
 const icons = {
+  'arrow-down': ArrowDown,
   clock: Clock,
   'map-pin': MapPin,
+  minus: Minus,
+  plus: Plus,
 };
 
 export type IconName = keyof typeof icons;
 
 interface Props {
   name: IconName;
+  /** Extra classes, after .icon. */
+  class?: string;
   [attribute: `data-${string}`]: string;
 }
 
-const { name, ...rest } = Astro.props;
+const { name, class: extra, ...rest } = Astro.props;
 const Svg = icons[name];
 ---
 
-<Svg class="icon" aria-hidden="true" focusable="false" size={16} {...rest} />
+<Svg class={extra ? `icon ${extra}` : 'icon'} aria-hidden="true" focusable="false" size={16} {...rest} />

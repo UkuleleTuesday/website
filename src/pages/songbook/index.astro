@@ -5,6 +5,7 @@ import PageBanner from '../../components/PageBanner.astro';
 import BannerPreload from '../../components/BannerPreload.astro';
 import ColourBand from '../../components/ColourBand.astro';
 import SongbookCard from '../../components/SongbookCard.astro';
+import RowMark from '../../components/RowMark.astro';
 import { buildListing } from '../../lib/songbooks';
 import banner from '../../assets/images/banner-ukulele-tuesday-songbook-big-screen.jpg';
 import wideBanner from '../../assets/images/banner-ukulele-tuesday-songbook-lyrics.jpg';
@@ -40,7 +41,10 @@ const songbooks = buildListing(editions);
                   </ul>
                   {songbooks.more.length > 0 && (
                     <details class="songbook-archive">
-                      <summary>Show all songbooks ({songbooks.more.length} more)</summary>
+                      <summary>
+                        Show all songbooks ({songbooks.more.length} more)
+                        <RowMark kind="disclosure" />
+                      </summary>
                       <ul class="songbook-grid">
                         {songbooks.more.map((book) => (
                           <SongbookCard book={book} />
