@@ -9,7 +9,7 @@ const { variant = 'default' } = Astro.props;
 
 <span class:list={['social-icons', { 'social-icons--simple': variant === 'simple' }]}>
   {
-    // The space between the links is part of the design until site.css spaces them with a gap.
+    // The spaces between and inside the links are part of the layout (they set the line box) until site.css uses flex and a gap.
     socialIcons.map((icon) => (
       <>
       {' '}
@@ -20,10 +20,11 @@ const { variant = 'default' } = Astro.props;
         rel={icon.external ? 'noopener noreferrer' : undefined}
         target={icon.external ? '_blank' : undefined}
       >
+        {' '}
         <svg class="social-icon-svg" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <title>{icon.title}</title>
           <path d={icon.path} />
-        </svg>
+        </svg>{' '}
       </a>
       </>
     ))

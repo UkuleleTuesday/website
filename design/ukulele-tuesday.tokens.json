@@ -1,5 +1,5 @@
 {
-  "$description": "Ukulele Tuesday website design tokens, in the W3C Design Tokens Format Module 2025.10. This file is the source of the token values; DESIGN.md explains how to use them, and its front matter and static/css/tokens.css are generated from this file (node design/sync-tokens.mjs).",
+  "$description": "Ukulele Tuesday website design tokens, in the W3C Design Tokens Format Module 2025.10. This file is the source of the token values; DESIGN.md explains how to use them, and its front matter and src/styles/tokens.css are generated from this file (node design/sync-tokens.mjs).",
   "color": {
     "$type": "color",
     "$description": "Brand colours, inks, grounds, lines and their roles. Contrast ratios are WCAG 2 against the ground named.",

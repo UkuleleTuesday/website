@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import BannerPreload from '../../components/BannerPreload.astro';
+import banner from '../../assets/images/banner-ukulele-tuesday-mic-crowd.jpg';
+---
+
+<Base path="/whatsapp/">
+  <BannerPreload slot="head" image={banner} />
+  <main class="site-main" id="page-main" role="main">
+    <div class="site-container">
+      <article>
+        <div class="entry-content">
+          <PageBanner title="Join our WhatsApp community" image={banner} />
+          <div class="page-column">
+            <div class="text-block">
+              <p>
+                Join 100+ members of our community! Stay up to date with the latest events and upcoming play-along sessions and gigs, chat with the members, buy and sell ukes, or join play-along sessions organised by our community members. We’ve got groups for all of that in our WhatsApp community. Start by joining the “General Chat” group and saying hi!
+              </p>
+            </div>
+            {/* src/scripts/whatsapp.js checks the box, posts to the whatsapp-gate function and sends the visitor to the invite link. */}
+            <div class="whatsapp-gate">
+              <form aria-label="Join the WhatsApp community" class="form" id="whatsapp-form" method="post" name="whatsapp" novalidate>
+                <input name="form-name" type="hidden" value="whatsapp" />
+                <p class="form__field">
+                  <label class="form__check">
+                    <input aria-invalid="false" name="test-accept" type="checkbox" value="1" />{' '}
+                    By joining, I agree to follow the <a href="/code-of-conduct/" target="_blank">Code of Conduct</a>.
+                  </label>
+                </p>
+                <input type="submit" value="Join the community" />
+              </form>
+              <div aria-live="polite" id="form-result"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import '../../scripts/whatsapp.js';
+</script>

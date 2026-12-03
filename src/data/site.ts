@@ -26,3 +26,6 @@ export const navLinks: NavLink[] = [
 
 /** Analytics only in production builds (ENABLE_ANALYTICS=true, set by CI for main). */
 export const analyticsEnabled = process.env.ENABLE_ANALYTICS === 'true';
+
+/** The Events Calendar on the home and session pages; ENABLE_CALENDAR=false leaves it out (e.g. without Netlify Dev). */
+export const calendarEnabled = process.env.ENABLE_CALENDAR !== 'false';

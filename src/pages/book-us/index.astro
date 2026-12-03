@@ -5,15 +5,15 @@ import BannerPreload from '../../components/BannerPreload.astro';
 import OfferRow from '../../components/OfferRow.astro';
 import OfferMedia from '../../components/OfferMedia.astro';
 import OfferFacts from '../../components/OfferFacts.astro';
+import Fact from '../../components/Fact.astro';
 import ContentPicture from '../../components/ContentPicture.astro';
 import YouTube from '../../components/YouTube.astro';
-import ColourBand from '../../components/ColourBand.astro';
-import ContactForm from '../../components/ContactForm.astro';
+import EnquiryBand from '../../components/EnquiryBand.astro';
 import { socialProfiles } from '../../data/site';
-import banner from '../../../static/assets/images/banner-ukulele-tuesday-mic-crowd.jpg';
-import playAlongPhoto from '../../../static/assets/images/Ukulele-Tuesday-play-along-Monopolele-2023.jpg';
-import communityPhoto from '../../../static/assets/images/Ukulele-Tuesday-community-group-Darkness-Into-Light.jpg';
-import workshopPhoto from '../../../static/assets/images/Ukulele-Tuesday-songwriting-workshop-Galway-Uke-Fest-2026.jpg';
+import banner from '../../assets/images/banner-ukulele-tuesday-mic-crowd.jpg';
+import playAlongPhoto from '../../assets/images/Ukulele-Tuesday-play-along-Monopolele-2023.jpg';
+import communityPhoto from '../../assets/images/Ukulele-Tuesday-community-group-Darkness-Into-Light.jpg';
+import workshopPhoto from '../../assets/images/Ukulele-Tuesday-songwriting-workshop-Galway-Uke-Fest-2026.jpg';
 
 const base = Astro.site!.href.replace(/\/$/, '');
 const photoSizes = '(max-width: 767px) 100vw, 555px';
@@ -33,15 +33,7 @@ const musicGroup = {
 };
 ---
 
-<Base
-  title="Ukulele band for events in Ireland | Ukulele Tuesday"
-  description="Book Ukulele Tuesday for live ukulele at festivals and events across Ireland: our band, a play-along jam, or a workshop."
-  path="/book-us/"
-  modified="2026-12-02T00:00:00+00:00"
-  ogImage="/assets/images/Ukulele-Tuesday-Band-playing.jpg"
-  readingTime="3 minutes"
-  jsonLd={[musicGroup]}
->
+<Base path="/book-us/" jsonLd={[musicGroup]}>
   <BannerPreload slot="head" image={banner} />
   <main class="site-main" id="page-main" role="main">
     <div class="site-container">
@@ -64,16 +56,14 @@ const musicGroup = {
                 We customise sets to fit the event, from family-friendly afternoons to late-night sessions. We’re used to festival stages, tight changeovers, and shared equipment, but we’re also experienced setting up ourselves and can supply mics, stands, DI boxes or cables as needed.
               </p>
             </div>
-            <OfferFacts
-              facts={[
-                { term: 'What to expect', detail: 'A full live band playing high-energy covers that get the crowd dancing.' },
-                { term: 'Set length', detail: '30 to 60 minutes' },
-                { term: 'Where', detail: 'Ireland and abroad' },
-                { term: 'You provide', detail: 'A stage with room for 12 to 15 musicians, and a PA with vocal mics, DI inputs and monitors' },
-                { term: 'We provide', detail: 'Mics, stands, DI boxes or cables as needed' },
-                { term: 'Cost', detail: 'On enquiry' },
-              ]}
-            />
+            <OfferFacts>
+              <Fact term="What to expect">A full live band playing high-energy covers that get the crowd dancing.</Fact>
+              <Fact term="Set length">30 to 60 minutes</Fact>
+              <Fact term="Where">Ireland and abroad</Fact>
+              <Fact term="You provide">A stage with room for 12 to 15 musicians, and a PA with vocal mics, DI inputs and monitors</Fact>
+              <Fact term="We provide">Mics, stands, DI boxes or cables as needed</Fact>
+              <Fact term="Cost">On enquiry</Fact>
+            </OfferFacts>
             <div class="text-block">
               <p>
                 Programming a stage and want something crowd-pleasing, a little unusual and instantly accessible? Fill in <a href="#enquire">the form below</a> and include your date, location and setup, and we’ll come back to you on availability and fees.
@@ -101,15 +91,13 @@ const musicGroup = {
                 We build a songbook for your event from our classics, pitched at your crowd, like <a href="/songbook/ukulele-hooley-2026/" rel="noopener" target="_blank">the one we made for the Ukulele Hooley 2026</a>. Attendees bring their own ukuleles.
               </p>
             </div>
-            <OfferFacts
-              facts={[
-                { term: 'What to expect', detail: 'Your crowd plays along on a big screen, from a minimal jam to full sound.' },
-                { term: 'Set length', detail: '1 to 2 hours' },
-                { term: 'You provide', detail: 'A venue for any size of crowd, a screen or projector if you have one, and a word on how experienced your crowd is' },
-                { term: 'We provide', detail: 'A custom songbook pitched at your crowd, shown on screen, with printed songbooks or a projector on request' },
-                { term: 'Cost', detail: 'On enquiry' },
-              ]}
-            />
+            <OfferFacts>
+              <Fact term="What to expect">Your crowd plays along on a big screen, from a minimal jam to full sound.</Fact>
+              <Fact term="Set length">1 to 2 hours</Fact>
+              <Fact term="You provide">A venue for any size of crowd, a screen or projector if you have one, and a word on how experienced your crowd is</Fact>
+              <Fact term="We provide">A custom songbook pitched at your crowd, shown on screen, with printed songbooks or a projector on request</Fact>
+              <Fact term="Cost">On enquiry</Fact>
+            </OfferFacts>
             <div class="text-block">
               <p>Interested? Fill in <a href="#enquire">the form below</a> and include details about the crowd, the room, and the date required.</p>
             </div>
@@ -128,15 +116,13 @@ const musicGroup = {
                 These are performed by members of the wider Ukulele Tuesday community. You’ll get a bigger, looser set with plenty of singing and a warm, informal tone rather than a polished show. It’s how our members share the session with their communities and give something back.
               </p>
             </div>
-            <OfferFacts
-              facts={[
-                { term: 'What to expect', detail: 'A big, informal group of our members, fully acoustic or projected through a PA.' },
-                { term: 'Set length', detail: 'Typical maximum 90 minutes' },
-                { term: 'You provide', detail: 'Somewhere to play' },
-                { term: 'We provide', detail: 'Our own minimal PA if the set needs amplifying' },
-                { term: 'Cost', detail: 'Usually free for charities and good causes' },
-              ]}
-            />
+            <OfferFacts>
+              <Fact term="What to expect">A big, informal group of our members, fully acoustic or projected through a PA.</Fact>
+              <Fact term="Set length">Typical maximum 90 minutes</Fact>
+              <Fact term="You provide">Somewhere to play</Fact>
+              <Fact term="We provide">Our own minimal PA if the set needs amplifying</Fact>
+              <Fact term="Cost">Usually free for charities and good causes</Fact>
+            </OfferFacts>
             <div class="text-block">
               <p>Organising a fundraiser, a community celebration or a local event? Use <a href="#enquire">the form below</a> and tell us about it.</p>
             </div>
@@ -156,25 +142,9 @@ const musicGroup = {
               </p>
             </div>
           </OfferRow>
-          <ColourBand id="enquire">
-            <div class="layout-col">
-              <h2 class="section-heading enquire-heading">Tell us about your event</h2>
-              <ContactForm />
-            </div>
-          </ColourBand>
+          <EnquiryBand heading="Tell us about your event" />
         </div>
       </article>
     </div>
   </main>
 </Base>
-
-<style>
-  /* Was a style="" attribute that Stylelint couldn't check. */
-  .enquire-heading {
-    font-size: var(--typography-heading-xl-font-size);
-    color: var(--color-ink-on-color);
-    line-height: var(--typography-heading-xl-line-height);
-    text-align: left;
-    letter-spacing: 0;
-  }
-</style>

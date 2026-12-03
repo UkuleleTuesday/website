@@ -1,6 +1,6 @@
 /**
- * The songbook listing on /songbook/, read from the songbooks bucket: the
- * TypeScript port of songbooks.py (#336 spike).
+ * The songbook listing on /songbook/ and the /songbook/<edition>/ redirects,
+ * read from the songbooks bucket at build time.
  *
  * The songbook-generator publishes every edition to a public Google Cloud
  * Storage bucket, one folder per edition: latest.json names the current PDF
@@ -16,7 +16,7 @@ export const BUCKET = 'ukulele-tuesday-songbooks';
 export const BUCKET_URL = `https://storage.googleapis.com/${BUCKET}`;
 const LIST_URL = `https://storage.googleapis.com/storage/v1/b/${BUCKET}/o`;
 
-/** Overrides for editions the generator doesn't manage (see songbooks.py). */
+/** Publish settings for editions the generator doesn't manage. */
 const OVERRIDES: Record<string, Partial<Pick<Latest, 'visibility' | 'pinned' | 'featured_until'>>> = {
   // Not managed by the generator: regenerating it would overwrite the joke PDF.
   'april-fools-2026': { visibility: 'public' },
@@ -122,8 +122,7 @@ async function listEditions(): Promise<string[]> {
 
 /**
  * Every edition's latest.json and changes.json, unvalidated: the loader
- * validates them. Folders without a latest.json naming a PDF are skipped, as
- * songbooks.py does.
+ * validates them. Folders without a latest.json naming a PDF are skipped.
  */
 async function fetchBucket(): Promise<Record<string, { latest: unknown; changes: unknown }>> {
   const names = await listEditions();
@@ -167,7 +166,7 @@ export function readBucket(source = process.env.SONGBOOKS_SOURCE): Promise<Recor
 
 function parseTimestamp(value: string | undefined): Date | null {
   if (!value) return null;
-  // Timestamps without an offset are UTC, as in songbooks.py.
+  // Timestamps without an offset are UTC.
   const date = new Date(/[zZ]|[+-]\d{2}:?\d{2}$/.test(value) ? value : `${value}Z`);
   return Number.isNaN(date.getTime()) ? null : date;
 }
@@ -249,13 +248,13 @@ export function buildListing(editions: Record<string, Edition>, now = new Date()
   };
 }
 
-/** '29 Nov 2026', as songbooks.py writes it. */
+/** '29 Nov 2026'. */
 export function shortDate(date: Date): string {
   const month = date.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' });
   return `${date.getUTCDate()} ${month} ${date.getUTCFullYear()}`;
 }
 
-/** Python's isoformat() for a UTC time, which the page's <time> elements carry. */
+/** A UTC time as 2026-11-29T10:00:00+00:00, for the page's <time> elements. */
 export function isoTimestamp(date: Date): string {
   return date.toISOString().replace(/\.\d{3}Z$/, '+00:00');
 }

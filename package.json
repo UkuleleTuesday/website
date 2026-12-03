@@ -1,16 +1,15 @@
 {
   "name": "website",
   "version": "1.0.0",
-  "description": "",
+  "description": "The Ukulele Tuesday website, built with Astro",
   "main": "index.js",
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
     "test": "playwright test",
-    "postinstall": "playwright install --with-deps",
-    "optimize-css": "node optimize-css.mjs",
-    "optimize-images": "node optimize-images.mjs",
-    "astro:dev": "astro dev",
-    "astro:build": "astro build",
-    "astro:check": "astro check"
+    "postinstall": "playwright install --with-deps"
   },
   "keywords": [],
   "author": "",
@@ -24,8 +23,7 @@
     "mixpanel-browser": "2.83.0",
     "netlify-cli": "^24.3.0",
     "postcss-html": "^2.0.1",
-    "purgecss": "^8.0.0",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "stylelint": "^18.2.0",
     "stylelint-declaration-strict-value": "^1.13.0",
     "stylelint-value-no-unknown-custom-properties": "^6.1.1",

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import BannerPreload from '../../components/BannerPreload.astro';
+import banner from '../../assets/images/banner-ukulele-tuesday-stags-head-session.jpg';
+
+const pdf = '/assets/Code-of-Conduct.pdf';
+---
+
+<Base path="/code-of-conduct/">
+  <BannerPreload slot="head" image={banner} />
+  <main class="site-main" id="page-main" role="main">
+    <div class="site-container">
+      <article>
+        <div class="entry-content">
+          <PageBanner title="Code of Conduct" image={banner} />
+          <div class="page-column">
+            <div class="text-block">
+              <p>
+                Ukulele Tuesday is a diverse community of all genders, nationalities, ages, and orientations. Music brings us together. We have a no tolerance policy against racism, sexism, homophobia, transphobia, or any other form of discrimination.
+              </p>
+              <p>By joining any of our events or online spaces, you agree to abide by the code of conduct below.</p>
+            </div>
+            {/* A plain-English summary of the PDF below; the PDF is the code itself. */}
+            <div class="home-section-header">
+              <h2 class="home-section-title" id="short-version">The short version</h2>
+            </div>
+            <ul class="fact-list" aria-labelledby="short-version">
+              <li><strong>Respect everyone.</strong> No harassment, bullying or discrimination, in person or online.</li>
+              <li><strong>Ask before borrowing.</strong> Members’ and gig equipment needs approval first.</li>
+              <li><strong>Don’t spam.</strong> Not in the WhatsApp community, not in any of our channels.</li>
+              <li><strong>Need help at a session?</strong> Go to another member or the venue staff.</li>
+            </ul>
+            <a class="button button-primary" href={pdf}>Download the Code of Conduct</a>
+            {/* Phones show embedded PDFs badly, so below 768px only the button above opens it. */}
+            <div class="pdf-embed">
+              <object data={pdf} height="800" type="application/pdf" width="100%">
+                <p>Unable to display PDF file. <a href={pdf}>Download</a> instead.</p>
+              </object>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</Base>

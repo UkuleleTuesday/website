@@ -6,22 +6,15 @@ import BannerPreload from '../../components/BannerPreload.astro';
 import ColourBand from '../../components/ColourBand.astro';
 import SongbookCard from '../../components/SongbookCard.astro';
 import { buildListing } from '../../lib/songbooks';
-import banner from '../../../static/assets/images/banner-ukulele-tuesday-songbook-big-screen.jpg';
-import wideBanner from '../../../static/assets/images/banner-ukulele-tuesday-songbook-lyrics.jpg';
+import banner from '../../assets/images/banner-ukulele-tuesday-songbook-big-screen.jpg';
+import wideBanner from '../../assets/images/banner-ukulele-tuesday-songbook-lyrics.jpg';
 
 // Read from the songbook-generator's bucket at build time (src/content.config.ts).
 const editions = Object.fromEntries((await getCollection('songbooks')).map((entry) => [entry.id, entry.data]));
 const songbooks = buildListing(editions);
 ---
 
-<Base
-  title="Free ukulele songbooks with chords (PDF) | Ukulele Tuesday"
-  description="Download the Ukulele Tuesday songbook: free PDF ukulele songbooks with chords, updated every week, plus editions for theme nights and festivals."
-  path="/songbook/"
-  modified="2026-12-02T00:00:00+00:00"
-  ogImage="/assets/images/Ukulele-Tuesday-jam-crowd.jpg"
-  readingTime="1 minute"
->
+<Base path="/songbook/">
   <BannerPreload slot="head" image={banner} wideImage={wideBanner} />
   <main class="site-main" id="page-main" role="main">
     <div class="site-container">
@@ -97,7 +90,7 @@ const songbooks = buildListing(editions);
 {
   songbooks && (
     <script>
-      import '../../../static/js/songbook.js';
+      import '../../scripts/songbook.js';
     </script>
   )
 }

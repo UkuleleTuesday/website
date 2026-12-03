@@ -1,0 +1,12 @@
+---
+/** One row of <OfferFacts>: the label, then the value (the slot, which may hold links). */
+interface Props {
+  term: string;
+}
+const { term } = Astro.props;
+---
+
+<div>
+  <dt>{term}</dt>
+  <dd><slot /></dd>
+</div>

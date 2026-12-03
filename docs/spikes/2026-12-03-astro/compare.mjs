@@ -19,7 +19,8 @@ const sites = siteArgs.map((arg) => {
   const [name, url] = arg.split('=');
   return { name, url };
 });
-const PAGES = ['/book-us/', '/songbook/'];
+// PAGES=/,/book-us/ to compare other pages.
+const PAGES = process.env.PAGES ? process.env.PAGES.split(',') : ['/book-us/', '/songbook/'];
 const DEVICES = { desktop: devices['Desktop Chrome'], phone: devices['Pixel 7'] };
 const SNAPSHOT_CSS = new URL('../../../tests/utils/snapshot.css', import.meta.url);
 

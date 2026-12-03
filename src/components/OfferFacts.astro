@@ -1,29 +1,13 @@
 ---
 /**
  * An offer's practical details: a native disclosure, closed by default,
- * holding label and value pairs as a small table.
+ * holding <Fact>s as a small table of labels and values.
  */
-export interface Fact {
-  term: 'What to expect' | 'Set length' | 'Where' | 'You provide' | 'We provide' | 'Cost';
-  detail: string;
-}
-
-interface Props {
-  facts: Fact[];
-}
-const { facts } = Astro.props;
 ---
 
 <details class="offer-details">
   <summary>Practical details</summary>
   <dl class="offer-facts">
-    {
-      facts.map(({ term, detail }) => (
-        <div>
-          <dt>{term}</dt>
-          <dd>{detail}</dd>
-        </div>
-      ))
-    }
+    <slot />
   </dl>
 </details>

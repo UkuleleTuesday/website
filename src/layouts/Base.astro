@@ -1,44 +1,33 @@
 ---
 /**
- * The page shell: head metadata from typed props (set once per page, not three
- * times), the header, the footer and the JSON-LD. The port of
- * templates/_layouts/base.html.
+ * The page shell: the head metadata (from src/data/pages.ts), the promo bar,
+ * the header, the footer and the JSON-LD.
  */
 import { Font } from 'astro:assets';
-import '../../static/css/tokens.css';
-import '../../static/css/site.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import JsonLd from '../components/JsonLd.astro';
+import PromoBanner from '../components/PromoBanner.astro';
 import { analyticsEnabled } from '../data/site';
+import { pages, type PageMeta, type PagePath } from '../data/pages';
 
 interface Props {
-  /** The <title>, also the Open Graph and Twitter title. */
-  title: string;
-  /** The meta description, also the Open Graph and Twitter description. */
-  description: string;
-  /** The page's URL path, with its trailing slash: '/book-us/'. */
-  path: `/${string}/` | '/';
-  /** article:modified_time, also the sitemap's lastmod. */
-  modified: `${number}-${number}-${number}T${string}`;
-  /** The social sharing image, a 1000 × 667 JPEG under /assets/images/. */
-  ogImage: `/assets/images/${string}.jpg`;
-  readingTime: `${number} minute${'' | 's'}`;
+  /** The page's URL path; its title, description and so on come from src/data/pages.ts. */
+  path: PagePath;
   robots?: string;
   /** Extra JSON-LD nodes for the @graph, e.g. Book Us's MusicGroup. */
   jsonLd?: Record<string, unknown>[];
 }
 
 const {
-  title,
-  description,
   path,
-  modified,
-  ogImage,
-  readingTime,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   jsonLd = [],
 } = Astro.props;
+const page: PageMeta = pages[path];
+const { title, description, ogImage, readingTime } = page;
 const base = Astro.site!.href.replace(/\/$/, '');
 
 const speculationRules = {
@@ -75,7 +64,7 @@ const speculationRules = {
     <meta content={description} property="og:description" />
     <meta content={`${base}${path}`} property="og:url" />
     <meta content="Ukulele Tuesday" property="og:site_name" />
-    <meta content={modified} property="article:modified_time" />
+    {page.modified && <meta content={page.modified} property="article:modified_time" />}
     <meta content={`${base}${ogImage}`} property="og:image" />
     <meta content="1000" property="og:image:width" />
     <meta content="667" property="og:image:height" />
@@ -87,7 +76,7 @@ const speculationRules = {
     <meta content="Estimated reading time" name="twitter:label1" />
     <meta content={readingTime} name="twitter:data1" />
     <JsonLd base={base} path={path} title={title} extra={jsonLd} />
-    {/* Self-hosted fonts (astro.config.mjs). Only the faces above the fold are preloaded. */}
+    {/* Self-hosted fonts (astro.config.ts). Only the faces above the fold are preloaded. */}
     <Font cssVariable="--font-poppins" preload={[{ weight: '400' }]} />
     <Font cssVariable="--font-quicksand" />
     <Font cssVariable="--font-pattaya" preload />
@@ -99,6 +88,7 @@ const speculationRules = {
     }
   </head>
   <body>
+    <PromoBanner />
     <Header path={path} />
     <div class="site-content" id="main-content">
       <slot />
@@ -106,15 +96,15 @@ const speculationRules = {
     <Footer />
     <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
     <script>
-      import '../../static/js/mobile-menu.js';
+      import '../scripts/mobile-menu.js';
     </script>
   </body>
 </html>
 
 <style is:global>
   /* The self-hosted faces get generated family names (with metric-matched
-     fallbacks): point the font tokens at them. A full migration would put
-     these in the tokens file instead. */
+     fallbacks): point the font tokens at them. tokens.css keeps the plain
+     family names, which DESIGN.md documents. */
   :root:root {
     /* stylelint-disable csstools/value-no-unknown-custom-properties -- defined by <Font> */
     --font-family-display: var(--font-pattaya);

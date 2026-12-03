@@ -11,9 +11,18 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:@playwright/test@^1.54.2",
+        "npm:@astrojs/check@~0.9.12",
+        "npm:@playwright/test@1.65.1",
         "npm:@types/node@^24.2.1",
-        "npm:netlify-cli@^24.3.0"
+        "npm:astro@^7.4.14",
+        "npm:mixpanel-browser@2.83.0",
+        "npm:netlify-cli@^24.3.0",
+        "npm:postcss-html@^2.0.1",
+        "npm:sharp@~0.35.6",
+        "npm:stylelint-declaration-strict-value@^1.13.0",
+        "npm:stylelint-value-no-unknown-custom-properties@^6.1.1",
+        "npm:stylelint@^18.2.0",
+        "npm:typescript@^6.0.3"
       ]
     }
   }

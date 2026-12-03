@@ -1,5 +1,5 @@
 // Stylelint keeps site.css on the design tokens (design/ukulele-tuesday.tokens.json,
-// generated into static/css/tokens.css). See README.md, Design System.
+// generated into src/styles/tokens.css). See README.md, Design System.
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
@@ -11,9 +11,9 @@ const load = hookEnv ? createRequire(join(hookEnv, 'lib', 'node_modules', '_')).
 
 export default {
   plugins: [load('stylelint-declaration-strict-value'), load('stylelint-value-no-unknown-custom-properties')],
-  ignoreFiles: ['static/css/tokens.css', 'public/**', 'dist/**', 'node_modules/**'],
-  // The templates' and Astro components' <style> blocks and style="" attributes follow the same rules.
-  overrides: [{ files: ['**/*.html', '**/*.astro'], customSyntax: load('postcss-html') }],
+  ignoreFiles: ['src/styles/tokens.css', 'dist/**', 'node_modules/**'],
+  // The Astro files' <style> blocks and style="" attributes follow the same rules.
+  overrides: [{ files: ['**/*.astro'], customSyntax: load('postcss-html') }],
   rules: {
     // Colours come from tokens: no hex, named colours or colour functions.
     'color-no-hex': true,
@@ -41,6 +41,6 @@ export default {
     ],
 
     // Every var(--…) names a variable tokens.css or site.css defines.
-    'csstools/value-no-unknown-custom-properties': [true, { importFrom: ['static/css/tokens.css'] }],
+    'csstools/value-no-unknown-custom-properties': [true, { importFrom: ['src/styles/tokens.css'] }],
   },
 };

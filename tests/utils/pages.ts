@@ -1,26 +1,24 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-/** The Jinja templates that build.py renders into public/. */
-export const templatesDir = path.join(__dirname, '..', '..', 'templates');
+/** Astro's page routes: every .astro file under src/pages/ is a page. */
+export const pagesDir = path.join(__dirname, '..', '..', 'src', 'pages');
 
 /**
- * Lists the page templates under dirPath, relative to it ('index.html',
- * 'concerts/index.html', ...), skipping partials, layouts and macros (names
- * starting with '_'). build.py keeps the same layout under public/, so the
- * paths double as URL paths for page.goto().
+ * Every page as the file Astro builds it to, relative to dist/ ('index.html',
+ * 'book-us/index.html', ...). The paths double as URL paths for page.goto()
+ * and name the visual regression baselines.
  */
-export function getAllHtmlFiles(dirPath: string, arrayOfFiles: string[] = [], relativeDir: string = ''): string[] {
-    const files = fs.readdirSync(dirPath);
-    for (const file of files) {
+export function getPageFiles(dirPath: string = pagesDir, relativeDir: string = ''): string[] {
+    const pageFiles: string[] = [];
+    for (const file of fs.readdirSync(dirPath)) {
         if (file.startsWith('_') || file.startsWith('.')) continue;
-        const currentRelativePath = path.join(relativeDir, file);
         const fullPath = path.join(dirPath, file);
         if (fs.statSync(fullPath).isDirectory()) {
-            arrayOfFiles = getAllHtmlFiles(fullPath, arrayOfFiles, currentRelativePath);
-        } else if (file.endsWith('.html')) {
-            arrayOfFiles.push(currentRelativePath);
+            pageFiles.push(...getPageFiles(fullPath, path.join(relativeDir, file)));
+        } else if (file.endsWith('.astro')) {
+            pageFiles.push(path.join(relativeDir, file.replace(/\.astro$/, '.html')));
         }
     }
-    return arrayOfFiles;
+    return pageFiles;
 }

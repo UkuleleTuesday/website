@@ -12,7 +12,8 @@ import * as chromeLauncher from 'chrome-launcher';
 
 const [runs = '3', ...siteArgs] = process.argv.slice(2);
 const sites = siteArgs.map((arg) => arg.split('='));
-const PAGES = ['/book-us/', '/songbook/'];
+// PAGES=/,/book-us/ to audit other pages.
+const PAGES = process.env.PAGES ? process.env.PAGES.split(',') : ['/book-us/', '/songbook/'];
 const FLAGS = ['--headless=new', '--no-sandbox'];
 
 async function audit(port, url, disableStorageReset) {
