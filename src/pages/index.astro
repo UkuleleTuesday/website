@@ -4,6 +4,7 @@ import PageBanner from '../components/PageBanner.astro';
 import BannerPreload from '../components/BannerPreload.astro';
 import ContentPicture from '../components/ContentPicture.astro';
 import ColourBand from '../components/ColourBand.astro';
+import Icon from '../components/Icon.astro';
 import { calendarEnabled } from '../data/site';
 import banner from '../assets/images/banner-ukulele-tuesday-showcase.jpg';
 import bandPhoto from '../assets/images/Ukulele-Tuesday-Band-new.jpg';
@@ -29,7 +30,7 @@ const bannerSizes = '(max-width: 359px) 410px, 100vw';
               <div class="next-event next-session" data-next-session>
                 <strong class="next-event-headline">Every Tuesday from 8pm</strong>
                 <span class="next-event-detail">Central Dublin · Free · All levels welcome</span>
-                <a class="next-event-link" data-next-session-directions hidden href="/tuesday-session/">Directions</a>
+                <a class="next-event-link" data-next-session-directions hidden href="/tuesday-session/"><Icon name="map-pin" /><span data-next-session-directions-label>Directions</span></a>
                 <a class="next-event-link" data-next-session-fallback href="/whatsapp/">This week’s venue is on WhatsApp</a>
               </div>
               <div class="home-session-actions">
@@ -63,6 +64,11 @@ const bannerSizes = '(max-width: 359px) 410px, 100vw';
                   </div>
                 </div>
                 <div id="upcoming-events-list" />
+                {/* The events are built in the browser by calendar.js, which copies its icons from here. */}
+                <template id="calendar-icons">
+                  <Icon name="clock" data-icon="clock" />
+                  <Icon name="map-pin" data-icon="map-pin" />
+                </template>
               </section>
             )
           }

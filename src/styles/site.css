@@ -539,9 +539,16 @@ embed, iframe, object {
   outline: none;
 }
 
+/* UI icons from src/components/Icon.astro: line icons in the text's colour. */
+.icon {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
 .social-icon-svg {
-  width: 16px;
-  height: 16px;
+  width: var(--size-icon);
+  height: var(--size-icon);
   display: inline-block;
   vertical-align: middle;
   fill: currentColor;
@@ -2075,8 +2082,23 @@ icons, side by side on wide screens and centred on phones.
 .event-location {
   color: var(--color-ink-muted);
   font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
   margin-top: var(--space-8);
   font-family: var(--typography-small-font-family);
+}
+
+/* The time and place each lead with an icon, which stays beside the first
+   line when the text wraps: a line-tall box centres the icon on that line. */
+.event-time,
+.event-location {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.event-time .icon,
+.event-location .icon {
+  height: var(--typography-small-line-height);
 }
 
 .event-description {
@@ -2167,6 +2189,12 @@ icons, side by side on wide screens and centred on phones.
 }
 .next-event-link[hidden] {
   display: none;
+}
+/* The homepage's directions link leads with a pin, outside the underline. */
+.next-event-link:not([hidden]):has(.icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
 }
 .next-session {
   border-left-color: var(--color-brand-orange);

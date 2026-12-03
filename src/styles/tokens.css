@@ -159,6 +159,7 @@
   --size-logo-phone: 200px;
   --size-wave: 50px;
   --size-link-underline-offset: 3px;
+  --size-icon: 16px;
 
   /* transition */
   --transition-quick: 200ms cubic-bezier(0.42, 0, 0.58, 1);
