@@ -45,34 +45,40 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      # Build public/ exactly like ci.yml's build job (keep these steps in sync)
+      # Build dist/ exactly like ci.yml's build job (keep these steps in sync)
       - name: Install uv
         uses: astral-sh/setup-uv@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          enable-cache: true
-      - name: Build static site
-        run: uv run build.py
-      - name: Install pnpm and dependencies
-        run: npm install -g pnpm && pnpm install --ignore-scripts
-      - name: Optimize CSS
-        run: node optimize-css.mjs
-      - name: Cache optimized images
-        id: image-cache
+          node-version: lts/*
+      - name: Cache pre-commit hooks
         uses: actions/cache@v4
         with:
-          path: .cache/optimized-images
-          key: optimized-images-${{ runner.os }}-${{ hashFiles('static/assets/images/**', 'optimize-images.mjs', 'pnpm-lock.yaml') }}
-      - name: Restore optimized images from cache
-        if: steps.image-cache.outputs.cache-hit == 'true'
-        run: cp -a .cache/optimized-images/. public/assets/images/
-      - name: Optimize images (WebP + AVIF conversion)
-        if: steps.image-cache.outputs.cache-hit != 'true'
-        run: |
-          node optimize-images.mjs
-          mkdir -p .cache/optimized-images
-          (cd public/assets/images && find . \( -name '*.webp' -o -name '*.avif' \) -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/.cache/optimized-images")
-      - name: Optimize songbook covers (resized AVIF + WebP, not cached)
-        run: node optimize-songbook-covers.mjs
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+          restore-keys: |
+            pre-commit-${{ runner.os }}-
+      - name: Run pre-commit hooks
+        run: uvx pre-commit run --all-files
+      - name: Install pnpm and dependencies
+        run: npm install -g pnpm && pnpm install --ignore-scripts
+      - name: Read installed Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Check Astro types
+        run: pnpm check
+      - name: Cache Astro assets
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - name: Build static site
+        env:
+          ENABLE_ANALYTICS: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+        run: pnpm build
       # No --project flag: all three browser projects run in one process so
       # update mode produces a single commit covering every baseline.
       - name: Run visual regression sweep

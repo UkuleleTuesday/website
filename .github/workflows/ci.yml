@@ -34,8 +34,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Install uv
         uses: astral-sh/setup-uv@v4
-        with:
-          enable-cache: true
       - name: Cache pre-commit hooks
         uses: actions/cache@v4
         with:
@@ -45,45 +43,33 @@ jobs:
             pre-commit-${{ runner.os }}-
       - name: Run pre-commit hooks
         run: uvx pre-commit run --all-files
-      - name: Build static site
-        env:
-          ENABLE_ANALYTICS: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
-        run: uv run build.py
-      - name: Setup Node.js for CSS optimization
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
-      - name: Install pnpm and dependencies for CSS optimization
-        # --ignore-scripts skips the postinstall browser install: this job only
-        # needs purgecss + sharp.
+      - name: Install pnpm and dependencies
         run: npm install -g pnpm && pnpm install --ignore-scripts
       - name: Read installed Playwright version
         id: playwright
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-      - name: Optimize CSS
-        run: node optimize-css.mjs
-      - name: Cache optimized images
-        id: image-cache
+      - name: Check Astro types
+        run: pnpm check
+      - name: Cache Astro assets
         uses: actions/cache@v4
         with:
-          path: .cache/optimized-images
-          key: optimized-images-${{ runner.os }}-${{ hashFiles('static/assets/images/**', 'optimize-images.mjs', 'pnpm-lock.yaml') }}
-      - name: Restore optimized images from cache
-        if: steps.image-cache.outputs.cache-hit == 'true'
-        run: cp -a .cache/optimized-images/. public/assets/images/
-      - name: Optimize images (WebP + AVIF conversion)
-        if: steps.image-cache.outputs.cache-hit != 'true'
-        run: |
-          node optimize-images.mjs
-          mkdir -p .cache/optimized-images
-          (cd public/assets/images && find . \( -name '*.webp' -o -name '*.avif' \) -print0 | xargs -0 cp --parents -t "$GITHUB_WORKSPACE/.cache/optimized-images")
-      - name: Optimize songbook covers (resized AVIF + WebP, not cached)
-        run: node optimize-songbook-covers.mjs
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - name: Build static site
+        env:
+          ENABLE_ANALYTICS: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+        run: pnpm build
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: public-site
-          path: public/
+          name: site
+          path: dist/
 
   test:
     needs: build
@@ -101,8 +87,12 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: public-site
-          path: public/
+          name: site
+          path: dist/
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
       - name: Install dependencies
         run: npm install -g pnpm && pnpm install --ignore-scripts
       - name: Run Playwright tests
@@ -127,8 +117,8 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: public-site
-          path: public/
+          name: site
+          path: dist/
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -162,7 +152,7 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
           # Run the deploy command and capture output to a temporary file while still showing it
-          netlify deploy --dir=./public --message "Deploy preview for PR #${{ github.event.number }}" --json | tee netlify_output.json
+          netlify deploy --dir=./dist --message "Deploy preview for PR #${{ github.event.number }}" --json | tee netlify_output.json
           
           # Extract the deploy URL from the JSON output
           DEPLOY_URL=$(jq -r '.deploy_url' netlify_output.json)
@@ -222,31 +212,39 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: public-site
-          path: public/
+          name: site
+          path: dist/
       - name: Select pages to audit
         id: pages
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           important="/ /tuesday-session/ /songbook/ /book-us/"
-          page_file() { if [ "$1" = "/" ]; then echo public/index.html; else echo "public${1}index.html"; fi; }
-          shared='^(templates/_(layouts|partials|macros)/|static/css/|static/js/(mixpanel|mobile-menu)\.js$|build\.py$|optimize-[^/]*\.mjs$|package\.json$|pnpm-lock\.yaml$|\.lighthouserc\.json$|\.github/workflows/ci\.yml$)'
+          page_file() { if [ "$1" = "/" ]; then echo src/pages/index.astro; else echo "src/pages${1}index.astro"; fi; }
+          built_page() { if [ "$1" = "/" ]; then echo dist/index.html; else echo "dist${1}index.html"; fi; }
+          shared='^(src/(layouts|components|styles|lib|data|vendor|integrations)/|src/content\.config\.ts$|src/scripts/mobile-menu\.js$|static/js/mixpanel\.js$|astro\.config\.ts$|package\.json$|pnpm-lock\.yaml$|\.lighthouserc\.json$|\.github/workflows/ci\.yml$)'
           selected=""
           add() { case " $selected " in *" $1 "*) ;; *) selected="$selected $1";; esac; }
           while IFS= read -r f; do
             [ -z "$f" ] && continue
             if echo "$f" | grep -Eq "$shared"; then
               for p in $important; do add "$p"; done
-            elif [ "$f" = "templates/index.html" ]; then
+            elif [ "$f" = "src/pages/index.astro" ]; then
               add "/"
-            elif echo "$f" | grep -Eq '^templates/[^/]+/index\.html$'; then
-              p="/$(echo "$f" | cut -d/ -f2)/"
+            elif echo "$f" | grep -Eq '^src/pages/[^/]+/index\.astro$'; then
+              p="/$(echo "$f" | cut -d/ -f3)/"
               case " $important " in *" $p "*) add "$p";; esac
+            elif echo "$f" | grep -Eq '^src/(scripts|assets)/'; then
+              if grep -rqF -- "${f##*/}" src/components src/layouts; then
+                for p in $important; do add "$p"; done
+              fi
+              for p in $important; do
+                if grep -qF -- "${f##*/}" "$(page_file "$p")"; then add "$p"; fi
+              done
             elif echo "$f" | grep -q '^static/'; then
               ref="/${f#static/}"
               for p in $important; do
-                if grep -qF -- "$ref" "$(page_file "$p")"; then add "$p"; fi
+                if grep -qF -- "$ref" "$(built_page "$p")" || grep -qF -- "${f##*/}" "$(page_file "$p")"; then add "$p"; fi
               done
             fi
           done < <(git diff --name-only "$BASE_SHA"...HEAD)
@@ -266,7 +264,7 @@ jobs:
       - name: Start local server
         if: steps.pages.outputs.any == 'true'
         run: |
-          http-server ./public -p 3000 --gzip &
+          http-server ./dist -p 3000 --gzip &
           echo $! > /tmp/server.pid
           sleep 2
       - name: Run Lighthouse CI
@@ -368,8 +366,8 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: public-site
-          path: public/
+          name: site
+          path: dist/
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -390,7 +388,7 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
         run: |
-          HASH=$(find public netlify netlify.toml -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)
+          HASH=$(find dist netlify netlify.toml -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)
           echo "hash=$HASH" >> "$GITHUB_OUTPUT"
           if [ "$FORCE" = "true" ]; then
             echo "Forced run, deploying"
@@ -423,4 +421,4 @@ jobs:
         run: |
           COMMIT_MSG=$(git log -1 --pretty=%s)
           COMMIT_MSG_SANITIZED=$(echo "$COMMIT_MSG" | sed "s/[^a-zA-Z0-9 :_.-]/ /g")
-          netlify deploy --dir=./public --prod-if-unlocked --message "Production deploy: ${COMMIT_MSG_SANITIZED} [site:${SITE_HASH}]"
+          netlify deploy --dir=./dist --prod-if-unlocked --message "Production deploy: ${COMMIT_MSG_SANITIZED} [site:${SITE_HASH}]"
