@@ -2090,8 +2090,6 @@ icons, side by side on wide screens and centred on phones.
   flex: 1;
 }
 
-/* The "+"/"−" glyph itself is styled with the other disclosures' (see
-   .offer-details summary::after). */
 .toggle-indicator {
   flex-shrink: 0;
 }
@@ -2302,9 +2300,7 @@ icons, side by side on wide screens and centred on phones.
 }
 
 /* The disclosure's own marker does not survive the theme's resets: a plus that
-   becomes a minus says what the row does. Every disclosure on the site uses
-   this glyph, at the right of its row: the native ones below, and the
-   expandable calendar events (.toggle-indicator, swapped by calendar.js). */
+   becomes a minus says what the row does. Calendar events share it. */
 .entry-content .songbook-archive summary::after,
 .entry-content .offer-details summary::after,
 .toggle-indicator {

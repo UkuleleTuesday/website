@@ -182,7 +182,6 @@ test.describe('Calendar Event Description Toggle', () => {
     const firstEvent = page.locator('.calendar-event').first();
     const toggleIndicator = firstEvent.locator('.toggle-indicator');
     
-    // Verify toggle indicator exists and shows a plus when collapsed
     await expect(toggleIndicator).toBeVisible();
     await expect(toggleIndicator).toHaveText('+');
   });
@@ -191,19 +190,14 @@ test.describe('Calendar Event Description Toggle', () => {
     const firstEvent = page.locator('.calendar-event').first();
     const toggleIndicator = firstEvent.locator('.toggle-indicator');
     
-    // Initially should show a plus
     await expect(toggleIndicator).toHaveText('+');
     
-    // Click to expand
     await firstEvent.click();
     
-    // Should now show a minus
     await expect(toggleIndicator).toHaveText('\u2212');
     
-    // Click to collapse
     await firstEvent.click();
     
-    // Should show a plus again
     await expect(toggleIndicator).toHaveText('+');
   });
 
