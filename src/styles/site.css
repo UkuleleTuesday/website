@@ -506,6 +506,12 @@ embed, iframe, object {
   min-width: 180px;
   height: var(--space-48);
 }
+/* Full width on phones, like the other buttons. */
+@media (max-width: 767px) {
+  .whatsapp-gate input[type="submit"] {
+    width: 100%;
+  }
+}
 
 /* The wave (src/components/ShapeDivider.astro) along the top of a band. */
 .wave {
@@ -765,6 +771,7 @@ a:hover {
    in the design tokens), brand green with an uppercase label. White on the
    maroon band: see part 2. */
 .form input[type='submit'] {
+  padding: 0 var(--space-32);
   color: var(--color-ink-on-color);
   background: var(--color-brand-green);
   border-color: var(--color-brand-green);
