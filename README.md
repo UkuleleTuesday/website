@@ -64,7 +64,7 @@ The fonts (Poppins, Quicksand, Pattaya) are downloaded from Google Fonts at buil
 
 Import a photo from `src/assets/images/` (or a sharing image from `static/assets/images/`) and pass it to a component rather than writing an `<img>`: Astro reads its size from the file and writes the resized copies.
 
-- `PageBanner` and `BannerPreload` for a page's banner: AVIF and WebP at 480, 768, 1200 and 1800 px wide, preloaded.
+- `PageBanner` and `BannerPreload` for a page's banner: AVIF and WebP at 480, 768, 1200 and 1800 px wide, preloaded. `focus` sets where the photo is cropped from; with no image, the banner is plain maroon and needs no `BannerPreload`.
 - `ContentPicture` for a photo in the content: AVIF, WebP and JPEG at 300, 500, 768 px and full size, lazy-loaded.
 - `StaticPicture` for a logo or icon shown at a fixed size.
 

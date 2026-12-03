@@ -71,11 +71,13 @@ if (book.coverUrl) {
             <span class:list={['songbook-updated', { 'is-recent': book.recentlyUpdated }]}>
               Updated <time datetime={isoTimestamp(book.updated)}>{shortDate(book.updated)}</time>
             </span>{' '}
-            ·{' '}
           </>
         )
       }
-      <a class="songbook-share" href={`#${book.edition}`} data-songbook-title={book.title}>Share</a>
+      <span class="songbook-share-group">
+        {book.updated && '· '}
+        <a class="songbook-share" href={`#${book.edition}`} data-songbook-title={book.title}>Share</a>
+      </span>
     </p>
     {book.subject && <p class="songbook-subject">{book.subject}</p>}
   </div>
