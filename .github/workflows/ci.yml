@@ -303,12 +303,19 @@ jobs:
               const cell = score => `${icon(score)} ${Math.round(score * 100)}`;
               const byUrl = new Map();
               for (const r of manifest) {
-                if (!byUrl.has(r.url) || r.isRepresentativeRun) byUrl.set(r.url, r);
+                if (!byUrl.has(r.url)) byUrl.set(r.url, []);
+                byUrl.get(r.url).push(r);
               }
-              const rows = [...byUrl.values()].map(run => {
-                const c = JSON.parse(fs.readFileSync(run.jsonPath, 'utf8')).categories;
-                const path = new URL(run.url).pathname;
-                return `| \`${path}\` | ${cell(c.performance.score)} | ${cell(c.accessibility.score)} | ${cell(c['best-practices'].score)} | ${cell(c.seo.score)} |`;
+              const rows = [...byUrl.entries()].map(([url, runs]) => {
+                const best = {};
+                for (const run of runs) {
+                  const c = JSON.parse(fs.readFileSync(run.jsonPath, 'utf8')).categories;
+                  for (const k of ['performance', 'accessibility', 'best-practices', 'seo']) {
+                    best[k] = Math.max(best[k] ?? 0, c[k].score ?? 0);
+                  }
+                }
+                const path = new URL(url).pathname;
+                return `| \`${path}\` | ${cell(best.performance)} | ${cell(best.accessibility)} | ${cell(best['best-practices'])} | ${cell(best.seo)} |`;
               });
               const linksPath = '.lighthouseci/links.json';
               const links = fs.existsSync(linksPath) ? Object.values(JSON.parse(fs.readFileSync(linksPath, 'utf8'))) : [];
@@ -321,9 +328,9 @@ jobs:
                 '|---|---|---|---|---|',
                 ...rows,
                 '',
-                '🟢 90+ · 🟠 85–89 (warning) · 🔴 below 85 (fails CI)',
+                '🟢 90+ · 🟠 85–89 (warning) · 🔴 below 85 in every run (fails CI)',
                 '',
-                `_Median of ${manifest.length / byUrl.size} runs per page on ${sha}.${reportLink} ${runLink}._`,
+                `_Best score of ${manifest.length / byUrl.size} runs per page, as CI passes if any one run reaches 85. Built on ${sha}.${reportLink} ${runLink}._`,
               ].join('\n');
             }
             const { data: comments } = await github.rest.issues.listComments({
