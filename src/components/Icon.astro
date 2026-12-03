@@ -1,0 +1,30 @@
+---
+/**
+ * A UI icon from Lucide (https://lucide.dev, ISC licence), rendered as inline
+ * SVG at build time: no icon font, no request, no client JavaScript.
+ *
+ * Only the icons below are in the site's set; add one here, on purpose, before
+ * using it (DESIGN.md, Imagery and Iconography). The icon is decorative
+ * (aria-hidden): the words next to it carry the meaning. It takes its colour
+ * from the text (currentColor) and its size from .icon in site.css.
+ */
+import Clock from '@lucide/astro/icons/clock';
+import MapPin from '@lucide/astro/icons/map-pin';
+
+const icons = {
+  clock: Clock,
+  'map-pin': MapPin,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  [attribute: `data-${string}`]: string;
+}
+
+const { name, ...rest } = Astro.props;
+const Svg = icons[name];
+---
+
+<Svg class="icon" aria-hidden="true" focusable="false" size={16} {...rest} />

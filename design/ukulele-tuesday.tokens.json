@@ -797,6 +797,13 @@
         "unit": "px"
       },
       "$description": "Gap between a text link and its underline, so the orange clears descenders."
+    },
+    "icon": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Width and height of a UI icon (src/components/Icon.astro) and of the social icons."
     }
   },
   "breakpoint": {

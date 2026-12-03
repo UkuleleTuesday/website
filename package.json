@@ -17,6 +17,7 @@
   "packageManager": "pnpm@10.14.0",
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@lucide/astro": "^1.87.0",
     "@playwright/test": "1.65.1",
     "@types/node": "^24.2.1",
     "astro": "^7.4.14",

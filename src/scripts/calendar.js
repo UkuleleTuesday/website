@@ -336,7 +336,9 @@ function renderNextSession(events, now) {
     const fallback = slot.querySelector('[data-next-session-fallback]');
     if (link && directions) {
       link.href = directions.href;
-      link.textContent = directions.label;
+      // The homepage's link keeps its pin icon: only its label changes.
+      const label = link.querySelector('[data-next-session-directions-label]') || link;
+      label.textContent = directions.label;
       link.hidden = false;
       if (fallback) fallback.hidden = true;
     }
@@ -395,6 +397,19 @@ function bindShowMore(container) {
 }
 
 /**
+ * The page's icons for event rows, from the <template id="calendar-icons"> that
+ * Astro renders (src/components/Icon.astro). Returns a function from an icon's
+ * name to its SVG markup, or to '' when the page has no such icon.
+ */
+function calendarIcons() {
+  const template = document.getElementById('calendar-icons');
+  return (name) => {
+    const svg = template && template.content.querySelector(`[data-icon="${name}"]`);
+    return svg ? svg.outerHTML : '';
+  };
+}
+
+/**
  * Render events to the DOM
  */
 function renderEvents(events, containerId) {
@@ -409,11 +424,12 @@ function renderEvents(events, containerId) {
     return;
   }
   
+  const icon = calendarIcons();
   const eventsHTML = events.map((event, index) => {
     const eventType = getEventType(event);
     const when = describeEventDate(event);
 
-    const location = event.location ? `<div class="event-location">📍 ${escapeHtml(event.location)}</div>` : '';
+    const location = event.location ? `<div class="event-location">${icon('map-pin')}<span>${escapeHtml(event.location)}</span></div>` : '';
     const description = event.description ? `<div class="event-description event-description--hidden" id="event-desc-${index}">${sanitizeHtml(event.description)}</div>` : '';
     const toggleIndicator = event.description ? `<span class="toggle-indicator" aria-hidden="true">+</span>` : '';
 
@@ -429,7 +445,7 @@ function renderEvents(events, containerId) {
             <div class="event-title">${escapeHtml(event.summary || 'Untitled Event')}</div>
             ${toggleIndicator}
           </div>
-          <div class="event-time">${escapeHtml(when.time)}</div>
+          <div class="event-time">${icon('clock')}<span>${escapeHtml(when.time)}</span></div>
           ${description}
           ${location}
         </div>
