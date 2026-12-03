@@ -4,39 +4,52 @@
  * is a responsive <picture>; a wideImage is shown from 768px up, for a photo
  * whose subject doesn't survive the desktop banner's crop. Its size is read
  * from the file. Put <BannerPreload> with the same images in the "head" slot.
+ *
+ * Without an image the banner is the plain maroon gradient, as it looks while
+ * a photo loads: use it until a photo that suits the page exists, and leave
+ * out <BannerPreload>.
  */
 import type { ImageMetadata } from 'astro';
 import { bannerSources } from '../lib/images';
 
 interface Props {
   title: string;
-  image: ImageMetadata;
+  image?: ImageMetadata;
   wideImage?: ImageMetadata;
+  /**
+   * The photo's focal point, as a CSS object-position (default "center 30%"),
+   * so its subject stays in frame at every banner height.
+   */
+  focus?: string;
   subtitle?: string;
   /** Widen it where the banner is taller than the photo's ratio. */
   sizes?: string;
   modifier?: 'hero-banner-home' | 'hero-banner-session' | 'hero-banner-overlap';
 }
 
-const { title, image, wideImage, subtitle, sizes = '100vw', modifier } = Astro.props;
-const narrow = await bannerSources(image);
-const wide = wideImage ? await bannerSources(wideImage) : undefined;
+const { title, image, wideImage, focus, subtitle, sizes = '100vw', modifier } = Astro.props;
+const narrow = image ? await bannerSources(image) : undefined;
+const wide = image && wideImage ? await bannerSources(wideImage) : undefined;
 ---
 
-<section class:list={['hero-banner', modifier]}>
-  <picture class="hero-banner-bg">
-    {
-      wide && (
-        <>
-          <source media="(min-width: 768px)" sizes={sizes} srcset={wide.avif} type="image/avif" />
-          <source media="(min-width: 768px)" sizes={sizes} srcset={wide.webp} type="image/webp" />
-        </>
-      )
-    }
-    <source sizes={sizes} srcset={narrow.avif} type="image/avif" />
-    <source sizes={sizes} srcset={narrow.webp} type="image/webp" />
-    <img alt="" fetchpriority="high" height={narrow.height} src={narrow.src} width={narrow.width} />
-  </picture>
+<section class:list={['hero-banner', modifier]} style={focus ? `--banner-focus: ${focus}` : undefined}>
+  {
+    narrow ? (
+      <picture class="hero-banner-bg">
+        {wide && (
+          <>
+            <source media="(min-width: 768px)" sizes={sizes} srcset={wide.avif} type="image/avif" />
+            <source media="(min-width: 768px)" sizes={sizes} srcset={wide.webp} type="image/webp" />
+          </>
+        )}
+        <source sizes={sizes} srcset={narrow.avif} type="image/avif" />
+        <source sizes={sizes} srcset={narrow.webp} type="image/webp" />
+        <img alt="" fetchpriority="high" height={narrow.height} src={narrow.src} width={narrow.width} />
+      </picture>
+    ) : (
+      <div class="hero-banner-bg" />
+    )
+  }
   <div class="hero-banner-content">
     <h1 class="hero-title">{title}</h1>
     {subtitle && <p class="banner-subtitle">{subtitle}</p>}

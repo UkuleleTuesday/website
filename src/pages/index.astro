@@ -19,7 +19,8 @@ const bannerSizes = '(max-width: 359px) 410px, 100vw';
     <div class="site-container">
       <article>
         <div class="entry-content">
-          <PageBanner title="Dublin’s free weekly ukulele play-along" image={banner} sizes={bannerSizes} modifier="hero-banner-home" />
+          {/* 45% keeps the middle of the crowd, not the back row's heads, in the strip between the H1 and the panel. */}
+          <PageBanner title="Dublin’s free weekly ukulele play-along" image={banner} focus="center 45%" sizes={bannerSizes} modifier="hero-banner-home" />
           {/* This week's session, the songbook and the first-timer's facts, grouped in one
               panel that overlaps the banner so it sits on the first screen. The card is
               filled from the Events Calendar by src/scripts/calendar.js; its built-in
