@@ -1,0 +1,32 @@
+---
+/**
+ * The icon at the right edge of a row (DESIGN.md, Components: Rows) that says
+ * what a tap does: "plus", turning to "minus" when open, on a disclosure row;
+ * "arrow-down" on a jump row. A disclosure holds both icons and CSS shows the
+ * one that matches its state: [open] on <details>, aria-expanded="true" on a
+ * calendar event. Decorative: the row's label carries the meaning.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  kind: 'disclosure' | 'jump';
+  /** Extra classes, after .row-mark. */
+  class?: string;
+  [attribute: `data-${string}`]: string;
+}
+
+const { kind, class: extra, ...rest } = Astro.props;
+---
+
+<span class={extra ? `row-mark ${extra}` : 'row-mark'} aria-hidden="true" {...rest}>
+  {
+    kind === 'disclosure' ? (
+      <>
+        <Icon name="plus" class="row-mark__closed" />
+        <Icon name="minus" class="row-mark__open" />
+      </>
+    ) : (
+      <Icon name="arrow-down" />
+    )
+  }
+</span>

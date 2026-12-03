@@ -804,6 +804,13 @@
         "unit": "px"
       },
       "$description": "Width and height of a UI icon (src/components/Icon.astro) and of the social icons."
+    },
+    "icon-row": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Width and height of a row's icon (src/components/RowMark.astro): the plus and minus of a disclosure, the arrow of a jump row. The size of typography.heading-m, which the text glyphs they replace were set in."
     }
   },
   "breakpoint": {

@@ -2075,10 +2075,6 @@ icons, side by side on wide screens and centred on phones.
   flex: 1;
 }
 
-.toggle-indicator {
-  flex-shrink: 0;
-}
-
 .event-location {
   color: var(--color-ink-muted);
   font-size: var(--typography-small-font-size);
@@ -2305,10 +2301,10 @@ icons, side by side on wide screens and centred on phones.
 }
 
 /* Rows (DESIGN.md, Components): one hairline-ruled row with a bold label and a
-   green glyph at the right edge that says what a tap does. A disclosure row
-   (the summary of .offer-details and .songbook-archive) shows "+"/"−" and opens
-   in place; a jump row (.jump-row, Book Us's overview) shows "↓" and takes you
-   down the page. Same padding, type, hover and focus ring for both. */
+   green icon at the right edge that says what a tap does. A disclosure row
+   (the summary of .offer-details and .songbook-archive) shows a plus, a minus
+   when open, and opens in place; a jump row (.jump-row, Book Us's overview)
+   shows an arrow down and takes you down the page. Same padding, type, hover and focus ring for both. */
 .entry-content .songbook-archive summary,
 .entry-content .offer-details summary,
 .entry-content .jump-row {
@@ -2326,34 +2322,26 @@ icons, side by side on wide screens and centred on phones.
   display: none;
 }
 
-/* The native marker is hidden (above): a plus that becomes a minus says what
-   the row does. Calendar events share it. */
-.entry-content .songbook-archive summary::after,
-.entry-content .offer-details summary::after,
-.entry-content .jump-row::after,
-.toggle-indicator {
+/* The native marker is hidden (above): the row mark (src/components/RowMark.astro),
+   a Lucide icon, says what the row does. A disclosure holds a plus and a minus
+   and shows the one for its state; calendar events share it. */
+.row-mark {
+  display: inline-flex;
+  flex: none;
   margin-left: var(--space-16);
-  font-size: var(--typography-heading-m-font-size);
-  font-weight: var(--font-weight-regular);
-  line-height: 1;
   color: var(--color-brand-green);
 }
 
-.entry-content .songbook-archive summary::after,
-.entry-content .offer-details summary::after {
-  content: "+";
+.row-mark .icon {
+  width: var(--size-icon-row);
+  height: var(--size-icon-row);
 }
 
-.entry-content .songbook-archive[open] summary::after,
-.entry-content .offer-details[open] summary::after {
-  content: "\2212";
-}
-
-/* A jump row's arrow is decoration: the empty alternative keeps it out of the
-   link's accessible name where the browser supports one. */
-.entry-content .jump-row::after {
-  content: "\2193";
-  content: "\2193" / "";
+details:not([open]) > summary .row-mark__open,
+details[open] > summary .row-mark__closed,
+.calendar-event[aria-expanded="false"] .row-mark__open,
+.calendar-event[aria-expanded="true"] .row-mark__closed {
+  display: none;
 }
 
 .entry-content .songbook-archive summary:hover,

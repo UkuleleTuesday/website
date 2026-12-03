@@ -398,8 +398,9 @@ function bindShowMore(container) {
 
 /**
  * The page's icons for event rows, from the <template id="calendar-icons"> that
- * Astro renders (src/components/Icon.astro). Returns a function from an icon's
- * name to its SVG markup, or to '' when the page has no such icon.
+ * Astro renders (src/components/Icon.astro, and RowMark.astro for the plus that
+ * turns to a minus when an event opens). Returns a function from an icon's name
+ * to its markup, or to '' when the page has no such icon.
  */
 function calendarIcons() {
   const template = document.getElementById('calendar-icons');
@@ -431,7 +432,7 @@ function renderEvents(events, containerId) {
 
     const location = event.location ? `<div class="event-location">${icon('map-pin')}<span>${escapeHtml(event.location)}</span></div>` : '';
     const description = event.description ? `<div class="event-description event-description--hidden" id="event-desc-${index}">${sanitizeHtml(event.description)}</div>` : '';
-    const toggleIndicator = event.description ? `<span class="toggle-indicator" aria-hidden="true">+</span>` : '';
+    const toggleIndicator = event.description ? icon('row-mark') : '';
 
     return `
       <div class="calendar-event ${eventType}" data-event-index="${index}" ${index >= EVENT_LIST_STEP ? 'hidden' : ''} ${description ? 'role="button" tabindex="0" aria-expanded="false" aria-controls="event-desc-' + index + '"' : ''}>
@@ -467,18 +468,14 @@ function renderEvents(events, containerId) {
       const descriptionElement = document.getElementById(`event-desc-${index}`);
       
       if (eventElement && descriptionElement) {
-        const toggleIndicator = eventElement.querySelector('.toggle-indicator');
-        
         const toggleDescription = () => {
           const isExpanded = eventElement.getAttribute('aria-expanded') === 'true';
           if (isExpanded) {
             descriptionElement.classList.add('event-description--hidden');
             eventElement.setAttribute('aria-expanded', 'false');
-            if (toggleIndicator) toggleIndicator.textContent = '+';
           } else {
             descriptionElement.classList.remove('event-description--hidden');
             eventElement.setAttribute('aria-expanded', 'true');
-            if (toggleIndicator) toggleIndicator.textContent = '\u2212';
           }
         };
         

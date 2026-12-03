@@ -183,22 +183,29 @@ test.describe('Calendar Event Description Toggle', () => {
     const toggleIndicator = firstEvent.locator('.toggle-indicator');
     
     await expect(toggleIndicator).toBeVisible();
-    await expect(toggleIndicator).toHaveText('+');
+    await expect(toggleIndicator.locator('.row-mark__closed')).toBeVisible();
+    await expect(toggleIndicator.locator('.row-mark__open')).toBeHidden();
   });
 
   test('should change toggle indicator when expanded', async ({ page }) => {
     const firstEvent = page.locator('.calendar-event').first();
     const toggleIndicator = firstEvent.locator('.toggle-indicator');
     
-    await expect(toggleIndicator).toHaveText('+');
+    const plus = toggleIndicator.locator('.row-mark__closed');
+    const minus = toggleIndicator.locator('.row-mark__open');
+
+    await expect(plus).toBeVisible();
+    await expect(minus).toBeHidden();
     
     await firstEvent.click();
     
-    await expect(toggleIndicator).toHaveText('\u2212');
+    await expect(plus).toBeHidden();
+    await expect(minus).toBeVisible();
     
     await firstEvent.click();
     
-    await expect(toggleIndicator).toHaveText('+');
+    await expect(plus).toBeVisible();
+    await expect(minus).toBeHidden();
   });
 
   test('should render HTML content safely in descriptions', async ({ page }) => {
