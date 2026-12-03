@@ -1,0 +1,88 @@
+---
+/**
+ * One songbook: its cover and title open the PDF, then the date line with the
+ * Share link and the subject. The current songbook, when it leads, spans the
+ * panel with a label and an "Open the songbook" button. The card's id is its
+ * edition, so /songbook/#<edition> links to it (static/js/songbook.js).
+ */
+import { getImage } from 'astro:assets';
+import { isoTimestamp, shortDate, type SongbookCard } from '../lib/songbooks';
+
+interface Props {
+  book: SongbookCard;
+  eager?: boolean;
+  lead?: boolean;
+}
+
+const { book, eager = false, lead = false } = Astro.props;
+const tracking = {
+  'data-songbook-title': book.title,
+  'data-songbook-url': book.pdfUrl,
+  'data-songbook-filename': book.pdfFilename,
+  'data-songbook-edition': book.edition,
+};
+// The cover is shown 96px wide, 128px when it leads: those at 1x and 2x.
+const sizes = lead ? '128px' : '96px';
+const loading = eager ? 'eager' : 'lazy';
+
+// The bucket's 1242 × 1755 PNG covers (about 350 kB), resized at build time.
+// A cover that can't be fetched is hotlinked full size rather than failing
+// the build.
+let cover: { avif: string; webp: string; src: string } | null = null;
+if (book.coverUrl) {
+  try {
+    const [avif, webp] = await Promise.all(
+      (['avif', 'webp'] as const).map((format) =>
+        getImage({ src: book.coverUrl!, inferSize: true, widths: [96, 128, 192, 256], format }),
+      ),
+    );
+    cover = { avif: avif!.srcSet.attribute, webp: webp!.srcSet.attribute, src: webp!.src };
+  } catch (error) {
+    console.warn(`WARNING: could not resize the ${book.edition} cover, hotlinking it: ${error}`);
+  }
+}
+---
+
+<li class:list={['songbook-card', { 'songbook-card-lead': lead }]} id={book.edition}>
+  <div class="songbook-card-main">
+    {lead && <p class="songbook-lead-label">This week’s songbook</p>}
+    <a class="songbook-card-link" href={book.pdfUrl} {...tracking}>
+      <span class="songbook-cover">
+        {
+          cover ? (
+            <picture>
+              <source sizes={sizes} srcset={cover.avif} type="image/avif" />
+              <img alt="" decoding="async" height="1755" loading={loading} sizes={sizes} src={cover.src} srcset={cover.webp} width="1242" />
+            </picture>
+          ) : book.coverUrl ? (
+            <img alt="" decoding="async" height="1755" loading={loading} src={book.coverUrl} width="1242" />
+          ) : (
+            <span class="songbook-cover-placeholder" />
+          )
+        }
+      </span>
+      <span class="songbook-title">{book.title}</span>
+    </a>
+    <p class="songbook-meta">
+      {
+        book.updated && (
+          <>
+            <span class:list={['songbook-updated', { 'is-recent': book.recentlyUpdated }]}>
+              Updated <time datetime={isoTimestamp(book.updated)}>{shortDate(book.updated)}</time>
+            </span>{' '}
+            ·{' '}
+          </>
+        )
+      }
+      <a class="songbook-share" href={`#${book.edition}`} data-songbook-title={book.title}>Share</a>
+    </p>
+    {book.subject && <p class="songbook-subject">{book.subject}</p>}
+  </div>
+  {
+    lead && (
+      <a class="button button-primary songbook-open" href={book.pdfUrl} {...tracking}>
+        Open the songbook
+      </a>
+    )
+  }
+</li>

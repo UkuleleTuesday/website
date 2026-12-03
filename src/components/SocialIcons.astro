@@ -1,0 +1,31 @@
+---
+import { socialIcons } from '../data/social-icons';
+
+interface Props {
+  variant?: 'default' | 'simple';
+}
+const { variant = 'default' } = Astro.props;
+---
+
+<span class:list={['social-icons', { 'social-icons--simple': variant === 'simple' }]}>
+  {
+    // The space between the links is part of the design until site.css spaces them with a gap.
+    socialIcons.map((icon) => (
+      <>
+      {' '}
+      <a
+        aria-label={icon.label}
+        class={`social-icon social-icon--${icon.key}`}
+        href={icon.href}
+        rel={icon.external ? 'noopener noreferrer' : undefined}
+        target={icon.external ? '_blank' : undefined}
+      >
+        <svg class="social-icon-svg" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <title>{icon.title}</title>
+          <path d={icon.path} />
+        </svg>
+      </a>
+      </>
+    ))
+  }
+</span>

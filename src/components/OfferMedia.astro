@@ -1,0 +1,47 @@
+---
+/**
+ * An offer's framed photo or video with its caption. A photo goes in a
+ * coloured frame; a video in the 16:9 YouTube frame.
+ */
+interface Props {
+  caption: string;
+  /** The frame colour for a photo; leave it out for a video. */
+  frame?: 'green' | 'maroon' | 'yellow';
+}
+const { caption, frame } = Astro.props;
+---
+
+<figure class="offer-media">
+  {
+    frame ? (
+      <div class={`photo img-border-${frame}`}>
+        <div class="photo__inner">
+          <slot />
+        </div>
+      </div>
+    ) : (
+      <div class="video-embed youtube-embed">
+        <slot />
+      </div>
+    )
+  }
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  /* Moved from site.css (still there for the Jinja pages until they move). */
+  .offer-media {
+    margin: 0 0 var(--space-24);
+  }
+
+  /* Captions read as captions: smaller, italic, centred under the frame. */
+  figcaption {
+    margin-top: var(--space-12);
+    padding: 0 var(--space-16);
+    font-size: var(--typography-small-font-size);
+    font-style: italic;
+    line-height: var(--typography-small-line-height);
+    color: var(--color-ink-body);
+    text-align: center;
+  }
+</style>

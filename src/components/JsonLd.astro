@@ -1,0 +1,64 @@
+---
+/** The page's JSON-LD graph: organisation, site, page and breadcrumbs. */
+import { socialProfiles } from '../data/site';
+
+interface Props {
+  base: string;
+  path: string;
+  title: string;
+  extra?: Record<string, unknown>[];
+}
+
+const { base, path, title, extra = [] } = Astro.props;
+
+// Home, then the page's folder title-cased: /book-us/ is "Book Us".
+const folder = path.split('/').filter(Boolean)[0];
+const breadcrumbs = [{ name: 'Home', url: '/' }];
+if (folder) {
+  breadcrumbs.push({ name: folder.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), url: `/${folder}/` });
+}
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${base}/#organization`,
+      name: 'Ukulele Tuesday',
+      url: `${base}/`,
+      logo: { '@type': 'ImageObject', url: `${base}/assets/images/ut-icon-white-green.png` },
+      sameAs: Object.values(socialProfiles),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${base}/#website`,
+      url: `${base}/`,
+      name: 'Ukulele Tuesday',
+      description: 'We play ukuleles on Tuesday',
+      publisher: { '@id': `${base}/#organization` },
+      inLanguage: 'en-GB',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${base}${path}#webpage`,
+      url: `${base}${path}`,
+      name: title,
+      isPartOf: { '@id': `${base}/#website` },
+      inLanguage: 'en-GB',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${base}${path}#breadcrumb`,
+      itemListElement: breadcrumbs.map((crumb, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: crumb.name,
+        item: `${base}${crumb.url}`,
+      })),
+    },
+    ...extra,
+  ],
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph, null, 2)} />

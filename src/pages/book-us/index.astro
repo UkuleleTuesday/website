@@ -1,0 +1,180 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import BannerPreload from '../../components/BannerPreload.astro';
+import OfferRow from '../../components/OfferRow.astro';
+import OfferMedia from '../../components/OfferMedia.astro';
+import OfferFacts from '../../components/OfferFacts.astro';
+import ContentPicture from '../../components/ContentPicture.astro';
+import YouTube from '../../components/YouTube.astro';
+import ColourBand from '../../components/ColourBand.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { socialProfiles } from '../../data/site';
+import banner from '../../../static/assets/images/banner-ukulele-tuesday-mic-crowd.jpg';
+import playAlongPhoto from '../../../static/assets/images/Ukulele-Tuesday-play-along-Monopolele-2023.jpg';
+import communityPhoto from '../../../static/assets/images/Ukulele-Tuesday-community-group-Darkness-Into-Light.jpg';
+import workshopPhoto from '../../../static/assets/images/Ukulele-Tuesday-songwriting-workshop-Galway-Uke-Fest-2026.jpg';
+
+const base = Astro.site!.href.replace(/\/$/, '');
+const photoSizes = '(max-width: 767px) 100vw, 555px';
+
+// The band, for search engines: only on this page.
+const musicGroup = {
+  '@type': 'MusicGroup',
+  '@id': `${base}/#band`,
+  name: 'Ukulele Tuesday',
+  url: `${base}/book-us/`,
+  mainEntityOfPage: `${base}/book-us/`,
+  image: `${base}/assets/images/Ukulele-Tuesday-Band-playing.jpg`,
+  foundingLocation: { '@type': 'City', name: 'Dublin' },
+  areaServed: { '@type': 'Country', name: 'Ireland' },
+  parentOrganization: { '@id': `${base}/#organization` },
+  sameAs: Object.values(socialProfiles),
+};
+---
+
+<Base
+  title="Ukulele band for events in Ireland | Ukulele Tuesday"
+  description="Book Ukulele Tuesday for live ukulele at festivals and events across Ireland: our band, a play-along jam, or a workshop."
+  path="/book-us/"
+  modified="2026-12-02T00:00:00+00:00"
+  ogImage="/assets/images/Ukulele-Tuesday-Band-playing.jpg"
+  readingTime="3 minutes"
+  jsonLd={[musicGroup]}
+>
+  <BannerPreload slot="head" image={banner} />
+  <main class="site-main" id="page-main" role="main">
+    <div class="site-container">
+      <article>
+        <div class="entry-content">
+          <PageBanner
+            title="Book Us"
+            image={banner}
+            subtitle="Ukulele Tuesday is available for a variety of events across Ireland and abroad, including festivals, play-along sessions, and workshops."
+          />
+          <OfferRow id="the-band" heading="Festivals and other gigs">
+            <OfferMedia slot="media" caption="Playing the main stage with six-time Grammy winner Daniel Ho: Dreams, live at Monopolele Festival 2026">
+              <YouTube videoId="t7B2ez6Uodk" title="Ukulele Tuesday playing Dreams live with Daniel Ho at Monopolele 2026" />
+            </OfferMedia>
+            <div class="text-block">
+              <p>
+                Our gig group consists of a core of ukulelists playing rhythm, riffs, and shredding solos, backed by bass and cajón and led by strong vocalists and lush harmonies. Many of our members are multi-instrumentalists, so expect a melodica, saxophone, or tin whistle to make an appearance. We lean into songs you wouldn’t expect on the ukulele, getting audiences dancing with our high-energy covers.
+              </p>
+              <p>
+                We customise sets to fit the event, from family-friendly afternoons to late-night sessions. We’re used to festival stages, tight changeovers, and shared equipment, but we’re also experienced setting up ourselves and can supply mics, stands, DI boxes or cables as needed.
+              </p>
+            </div>
+            <OfferFacts
+              facts={[
+                { term: 'What to expect', detail: 'A full live band playing high-energy covers that get the crowd dancing.' },
+                { term: 'Set length', detail: '30 to 60 minutes' },
+                { term: 'Where', detail: 'Ireland and abroad' },
+                { term: 'You provide', detail: 'A stage with room for 12 to 15 musicians, and a PA with vocal mics, DI inputs and monitors' },
+                { term: 'We provide', detail: 'Mics, stands, DI boxes or cables as needed' },
+                { term: 'Cost', detail: 'On enquiry' },
+              ]}
+            />
+            <div class="text-block">
+              <p>
+                Programming a stage and want something crowd-pleasing, a little unusual and instantly accessible? Fill in <a href="#enquire">the form below</a> and include your date, location and setup, and we’ll come back to you on availability and fees.
+              </p>
+              <p>Weddings and private parties aren’t usually our thing, but feel free to reach out and we’ll see if there’s a fit.</p>
+            </div>
+          </OfferRow>
+          {/* A better photo may exist for this one: ideally the crowd playing ukulele along with us, which is the offer. */}
+          <OfferRow id="play-along-session" heading="A play-along session for your crowd">
+            <OfferMedia slot="media" frame="green" caption="Leading a play-along on the port of Monopoli, Monopolele Festival 2023">
+              <ContentPicture
+                image={playAlongPhoto}
+                alt="Ukulele Tuesday leading a play-along on the port of Monopoli at night: the band on stage, the chords on a big screen and a crowd playing along"
+                sizes={photoSizes}
+              />
+            </OfferMedia>
+            <div class="text-block">
+              <p>
+                Every Tuesday, we fill a room with people playing along to songs on a big screen, and we’d love to bring that same craic to your festival or event! We are happy to lead a jam session or play-along as part of your festival.
+              </p>
+              <p>
+                This can be anything from a lightweight jam session to the full Tuesday experience with proper sound, face-melting solos, and a room playing and singing its head off.
+              </p>
+              <p>
+                We build a songbook for your event from our classics, pitched at your crowd, like <a href="/songbook/ukulele-hooley-2026/" rel="noopener" target="_blank">the one we made for the Ukulele Hooley 2026</a>. Attendees bring their own ukuleles.
+              </p>
+            </div>
+            <OfferFacts
+              facts={[
+                { term: 'What to expect', detail: 'Your crowd plays along on a big screen, from a minimal jam to full sound.' },
+                { term: 'Set length', detail: '1 to 2 hours' },
+                { term: 'You provide', detail: 'A venue for any size of crowd, a screen or projector if you have one, and a word on how experienced your crowd is' },
+                { term: 'We provide', detail: 'A custom songbook pitched at your crowd, shown on screen, with printed songbooks or a projector on request' },
+                { term: 'Cost', detail: 'On enquiry' },
+              ]}
+            />
+            <div class="text-block">
+              <p>Interested? Fill in <a href="#enquire">the form below</a> and include details about the crowd, the room, and the date required.</p>
+            </div>
+          </OfferRow>
+          <OfferRow id="community-events" heading="Live music for charity and community events">
+            <OfferMedia slot="media" frame="maroon" caption="The community group playing for Pieta's Darkness Into Light walk at dawn in Marlay Park, 2025">
+              <ContentPicture
+                image={communityPhoto}
+                alt="Ukulele Tuesday's community group, about twenty people with ukuleles, in front of a lit gazebo at dawn in Marlay Park"
+                sizes={photoSizes}
+              />
+            </OfferMedia>
+            <div class="text-block">
+              <p>We also play smaller events where live music makes a difference, like charity fundraisers, community meetups, and Christmas concerts.</p>
+              <p>
+                These are performed by members of the wider Ukulele Tuesday community. You’ll get a bigger, looser set with plenty of singing and a warm, informal tone rather than a polished show. It’s how our members share the session with their communities and give something back.
+              </p>
+            </div>
+            <OfferFacts
+              facts={[
+                { term: 'What to expect', detail: 'A big, informal group of our members, fully acoustic or projected through a PA.' },
+                { term: 'Set length', detail: 'Typical maximum 90 minutes' },
+                { term: 'You provide', detail: 'Somewhere to play' },
+                { term: 'We provide', detail: 'Our own minimal PA if the set needs amplifying' },
+                { term: 'Cost', detail: 'Usually free for charities and good causes' },
+              ]}
+            />
+            <div class="text-block">
+              <p>Organising a fundraiser, a community celebration or a local event? Use <a href="#enquire">the form below</a> and tell us about it.</p>
+            </div>
+          </OfferRow>
+          {/* Workshops are new to us, so there is no settled format, length, group size or price yet: no practical details until there are. */}
+          <OfferRow id="workshops" heading="Workshops">
+            <OfferMedia slot="media" frame="yellow" caption="One of our members running a songwriting workshop at Galway Uke Fest 2026">
+              <ContentPicture
+                image={workshopPhoto}
+                alt="One of our members leading a songwriting workshop in a striped festival tent, arms wide, in front of a seated group holding ukuleles"
+                sizes={photoSizes}
+              />
+            </OfferMedia>
+            <div class="text-block">
+              <p>
+                Thinking about booking Ukulele Tuesday for a festival? Consider adding a workshop! Our members have years of experience with performing, jamming, arranging, songwriting, and mixing music, and can turn any of it into a hands-on group class. Just mention what you’re looking for in <a href="#enquire">the form below</a>, and we’ll find the right fit in our community.
+              </p>
+            </div>
+          </OfferRow>
+          <ColourBand id="enquire">
+            <div class="layout-col">
+              <h2 class="section-heading enquire-heading">Tell us about your event</h2>
+              <ContactForm />
+            </div>
+          </ColourBand>
+        </div>
+      </article>
+    </div>
+  </main>
+</Base>
+
+<style>
+  /* Was a style="" attribute that Stylelint couldn't check. */
+  .enquire-heading {
+    font-size: var(--typography-heading-xl-font-size);
+    color: var(--color-ink-on-color);
+    line-height: var(--typography-heading-xl-line-height);
+    text-align: left;
+    letter-spacing: 0;
+  }
+</style>

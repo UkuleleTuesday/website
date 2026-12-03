@@ -11,9 +11,9 @@ const load = hookEnv ? createRequire(join(hookEnv, 'lib', 'node_modules', '_')).
 
 export default {
   plugins: [load('stylelint-declaration-strict-value'), load('stylelint-value-no-unknown-custom-properties')],
-  ignoreFiles: ['static/css/tokens.css', 'public/**', 'node_modules/**'],
-  // The templates' <style> blocks and style="" attributes follow the same rules.
-  overrides: [{ files: ['**/*.html'], customSyntax: load('postcss-html') }],
+  ignoreFiles: ['static/css/tokens.css', 'public/**', 'dist/**', 'node_modules/**'],
+  // The templates' and Astro components' <style> blocks and style="" attributes follow the same rules.
+  overrides: [{ files: ['**/*.html', '**/*.astro'], customSyntax: load('postcss-html') }],
   rules: {
     // Colours come from tokens: no hex, named colours or colour functions.
     'color-no-hex': true,

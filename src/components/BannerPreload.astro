@@ -1,0 +1,40 @@
+---
+/** The <link rel="preload"> for a PageBanner: pass the same image, wideImage and sizes. */
+import type { ImageMetadata } from 'astro';
+import { bannerSources } from '../lib/images';
+
+interface Props {
+  image: ImageMetadata;
+  wideImage?: ImageMetadata;
+  sizes?: string;
+}
+
+const { image, wideImage, sizes = '100vw' } = Astro.props;
+const narrow = await bannerSources(image);
+const wide = wideImage ? await bannerSources(wideImage) : undefined;
+---
+
+<link
+  as="image"
+  fetchpriority="high"
+  href={narrow.avifHref}
+  imagesizes={sizes}
+  imagesrcset={narrow.avif}
+  media={wide ? '(max-width: 767px)' : undefined}
+  rel="preload"
+  type="image/avif"
+/>
+{
+  wide && (
+    <link
+      as="image"
+      fetchpriority="high"
+      href={wide.avifHref}
+      imagesizes={sizes}
+      imagesrcset={wide.avif}
+      media="(min-width: 768px)"
+      rel="preload"
+      type="image/avif"
+    />
+  )
+}

@@ -1,0 +1,125 @@
+---
+/**
+ * The page shell: head metadata from typed props (set once per page, not three
+ * times), the header, the footer and the JSON-LD. The port of
+ * templates/_layouts/base.html.
+ */
+import { Font } from 'astro:assets';
+import '../../static/css/tokens.css';
+import '../../static/css/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { analyticsEnabled } from '../data/site';
+
+interface Props {
+  /** The <title>, also the Open Graph and Twitter title. */
+  title: string;
+  /** The meta description, also the Open Graph and Twitter description. */
+  description: string;
+  /** The page's URL path, with its trailing slash: '/book-us/'. */
+  path: `/${string}/` | '/';
+  /** article:modified_time, also the sitemap's lastmod. */
+  modified: `${number}-${number}-${number}T${string}`;
+  /** The social sharing image, a 1000 × 667 JPEG under /assets/images/. */
+  ogImage: `/assets/images/${string}.jpg`;
+  readingTime: `${number} minute${'' | 's'}`;
+  robots?: string;
+  /** Extra JSON-LD nodes for the @graph, e.g. Book Us's MusicGroup. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  path,
+  modified,
+  ogImage,
+  readingTime,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  jsonLd = [],
+} = Astro.props;
+const base = Astro.site!.href.replace(/\/$/, '');
+
+const speculationRules = {
+  prefetch: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: ['/assets/*', '/*\\?(.+)'] } },
+          { not: { selector_matches: 'a[rel~="nofollow"]' } },
+          { not: { selector_matches: '.no-prefetch, .no-prefetch a' } },
+        ],
+      },
+      eagerness: 'conservative',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="/assets/images/ut-icon-white-green.png" rel="shortcut icon" />
+    <meta content={robots} name="robots" />
+    <title>{title}</title>
+    <meta content={description} name="description" />
+    <link href={`${base}${path}`} rel="canonical" />
+    <meta content="en_GB" property="og:locale" />
+    <meta content="article" property="og:type" />
+    <meta content={title} property="og:title" />
+    <meta content={description} property="og:description" />
+    <meta content={`${base}${path}`} property="og:url" />
+    <meta content="Ukulele Tuesday" property="og:site_name" />
+    <meta content={modified} property="article:modified_time" />
+    <meta content={`${base}${ogImage}`} property="og:image" />
+    <meta content="1000" property="og:image:width" />
+    <meta content="667" property="og:image:height" />
+    <meta content="image/jpeg" property="og:image:type" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={title} name="twitter:title" />
+    <meta content={description} name="twitter:description" />
+    <meta content={`${base}${ogImage}`} name="twitter:image" />
+    <meta content="Estimated reading time" name="twitter:label1" />
+    <meta content={readingTime} name="twitter:data1" />
+    <JsonLd base={base} path={path} title={title} extra={jsonLd} />
+    {/* Self-hosted fonts (astro.config.mjs). Only the faces above the fold are preloaded. */}
+    <Font cssVariable="--font-poppins" preload={[{ weight: '400' }]} />
+    <Font cssVariable="--font-quicksand" />
+    <Font cssVariable="--font-pattaya" preload />
+    <slot name="head" />
+    {
+      analyticsEnabled && (
+        <script is:inline defer src="/js/mixpanel.js" />
+      )
+    }
+  </head>
+  <body>
+    <Header path={path} />
+    <div class="site-content" id="main-content">
+      <slot />
+    </div>
+    <Footer />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
+    <script>
+      import '../../static/js/mobile-menu.js';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* The self-hosted faces get generated family names (with metric-matched
+     fallbacks): point the font tokens at them. A full migration would put
+     these in the tokens file instead. */
+  :root:root {
+    /* stylelint-disable csstools/value-no-unknown-custom-properties -- defined by <Font> */
+    --font-family-display: var(--font-pattaya);
+    --font-family-heading: var(--font-quicksand);
+    --font-family-body: var(--font-poppins);
+    /* stylelint-enable csstools/value-no-unknown-custom-properties */
+  }
+</style>

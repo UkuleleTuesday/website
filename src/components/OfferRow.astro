@@ -1,0 +1,35 @@
+---
+/**
+ * One offer (Book Us): heading, framed media with its caption, then the copy,
+ * practical details and closing line, in one centred column at every width.
+ * Put an <OfferMedia> in the "media" slot; the rest goes in the default slot.
+ */
+interface Props {
+  /** The anchor other pages link to, e.g. 'the-band'. */
+  id: string;
+  heading: string;
+}
+const { id, heading } = Astro.props;
+---
+
+<div class="offer-row mt-24" id={id}>
+  <h2 class="section-heading">{heading}</h2>
+  {
+    Astro.slots.has('media') && (
+      <div class="offer-row__media">
+        <slot name="media" />
+      </div>
+    )
+  }
+  <div class="offer-row__copy">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Was style="text-align: left; letter-spacing:0" on each heading. */
+  .section-heading {
+    text-align: left;
+    letter-spacing: 0;
+  }
+</style>

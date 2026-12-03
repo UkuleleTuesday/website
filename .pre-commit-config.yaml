@@ -18,7 +18,7 @@ repos:
         name: CSS uses the design tokens (Stylelint)
         entry: stylelint
         language: node
-        files: ^(static/css/site\.css|templates/.*\.html)$
+        files: ^(static/css/site\.css|templates/.*\.html|src/.*\.astro)$
         additional_dependencies:
           - stylelint@18.2.0
           - stylelint-declaration-strict-value@1.13.0

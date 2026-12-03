@@ -54,6 +54,16 @@ This will generate the static HTML files in the `public/` directory.
 * Files in `./templates/` are processed as jinja2 templates before being copied to `public/`
 * Files in `./static/` are copied as is to `public/`
 
+#### Astro (spike, not deployed)
+
+Book Us and `/songbook/` are also built with [Astro](https://astro.build/) and TypeScript from `src/`, to decide whether to move the site to it ([#336](https://github.com/UkuleleTuesday/website/issues/336); findings in the [spike write-up](docs/spikes/2026-12-03-astro.md)). CI doesn't build or deploy them yet. Astro uses `static/` as its public folder and builds into `dist/`:
+
+```bash
+pnpm astro:build     # SONGBOOKS_SOURCE works as for build.py
+pnpm astro:check     # type-checks the components and pages
+pnpm astro:dev       # dev server with hot reload on http://localhost:4321
+```
+
 ### Configuration
 
 #### Promo Banner
@@ -172,7 +182,7 @@ node design/sync-tokens.mjs
 
 The `design-tokens-sync` pre-commit hook runs the same script with `--check`, and fails if a token is invalid, a generated file is out of date or edited by hand, or a token is unused: neither `site.css`, a template nor another token refers to it. Breakpoints, component tokens and DESIGN.md's colour roles (`color.primary` and its siblings) are exempt. `tokens.css` is copied to `public/` as it is: PurgeCSS would strip the variables no rule uses yet.
 
-The `stylelint` pre-commit hook keeps `site.css` and the templates' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. To check one file by hand:
+The `stylelint` pre-commit hook keeps `site.css` and the templates' and Astro components' `<style>` blocks and `style` attributes on the tokens, with the rules in [`stylelint.config.mjs`](stylelint.config.mjs). It fails on any hex, named or `rgb()`-style colour, on a colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow that isn't a `var(--…)` (keywords such as `0`, `auto` and `inherit` are allowed), and on a `var()` that names no variable in `tokens.css`. A new colour or step means adding a token first, on purpose. To check one file by hand:
 
 ```bash
 pnpm exec stylelint static/css/site.css
