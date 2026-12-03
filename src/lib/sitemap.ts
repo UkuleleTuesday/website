@@ -1,7 +1,8 @@
 /**
  * The sitemaps (src/pages/sitemaps/), built from the page registry: one page
- * sitemap, and an index listing it, served as both sitemap.xml (what
- * robots.txt advertises) and sitemap_index.xml.
+ * sitemap, and an index listing it. The index is served as sitemap.xml, which
+ * robots.txt advertises, and as sitemap_index.xml, the address search engines
+ * already have on file.
  */
 import { pages, type PagePath } from '../data/pages';
 

@@ -7,7 +7,8 @@ export default defineConfig({
   site: process.env.BASE_URL ?? 'https://www.ukuleletuesday.ie',
   publicDir: './static',
   outDir: './dist',
-  // Page URLs end in a slash: /book-us/, built as book-us/index.html.
+  // Every page URL ends in a slash (/book-us/), the form search results and
+  // other sites link to; each page is built as book-us/index.html.
   trailingSlash: 'always',
   build: { format: 'directory' },
   image: {

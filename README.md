@@ -24,13 +24,14 @@ How pages look and read (layout, components, colour, type and voice) is in [DESI
 
 ## Overview
 
-The site is static, built with [Astro](https://astro.build/) and TypeScript and hosted on Netlify.
+[Astro](https://astro.build/) builds every page to plain HTML at build time, from the TypeScript and `.astro` sources in `src/`, and Netlify serves the result. No page is rendered on request. The few features that need a server run on Netlify:
 
-The rare dynamic parts of the site are handled via:
-* Netlify Forms for forms
-* Netlify functions/edge functions for everything else.
+- **Contact form:** Netlify Forms receives the messages (`src/components/ContactForm.astro`).
+- **Events calendar:** `netlify/functions/calendar.js` reads the upcoming events from Google Calendar, so the API key stays off the page (see [Events Calendar](#events-calendar)).
+- **WhatsApp community:** `netlify/functions/whatsapp-gate.js` returns the invite link only once the visitor has agreed to the Code of Conduct.
+- **Donations:** the `donate` edge function sends `/donate`, `/donate-qr` and `/support-us` to Buy Me a Coffee, tagged with where the visitor came from.
 
-The songbooks are listed on `/songbook/`, read at build time from the bucket the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes them to (see [Songbook page](#songbook-page)).
+The songbooks on `/songbook/` are read at build time from the bucket the [songbook-generator](https://github.com/UkuleleTuesday/songbook-generator) publishes them to (see [Songbook page](#songbook-page)).
 
 ## Prerequisites
 

@@ -52,10 +52,9 @@
 # --- Headers ---
 # Where rules overlap, the later one wins.
 # Pages: the browser checks with Netlify on every use (a cheap 304 when nothing
-# changed), so a visitor always gets the current deploy. Before Astro, the CSS
-# and JS had unversioned URLs and this rule kept them in step with the pages:
-# with stale-while-revalidate, browsers kept showing pre-deploy pages that
-# asked for main.css and custom.css after #258 removed them.
+# changed), so a visitor always gets the current deploy. A page kept from an
+# earlier deploy would ask for /_astro/ files that the current deploy no
+# longer has.
 [[headers]]
   for = "/*"
   [headers.values]

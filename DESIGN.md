@@ -183,7 +183,7 @@ Ukulele Tuesday runs a free weekly play-along in central Dublin and plays as a b
 
 The look is a warm, photo-led community site: real photos of people playing, a script H1 over a maroon-tinted photo, white pages with one centred column, brand-green pill buttons, thick coloured frames round photos, hairlines for structure, and a maroon band with a hand-drawn wave at the foot of the page.
 
-**Build like the homepage and Book Us.** They're the two reference pages (rebuilt in December 2026 and September 2026). New and reworked pages take their structure from them:
+**Build like the homepage and Book Us.** They're the two reference pages. New and reworked pages take their structure from them:
 
 - **Open with the page banner.** Every page starts with `page_banner`: a literal H1 and, optionally, one plain subtitle saying what the page offers.
 - **One centred column.** Content sits in one column (`size.home-column` 900px on the homepage, `size.offer-column` 820px on Book Us, `size.session-column` 790px on the Play-Along Session page), in the same order on phone and desktop. No two-column rows that leave gaps where copy and media differ in height.
@@ -191,8 +191,6 @@ The look is a warm, photo-led community site: real photos of people playing, a s
 - **Proof next to the decision.** A framed photo or video with a caption, right after the heading it supports.
 - **Facts as facts.** Short lines joined with "·", or rows behind a disclosure, drawn with hairlines rather than boxes.
 - **End in a colour band that does something.** The `color.brand.maroon` band, entered through the wave, holds the page's last calls to action (homepage) or the enquiry form (Book Us).
-
-The Play-Along Session, WhatsApp, Contact and Code of Conduct pages still use the older float grid (`.col-2`, `.col-8`) and title-case headings. They share the banner, header, footer and buttons. Move them toward the reference pages when you rework them.
 
 ## Colors
 
@@ -264,7 +262,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 - **Answer the first-timer first.** When, where, is it free, is it on this week, as facts: "Every Tuesday, 8pm to 10:30pm. Free, no tickets, no need to book, all levels welcome." Join facts with a middle dot: "Central Dublin · Free · All levels welcome".
 - **Don't name the venue in fixed copy.** The venue changes (December 2026 is at The Wild Duck). The calendar fills in this week's venue, and the fallback says "Central Dublin" and points to WhatsApp.
 - **Irish/British English** (en-GB): customise, organisers, colour. Typographic apostrophes and quotes (’ “ ”). Times read "8pm" in copy.
-- **Sentence case** for new headings and buttons: "Upcoming sessions and gigs", "Book us for your event", "Help keep Tuesdays free". Buttons start with a verb: "Open the songbook", "Support us", "Join on WhatsApp". Older pages still use title case; change it when you rework them.
+- **Sentence case** for new headings and buttons: "Upcoming sessions and gigs", "Book us for your event", "Help keep Tuesdays free". Buttons start with a verb: "Open the songbook", "Support us", "Join on WhatsApp". The exceptions are "Book Us" and "Support Us" in the menu and footer and the Book Us page title; change those together, so the label matches the page.
 - **Captions** say who, where and when: "Ukulele Tuesday on stage at Galway Uke Fest 2024".
 - **Emoji:** rare, at most one, never in headings or buttons. 📍 marks event locations.
 - **Don't** greet or try to be clever where the visitor needs a literal answer: the H1, a page title, a button label.
