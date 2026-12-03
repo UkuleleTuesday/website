@@ -1,5 +1,9 @@
 [build]
-  # Built by CI (astro build) and deployed with the Netlify CLI.
+  # CI builds dist/ (pnpm build) and deploys it with `netlify deploy`, which
+  # still runs Netlify's build to bundle the functions and edge functions.
+  # Without a command it would detect Astro and run pnpm build itself, which
+  # the deploy jobs don't install: this only checks that dist/ is there.
+  command = "test -f dist/index.html"
   publish = "dist"
 
 [dev]

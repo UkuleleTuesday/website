@@ -148,7 +148,7 @@ Runs are grouped by workflow and branch or pull request. Only the latest run for
 
 1. **Build:** the pre-commit hooks on all files, `pnpm check`, then `pnpm build`. Astro's cache of resized images and fonts (`node_modules/.astro/`) is saved after every build and restored by the next one, so unchanged images aren't re-encoded; a change to `pnpm-lock.yaml` starts it afresh
 2. **Test:** the functional Playwright tests in three browser projects, on pull requests (see [Running the Tests](#running-the-tests))
-3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment
+3. **Deploy Preview:** a Netlify preview for each pull request, linked in a comment. `netlify deploy` still runs Netlify's build, which bundles the functions and edge functions; its build command in `netlify.toml` only checks that `dist/` exists, or Netlify would detect Astro and try to build the site again
 4. **Lighthouse:** Lighthouse CI against the built site, on pull requests (see below)
 5. **Deploy Production:** every push to `main` is built, but deployed to Netlify only if what it would ship (`dist/`, `netlify/`, `netlify.toml`) differs from the live site. The job hashes those files and tags the deploy title with `[site:<hash>]`; if the live deploy's title already has the hash, the deploy is skipped and the log says so. To force a deploy (for example after changing only a secret or env var), run the CI workflow manually with `workflow_dispatch`; its `force` input defaults to true
 
