@@ -182,29 +182,23 @@ test.describe('Calendar Event Description Toggle', () => {
     const firstEvent = page.locator('.calendar-event').first();
     const toggleIndicator = firstEvent.locator('.toggle-indicator');
     
-    // Verify toggle indicator exists and shows right-pointing arrow when collapsed
     await expect(toggleIndicator).toBeVisible();
-    await expect(toggleIndicator).toHaveText('▸');
+    await expect(toggleIndicator).toHaveText('+');
   });
 
   test('should change toggle indicator when expanded', async ({ page }) => {
     const firstEvent = page.locator('.calendar-event').first();
     const toggleIndicator = firstEvent.locator('.toggle-indicator');
     
-    // Initially should show right-pointing arrow
-    await expect(toggleIndicator).toHaveText('▸');
+    await expect(toggleIndicator).toHaveText('+');
     
-    // Click to expand
     await firstEvent.click();
     
-    // Should now show down-pointing arrow
-    await expect(toggleIndicator).toHaveText('▾');
+    await expect(toggleIndicator).toHaveText('\u2212');
     
-    // Click to collapse
     await firstEvent.click();
     
-    // Should show right-pointing arrow again
-    await expect(toggleIndicator).toHaveText('▸');
+    await expect(toggleIndicator).toHaveText('+');
   });
 
   test('should render HTML content safely in descriptions', async ({ page }) => {

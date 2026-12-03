@@ -255,7 +255,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 - `transition.quick` (200ms ease-in-out) for buttons, links and inputs; `transition.card` (300ms ease) for calendar cards and the menu button's turn into an X. No entrance animations.
 - **Hover:** a primary button goes green → maroon and loses its shadow; a secondary button fills green; the on-colour buttons swap fill and outline on the maroon band. Text links turn maroon, text and underline together. Nav labels stay white and underline. The offer-details summary goes green.
 - **Focus:** a `border.thin` solid outline offset by 2px, in `color.role.focus` (green) on white and `color.role.focus-on-color` (white) on green, maroon or the footer. The base theme removes outlines, so add the focus ring back wherever you touch a control. Inputs also turn their border orange on focus.
-- **Disclosures:** offer details show "+"/"−"; expandable events show "▸"/"▾" and work with Enter and Space.
+- **Disclosures:** every disclosure (offer details, "Show all songbooks", expandable events) shows a `color.brand.green` "+" at the right of its row, in `heading-m` size, that turns to "−" when open. Expandable events also work with Enter and Space.
 
 ## Voice & Content Strategy
 
@@ -274,7 +274,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 - **Photos** are real photos of the group: crowds playing along, the band on stage, members leading workshops, mid-song, with ukuleles visible and warm light. Never stock or illustration. In content they're always framed and captioned, with alt text that describes the scene. Masters are JPEGs in `static/assets/images/`; `optimize-images.mjs` makes AVIF and WebP versions, and the 300, 500 and 768w content sizes or 480, 768 and 1200w banner sizes.
 - **Banners** are 1800px-wide photos named `banner-*.jpg`, shown under the maroon-to-black tint. The prefix is what gets them their banner sizes. When a photo's subject doesn't survive the wide desktop crop, pass `page_banner()` a separate `wide_image` crop for 768px and up.
 - **Logo:** `ut-logo-white-green.png` (the white script wordmark with the teal "T" mark) in the header on green, at most `size.logo` wide (`size.logo-phone` on phones). The "T" mark alone (`ut-icon-white-green-header-1.png`) sits in the footer; `ut-icon-white-green.png` is the favicon. The logo only goes on green or the dark footer, where its white reads. Never redraw, recolour or stretch it. There's no dark version: on white, set the name in type.
-- **Icons:** only the five social icons (Instagram, Facebook, WhatsApp, Tripadvisor, YouTube), as inline Simple Icons SVG from `templates/_macros/social-icons.html`, 16px, `fill: currentColor`, white on the green header and `color.footer.icon` in the footer, each with a title and an aria-label. No icon font and no UI icon set: text glyphs do the rest ("→", "+"/"−", "▸"/"▾", 📍).
+- **Icons:** only the five social icons (Instagram, Facebook, WhatsApp, Tripadvisor, YouTube), as inline Simple Icons SVG from `templates/_macros/social-icons.html`, 16px, `fill: currentColor`, white on the green header and `color.footer.icon` in the footer, each with a title and an aria-label. No icon font and no UI icon set: text glyphs do the rest ("→", "+"/"−", 📍).
 
 ## Components
 

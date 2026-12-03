@@ -416,7 +416,7 @@ function renderEvents(events, containerId) {
 
     const location = event.location ? `<div class="event-location">📍 ${escapeHtml(event.location)}</div>` : '';
     const description = event.description ? `<div class="event-description event-description--hidden" id="event-desc-${index}">${sanitizeHtml(event.description)}</div>` : '';
-    const toggleIndicator = event.description ? `<span class="toggle-indicator" aria-hidden="true">▸</span>` : '';
+    const toggleIndicator = event.description ? `<span class="toggle-indicator" aria-hidden="true">+</span>` : '';
 
     return `
       <div class="calendar-event ${eventType}" data-event-index="${index}" ${index >= EVENT_LIST_STEP ? 'hidden' : ''} ${description ? 'role="button" tabindex="0" aria-expanded="false" aria-controls="event-desc-' + index + '"' : ''}>
@@ -427,8 +427,8 @@ function renderEvents(events, containerId) {
         </time>
         <div class="event-body">
           <div class="event-title-wrapper">
-            ${toggleIndicator}
             <div class="event-title">${escapeHtml(event.summary || 'Untitled Event')}</div>
+            ${toggleIndicator}
           </div>
           <div class="event-time">${escapeHtml(when.time)}</div>
           ${description}
@@ -459,11 +459,11 @@ function renderEvents(events, containerId) {
           if (isExpanded) {
             descriptionElement.classList.add('event-description--hidden');
             eventElement.setAttribute('aria-expanded', 'false');
-            if (toggleIndicator) toggleIndicator.textContent = '▸';
+            if (toggleIndicator) toggleIndicator.textContent = '+';
           } else {
             descriptionElement.classList.remove('event-description--hidden');
             eventElement.setAttribute('aria-expanded', 'true');
-            if (toggleIndicator) toggleIndicator.textContent = '▾';
+            if (toggleIndicator) toggleIndicator.textContent = '\u2212';
           }
         };
         
