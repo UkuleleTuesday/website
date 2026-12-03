@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import type { Loader } from 'astro/loaders';
+import { SONGBOOKS_SOURCE } from 'astro:env/server';
 import { editionSchema, readBucket } from './lib/songbooks';
 
 /**
@@ -10,7 +11,7 @@ import { editionSchema, readBucket } from './lib/songbooks';
 const songbookLoader: Loader = {
   name: 'songbook-bucket',
   async load({ store, parseData, logger }) {
-    const bucket = await readBucket();
+    const bucket = await readBucket(SONGBOOKS_SOURCE);
     store.clear();
     for (const [id, raw] of Object.entries(bucket)) {
       store.set({ id, data: await parseData({ id, data: raw as Record<string, unknown> }) });

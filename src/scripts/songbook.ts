@@ -19,30 +19,31 @@
  */
 (function () {
   var DAY = 86400000;
-  var rtf;
+  var rtf: Intl.RelativeTimeFormat | null;
   try {
     rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: 'auto' });
   } catch (e) {
     rtf = null;
   }
   if (rtf) {
+    var format = rtf;
     document.querySelectorAll('.songbook-updated time[datetime]').forEach(function (el) {
-      var then = new Date(el.getAttribute('datetime'));
-      if (isNaN(then)) return;
+      var then = new Date(el.getAttribute('datetime') ?? '');
+      if (isNaN(then.getTime())) return;
       var days = Math.min(Math.round((then.getTime() - Date.now()) / DAY), 0);
       if (days > -14) {
-        el.textContent = rtf.format(days, 'day');
+        el.textContent = format.format(days, 'day');
       } else if (days > -30) {
-        el.textContent = rtf.format(Math.round(days / 7), 'week');
+        el.textContent = format.format(Math.round(days / 7), 'week');
       } else if (days > -365) {
-        el.textContent = rtf.format(Math.round(days / 30), 'month');
+        el.textContent = format.format(Math.round(days / 30), 'month');
       } else {
-        el.textContent = rtf.format(Math.round(days / 365), 'year');
+        el.textContent = format.format(Math.round(days / 365), 'year');
       }
     });
   }
 
-  document.querySelectorAll('.songbook-card-link, .songbook-open').forEach(function (link) {
+  document.querySelectorAll<HTMLAnchorElement>('.songbook-card-link, .songbook-open').forEach(function (link) {
     link.addEventListener('click', function () {
       if (!window.mixpanel || typeof window.mixpanel.track !== 'function') return;
       window.mixpanel.track('Songbook Download', {
@@ -69,7 +70,7 @@
 
   var status = document.querySelector('[data-songbook-status]');
 
-  document.querySelectorAll('.songbook-share').forEach(function (link) {
+  document.querySelectorAll<HTMLAnchorElement>('.songbook-share').forEach(function (link) {
     link.addEventListener('click', function (event) {
       var url = link.href;
       var title = link.dataset.songbookTitle;

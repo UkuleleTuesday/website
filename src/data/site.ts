@@ -1,3 +1,5 @@
+import { ENABLE_ANALYTICS, ENABLE_CALENDAR } from 'astro:env/server';
+
 /** Social profile URLs, shared by the icons and the Organization sameAs in the JSON-LD. */
 export const socialProfiles = {
   instagram: 'https://www.instagram.com/ukuleletuesday/',
@@ -25,7 +27,7 @@ export const navLinks: NavLink[] = [
 ];
 
 /** Analytics only in production builds (ENABLE_ANALYTICS=true, set by CI for main). */
-export const analyticsEnabled = process.env.ENABLE_ANALYTICS === 'true';
+export const analyticsEnabled = ENABLE_ANALYTICS;
 
 /** The Events Calendar on the home and session pages; ENABLE_CALENDAR=false leaves it out (e.g. without Netlify Dev). */
-export const calendarEnabled = process.env.ENABLE_CALENDAR !== 'false';
+export const calendarEnabled = ENABLE_CALENDAR;

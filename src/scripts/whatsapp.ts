@@ -1,14 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('whatsapp-form');
+  const form = document.querySelector<HTMLFormElement>('form#whatsapp-form');
   const resultDiv = document.getElementById('form-result');
-  const submitButton = form.querySelector('input[type="submit"]');
 
-  if (!form) {
+  if (!form || !resultDiv) {
     console.error('WhatsApp form not found.');
     return;
   }
 
-  const checkbox = form.querySelector('input[name="test-accept"]');
+  const submitButton = form.querySelector<HTMLInputElement>('input[type="submit"]');
+  const checkbox = form.querySelector<HTMLInputElement>('input[name="test-accept"]');
   const submitLabel = submitButton ? submitButton.value : '';
 
   form.addEventListener('submit', async e => {
@@ -30,7 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
     resultDiv.textContent = '';
 
     const formData = new FormData(form);
-    const data = new URLSearchParams(formData);
+    // URLSearchParams takes a FormData, but TypeScript's DOM types don't say so.
+    const data = new URLSearchParams(formData as unknown as Record<string, string>);
 
     try {
       const response = await fetch('/.netlify/functions/whatsapp-gate', {
@@ -39,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body: data,
       });
 
-      const json = await response.json();
+      const json: { link: string; error?: string } = await response.json();
 
       if (!response.ok) {
         throw new Error(json.error || 'An unknown error occurred.');
@@ -57,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
     } catch (error) {
-      resultDiv.textContent = `Error: ${error.message}`;
+      resultDiv.textContent = `Error: ${error instanceof Error ? error.message : error}`;
       resultDiv.classList.add('form-error');
       if (submitButton) {
         submitButton.disabled = false;

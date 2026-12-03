@@ -47,14 +47,14 @@ The site is built with [Astro](https://docs.astro.build/) from `src/` into `dist
 ```bash
 pnpm install    # also installs the Playwright browsers
 pnpm build      # builds the site into dist/
-pnpm check      # type-checks the pages, components and TypeScript
+pnpm check      # type-checks the pages, components, TypeScript and browser scripts
 pnpm dev        # dev server with hot reload on http://localhost:4321
 ```
 
 - `src/pages/` holds one `.astro` file per page; its path is the page's URL (`src/pages/book-us/index.astro` is `/book-us/`). `src/pages/sitemaps/` generates the sitemaps.
 - `src/data/pages.ts` holds every page's title, description, sharing image and last-modified date. The layout and the sitemaps read it, and `pnpm check` fails for a page that isn't listed.
 - `src/layouts/Base.astro` is the page shell; `src/components/` holds the shared parts (header, footer, banner, offer rows, contact form…).
-- `src/styles/` holds `site.css` and the generated `tokens.css`; `src/scripts/` the browser scripts. Astro bundles and minifies both, with a content hash in each file name.
+- `src/styles/` holds `site.css` and the generated `tokens.css`; `src/scripts/` the browser scripts, in TypeScript (`globals.d.ts` declares the globals they use, such as `window.mixpanel`). Astro bundles and minifies both, with a content hash in each file name.
 - `src/assets/images/` holds the photos the pages show. Astro resizes them into AVIF, WebP and JPEG at build time; see [Images](#images).
 - Files in `static/` are copied to `dist/` as they are: `_redirects`, `robots.txt`, the Code of Conduct PDF, the sharing images and favicon, and `js/mixpanel.js`.
 
@@ -71,6 +71,8 @@ Import a photo from `src/assets/images/` (or a sharing image from `static/assets
 The encoder settings are `QUALITY` in `src/lib/images.ts`. Set them there and not in `astro.config.ts`: Astro's cache doesn't notice a change to the image service's settings and would keep serving the old files.
 
 ### Configuration
+
+The build's switches, `ENABLE_ANALYTICS`, `ENABLE_CALENDAR` and `SONGBOOKS_SOURCE`, are declared in `env.schema` in `astro.config.ts`, with their defaults, and the code reads them from `astro:env/server`. `ENABLE_ANALYTICS` and `ENABLE_CALENDAR` take `true` or `false`: any other value fails the build. To add a switch, declare it there too.
 
 #### Promo Banner
 
@@ -109,7 +111,7 @@ To publish, feature, pin or retire an edition, set it in the edition's config in
 2. pinned editions, by name;
 3. the rest, the most recently updated first, where "updated" means the last publish that added or removed songs.
 
-Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. Each songbook is a row (two per line on wider screens, one on phones), and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `src/pages/songbook/index.astro` renders the page, and `src/scripts/songbook.js` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
+Featured and pinned editions, and editions updated in the last 30 days, are listed first; the rest go under "Show all songbooks". An edition updated in the last 7 days has its "Updated …" line in green. Each songbook is a row (two per line on wider screens, one on phones), and the current songbook, when it is listed first, leads with an "Open the songbook" button. Unlisted editions are not shown. `src/pages/songbook/index.astro` renders the page, and `src/scripts/songbook.ts` adds relative dates, the Share links and the "Songbook Download" Mixpanel event (also sent by the "Open the songbook" button).
 
 Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. The Share link on each card's date line opens the phone's share sheet with that address, or copies it on a computer.
 
@@ -161,7 +163,7 @@ Every pull request that affects an important page runs [Lighthouse CI](https://g
 
 **Which pages are audited:** the important pages are `/`, `/tuesday-session/`, `/songbook/` and `/book-us/`, which serve the top tasks. The `lighthouse` job compares the PR with its base branch and picks the pages:
 
-- A shared file (`src/layouts/`, `src/components/`, `src/styles/`, `src/lib/`, `src/data/`, `src/vendor/`, `src/scripts/mobile-menu.js`, `static/js/mixpanel.js`, `astro.config.ts`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
+- A shared file (`src/layouts/`, `src/components/`, `src/styles/`, `src/lib/`, `src/data/`, `src/vendor/`, `src/scripts/mobile-menu.ts`, `static/js/mixpanel.js`, `astro.config.ts`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
 - A page's own file (`src/pages/<page>/index.astro`, `src/pages/index.astro`) audits that page, if it is important.
 - A script or image under `src/scripts/` or `src/assets/` audits the important pages whose source names it.
 - Any other file under `static/` audits the important pages whose built HTML refers to it.
@@ -312,6 +314,7 @@ pnpm build && pnpm preview     # the built dist/, on http://localhost:4321
 - **The build fails on a songbook:** the message names the edition and the field of its `latest.json` that doesn't match the schema in `src/lib/songbooks.ts`. Fix the record in the songbook-generator, or build without the bucket (`SONGBOOKS_SOURCE=false`).
 - **A changed image still shows the old version:** Astro's image cache keys on the transform, not on the service settings; delete `node_modules/.astro/` and rebuild.
 - **The build fails to fetch the fonts:** they are downloaded from Google Fonts on the first build; check the network, or reuse a `node_modules/.astro/` from an earlier build.
+- **The build fails with `EnvInvalidVariables`:** a variable in `env.schema` (`astro.config.ts`) has a value it doesn't accept, such as `ENABLE_ANALYTICS=1`; use `true` or `false`.
 - **Pre-commit fails:** run `uvx pre-commit run --all-files` to see the issues.
 - **Server won't start:** check that port 8888 (Netlify Dev), 4321 (Astro) or 8000 (the test server) is free. `astro preview` refuses to start while another preview runs: `pnpm exec astro preview stop` stops it.
 - **Astro refuses to run:** it needs Node 22.23.4 or later (`node -v`).

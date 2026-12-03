@@ -1,5 +1,5 @@
 /**
- * The WhatsApp page's gate (src/scripts/whatsapp.js): returns the community's
+ * The WhatsApp page's gate (src/scripts/whatsapp.ts): returns the community's
  * invite link, kept out of the page in WHATSAPP_JOIN_LINK, once the visitor
  * has agreed to the Code of Conduct.
  */

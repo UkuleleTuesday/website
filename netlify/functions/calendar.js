@@ -1,5 +1,5 @@
 /**
- * The Events Calendar's data (src/scripts/calendar.js): the next events from
+ * The Events Calendar's data (src/scripts/calendar.ts): the next events from
  * the group's Google Calendar, read with GOOGLE_CALENDAR_API_KEY so the key
  * stays on the server.
  */
