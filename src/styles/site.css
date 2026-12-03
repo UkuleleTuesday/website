@@ -2238,6 +2238,7 @@ icons, side by side on wide screens and centred on phones.
 .entry-content li a,
 .entry-content dd a,
 .entry-content label a,
+.entry-content .home-section-header > a,
 .event-description a,
 .next-event-link {
   color: var(--color-role-link);
@@ -2250,6 +2251,7 @@ icons, side by side on wide screens and centred on phones.
 .entry-content li a:hover,
 .entry-content dd a:hover,
 .entry-content label a:hover,
+.entry-content .home-section-header > a:hover,
 .event-description a:hover,
 .next-event-link:hover {
   color: var(--color-role-link-hover);
@@ -2267,6 +2269,19 @@ icons, side by side on wide screens and centred on phones.
    wherever copy and media differ in height. */
 .offer-media {
   margin: 0 0 var(--space-24);
+}
+
+/* The line under an offer's heading says what it is, how long and, where it
+   matters, what it costs: bold, in heading ink, so a skimming visitor can tell
+   the offers apart without reading the copy (#243). */
+.entry-content .offer-row > h2:has(+ .offer-lead) {
+  margin-bottom: 0;
+}
+
+.entry-content .offer-lead {
+  margin: var(--space-8) 0 0;
+  color: var(--color-ink-heading);
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Captions read as captions: smaller, italic, centred under the frame, in the body grey. */
@@ -2289,8 +2304,14 @@ icons, side by side on wide screens and centred on phones.
   border-bottom: var(--border-hairline) solid var(--color-line-hairline);
 }
 
+/* Rows (DESIGN.md, Components): one hairline-ruled row with a bold label and a
+   green glyph at the right edge that says what a tap does. A disclosure row
+   (the summary of .offer-details and .songbook-archive) shows "+"/"−" and opens
+   in place; a jump row (.jump-row, Book Us's overview) shows "↓" and takes you
+   down the page. Same padding, type, hover and focus ring for both. */
 .entry-content .songbook-archive summary,
-.entry-content .offer-details summary {
+.entry-content .offer-details summary,
+.entry-content .jump-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2309,6 +2330,7 @@ icons, side by side on wide screens and centred on phones.
    the row does. Calendar events share it. */
 .entry-content .songbook-archive summary::after,
 .entry-content .offer-details summary::after,
+.entry-content .jump-row::after,
 .toggle-indicator {
   margin-left: var(--space-16);
   font-size: var(--typography-heading-m-font-size);
@@ -2327,15 +2349,52 @@ icons, side by side on wide screens and centred on phones.
   content: "\2212";
 }
 
+/* A jump row's arrow is decoration: the empty alternative keeps it out of the
+   link's accessible name where the browser supports one. */
+.entry-content .jump-row::after {
+  content: "\2193";
+  content: "\2193" / "";
+}
+
 .entry-content .songbook-archive summary:hover,
-.entry-content .offer-details summary:hover {
+.entry-content .offer-details summary:hover,
+.entry-content .jump-row:hover {
   color: var(--color-brand-green);
 }
 
 .entry-content .songbook-archive summary:focus-visible,
-.entry-content .offer-details summary:focus-visible {
+.entry-content .offer-details summary:focus-visible,
+.entry-content .jump-row:focus-visible {
   outline: var(--border-thin) solid var(--color-role-focus);
   outline-offset: 2px;
+}
+
+/* A jump row is a whole-row link, not a text link: no underline, heading ink,
+   and an optional second line in body type. */
+.entry-content .jump-list {
+  margin: 0 0 var(--space-32);
+  padding: 0;
+  list-style: none;
+}
+
+.entry-content .jump-list > li {
+  margin: 0;
+  border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+}
+
+.entry-content .jump-row {
+  color: var(--color-ink-heading);
+  text-decoration: none;
+}
+
+.entry-content .jump-row__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-content .jump-row__text {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-ink-body);
 }
 
 .entry-content .offer-details[open] summary {

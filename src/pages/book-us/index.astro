@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import BannerPreload from '../../components/BannerPreload.astro';
 import OfferRow from '../../components/OfferRow.astro';
+import JumpRow from '../../components/JumpRow.astro';
 import OfferMedia from '../../components/OfferMedia.astro';
 import OfferFacts from '../../components/OfferFacts.astro';
 import Fact from '../../components/Fact.astro';
@@ -42,37 +43,52 @@ const musicGroup = {
           <PageBanner
             title="Book Us"
             image={banner}
-            subtitle="Ukulele Tuesday is available for a variety of events across Ireland and abroad, including festivals, play-along sessions, and workshops."
+            subtitle="Live ukulele for festivals and events across Ireland and abroad."
           />
-          <OfferRow id="the-band" heading="Festivals and other gigs">
+          {/* An overview of the four offers first (#243): a visitor on a phone sees on the
+             first screen that there are distinct things to book, and can jump to one, or
+             straight to the form, rather than scroll through them all. */}
+          <section class="offer-row offer-overview mt-24" aria-labelledby="ways-to-book">
+            <div class="home-section-header">
+              <h2 class="home-section-title" id="ways-to-book">Four ways to book us</h2>
+              <a href="#enquire">Skip to the form</a>
+            </div>
+            <ul class="jump-list">
+              <JumpRow href="#the-band" label="The band" text="We play a high-energy set on your stage." />
+              <JumpRow href="#play-along-session" label="A play-along" text="Your crowd plays along with us on a big screen." />
+              <JumpRow href="#community-events" label="Community sets" text="Our members play your fundraiser or local event." />
+              <JumpRow href="#workshops" label="Workshops" text="A hands-on class at your festival." />
+            </ul>
+          </section>
+          <OfferRow
+            id="the-band"
+            heading="The band, for festivals and gigs"
+            lead="A full live band playing high-energy covers, for 30 to 60 minutes."
+          >
             <OfferMedia slot="media" caption="Playing the main stage with six-time Grammy winner Daniel Ho: Dreams, live at Monopolele Festival 2026">
               <YouTube videoId="t7B2ez6Uodk" title="Ukulele Tuesday playing Dreams live with Daniel Ho at Monopolele 2026" />
             </OfferMedia>
             <div class="text-block">
               <p>
-                Our gig group consists of a core of ukulelists playing rhythm, riffs, and shredding solos, backed by bass and cajón and led by strong vocalists and lush harmonies. Many of our members are multi-instrumentalists, so expect a melodica, saxophone, or tin whistle to make an appearance. We lean into songs you wouldn’t expect on the ukulele, getting audiences dancing with our high-energy covers.
-              </p>
-              <p>
-                We customise sets to fit the event, from family-friendly afternoons to late-night sessions. We’re used to festival stages, tight changeovers, and shared equipment, but we’re also experienced setting up ourselves and can supply mics, stands, DI boxes or cables as needed.
+                Ukuleles on rhythm, riffs and solos, backed by bass and cajón, with strong vocals and harmonies, and maybe a melodica, sax or tin whistle. We fit the set to the event, from family afternoons to late nights, and we’re at home with festival stages and tight changeovers.
               </p>
             </div>
             <OfferFacts>
-              <Fact term="What to expect">A full live band playing high-energy covers that get the crowd dancing.</Fact>
-              <Fact term="Set length">30 to 60 minutes</Fact>
               <Fact term="Where">Ireland and abroad</Fact>
               <Fact term="You provide">A stage with room for 12 to 15 musicians, and a PA with vocal mics, DI inputs and monitors</Fact>
               <Fact term="We provide">Mics, stands, DI boxes or cables as needed</Fact>
               <Fact term="Cost">On enquiry</Fact>
             </OfferFacts>
             <div class="text-block">
-              <p>
-                Programming a stage and want something crowd-pleasing, a little unusual and instantly accessible? Fill in <a href="#enquire">the form below</a> and include your date, location and setup, and we’ll come back to you on availability and fees.
-              </p>
-              <p>Weddings and private parties aren’t usually our thing, but feel free to reach out and we’ll see if there’s a fit.</p>
+              <p><a href="#enquire">Ask about the band</a>. Weddings and private parties aren’t usually our thing, but ask anyway.</p>
             </div>
           </OfferRow>
           {/* A better photo may exist for this one: ideally the crowd playing ukulele along with us, which is the offer. */}
-          <OfferRow id="play-along-session" heading="A play-along session for your crowd">
+          <OfferRow
+            id="play-along-session"
+            heading="A play-along, where your crowd plays too"
+            lead="We lead your crowd through songs on a big screen, for 1 to 2 hours. They bring the ukuleles."
+          >
             <OfferMedia slot="media" frame="green" caption="Leading a play-along on the port of Monopoli, Monopolele Festival 2023">
               <ContentPicture
                 image={playAlongPhoto}
@@ -82,27 +98,23 @@ const musicGroup = {
             </OfferMedia>
             <div class="text-block">
               <p>
-                Every Tuesday, we fill a room with people playing along to songs on a big screen, and we’d love to bring that same craic to your festival or event! We are happy to lead a jam session or play-along as part of your festival.
-              </p>
-              <p>
-                This can be anything from a lightweight jam session to the full Tuesday experience with proper sound, face-melting solos, and a room playing and singing its head off.
-              </p>
-              <p>
-                We build a songbook for your event from our classics, pitched at your crowd, like <a href="/songbook/ukulele-hooley-2026/" rel="noopener" target="_blank">the one we made for the Ukulele Hooley 2026</a>. Attendees bring their own ukuleles.
+                Anything from a light jam to the full Tuesday experience with proper sound. We build a songbook pitched at your crowd, like <a href="/songbook/ukulele-hooley-2026/" rel="noopener" target="_blank">the one for the Ukulele Hooley 2026</a>.
               </p>
             </div>
             <OfferFacts>
-              <Fact term="What to expect">Your crowd plays along on a big screen, from a minimal jam to full sound.</Fact>
-              <Fact term="Set length">1 to 2 hours</Fact>
               <Fact term="You provide">A venue for any size of crowd, a screen or projector if you have one, and a word on how experienced your crowd is</Fact>
-              <Fact term="We provide">A custom songbook pitched at your crowd, shown on screen, with printed songbooks or a projector on request</Fact>
+              <Fact term="We provide">A custom songbook on screen, with printed songbooks or a projector on request</Fact>
               <Fact term="Cost">On enquiry</Fact>
             </OfferFacts>
             <div class="text-block">
-              <p>Interested? Fill in <a href="#enquire">the form below</a> and include details about the crowd, the room, and the date required.</p>
+              <p><a href="#enquire">Ask about a play-along</a></p>
             </div>
           </OfferRow>
-          <OfferRow id="community-events" heading="Live music for charity and community events">
+          <OfferRow
+            id="community-events"
+            heading="Community sets for charities and good causes"
+            lead="A big, informal group of our members, for up to 90 minutes, usually free for good causes."
+          >
             <OfferMedia slot="media" frame="maroon" caption="The community group playing for Pieta's Darkness Into Light walk at dawn in Marlay Park, 2025">
               <ContentPicture
                 image={communityPhoto}
@@ -111,24 +123,18 @@ const musicGroup = {
               />
             </OfferMedia>
             <div class="text-block">
-              <p>We also play smaller events where live music makes a difference, like charity fundraisers, community meetups, and Christmas concerts.</p>
-              <p>
-                These are performed by members of the wider Ukulele Tuesday community. You’ll get a bigger, looser set with plenty of singing and a warm, informal tone rather than a polished show. It’s how our members share the session with their communities and give something back.
-              </p>
+              <p>For fundraisers, community meetups and Christmas concerts: a looser set with plenty of singing, rather than a polished show.</p>
             </div>
             <OfferFacts>
-              <Fact term="What to expect">A big, informal group of our members, fully acoustic or projected through a PA.</Fact>
-              <Fact term="Set length">Typical maximum 90 minutes</Fact>
               <Fact term="You provide">Somewhere to play</Fact>
               <Fact term="We provide">Our own minimal PA if the set needs amplifying</Fact>
-              <Fact term="Cost">Usually free for charities and good causes</Fact>
             </OfferFacts>
             <div class="text-block">
-              <p>Organising a fundraiser, a community celebration or a local event? Use <a href="#enquire">the form below</a> and tell us about it.</p>
+              <p><a href="#enquire">Ask about a community set</a></p>
             </div>
           </OfferRow>
           {/* Workshops are new to us, so there is no settled format, length, group size or price yet: no practical details until there are. */}
-          <OfferRow id="workshops" heading="Workshops">
+          <OfferRow id="workshops" heading="Workshops" lead="A hands-on class at your festival, led by one of our members.">
             <OfferMedia slot="media" frame="yellow" caption="One of our members running a songwriting workshop at Galway Uke Fest 2026">
               <ContentPicture
                 image={workshopPhoto}
@@ -138,7 +144,7 @@ const musicGroup = {
             </OfferMedia>
             <div class="text-block">
               <p>
-                Thinking about booking Ukulele Tuesday for a festival? Consider adding a workshop! Our members have years of experience with performing, jamming, arranging, songwriting, and mixing music, and can turn any of it into a hands-on group class. Just mention what you’re looking for in <a href="#enquire">the form below</a>, and we’ll find the right fit in our community.
+                Performing, jamming, arranging, songwriting or mixing: tell us what you’re after and we’ll find the right person. <a href="#enquire">Ask about a workshop</a>
               </p>
             </div>
           </OfferRow>

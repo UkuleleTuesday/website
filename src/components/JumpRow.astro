@@ -1,0 +1,24 @@
+---
+/**
+ * A jump row (DESIGN.md, Components: Rows): a link to a section further down
+ * the page, built like the disclosure row of <OfferFacts> with "↓" where that
+ * has "+", and the whole row taps. Put the rows in a <ul class="jump-list">.
+ */
+interface Props {
+  /** The section it jumps to, e.g. '#the-band'. */
+  href: string;
+  label: string;
+  /** An optional second line saying what's there. */
+  text?: string;
+}
+const { href, label, text } = Astro.props;
+---
+
+<li>
+  <a class="jump-row" href={href}>
+    <span class="jump-row__body">
+      <span class="jump-row__label">{label}</span>
+      {text && <span class="jump-row__text">{text}</span>}
+    </span>
+  </a>
+</li>
