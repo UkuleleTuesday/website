@@ -12,7 +12,9 @@ export default function songbookRedirects(): AstroIntegration {
     name: 'songbook-redirects',
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
-        const bucket = await readBucket();
+        // Integrations run outside Vite, where astro:env isn't available. The
+        // content loader has already read the bucket, so this returns its result.
+        const bucket = await readBucket(process.env.SONGBOOKS_SOURCE);
         const editions: Record<string, Edition> = {};
         for (const [name, raw] of Object.entries(bucket)) editions[name] = editionSchema.parse(raw);
         const redirects = buildListing(editions)?.redirects ?? new Map<string, string>();

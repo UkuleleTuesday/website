@@ -1,6 +1,6 @@
 // The site's build (README, Building the Site). Files in static/ are served
 // as they are; everything else is built from src/ into dist/.
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import songbookRedirects from './src/integrations/songbook-redirects';
 
 export default defineConfig({
@@ -11,6 +11,20 @@ export default defineConfig({
   // other sites link to; each page is built as book-us/index.html.
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // The build's switches (README, Configuration), read from astro:env/server.
+  // A value Astro can't parse, such as ENABLE_ANALYTICS=1, fails the build
+  // rather than silently counting as false: booleans are `true` or `false`.
+  env: {
+    schema: {
+      // Mixpanel, on production builds only: CI sets it for deploys from main.
+      ENABLE_ANALYTICS: envField.boolean({ context: 'server', access: 'public', default: false }),
+      // The Events Calendar; false leaves it out, e.g. without Netlify Dev.
+      ENABLE_CALENDAR: envField.boolean({ context: 'server', access: 'public', default: true }),
+      // Where the songbook listing comes from: unset for the bucket, a JSON
+      // snapshot's path, or `false` for none (src/lib/songbooks.ts).
+      SONGBOOKS_SOURCE: envField.string({ context: 'server', access: 'public', optional: true }),
+    },
+  },
   image: {
     // Songbook covers are resized at build time from the songbooks bucket.
     domains: ['storage.googleapis.com'],

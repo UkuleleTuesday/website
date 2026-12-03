@@ -150,7 +150,7 @@ async function fetchBucket(): Promise<Record<string, { latest: unknown; changes:
  * Read once per build: the content loader and the redirects integration
  * share the result.
  */
-export function readBucket(source = process.env.SONGBOOKS_SOURCE): Promise<Record<string, unknown>> {
+export function readBucket(source: string | undefined): Promise<Record<string, unknown>> {
   const cache = globalThis as typeof globalThis & { __songbookBucket?: Promise<Record<string, unknown>> };
   cache.__songbookBucket ??= (async () => {
     if (source === 'false') return {};

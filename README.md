@@ -72,6 +72,8 @@ The encoder settings are `QUALITY` in `src/lib/images.ts`. Set them there and no
 
 ### Configuration
 
+The build's switches, `ENABLE_ANALYTICS`, `ENABLE_CALENDAR` and `SONGBOOKS_SOURCE`, are declared in `env.schema` in `astro.config.ts`, with their defaults, and the code reads them from `astro:env/server`. `ENABLE_ANALYTICS` and `ENABLE_CALENDAR` take `true` or `false`: any other value fails the build. To add a switch, declare it there too.
+
 #### Promo Banner
 
 The site supports an optional promotional banner that appears at the very top of every page. Its content is in `src/components/PromoBanner.astro`.
@@ -312,6 +314,7 @@ pnpm build && pnpm preview     # the built dist/, on http://localhost:4321
 - **The build fails on a songbook:** the message names the edition and the field of its `latest.json` that doesn't match the schema in `src/lib/songbooks.ts`. Fix the record in the songbook-generator, or build without the bucket (`SONGBOOKS_SOURCE=false`).
 - **A changed image still shows the old version:** Astro's image cache keys on the transform, not on the service settings; delete `node_modules/.astro/` and rebuild.
 - **The build fails to fetch the fonts:** they are downloaded from Google Fonts on the first build; check the network, or reuse a `node_modules/.astro/` from an earlier build.
+- **The build fails with `EnvInvalidVariables`:** a variable in `env.schema` (`astro.config.ts`) has a value it doesn't accept, such as `ENABLE_ANALYTICS=1`; use `true` or `false`.
 - **Pre-commit fails:** run `uvx pre-commit run --all-files` to see the issues.
 - **Server won't start:** check that port 8888 (Netlify Dev), 4321 (Astro) or 8000 (the test server) is free. `astro preview` refuses to start while another preview runs: `pnpm exec astro preview stop` stops it.
 - **Astro refuses to run:** it needs Node 22.23.4 or later (`node -v`).
