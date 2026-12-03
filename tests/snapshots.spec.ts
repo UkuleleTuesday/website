@@ -12,7 +12,7 @@ const pageFiles = getPageFiles();
 
 
 async function waitForImages(page: Page): Promise<void> {
-  // RC2 step 1: trigger lazy images that are already in the DOM
+  // Load lazy images now rather than when they scroll into view.
   await page.evaluate(() => {
     for (const img of document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
       img.setAttribute('loading', 'eager');
@@ -22,21 +22,20 @@ async function waitForImages(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const imgs = [...document.querySelectorAll<HTMLImageElement>('img')];
 
-    // RC2: img.decode() waits for fetch + decode (img.complete fires too early
-    //      for decoding="async" images).
-    // RC4: document.fonts.ready prevents font-swap reflow between frames.
+    // img.decode() waits for the image to be fetched and decoded (img.complete
+    // fires too early for decoding="async" images), and fonts.ready for the
+    // web fonts, so nothing reflows between screenshots.
     await Promise.all([...imgs.map((img) => img.decode().catch(() => {})), document.fonts.ready]);
 
-    // RC5: blur whatever Firefox auto-focused on page load
+    // No focus ring in the screenshot.
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
 
-    // RC3: CSS columns/masonry layout reflows AFTER img.decode() resolves.
-    // Double-rAF: first frame = layout scheduled, second = layout painted.
+    // Two frames: one for the layout the decoded images cause, one to paint it.
     await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    // Extra rAF for font rendering to ensure fonts are visually painted
+    // And one more for the fonts to paint.
     await new Promise<void>((r) => requestAnimationFrame(r));
   });
 

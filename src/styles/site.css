@@ -281,7 +281,7 @@ html {
 	box-sizing: inherit;
 }
 body {
-	background: var(--color-surface-page); /* Fallback for when there is no custom background color defined. */
+	background: var(--color-surface-page);
 }
  q:before, q:after {
 	content: "";
@@ -412,7 +412,7 @@ embed, iframe, object {
 .site-content input {
   transition: all var(--transition-quick);
 }
-/* Holds the page's floats and keeps its children's margins inside. */
+/* Keeps its children's top and bottom margins inside it. */
 .entry-content {
   display: flow-root;
 }
@@ -430,7 +430,7 @@ embed, iframe, object {
 .enquiry-form,
 .whatsapp-gate {
   display: flow-root;
-  padding-top: var(--space-20); /* the space the theme's empty status paragraph held */
+  padding-top: var(--space-20);
   font-weight: var(--font-weight-regular);
 }
 /* On the WhatsApp page the gate sits 32px under the introduction, below a hairline. */
@@ -441,7 +441,7 @@ embed, iframe, object {
 .whatsapp-gate .form__check {
   color: var(--color-ink-heading);
 }
-/* Set by /js/whatsapp.js when the box isn't ticked or the gate refuses. */
+/* Set by src/scripts/whatsapp.js when the box isn't ticked or the gate refuses. */
 .whatsapp-gate .form-error {
   margin-top: var(--space-16);
   padding: var(--space-12) var(--space-16);
@@ -529,7 +529,7 @@ embed, iframe, object {
 
 .wave__fill {
   fill: var(--color-surface-page);
-  transform: rotateY(0deg); /* draws the wave on its own layer: keeps its edges as before */
+  transform: rotateY(0deg); /* draws the wave on its own layer; without it the edges render differently */
   transform-origin: center;
 }
 
@@ -1258,10 +1258,12 @@ icons, side by side on wide screens and centred on phones.
   padding-bottom: var(--space-64) !important;
 }
 
-/* Form labels sit on the maroon background: the default grey (#6d7783) is unreadable there. */
+/* Form labels sit on the maroon background: the body grey (color.ink.body) is unreadable there. */
 .section-maroon .form label {
   color: var(--color-ink-on-color);
 }
+/* On the maroon band the submit button is white, like .button-light: green
+   would turn maroon on hover and vanish into the band. */
 .section-maroon .form input[type='submit'] {
   border: var(--border-thin) solid var(--color-ink-on-color);
   background: var(--color-surface-page);
@@ -1276,9 +1278,6 @@ icons, side by side on wide screens and centred on phones.
   outline-color: var(--color-role-focus-on-color);
 }
 
-/* On the maroon band the submit button is white, like .button-light: green
-   would turn maroon on hover and vanish into the band. */
-
 /* Spacing */
 .mt-16 {
   margin-top: var(--space-16) !important;
@@ -1288,7 +1287,7 @@ icons, side by side on wide screens and centred on phones.
   margin-top: var(--space-24) !important;
 }
 
-/* Images & Borders */
+/* Photo frames (OfferMedia's frame) */
 .img-border-green {
   border: var(--border-frame) solid var(--color-brand-green) !important;
   border-radius: var(--radius-large) !important;
@@ -1304,15 +1303,14 @@ icons, side by side on wide screens and centred on phones.
   border-radius: var(--radius-large) !important;
 }
 
-/* Misc */
+/* The video frame (OfferMedia without a frame) */
 .youtube-embed {
   border: var(--border-frame) solid var(--color-brand-orange) !important;
   border-radius: var(--radius-large) !important;
 }
 
-/* Responsive 16:9 video embeds. Wrap a YouTube <iframe> in .video-embed so it
-   fills its column and keeps its aspect ratio; the 560x315 attributes stay as
-   an intrinsic-size fallback for browsers without aspect-ratio support. */
+/* The player lite-youtube-embed creates on play fills the frame at 16:9; its
+   iframe's 560x315 attributes only give it an intrinsic size. */
 .video-embed iframe {
   display: block;
   width: 100%;
@@ -1356,8 +1354,8 @@ icons, side by side on wide screens and centred on phones.
 .hero-banner-home .hero-banner-bg img {
   object-position: center 45%;
 }
-/* Maroon fading to black, as on main: dark enough for the white H1 to pass
-   contrast without relying on a text shadow. */
+/* Maroon fading to black: dark enough for the white H1 to pass contrast
+   without relying on a text shadow. */
 .hero-banner-bg::after {
   content: '';
   position: absolute;
@@ -1390,7 +1388,7 @@ icons, side by side on wide screens and centred on phones.
 
 /* Buttons, on every page (component.button-* in the design tokens): pills in
    the brand green (white on it is 6.9:1), white on the maroon band. White on
-   the theme's orange is 2.08:1, so no button uses orange. Form submit buttons
+   the brand orange is 2.08:1, so no button uses orange. Form submit buttons
    get the same colours in part 1. */
 .entry-content .button {
   display: inline-block;
@@ -1909,25 +1907,6 @@ icons, side by side on wide screens and centred on phones.
   }
 }
 
-/* Mobile Navigation Fix */
-@media only screen and (max-width: 978px) {
-  /* Ensure proper layout for header logo container */
-  
-  /* Force display of mobile menu button on smaller screens */
-  
-  /* Ensure logo image area maintains its layout */
-
-  /* Phones get the logo with its wordmark: with no Book Us button in the
-     header there is room for it beside the menu button. */
-  
-  
-  /* Ensure the mobile menu hamburger lines are visible */
-  
-  /* Hamburger animation when open */
-  
-  /* Initially hide the mobile menu */
-}
-
 /* Promo Bar */
 .promo-bar {
   background-color: var(--color-brand-maroon);
@@ -2255,14 +2234,14 @@ icons, side by side on wide screens and centred on phones.
 
 /* Book Us page (#178): each offer reads the same way at every width, in one
    centred column (.offer-row, under Page layout): heading, framed media (the
-   theme's .youtube-embed and .img-border-* frames) with its caption, then the
-   copy, the practical details and the closing line. Two columns on desktop left
-   a hole wherever copy and media differed in height (PR #201). */
+   .youtube-embed and .img-border-* frames) with its caption, then the copy,
+   the practical details and the closing line. Two columns would leave a hole
+   wherever copy and media differ in height. */
 .offer-media {
   margin: 0 0 var(--space-24);
 }
 
-/* Captions read as captions: smaller, italic, centred under the frame, in the theme's label grey. */
+/* Captions read as captions: smaller, italic, centred under the frame, in the body grey. */
 .offer-media figcaption {
   margin-top: var(--space-12);
   padding: 0 var(--space-16);
@@ -2274,7 +2253,7 @@ icons, side by side on wide screens and centred on phones.
 }
 
 /* Practical details: a native disclosure per offer, closed by default, holding
-   the label and value pairs as a small table. Labels in the theme's label grey,
+   the label and value pairs as a small table. Labels in the body grey,
    hairline rules between rows; nothing else. */
 .entry-content .offer-details {
   margin: 0 0 var(--space-32);
@@ -2298,8 +2277,8 @@ icons, side by side on wide screens and centred on phones.
   display: none;
 }
 
-/* The disclosure's own marker does not survive the theme's resets: a plus that
-   becomes a minus says what the row does. Calendar events share it. */
+/* The native marker is hidden (above): a plus that becomes a minus says what
+   the row does. Calendar events share it. */
 .entry-content .songbook-archive summary::after,
 .entry-content .offer-details summary::after,
 .toggle-indicator {
@@ -2544,15 +2523,3 @@ icons, side by side on wide screens and centred on phones.
     line-height: var(--typography-heading-m-line-height);
   }
 }
-
-/* The menu marks the page you're on with an orange underline; on the desktop
-   menu, the link under the pointer or in focus gets the same underline in
-   white (teal on green fails contrast, #256). */
-
-/* Header menu button: a real button, reset to look like the theme's icon */
-
-/* Phone menu: white labels on the brand green (7.4:1; the theme's teal was
-   2.65:1), one large link per line between hairlines. */
-
-/* Narrow desktops: the five nav links need the room, so the social icons
-   (also in the footer) step out of the header until 1180px. */

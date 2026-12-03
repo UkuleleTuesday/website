@@ -1,9 +1,9 @@
 /**
- * Google Calendar API Client
- * Fetches and displays upcoming events from Google Calendar
+ * The Events Calendar: the upcoming events list (homepage) and the next-session
+ * card (homepage and Play-Along Session page), filled from the group's Google
+ * Calendar through the calendar function (netlify/functions/calendar.js).
  */
 
-// Use Netlify function to fetch calendar data (handles API key)
 const CALENDAR_API_URL = '/.netlify/functions/calendar';
 
 // The function returns up to 50 events, so the list can reach well past the
@@ -111,7 +111,7 @@ function describeEventDate(event) {
 }
 
 /**
- * Fetch calendar events from Google Calendar API
+ * The events that have not finished yet, in start order.
  */
 async function fetchCalendarEvents() {
   try {
@@ -127,7 +127,7 @@ async function fetchCalendarEvents() {
     const now = new Date();
     events = events.filter(event => eventEnd(event) > now);
     
-    // Sort events by start time (client-side sorting since we can't use orderBy=startTime without singleEvents=true)
+    // In start order, whatever order the response lists them in.
     events.sort((a, b) => {
       const aStart = a.start.dateTime || a.start.date;
       const bStart = b.start.dateTime || b.start.date;
@@ -553,7 +553,6 @@ function sanitizeHtml(html) {
 async function initCalendar(containerId) {
   const container = document.getElementById(containerId);
 
-  // Show loading state
   if (container) {
     container.innerHTML = '<p class="loading-events">Loading upcoming events...</p>';
   }
@@ -576,7 +575,6 @@ async function initCalendar(containerId) {
   }
 }
 
-// Auto-initialize when DOM is ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     initCalendar('upcoming-events-list');

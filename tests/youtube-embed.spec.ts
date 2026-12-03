@@ -3,7 +3,7 @@ import { blockOtherOrigins } from './utils/network';
 
 /**
  * YouTube embeds (issue #125): the Book Us and Play-Along Session videos are
- * lite-youtube-embed players rendered by the youtube_video macro, which load nothing from YouTube
+ * lite-youtube-embed players (src/components/YouTube.astro), which load nothing from YouTube
  * until the visitor presses play, and every player that does get created uses
  * the privacy-enhanced youtube-nocookie.com domain.
  */

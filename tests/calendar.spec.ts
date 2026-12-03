@@ -26,8 +26,7 @@ function setupFetchMock(): { getCapturedUrl: () => string | undefined, restore: 
   };
 }
 
-// Tests verify actual runtime behavior of the Netlify calendar function
-// rather than just checking for text in source files
+// The calendar function itself, called with fetch mocked out.
 test.describe('Calendar Netlify Function Tests', () => {
   const MODULE_PATH = '../netlify/functions/calendar.js';
 
@@ -37,7 +36,6 @@ test.describe('Calendar Netlify Function Tests', () => {
   });
 
   test('should return 405 for non-GET requests', async () => {
-    // This tests the actual function behavior without checking source code
     const calendarFunction = require(MODULE_PATH);
     
     const mockEvent = {
@@ -134,7 +132,6 @@ test.describe('Calendar Netlify Function Tests', () => {
   });
 
   test('should not include unnecessary fields in API request', async () => {
-    // This test verifies the optimization - that we're NOT requesting bloat fields
     const fetchMock = setupFetchMock();
 
     try {
@@ -149,7 +146,7 @@ test.describe('Calendar Netlify Function Tests', () => {
         const url = new URL(capturedUrl);
         const fieldsParam = url.searchParams.get('fields') || '';
         
-        // Verify the bloat fields that were in the original 15KB payload are NOT included
+        // Event fields the page doesn't use
         expect(fieldsParam).not.toContain('etag');
         expect(fieldsParam).not.toContain('htmlLink');
         expect(fieldsParam).not.toContain('created');

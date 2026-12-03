@@ -38,7 +38,7 @@ export const latestSchema = z.object({
   generated_at: z.string().optional(),
   title: z.string().optional(),
   subject: z.string().optional(),
-  // A latest.json from before the visibility field is treated as unlisted.
+  // An edition without one is unlisted.
   visibility: z.enum(['public', 'unlisted']).optional(),
   pinned: z.boolean().optional(),
   featured_until: isoDate.nullish(),

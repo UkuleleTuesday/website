@@ -15,8 +15,9 @@ export default defineConfig({
     // Songbook covers are resized at build time from the songbooks bucket.
     domains: ['storage.googleapis.com'],
   },
-  // Self-hosted with metric-matched fallbacks, instead of the two-step Google
-  // Fonts load. The weights are the ones site.css uses.
+  // Downloaded from Google Fonts at build time and served from our own origin,
+  // with metric-matched fallbacks so the swap doesn't shift the page. The
+  // weights are the ones site.css uses.
   fonts: [
     {
       provider: fontProviders.google(),

@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         throw new Error(json.error || 'An unknown error occurred.');
       }
       
-      // On success, show link and then attempt redirect as a fallback
+      // Go to the invite, with the link left on the page in case the redirect doesn't happen.
       form.style.display = 'none';
       resultDiv.innerHTML = `🎉 Success! If you are not redirected automatically, <a href="${json.link}" target="_blank" rel="noopener noreferrer">click here to join the WhatsApp group</a>.`;
       

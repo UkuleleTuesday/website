@@ -1,17 +1,16 @@
+/**
+ * /donate, /donate-qr and /support-us (netlify.toml): a 302 to Buy Me a Coffee
+ * that keeps the visitor's UTM parameters, or tags the visit by the path it came
+ * through, and records it as a "Donate link opened" Mixpanel event.
+ */
 export default async (request, context) => {
-  // This edge function handles /donate, /donate-qr, and /support-us redirects
-  // Access environment variables in Edge Functions
   const bmcUrl = Deno.env.get('BMC_URL') || 'https://buymeacoffee.com/ukuleletuesday';
   const defaultUtms = Deno.env.get('BMC_DEFAULT_UTMS') || 'utm_source=screen&utm_medium=qr&utm_campaign=donate';
-  
-  // Extract UTM parameters from the request URL
+
   const url = new URL(request.url);
-  
-  // Log function invocation
   console.log(`[donate] Function invoked for URL: ${url.href}`);
   const utmParams = new URLSearchParams();
-  
-  // Check if there are any incoming UTM parameters
+
   let hasIncomingUtms = false;
   const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
   
@@ -22,17 +21,15 @@ export default async (request, context) => {
     }
   }
   
-  // If no incoming UTMs, use path-based defaults
+  // Without UTMs of its own, the path says where the visit came from: the QR
+  // code, the site menu, or the address typed in.
   if (!hasIncomingUtms) {
     let pathBasedUtms;
     if (url.pathname === '/donate-qr') {
-      // QR code scanning source
       pathBasedUtms = 'utm_source=qr_code&utm_medium=qr&utm_campaign=donate';
     } else if (url.pathname === '/support-us') {
-      // Website menu navigation source
       pathBasedUtms = 'utm_source=menu&utm_medium=website&utm_campaign=donate';
     } else {
-      // Direct URL typing source (for /donate)
       pathBasedUtms = 'utm_source=direct&utm_medium=typed&utm_campaign=donate';
     }
     
@@ -44,16 +41,16 @@ export default async (request, context) => {
   } else {
     console.log(`[donate] Using incoming UTM parameters: ${utmParams.toString()}`);
   }
-  
-  // Build the final redirect URL
+
   const redirectUrl = new URL(bmcUrl);
   for (const [key, value] of utmParams) {
     redirectUrl.searchParams.set(key, value);
   }
   
   console.log(`[donate] Final redirect URL: ${redirectUrl.href}`);
-  
-  // Send Mixpanel event to EU endpoint
+
+  // Sent from here, to Mixpanel's EU import API: the visitor goes straight on to
+  // Buy Me a Coffee, so no page of ours could send it.
   const mixpanelToken = '04eaf7b10f676ae6014416d3bb1486ec';
   const mixpanelEvent = {
     event: 'Donate link opened',
@@ -72,10 +69,9 @@ export default async (request, context) => {
       url: url.href,
     }
   };
-  
-  // Send to Mixpanel Import API (EU endpoint)
+
   try {
-    // Create Basic Auth header with token as username and empty password
+    // The import API takes the project token as the Basic Auth username.
     const authHeader = 'Basic ' + btoa(mixpanelToken + ':');
     
     const mixpanelResponse = await fetch('https://api-eu.mixpanel.com/import?strict=1', {
@@ -86,19 +82,17 @@ export default async (request, context) => {
       },
       body: JSON.stringify([mixpanelEvent]),
     });
-    
-    // Log response for debugging (optional - will appear in Netlify function logs)
+
     if (!mixpanelResponse.ok) {
       console.warn(`[donate] Mixpanel import failed: ${mixpanelResponse.status} ${await mixpanelResponse.text()}`);
     } else {
       console.log(`[donate] Mixpanel event sent successfully: ${mixpanelEvent.event}`);
     }
   } catch (error) {
+    // A failed event never stops the redirect.
     console.error(`[donate] Error sending Mixpanel event: ${error.message}`);
-    // Continue with redirect even if Mixpanel fails
   }
-  
-  // Return 302 redirect to BuyMeACoffee
+
   console.log(`[donate] Redirecting to: ${redirectUrl.href}`);
   return Response.redirect(redirectUrl.toString(), 302);
 };
