@@ -57,7 +57,7 @@ pnpm dev        # dev server with hot reload on http://localhost:4321
 - `src/layouts/Base.astro` is the page shell; `src/components/` holds the shared parts (header, footer, banner, offer rows, contact form…).
 - `src/styles/` holds `site.css` and the generated `tokens.css`; `src/scripts/` the browser scripts, in TypeScript (`globals.d.ts` declares the globals they use, such as `window.mixpanel`). Astro bundles and minifies both, with a content hash in each file name.
 - `src/assets/images/` holds the photos the pages show. Astro resizes them into AVIF, WebP and JPEG at build time; see [Images](#images).
-- Files in `static/` are copied to `dist/` as they are: `_redirects`, the Code of Conduct PDF, the sharing images and favicon, and `js/mixpanel.js`.
+- Files in `static/` are copied to `dist/` as they are: `_redirects`, the Code of Conduct PDF, and the sharing images and favicon.
 
 The fonts (Poppins, Quicksand, Pattaya) are downloaded from Google Fonts at build time and self-hosted, with metric-matched fallbacks (`fonts` in `astro.config.ts`). Astro caches them, and the resized images, in `node_modules/.astro/`, so a rebuild takes seconds; a first build takes about a minute.
 
@@ -129,14 +129,16 @@ SONGBOOKS_SOURCE=false pnpm build
 
 #### Analytics (Mixpanel)
 
-Mixpanel is only included in production builds (`ENABLE_ANALYTICS=true`, set by CI for deploys from `main`). It is the standard integration: Mixpanel's loader snippet in `static/js/mixpanel.js` (an unmodified copy of `mixpanel-browser/dist/mixpanel-jslib-snippet.min.js`) followed by `mixpanel.init(...)` with the project token and options, plus the two proxy settings Mixpanel documents, so the browser never talks to Mixpanel's own domains (tracking protection and ad blockers block them, which logged a CORS error on every page, see [#125](https://github.com/UkuleleTuesday/website/issues/125)):
+Mixpanel is only included in production builds (`ENABLE_ANALYTICS=true`, set by CI for deploys from `main`). It is the standard integration: `src/scripts/mixpanel.ts` bundles Mixpanel's loader snippet, unmodified, from the pinned `mixpanel-browser` package (`dist/mixpanel-jslib-snippet.min.js`), followed by `mixpanel.init(...)` with the project token and options, plus the two proxy settings Mixpanel documents, so the browser never talks to Mixpanel's own domains (tracking protection and ad blockers block them, which logged a CORS error on every page, see [#125](https://github.com/UkuleleTuesday/website/issues/125)):
 
-- `MIXPANEL_CUSTOM_LIB_URL = '/mp-lib/mixpanel-2-latest.min.js'`: the SDK is fetched from our origin; `netlify.toml` proxies `/mp-lib/*` to `https://cdn.mxpnl.com/libs/`.
+- `MIXPANEL_CUSTOM_LIB_URL = '/mp-lib/mixpanel-2-latest.min.js'` (in `src/scripts/mixpanel-lib-url.ts`, which `mixpanel.ts` imports before the snippet, as the snippet reads it as soon as it runs): the SDK is fetched from our origin; `netlify.toml` proxies `/mp-lib/*` to `https://cdn.mxpnl.com/libs/`.
 - `api_host: '/mp'`: events are sent to our origin; `netlify.toml` proxies `/mp/*` to Mixpanel's EU ingestion API (`https://api-eu.mixpanel.com`).
 
 The init also sets `disable_persistence: true`, on purpose: Mixpanel then stores nothing on the visitor's device, so the site needs no cookie consent banner. The cost is that it cannot follow a visitor from one page to the next: page views and clicks are counted, but there are no sessions, journeys or funnels.
 
-Neither proxy exists on the local static server, so `tests/analytics.spec.ts` and `tests/console-errors.spec.ts` stub them and serve the SDK from the `mixpanel-browser` dev dependency (its only use). To upgrade the snippet, copy `node_modules/mixpanel-browser/dist/mixpanel-jslib-snippet.min.js` over the snippet part of `static/js/mixpanel.js`.
+Astro minifies the script and, as it is under 4 KB, inlines it in each page's `<head>` as a module script, so it costs no extra request; a build without analytics has no Mixpanel code at all.
+
+Neither proxy exists on the local static server, so `tests/analytics.spec.ts` and `tests/console-errors.spec.ts` stub them and serve the SDK from the `mixpanel-browser` package. As pull request builds leave Mixpanel out, `tests/analytics.spec.ts` bundles `src/scripts/mixpanel.ts` with esbuild and adds it to the page itself. To upgrade the snippet and the SDK the tests use, bump `mixpanel-browser` in `package.json`.
 
 #### YouTube embeds
 
@@ -164,7 +166,7 @@ Every pull request that affects an important page runs [Lighthouse CI](https://g
 
 **Which pages are audited:** the important pages are `/`, `/tuesday-session/`, `/songbook/` and `/book-us/`, which serve the top tasks. The `lighthouse` job compares the PR with its base branch and picks the pages:
 
-- A shared file (`src/layouts/`, `src/components/`, `src/styles/`, `src/lib/`, `src/data/`, `src/vendor/`, `src/scripts/mobile-menu.ts`, `static/js/mixpanel.js`, `astro.config.ts`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
+- A shared file (`src/layouts/`, `src/components/`, `src/styles/`, `src/lib/`, `src/data/`, `src/vendor/`, `src/scripts/mobile-menu.ts`, the Mixpanel scripts in `src/scripts/`, `astro.config.ts`, `package.json`, `pnpm-lock.yaml`, `.lighthouserc.json`, `.github/workflows/ci.yml`) audits all important pages.
 - A page's own file (`src/pages/<page>/index.astro`, `src/pages/index.astro`) audits that page, if it is important.
 - A script or image under `src/scripts/` or `src/assets/` audits the important pages whose source names it.
 - Any other file under `static/` audits the important pages whose built HTML refers to it.
