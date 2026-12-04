@@ -1,6 +1,8 @@
 // The site's build (README, Building the Site). Files in static/ are served
 // as they are; everything else is built from src/ into dist/.
+import sitemap from '@astrojs/sitemap';
 import { defineConfig, envField, fontProviders } from 'astro/config';
+import { pages, type PageMeta } from './src/data/pages';
 import songbookRedirects from './src/integrations/songbook-redirects';
 
 export default defineConfig({
@@ -61,5 +63,17 @@ export default defineConfig({
       fallbacks: ['sans-serif'],
     },
   ],
-  integrations: [songbookRedirects()],
+  integrations: [
+    songbookRedirects(),
+    // /sitemap-index.xml and /sitemap-0.xml, which robots.txt advertises
+    // (src/pages/robots.txt.ts). Every page is listed; its lastmod is the
+    // `modified` date in src/data/pages.ts.
+    sitemap({
+      namespaces: { news: false, xhtml: false, image: false, video: false },
+      serialize(item) {
+        const meta = pages[new URL(item.url).pathname as keyof typeof pages] as PageMeta | undefined;
+        return meta?.modified ? { ...item, lastmod: meta.modified } : item;
+      },
+    }),
+  ],
 });
