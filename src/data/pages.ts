@@ -1,7 +1,8 @@
 /**
  * Every page's head metadata, by URL path: the layout reads it (title,
  * description, Open Graph and Twitter tags) and so does the sitemap
- * (src/pages/sitemaps/). A page that isn't listed here fails `astro check`.
+ * (@astrojs/sitemap in astro.config.ts). A page that isn't listed here fails
+ * `astro check`.
  */
 
 export interface PageMeta {
