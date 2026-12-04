@@ -83,7 +83,9 @@ const speculationRules = {
     <slot name="head" />
     {
       analyticsEnabled && (
-        <script is:inline defer src="/js/mixpanel.js" />
+        <script>
+          import '../scripts/mixpanel.ts';
+        </script>
       )
     }
   </head>
