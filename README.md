@@ -51,12 +51,13 @@ pnpm check      # type-checks the pages, components, TypeScript and browser scri
 pnpm dev        # dev server with hot reload on http://localhost:4321
 ```
 
-- `src/pages/` holds one `.astro` file per page; its path is the page's URL (`src/pages/book-us/index.astro` is `/book-us/`). `src/pages/sitemaps/` generates the sitemaps.
-- `src/data/pages.ts` holds every page's title, description, sharing image and last-modified date. The layout and the sitemaps read it, and `pnpm check` fails for a page that isn't listed.
+- `src/pages/` holds one `.astro` file per page; its path is the page's URL (`src/pages/book-us/index.astro` is `/book-us/`). `src/pages/robots.txt.ts` writes `robots.txt`, pointing at the sitemap.
+- `src/data/pages.ts` holds every page's title, description, sharing image and last-modified date. The layout reads it, and `pnpm check` fails for a page that isn't listed.
+- The sitemap, `/sitemap-index.xml` and `/sitemap-0.xml`, is written by [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) (`astro.config.ts`). It lists every page, with its `lastmod` from the `modified` date in `src/data/pages.ts`. `_redirects` sends the sitemaps' earlier `/sitemaps/…` addresses to the new ones.
 - `src/layouts/Base.astro` is the page shell; `src/components/` holds the shared parts (header, footer, banner, offer rows, contact form…).
 - `src/styles/` holds `site.css` and the generated `tokens.css`; `src/scripts/` the browser scripts, in TypeScript (`globals.d.ts` declares the globals they use, such as `window.mixpanel`). Astro bundles and minifies both, with a content hash in each file name.
 - `src/assets/images/` holds the photos the pages show. Astro resizes them into AVIF, WebP and JPEG at build time; see [Images](#images).
-- Files in `static/` are copied to `dist/` as they are: `_redirects`, `robots.txt`, the Code of Conduct PDF, and the sharing images and favicon.
+- Files in `static/` are copied to `dist/` as they are: `_redirects`, the Code of Conduct PDF, and the sharing images and favicon.
 
 The fonts (Poppins, Quicksand, Pattaya) are downloaded from Google Fonts at build time and self-hosted, with metric-matched fallbacks (`fonts` in `astro.config.ts`). Astro caches them, and the resized images, in `node_modules/.astro/`, so a rebuild takes seconds; a first build takes about a minute.
 
