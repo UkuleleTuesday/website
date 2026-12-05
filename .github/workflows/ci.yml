@@ -63,7 +63,7 @@ jobs:
             astro-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - name: Build static site
         env:
-          ENABLE_ANALYTICS: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+          ENABLE_ANALYTICS: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
         run: pnpm build
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
