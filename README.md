@@ -78,10 +78,12 @@ Frame each cut for where the page shows it:
 - **Portrait (phones):** the video fills the phone's width and the top 512 px of the hero, cropped from the top. Only about the top quarter of the frame is clear, above the copy, so keep the faces there. The pause button sits in the top-right corner.
 - **Landscape (tablets and desktop):** on desktop the video fills the hero, darkened behind the copy (the left 40%) and behind the facts (along the bottom), and wide screens lose about the top and bottom 15%. Keep the faces between about 68% and 88% across, in the upper half. Tablets show the top 512 px, cropped at the sides around the point three quarters across.
 
+The landscape cut has more than twice the pixels, so it is compressed harder (`-crf 31` and `-crf 44`), which keeps it under 5 MB with no visible loss behind the gradient:
+
 ```bash
-cut=landscape   # or portrait
-ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart static/assets/videos/ukulele-tuesday-night-$cut.mp4
-ffmpeg -i clip.mp4 -an -c:v libsvtav1 -preset 6 -crf 40 -pix_fmt yuv420p static/assets/videos/ukulele-tuesday-night-$cut.webm
+cut=portrait; h264=28; av1=40   # the landscape cut: cut=landscape; h264=31; av1=44
+ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf $h264 -pix_fmt yuv420p -movflags +faststart static/assets/videos/ukulele-tuesday-night-$cut.mp4
+ffmpeg -i clip.mp4 -an -c:v libsvtav1 -preset 6 -crf $av1 -pix_fmt yuv420p static/assets/videos/ukulele-tuesday-night-$cut.webm
 ffmpeg -ss 0.4 -i clip.mp4 -frames:v 1 -q:v 2 src/assets/images/home-hero-poster-$cut.jpg   # a sharp frame for the still
 ```
 
