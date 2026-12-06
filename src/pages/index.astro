@@ -51,7 +51,8 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
                     <dd>City centre</dd>
                   </div>
                 </dl>
-                <div class="next-event next-session" data-next-session data-next-session-venue-link>
+                <div class="next-event next-session" data-next-session>
+                  <template data-next-session-pin><Icon name="map-pin" /></template>
                   <strong class="next-event-headline">Every Tuesday from 8pm</strong>
                   <span class="next-event-detail">Central Dublin · Free · All levels welcome</span>
                   <a class="next-event-link" data-next-session-fallback href="/whatsapp/">This week’s venue is on WhatsApp</a>

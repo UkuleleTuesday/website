@@ -2391,7 +2391,7 @@ icons, side by side on wide screens and centred on phones.
 }
 
 /* Next session card: filled from the calendar by src/scripts/calendar.ts. A bold
-   headline with the date and time, a detail line with where, and a link to
+   headline with the date and time, and a detail line whose venue name links to
    directions. The card keeps the design system's tint for live calendar facts:
    orange-tint normally, maroon-tint when there is no session this Tuesday. */
 .next-event {
@@ -2427,9 +2427,14 @@ icons, side by side on wide screens and centred on phones.
 .next-event-link[hidden] {
   display: none;
 }
-/* On the homepage the venue's name in the detail line is the directions link. */
+/* The venue's name in the detail line is the directions link, after a map pin
+   that sits outside the underline. */
 .next-event-venue {
   font-weight: var(--font-weight-semibold);
+}
+.next-event-venue .icon {
+  margin-right: var(--space-4);
+  vertical-align: -0.125em;
 }
 .next-session {
   border-left-color: var(--color-brand-orange);

@@ -110,6 +110,7 @@ test.describe('Next session on the homepage', () => {
     await expect(card(page).locator('.next-event-detail')).toHaveText("Upstairs at The Stag's Head · Free · All levels welcome");
     const link = card(page).getByRole('link', { name: "Directions to The Stag's Head" });
     await expect(link).toHaveText("The Stag's Head");
+    await expect(link.locator('svg.icon')).toHaveCount(1);
     await expect(link).toHaveAttribute(
       'href',
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STAGS_HEAD)}`,
@@ -307,6 +308,8 @@ test.describe('Next session without a location, and on the Play-Along Session pa
     ]);
     const slot = page.locator('[data-next-session]');
     await expect(slot.locator('.next-event-headline')).toHaveText('Tonight from 8pm');
-    await expect(slot.locator('[data-next-session-directions]')).toHaveText('Directions to The Wild Duck Dublin');
+    await expect(slot.locator('.next-event-detail')).toHaveText('The Wild Duck Dublin · Free · All levels welcome');
+    await expect(slot.getByRole('link', { name: 'Directions to The Wild Duck Dublin' })).toHaveText('The Wild Duck Dublin');
+    await expect(slot.getByRole('link', { name: /^Directions to/ })).toHaveCount(1);
   });
 });

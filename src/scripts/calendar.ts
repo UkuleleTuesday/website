@@ -356,16 +356,10 @@ function renderNextSession(events: CalendarEvent[], now: Date) {
     fillNextEvent(slot, text);
     // The card's colour follows its state: a week off is called out in maroon.
     slot.setAttribute('data-state', next.state);
-    const link = slot.querySelector<HTMLAnchorElement>('[data-next-session-directions]');
     const fallback = slot.querySelector<HTMLElement>('[data-next-session-fallback]');
-    // The homepage's card links the venue's name itself rather than adding a line.
-    if (directions && slot.hasAttribute('data-next-session-venue-link') && linkVenue(slot, directions)) {
-      if (fallback) fallback.hidden = true;
-    } else if (link && directions) {
-      link.href = directions.href;
-      link.textContent = directions.label;
-      link.hidden = false;
-      if (fallback) fallback.hidden = true;
+    // The venue's name in the detail line is the directions link: no extra line.
+    if (directions && linkVenue(slot, directions) && fallback) {
+      fallback.hidden = true;
     }
   });
 }
@@ -388,9 +382,9 @@ function directionsLink(event: CalendarEvent) {
 }
 
 /**
- * Turn the venue's name in a card's detail line into its directions link:
- * "The Wild Duck Dublin" in "The Wild Duck Dublin · Free · All levels welcome".
- * Its accessible name says where it goes. False when the line doesn't name the place.
+ * Turn the venue's name in a card's detail line into its directions link, after
+ * a map pin: "The Wild Duck Dublin" in "The Wild Duck Dublin · Free · All levels
+ * welcome". Its accessible name says where it goes. False when the line doesn't name the place.
  */
 function linkVenue(slot: Element, directions: { href: string; label: string; place: string }) {
   const detail = slot.querySelector('.next-event-detail');
@@ -402,9 +396,12 @@ function linkVenue(slot: Element, directions: { href: string; label: string; pla
   const link = document.createElement('a');
   link.className = 'next-event-venue';
   link.href = directions.href;
-  link.textContent = directions.place;
   link.setAttribute('aria-label', directions.label);
   link.setAttribute('data-next-session-venue', '');
+  // The card carries its map pin in a <template>, rendered at build time.
+  const pin = slot.querySelector<HTMLTemplateElement>('template[data-next-session-pin]');
+  if (pin) link.append(pin.content.cloneNode(true));
+  link.append(directions.place);
   detail.replaceChildren(text.slice(0, at), link, text.slice(at + directions.place.length));
   return true;
 }
