@@ -759,10 +759,10 @@
     },
     "hero-video": {
       "$value": {
-        "value": 320,
+        "value": 600,
         "unit": "px"
       },
-      "$description": "Width of the homepage hero's portrait video, inside its frame, at 768px and wider."
+      "$description": "Max width of the homepage hero's video panel, which otherwise takes 42% of the window, above 978px."
     },
     "session-card-min-height": {
       "$value": {
