@@ -76,7 +76,7 @@ The homepage hero's video is not processed by Astro. It is served as it is from 
 ```bash
 ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart static/assets/videos/ukulele-tuesday-night.mp4
 ffmpeg -i clip.mp4 -an -c:v libsvtav1 -preset 6 -crf 40 -pix_fmt yuv420p static/assets/videos/ukulele-tuesday-night.webm
-ffmpeg -ss 17.6 -i clip.mp4 -frames:v 1 -q:v 2 src/assets/images/home-hero-poster.jpg   # a sharp frame for the still
+ffmpeg -ss 2.4 -i clip.mp4 -frames:v 1 -q:v 2 src/assets/images/home-hero-poster.jpg   # a sharp frame for the still
 ```
 
 ### Configuration
