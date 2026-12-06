@@ -319,13 +319,13 @@ function describeNextSession(next: NextSession) {
       const until = next.event.end && next.event.end.dateTime ? ` until ${formatClockTime(eventEnd(next.event))}` : '';
       return {
         headline: `On now${until}`,
-        detail: joinDetail(venue, 'Free', 'Come on up')
+        detail: joinDetail(venue, 'Come on up')
       };
     }
     case 'tonight':
       return {
         headline: `Tonight from ${time}`,
-        detail: joinDetail(venue, 'Free', 'All levels welcome')
+        detail: venue
       };
     case 'skipped':
       return {
@@ -335,7 +335,7 @@ function describeNextSession(next: NextSession) {
     default:
       return {
         headline: `Next session: ${formatDay(start, 'long')}, ${time}`,
-        detail: joinDetail(venue, 'Free', 'All levels welcome')
+        detail: venue
       };
   }
 }

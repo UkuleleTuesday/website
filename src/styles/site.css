@@ -2427,6 +2427,10 @@ icons, side by side on wide screens and centred on phones.
 .next-event-link[hidden] {
   display: none;
 }
+/* A session with no location has no detail line. */
+.next-event-detail:empty {
+  display: none;
+}
 /* The venue's name in the detail line is the directions link, after a map pin
    that sits outside the underline. */
 .next-event-venue {

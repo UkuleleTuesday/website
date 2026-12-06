@@ -272,7 +272,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 
 - **Literal where the visitor decides, playful where they read.** H1s, page titles, menu labels, buttons and meta descriptions use the words people search for: "Dublin’s free weekly ukulele play-along", "Book Us", "Open the songbook". Save the voice for body copy: "Play, sing, or just soak up the chaos", "if your dog ate your ukulele", "the same craic".
 - **We and you.** "We" is the group; "you" is the visitor. Warm, direct, a little cheeky, never corporate.
-- **Answer the first-timer first.** When, where, is it free, is it on this week, as facts: "Every Tuesday, 8pm to 10:30pm. Free, no tickets, no need to book, all levels welcome." Join facts with a middle dot: "Central Dublin · Free · All levels welcome".
+- **Answer the first-timer first.** When, where, is it free, is it on this week, as facts: "Every Tuesday, 8pm to 10:30pm. Free, no tickets, no need to book, all levels welcome." Join facts with a middle dot: "Free · Weekly · Dublin".
 - **Don't name the venue in fixed copy.** The venue changes (December 2026 is at The Wild Duck). The calendar fills in this week's venue, and the fallback says "Central Dublin" and points to WhatsApp.
 - **Irish/British English** (en-GB): customise, organisers, colour. Typographic apostrophes and quotes (’ “ ”). Times read "8pm" in copy.
 - **Sentence case** for new headings and buttons: "Upcoming sessions and gigs", "Book us for your event", "Help keep Tuesdays free". Buttons start with a verb: "Open the songbook", "Support us", "Join on WhatsApp". The exceptions are "Book Us" and "Support Us" in the menu and footer and the Book Us page title; change those together, so the label matches the page.

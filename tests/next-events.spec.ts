@@ -49,7 +49,7 @@ test.describe('Next session on the homepage', () => {
     await openAt(page, '/', '2026-09-29T09:00:00Z', TUESDAYS.map(session));
     await expect(card(page).locator('.next-event-headline')).toHaveText('Tonight from 8pm');
     await expect(card(page).locator('.next-event-detail')).toHaveText(
-      "Upstairs at The Stag's Head · Free · All levels welcome",
+      "Upstairs at The Stag's Head",
     );
   });
 
@@ -71,7 +71,7 @@ test.describe('Next session on the homepage', () => {
   test('any play-along counts as the next session, wherever it is', async ({ page }) => {
     await openAt(page, '/', '2026-09-30T11:00:00Z', [festivalPlayAlong, ...TUESDAYS.slice(1).map(session)]);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Saturday 3 October, 2pm');
-    await expect(card(page).locator('.next-event-detail')).toHaveText('Festival Field · Free · All levels welcome');
+    await expect(card(page).locator('.next-event-detail')).toHaveText('Festival Field');
   });
 
   test('a Tuesday with no session in the calendar is called out', async ({ page }) => {
@@ -100,14 +100,14 @@ test.describe('Next session on the homepage', () => {
     await page.goto('/');
     await expect(page.locator('.error-events')).toContainText('Sessions run every Tuesday from 8pm');
     await expect(card(page).locator('.next-event-headline')).toHaveText('Every Tuesday from 8pm');
-    await expect(card(page).locator('.next-event-detail')).toHaveText('Central Dublin · Free · All levels welcome');
+    await expect(card(page).locator('.next-event-detail')).toHaveText('Central Dublin');
     await expect(card(page).locator('[data-next-session-venue]')).toHaveCount(0);
     await expect(card(page).locator('[data-next-session-fallback]')).toHaveAttribute('href', '/whatsapp/');
   });
 
   test('the venue\'s name links to its directions', async ({ page }) => {
     await openAt(page, '/', '2026-09-29T09:00:00Z', TUESDAYS.map(session));
-    await expect(card(page).locator('.next-event-detail')).toHaveText("Upstairs at The Stag's Head · Free · All levels welcome");
+    await expect(card(page).locator('.next-event-detail')).toHaveText("Upstairs at The Stag's Head");
     const link = card(page).getByRole('link', { name: "Directions to The Stag's Head" });
     await expect(link).toHaveText("The Stag's Head");
     await expect(link.locator('svg.icon')).toHaveCount(1);
@@ -153,7 +153,7 @@ test.describe('A session away from the usual venue or day', () => {
   test('a session at another venue names that venue', async ({ page }) => {
     await openAt(page, '/', '2026-12-08T09:00:00Z', [at('2026-12-08T20:00:00Z', WILD_DUCK)]);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Tonight from 8pm');
-    await expect(card(page).locator('.next-event-detail')).toHaveText('The Wild Duck Dublin · Free · All levels welcome');
+    await expect(card(page).locator('.next-event-detail')).toHaveText('The Wild Duck Dublin');
   });
 
   test('a session moved to Monday is the next one', async ({ page }) => {
@@ -164,7 +164,7 @@ test.describe('A session away from the usual venue or day', () => {
     await openAt(page, '/', '2026-11-29T11:00:00Z', items);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Monday 30 November, 8pm');
     await expect(card(page).locator('.next-event-detail')).toHaveText(
-      "Upstairs at The Stag's Head · Free · All levels welcome",
+      "Upstairs at The Stag's Head",
     );
   });
 
@@ -308,7 +308,7 @@ test.describe('Next session without a location, and on the Play-Along Session pa
     ]);
     const slot = page.locator('[data-next-session]');
     await expect(slot.locator('.next-event-headline')).toHaveText('Tonight from 8pm');
-    await expect(slot.locator('.next-event-detail')).toHaveText('The Wild Duck Dublin · Free · All levels welcome');
+    await expect(slot.locator('.next-event-detail')).toHaveText('The Wild Duck Dublin');
     await expect(slot.getByRole('link', { name: 'Directions to The Wild Duck Dublin' })).toHaveText('The Wild Duck Dublin');
     await expect(slot.getByRole('link', { name: /^Directions to/ })).toHaveCount(1);
   });
