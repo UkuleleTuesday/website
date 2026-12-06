@@ -1685,9 +1685,9 @@ icons, side by side on wide screens and centred on phones.
     display: block;
     padding: calc(2 * var(--space-128)) var(--space-40) var(--space-32);
   }
-  /* The video's area stops 512px down, cropped a little above its middle, so the
-     clip's faces land in the clear top rather than under the copy; the ground
-     carries on below it. */
+  /* The video's area stops 512px down, cropped from its top: the clip keeps its
+     action in the upper part of the frame, so the faces land in the clear top
+     rather than under the copy; the ground carries on below it. */
   .home-hero-media {
     position: absolute;
     top: 0;
@@ -1707,7 +1707,7 @@ icons, side by side on wide screens and centred on phones.
     inset: 0;
     height: 100%;
     aspect-ratio: auto;
-    object-position: center 40%;
+    object-position: center top;
   }
   .home-hero-frame::after {
     content: '';
