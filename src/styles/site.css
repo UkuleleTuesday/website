@@ -1349,8 +1349,7 @@ icons, side by side on wide screens and centred on phones.
   /* Where the photo is cropped from; PageBanner's focus prop sets it. */
   --banner-focus: center 30%;
 }
-/* The homepage panel and the Play-Along Session card overlap the banner's foot. */
-.hero-banner-home,
+/* The Play-Along Session card and the Songbook panel overlap the banner's foot. */
 .hero-banner-session,
 .hero-banner-overlap {
   margin-bottom: 0;
@@ -1382,7 +1381,6 @@ icons, side by side on wide screens and centred on phones.
   padding: var(--space-64) var(--space-20);
   text-align: center;
 }
-.hero-banner-home .hero-banner-content,
 .hero-banner-session .hero-banner-content,
 .hero-banner-overlap .hero-banner-content {
   padding: var(--space-80) var(--space-20) var(--space-128);
@@ -1464,50 +1462,229 @@ icons, side by side on wide screens and centred on phones.
   outline-color: var(--color-role-focus-on-color);
 }
 
-/* Homepage (#234). Under the page banner, a white panel overlaps it and groups
-   this week's session, the two main buttons and the first-timer's facts. Below
-   it, sections share one 900px column and one header style (an H2 over a
-   hairline), and the page ends in the maroon band. */
-.home-session {
-  position: relative;
-  z-index: 2;
-  box-sizing: border-box;
-  max-width: var(--size-session-panel);
-  margin: calc(-1 * var(--space-80)) auto 0;
-  padding: 0 var(--space-20);
+/* Homepage. The hero is the first screen: on a deep green ground, the H1, the
+   first-timer's facts, this week's session and the two main buttons, beside a
+   framed portrait video of a Tuesday night. On phones the video fills the top
+   of the hero and fades into the ground under the H1. Below it, sections share
+   one 900px column and one header style (an H2 over a hairline), and the page
+   ends in the maroon band. */
+.home-hero {
+  background-color: var(--color-surface-hero);
+  color: var(--color-ink-on-color);
 }
-.home-session-panel {
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--size-hero-video);
+  gap: var(--space-64);
+  align-items: center;
+  box-sizing: border-box;
+  max-width: var(--size-container);
+  margin: 0 auto;
+  padding: var(--space-64) var(--space-40);
+}
+.home-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  min-width: 0;
+}
+.entry-content .home-hero-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--color-ink-on-color);
+}
+.home-hero-title-lead {
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+}
+.home-hero-title-main {
+  color: var(--color-brand-orange);
+  font-family: var(--typography-display-font-family);
+  font-size: var(--typography-display-font-size);
+  font-weight: var(--typography-display-font-weight);
+  line-height: var(--typography-display-line-height);
+}
+/* The facts as a scoreboard: three short words in orange, each over a line. */
+.entry-content .home-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  align-self: stretch;
+  margin: 0;
+  padding-top: var(--space-24);
+  border-top: var(--border-hairline) solid var(--color-line-on-color);
+}
+.home-hero-facts div {
+  min-width: 0;
+}
+.entry-content .home-hero-facts dt {
+  margin: 0;
+  color: var(--color-brand-orange);
+  font-family: var(--typography-heading-xl-font-family);
+  font-size: var(--typography-heading-xl-font-size);
+  font-weight: var(--typography-heading-xl-font-weight);
+  line-height: var(--typography-heading-xl-line-height);
+  text-transform: uppercase;
+}
+.entry-content .home-hero-facts dd {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-on-color);
+  font-size: var(--typography-small-font-size);
+  line-height: var(--typography-small-line-height);
+}
+.home-hero .next-event {
+  align-self: stretch;
+  margin: 0;
+}
+.home-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-24) var(--space-40);
-  padding: var(--space-32) var(--space-32);
-  border-radius: var(--radius-large);
-  background-color: var(--color-surface-page);
-  box-shadow: var(--shadow-raised);
+  gap: var(--space-12) var(--space-16);
 }
-.home-session .next-event {
-  flex: 1 1 380px;
-  min-width: 0;
-  min-height: 0;
+.entry-content .home-hero .button:focus-visible {
+  outline-color: var(--color-role-focus-on-color);
+}
+.entry-content .home-hero-note {
+  max-width: var(--size-lead);
   margin: 0;
+  color: var(--color-ink-on-color);
 }
-.home-session-actions {
+/* A text link on the deep green: white, with the orange underline turning white on hover. */
+.entry-content .home-hero-note a,
+.entry-content .home-hero-note a:hover {
+  color: var(--color-ink-on-color);
+}
+.entry-content .home-hero-note a:hover {
+  text-decoration-color: var(--color-ink-on-color);
+}
+.entry-content .home-hero-note a:focus-visible {
+  outline: var(--border-thin) solid var(--color-role-focus-on-color);
+  outline-offset: 2px;
+}
+.home-hero-media {
   display: flex;
-  flex: 0 1 300px;
   flex-direction: column;
   gap: var(--space-12);
-}
-.entry-content .home-session-summary {
-  flex: 1 1 100%;
   margin: 0;
-  padding-top: var(--space-20);
-  border-top: var(--border-hairline) solid var(--color-line-hairline);
-  font-size: var(--typography-body-font-size);
-  line-height: var(--typography-body-line-height);
 }
-.home-session-summary strong {
-  color: var(--color-ink-heading);
+.home-hero-frame {
+  overflow: hidden;
+  border: var(--border-frame) solid var(--color-brand-orange);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-hero);
+  line-height: 0;
+}
+.home-hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.home-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-size: var(--typography-small-font-size);
+  font-style: italic;
+  line-height: var(--typography-small-line-height);
+}
+/* Pause and play: a small pill in the hero's ground, 44px tall to tap. */
+.home-hero-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: var(--space-8) var(--space-16);
+  border: var(--border-thin) solid var(--color-ink-on-color);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-hero);
+  color: var(--color-ink-on-color);
+  font-family: var(--typography-label-s-font-family);
+  font-size: var(--typography-label-s-font-size);
+  font-style: normal;
+  font-weight: var(--typography-label-s-font-weight);
+  line-height: var(--typography-label-s-line-height);
+  cursor: pointer;
+  transition: background-color var(--transition-quick), color var(--transition-quick);
+}
+.home-hero-toggle[hidden] {
+  display: none;
+}
+.home-hero-toggle:hover {
+  background-color: var(--color-surface-page);
+  color: var(--color-surface-hero);
+}
+.home-hero-toggle:focus-visible {
+  outline: var(--border-thin) solid var(--color-role-focus-on-color);
+  outline-offset: 2px;
+}
+@media (max-width: 1080px) {
+  .home-hero-inner {
+    gap: var(--space-40);
+  }
+  .home-hero-title-main {
+    font-size: var(--typography-display-tablet-font-size);
+    line-height: var(--typography-display-tablet-line-height);
+  }
+  .entry-content .home-hero-facts dt {
+    font-size: var(--typography-heading-l-font-size);
+    line-height: var(--typography-heading-l-line-height);
+  }
+}
+/* With the phone header, the video moves above the copy, full width, cropped
+   from the middle of the portrait clip, and fades into the ground under the
+   H1. The pause button sits on it, top right. */
+@media (max-width: 978px) {
+  .home-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 0 var(--space-48);
+  }
+  .home-hero-media {
+    position: relative;
+    order: -1;
+  }
+  .home-hero-frame {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border: 0;
+    border-radius: 0;
+  }
+  .home-hero-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 40%, var(--color-surface-hero));
+  }
+  .home-hero-video {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: center 30%;
+  }
+  .home-hero-caption {
+    position: absolute;
+    top: var(--space-12);
+    right: var(--space-12);
+    z-index: 2;
+  }
+  .home-hero-caption-text {
+    display: none;
+  }
+  .home-hero-copy {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--size-home-column);
+    margin: calc(-1 * var(--space-64)) auto 0;
+    padding: 0 var(--space-40);
+  }
 }
 
 .home-section {
@@ -1632,14 +1809,12 @@ icons, side by side on wide screens and centred on phones.
   .hero-banner {
     margin-bottom: var(--space-32);
   }
-  .hero-banner-home,
   .hero-banner-session {
     margin-bottom: 0;
   }
   .hero-banner-content {
     padding: var(--space-40) var(--space-16);
   }
-  .hero-banner-home .hero-banner-content,
   .hero-banner-session .hero-banner-content,
   .hero-banner-overlap .hero-banner-content {
     padding: var(--space-32) var(--space-16) var(--space-80);
@@ -1648,24 +1823,32 @@ icons, side by side on wide screens and centred on phones.
     font-size: var(--typography-display-phone-font-size);
     line-height: var(--typography-display-phone-line-height);
   }
-  .home-session {
-    margin-top: calc(-1 * var(--space-48));
-    padding: 0;
+  .home-hero-frame {
+    aspect-ratio: 1 / 1;
   }
-  .home-session-panel {
-    gap: var(--space-16);
-    padding: var(--space-20);
+  .home-hero-copy {
+    gap: var(--space-20);
+    padding: 0 var(--space-16);
   }
-  .home-session .next-event,
-  .home-session-actions {
-    flex: 1 1 100%;
+  .home-hero-title-lead {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
   }
-  /* On a phone the facts come first, then this week's card and the buttons */
-  .entry-content .home-session-summary {
-    order: -1;
-    padding: 0 0 var(--space-16);
-    border-top: 0;
-    border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+  .home-hero-title-main {
+    font-size: var(--typography-display-phone-font-size);
+    line-height: var(--typography-display-phone-line-height);
+  }
+  .entry-content .home-hero-facts {
+    gap: var(--space-12);
+    padding-top: var(--space-16);
+  }
+  .entry-content .home-hero-facts dt {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
+  }
+  .home-hero-actions {
+    flex-direction: column;
+    align-self: stretch;
   }
   .home-section {
     padding-top: var(--space-48);

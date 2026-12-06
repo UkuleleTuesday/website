@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 
 /**
- * The next-session card in the homepage's session panel, filled from the
+ * The next-session card in the homepage's hero, filled from the
  * Events Calendar (issue #187), and the upcoming events list below it.
  *
  * The clock is frozen on dates in late September 2026, when Dublin is on UTC+1:
@@ -116,10 +116,10 @@ test.describe('Next session on the homepage', () => {
     await expect(card(page).locator('[data-next-session-fallback]')).toBeHidden();
   });
 
-  test('the hero carries no next-session line', async ({ page }) => {
+  test('the page has one next-session card, in the hero', async ({ page }) => {
     await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
-    await expect(page.locator('.hero-banner [data-next-session]')).toHaveCount(0);
+    await expect(page.locator('.home-hero [data-next-session]')).toHaveCount(1);
     await expect(page.locator('[data-next-session]')).toHaveCount(1);
   });
 });

@@ -121,6 +121,14 @@
           "hex": "#f9f9f9"
         },
         "$description": "The one grey ground: calendar event cards and the error box, the hover of homepage event rows, and the frame round the embedded map."
+      },
+      "hero": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.2275, 0.2314],
+          "hex": "#003a3b"
+        },
+        "$description": "The homepage hero's ground: a deep brand green behind the H1 and the video. White on it is 12.59:1, brand.orange 6.06:1."
       }
     },
     "line": {
@@ -748,6 +756,13 @@
         "unit": "px"
       },
       "$description": "Max width of a banner subtitle."
+    },
+    "hero-video": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Width of the homepage hero's portrait video, inside its frame, at 768px and wider."
     },
     "session-card-min-height": {
       "$value": {

@@ -21,6 +21,7 @@
   --color-ink-on-color: #ffffff;
   --color-surface-page: #ffffff;
   --color-surface-subtle: #f9f9f9;
+  --color-surface-hero: #003a3b;
   --color-line-hairline: #dfe3e6;
   --color-line-control: #8a94a0;
   --color-line-on-color: rgba(255, 255, 255, 0.2);
@@ -152,6 +153,7 @@
   --size-session-band: 830px;
   --size-session-column: 790px;
   --size-lead: 640px;
+  --size-hero-video: 320px;
   --size-session-card-min-height: 80px;
   --size-header: 90px;
   --size-header-phone: 60px;

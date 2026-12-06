@@ -25,6 +25,7 @@ colors:
   surface:
     page: "#ffffff"
     subtle: "#f9f9f9"
+    hero: "#003a3b"
   line:
     hairline: "#dfe3e6"
     control: "#8a94a0"
@@ -185,7 +186,7 @@ The look is a warm, photo-led community site: real photos of people playing, a s
 
 **Build like the homepage and Book Us.** They're the two reference pages. New and reworked pages take their structure from them:
 
-- **Open with the page banner.** Every page starts with `PageBanner`: a literal H1 and, optionally, one plain subtitle saying what the page offers.
+- **Open with the page banner.** Every page starts with `PageBanner`: a literal H1 and, optionally, one plain subtitle saying what the page offers. The homepage is the exception: it opens with its video hero (see Components).
 - **One centred column.** Content sits in one column (`size.home-column` 900px on the homepage, `size.offer-column` 820px on Book Us, `size.session-column` 790px on the Play-Along Session page), in the same order on phone and desktop. No two-column rows that leave gaps where copy and media differ in height.
 - **Sections open with an H2 over a hairline.** The homepage's section header: `typography.heading-l` in `color.ink.heading`, a `color.line.hairline` rule under it, and room on the right for a legend or a link.
 - **Proof next to the decision.** A framed photo or video with a caption, right after the heading it supports.
@@ -195,14 +196,14 @@ The look is a warm, photo-led community site: real photos of people playing, a s
 ## Colors
 
 - **Brand:** `color.brand.green` is the primary colour: the header, the phone menu, every button and the focus ring. `color.brand.maroon` is the secondary: banners, bands, the promo bar and hover states. `color.brand.orange` is an accent: the link underline, input focus, the orange photo frame and play-along events. `color.brand.teal` is the logo mark's colour and marks "Other" events; nothing else.
-- **Grounds:** the page is `color.surface.page` (white); the one grey ground is `color.surface.subtle`. Colour comes in full-width areas only: the green header, the tinted page banner, maroon bands, the dark footer, and the photo frames. Tints sit only behind live calendar facts: `color.tint.orange` for the next session, `color.tint.maroon` when there's no session this Tuesday.
+- **Grounds:** the page is `color.surface.page` (white); the one grey ground is `color.surface.subtle`. Colour comes in full-width areas only: the green header, the tinted page banner, the homepage hero's deep green (`color.surface.hero`), maroon bands, the dark footer, and the photo frames. Tints sit only behind live calendar facts: `color.tint.orange` for the next session, `color.tint.maroon` when there's no session this Tuesday.
 - **Text:** three inks. `color.ink.heading` for headings, bold lead-ins, event titles and links; `color.ink.body` for running text, on white only; `color.ink.muted` for secondary text on grey and tints. `color.ink.on-color` (white) on green, maroon, the footer and photos.
 - **Lines:** `color.line.hairline` for every structural rule, `color.line.control` (3.08:1) for input borders, `color.line.on-color` between items on green.
 - **Links:** every text link is dark `color.role.link` with a `color.role.link-underline` (orange) underline, `border.thin` (2px) thick and `size.link-underline-offset` (3px) below the text. On hover the text and underline both turn `color.role.link-hover` (maroon). The orange marks the link; the dark text carries the contrast (12.79:1 on white), so links read on white, tints and grey alike. Buttons, the nav, the footer and the promo bar have their own link styles.
 - **Events** are coded `color.event.play-along` (orange), `color.event.concert` (maroon) and `color.event.other` (teal), and always carry a legend and a title, so colour is never the only cue.
 - **Footer:** `color.footer.ground` and `color.footer.sub-ground`, with `color.footer.ink` text.
 
-White on orange is 2.08:1 and white on teal 2.64:1, so neither ever sits under white text.
+White on orange is 2.08:1 and white on teal 2.64:1, so neither ever sits under white text. The other way round works: orange text on `color.surface.hero` is 6.06:1, which is why the hero's script line and facts are orange.
 
 ## Typography
 
@@ -210,9 +211,9 @@ Three Google Fonts, self-hosted by Astro (`fonts` in `astro.config.ts`) with onl
 
 | Style | Size/line | Font | For |
 |---|---|---|---|
-| `display` | 60/72, `display-tablet` 48/56 at 1080px, `display-phone` 36/44 at 767px | Pattaya 400 | The page-banner H1 only, white on the photo |
-| `heading-xl` | 36/44 | Quicksand 700 | The Book Us enquiry band heading |
-| `heading-l` | 30/36, `heading-l-phone` 24/32 at 767px | Quicksand 700 | H2s: section, offer and band headings |
+| `display` | 60/72, `display-tablet` 48/56 at 1080px, `display-phone` 36/44 at 767px | Pattaya 400 | The page-banner H1, white on the photo, and the homepage hero's "Every Tuesday", in orange |
+| `heading-xl` | 36/44 | Quicksand 700 | The Book Us enquiry band heading and the homepage hero's facts |
+| `heading-l` | 30/36, `heading-l-phone` 24/32 at 767px | Quicksand 700 | H2s: section, offer and band headings; the first line of the homepage H1 |
 | `heading-m` | 20/28 | Poppins 700 | The next-session headline, phone-menu items |
 | `lead` | 18/28 | Poppins | Banner subtitles; bold for H5s, medium for event titles |
 | `body` | 16/24 | Poppins 400 | All running text; paragraphs 16px apart |
@@ -226,15 +227,15 @@ Weights and styles beyond the token's (bold H5s, italic captions, uppercase labe
 
 - **Spacing** is a 13-step scale on a 4px grid: `space.4`, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 and 128. Use the nearest step; add one only if a layout truly needs it. `space.16` is the gutter and the default gap.
 - **Container:** `size.container` (1250px), with 40px side padding, or 16px at 767px and below.
-- **Columns:** the homepage's sections sit in `size.home-column` (900px), its session panel in `size.session-panel` (980px), Book Us in `size.offer-column` (820px), the Play-Along Session page in `size.session-column` (790px). Banner text is at most `size.banner-content` (1040px) wide, and a subtitle at most `size.lead` (640px).
+- **Columns:** the homepage's sections sit in `size.home-column` (900px), its hero in `size.container` with the video `size.hero-video` (320px) wide, the Songbook panel in `size.session-panel` (980px), Book Us in `size.offer-column` (820px), the Play-Along Session page in `size.session-column` (790px). Banner text is at most `size.banner-content` (1040px) wide, and a subtitle at most `size.lead` (640px).
 - **Rhythm:** a page banner has 64px of padding top and bottom (40px on phones) and 48px under it (32px). Homepage sections start 80px apart (48px on phones). Content elements are 32px apart, offers 40px. Bands pad 48px on top and 64px below, plus room for the wave: the homepage and enquiry bands start 96px down.
-- **Breakpoints** (max-width): `breakpoint.header-icons` 1180px (the header's social icons step out), `breakpoint.banner-type` 1080px (the H1 shrinks), `breakpoint.nav` 978px (phone header and menu), `breakpoint.columns` 767px (columns stack, buttons go full width, the session panel reorders). Design for the phone first. Breakpoints have no CSS variables, because variables don't work in `@media` queries: write the px value.
+- **Breakpoints** (max-width): `breakpoint.header-icons` 1180px (the header's social icons step out), `breakpoint.banner-type` 1080px (the H1 shrinks), `breakpoint.nav` 978px (phone header and menu; the homepage hero's video moves above its copy), `breakpoint.columns` 767px (columns stack, buttons go full width). Design for the phone first. Breakpoints have no CSS variables, because variables don't work in `@media` queries: write the px value.
 
 ## Elevation & Depth
 
 The site is flat. Depth only shows where something sits over something else, in two shadows:
 
-- `shadow.raised`: panels lifted over the banner, the homepage session panel and the Play-Along card.
+- `shadow.raised`: panels lifted over the banner, the Songbook panel and the Play-Along card.
 - `shadow.subtle`: a primary button at rest (it goes on hover), the header, a calendar card on hover.
 
 Don't add new ones, coloured shadows or text shadows: the banner's tint is dark enough for the white H1 without one.
@@ -243,14 +244,15 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 
 - **Pills for actions.** Every button and form submit uses `radius.pill`, with a `border.thin` (2px) border so filled and outline buttons line up.
 - **Frames for media.** Photos and videos sit in a `border.frame` (16px) coloured frame with `radius.large` (12px) corners, in green, orange or maroon, rotating down the page. Homepage photos are cropped to 16:9.
-- **Panels** share the large radius: the session panel is white with `radius.large` corners.
+- **Panels** share the large radius: the Songbook panel is white with `radius.large` corners.
 - **Bars for calendar facts.** A `border.accent` (4px) left bar in the event colour, with `radius.small` (4px) corners.
-- **Hairlines for structure.** `color.line.hairline` at `border.hairline` (1px): section headers, homepage event rows, the session panel's divider and offer details.
+- **Hairlines for structure.** `color.line.hairline` at `border.hairline` (1px): section headers, homepage event rows, the Songbook panel's rows and offer details. On the homepage hero, `color.line.on-color` sets the facts apart.
 - **The wave.** The hand-drawn wave (`src/components/ShapeDivider.astro`, `size.wave` 50px high, in page white) opens a maroon band at the top. It's the only decorative shape. Don't add others.
 
 ## Motion & Micro-interaction
 
 - `transition.quick` (200ms ease-in-out) for buttons, links and inputs; `transition.card` (300ms ease) for calendar cards and the menu button's turn into an X. No entrance animations.
+- **Video:** the homepage hero's muted loop is the only moving picture. It plays only while on screen, never for reduced motion or Save-Data (the poster stays instead, and the button starts it), and always has a Pause button (WCAG 2.2.2). No sound, no controls, nothing else autoplays.
 - **Hover:** a primary button goes green → maroon and loses its shadow; a secondary button fills green; the on-colour buttons swap fill and outline on the maroon band. Text links turn maroon, text and underline together. Nav labels stay white and underline. The offer-details summary goes green.
 - **Focus:** a `border.thin` solid outline offset by 2px, in `color.role.focus` (green) on white and `color.role.focus-on-color` (white) on green, maroon or the footer. The base theme removes outlines, so add the focus ring back wherever you touch a control. Inputs also turn their border orange on focus.
 - **Disclosures:** every disclosure (offer details, "Show all songbooks", expandable events) shows a `color.brand.green` `plus` icon at the right of its row that turns to `minus` when open. Expandable events also work with Enter and Space.
@@ -280,7 +282,7 @@ Don't add new ones, coloured shadows or text shadows: the banner's tint is dark 
 Each component is an Astro component in `src/components/` plus its CSS in `src/styles/site.css`: there's no component library. Names in brackets are the front matter's `components` entries, kept for the few components worth a token set.
 
 - **Page banner**: `PageBanner` (`src/components/PageBanner.astro`), on every page. A full-bleed responsive `<picture>` under a gradient from `color.overlay.banner-top` to `color.overlay.banner-bottom`, on a maroon fallback. The H1 in `typography.display`, centred and white, with an optional `.banner-subtitle` in `typography.lead`. Pass the imported image and `sizes`, and put a `BannerPreload` with the same ones in the layout's `head` slot. The crop is `center 30%`; set `focus` (an `object-position`) where the photo's subject sits elsewhere, so it stays in frame at every banner height. Without an image the banner is the gradient on its maroon fallback alone, with no preload: a page uses that until a photo of what it is about exists, because no photo beats the wrong photo. The homepage and Play-Along pages add a modifier for more room under the H1, where a panel overlaps.
-- **Session panel**: the homepage's first-screen answer. A white panel with `radius.large` and `shadow.raised` holding the next-session card, two stacked buttons ("Open the songbook" as primary, "What to expect" as secondary) and the first-timer's facts under a hairline. On phones the facts come first, above the card.
+- **Homepage hero**: the homepage's first screen, on `color.surface.hero`, in place of a page banner. The H1 in two lines ("Dublin’s free ukulele play-along" in white `typography.heading-l`, "Every Tuesday" in orange `typography.display`), the first-timer's facts as a scoreboard (Free · Weekly · Dublin in orange `typography.heading-xl`, each over a `small` line, above a `color.line.on-color` rule), the next-session card, two buttons ("Open the songbook" `.button-light`, "What to expect" `.button-outline-light`) and one line of voice with the Book us link, white with the orange underline. Beside it, a 9:16 muted video of a Tuesday night in the orange frame, `size.hero-video` wide, with an italic caption and a Pause/Play pill. At 978px and below the video runs full width above the copy (3:2, square at 767px), unframed, and fades into the ground under the H1; the pill sits on it, top right. The video lives in `static/assets/videos/` and its poster in `src/assets/images/home-hero-poster.jpg` (README, Images).
 - **Next-session card** (`card`): `.next-event.next-session`, filled by `src/scripts/calendar.ts` (homepage and Play-Along Session page). A `typography.heading-m` headline, a detail line and a text link ("Directions" after a `map-pin` icon, or "This week’s venue is on WhatsApp" until the calendar answers), on `color.tint.orange` with a 4px orange bar, at least `size.session-card-min-height` (80px) high so filling it doesn't move the page. When there's no session this Tuesday it turns maroon (`data-state="skipped"`). Its built-in text must always read true without JavaScript.
 - **Buttons** (`button-primary`, `button-secondary`, `button-on-color`): `.button` plus one kind. Primary is green with white text; secondary is white with a green outline, for the second action beside a primary; `.button-light` (white) and `.button-outline-light` (white outline) are for the maroon band. All are pills in `typography.label` with 16px × 32px padding, full width at 767px and below. Use one primary per block. Never put white text on orange or teal.
 - **Form submit**: the contact and WhatsApp forms' "Send", styled as a primary button: a green pill with an uppercase `typography.label` that turns maroon on hover. On the maroon band it's white with maroon text instead (`.section-maroon` rules in `site.css`).
@@ -292,7 +294,7 @@ Each component is an Astro component in `src/components/` plus its CSS in `src/s
   - **Jump row**: `JumpRow` (`.jump-row`) inside a `.jump-list`, a link to a section further down the page, showing `arrow-down`. The whole row is the link, so it isn't underlined like a text link; an optional second line in `color.ink.body` says what's there. Used for Book Us's overview of the offers.
   Text links stay text links: a link inside a sentence or a section header keeps the orange underline.
 - **Offer row and offer details**: Book Us's building block, one offer in the 820px column: an H2, a bold `.offer-lead` line (`OfferRow`'s `lead`) saying what the offer is, how long it runs and, where it matters, what it costs, framed proof with caption, one short paragraph, a `<details class="offer-details">` with label-and-value rows between hairlines (Where · You provide · We provide · Cost, as they apply), then a closing link to the form ("Ask about the band"). The page opens with an overview of the offers: a section header with "Skip to the form" and a jump row per offer. The Play-Along Session FAQ uses the same disclosure.
-- **Songbook grid**: the Songbook page's list, in a white panel like the session panel that overlaps the banner (`hero-banner-overlap`). Each book is a row between hairlines: a `space.96` cover on the left (A4 portrait, flat, with a hairline edge and `radius.small` corners), with the title in body type, a date line ("Updated … · Share") and the subject in full beside it. The cover and title open the PDF together. Rows sit two per line in the panel, one per line at 767px and below. The current songbook leads across the whole panel, with a `space.128` cover, a "This week’s songbook" label in `typography.label-s`, its title in `typography.lead`, and a primary "Open the songbook" button (full width on phones). A book changed in the last 7 days has its date line in `color.brand.green` semibold, not a badge: nothing sits on the cover art. Older books sit behind "Show all songbooks", a disclosure row like the offer details. Each "Share" is a text link at the end of the date line, padded to 44px tall to tap without moving the line, and hands out `/songbook/#<edition>`; the card it targets gets a `color.role.focus` ring round its cover.
+- **Songbook grid**: the Songbook page's list, in a white panel, with `radius.large` and `shadow.raised`, that overlaps the banner (`hero-banner-overlap`). Each book is a row between hairlines: a `space.96` cover on the left (A4 portrait, flat, with a hairline edge and `radius.small` corners), with the title in body type, a date line ("Updated … · Share") and the subject in full beside it. The cover and title open the PDF together. Rows sit two per line in the panel, one per line at 767px and below. The current songbook leads across the whole panel, with a `space.128` cover, a "This week’s songbook" label in `typography.label-s`, its title in `typography.lead`, and a primary "Open the songbook" button (full width on phones). A book changed in the last 7 days has its date line in `color.brand.green` semibold, not a badge: nothing sits on the cover art. Older books sit behind "Show all songbooks", a disclosure row like the offer details. Each "Share" is a text link at the end of the date line, padded to 44px tall to tap without moving the line, and hands out `/songbook/#<edition>`; the card it targets gets a `color.role.focus` ring round its cover.
 - **Colour band** (`band`): `.section-maroon`, a full-width maroon band with the wave on top. On the homepage it holds two calls to action ("Help keep Tuesdays free" with a light button, "Join the community" with an outline-light button); on the Songbook page, one ("Free, and always will be" with a light button); on Book Us it holds the enquiry form under "Tell us about your event" (`typography.heading-xl`). One per page, at the end. The teal statement bands are gone: don't bring them back.
 - **Contact form** (`input`): `ContactForm` (`src/components/ContactForm.astro`), the Netlify "contact" form, at the foot of Book Us and Contact us in `EnquiryBand`: name, email, "What are you enquiring about?" and message, in white inputs with `color.line.control` borders. Pass `enquiryOptions` to change the choices. Keep the field names, especially `enquiry-type`, the same on every page: Netlify registers them from the built HTML and booking demand is counted by it.
 - **Header and phone menu**: `src/components/Header.astro`, its links in `src/data/site.ts`. A 90px green bar, which scrolls away with the page, with the wordmark, five task links (Play-Along Session, Songbook, Book Us, Support Us, Community) in white `typography.label`, underlined in orange for the current page and in white on hover or focus, and white social icons, all above a `color.line.hairline` rule. At 978px and below it's a 60px bar with the wordmark and a menu button, opening a green menu with large white `typography.heading-m` items between `color.line.on-color` rules, which adds Contact us. Every item must serve a top task.
@@ -310,7 +312,7 @@ Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). Th
 
 ## Do's and Don'ts
 
-- **Do** open every page with the page banner and a literal H1.
+- **Do** open every page with the page banner and a literal H1 (the homepage: its hero).
 - **Do** keep one centred column, in the same order at every width.
 - **Do** use green buttons on white and white buttons on maroon, with one primary per block.
 - **Do** frame and caption every content photo, and rotate frame colours down a page.
@@ -319,6 +321,6 @@ Text meets WCAG AA 4.5:1 (3:1 for icons, control borders and text from 24px). Th
 - **Don't** write a raw colour, font, font size, weight, line height, letter spacing, margin, padding, gap, radius or shadow in `site.css` or a template: the Stylelint pre-commit hook fails on it, and so does `design-tokens-sync` on a token nothing uses. A new value means a new token first, on purpose.
 - **Don't** add a token for a one-off value: snap to the scale.
 - **Don't** put white text on orange or teal, or `color.ink.body` on grey or tints.
-- **Don't** use Pattaya for anything but the banner H1.
+- **Don't** use Pattaya for anything but the H1.
 - **Don't** name the session venue in fixed copy.
 - **Don't** add icons, shadows, gradients or shapes beyond the ones above.

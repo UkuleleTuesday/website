@@ -71,6 +71,14 @@ Import a photo from `src/assets/images/` (or a sharing image from `static/assets
 
 The encoder settings are `QUALITY` in `src/lib/images.ts`. Set them there and not in `astro.config.ts`: Astro's cache doesn't notice a change to the image service's settings and would keep serving the old files.
 
+The homepage hero's video is not processed by Astro. It is served as it is from `static/assets/videos/`, in two encodings of the same muted, portrait (720 × 1280) loop: AV1 in WebM for the browsers that can decode it, and H.264 in MP4 for the rest. `src/scripts/home-hero-video.ts` picks one and loads it only when it plays: never with reduced motion or Save-Data, and only while the hero is on screen. Its poster, shown until then and instead of it, is a still from the clip in `src/assets/images/home-hero-poster.jpg`, which Astro turns into a 720 px WebP. To replace the clip, keep the file names and encode it the same way, without sound, ending on its first frame so the loop has no seam:
+
+```bash
+ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart static/assets/videos/ukulele-tuesday-night.mp4
+ffmpeg -i clip.mp4 -an -c:v libsvtav1 -preset 6 -crf 40 -pix_fmt yuv420p static/assets/videos/ukulele-tuesday-night.webm
+ffmpeg -ss 17.6 -i clip.mp4 -frames:v 1 -q:v 2 src/assets/images/home-hero-poster.jpg   # a sharp frame for the still
+```
+
 ### Configuration
 
 The build's switches, `ENABLE_ANALYTICS`, `ENABLE_CALENDAR` and `SONGBOOKS_SOURCE`, are declared in `env.schema` in `astro.config.ts`, with their defaults, and the code reads them from `astro:env/server`. `ENABLE_ANALYTICS` and `ENABLE_CALENDAR` take `true` or `false`: any other value fails the build. To add a switch, declare it there too.
