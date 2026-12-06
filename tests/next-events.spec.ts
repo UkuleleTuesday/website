@@ -101,14 +101,15 @@ test.describe('Next session on the homepage', () => {
     await expect(page.locator('.error-events')).toContainText('Sessions run every Tuesday from 8pm');
     await expect(card(page).locator('.next-event-headline')).toHaveText('Every Tuesday from 8pm');
     await expect(card(page).locator('.next-event-detail')).toHaveText('Central Dublin · Free · All levels welcome');
-    await expect(card(page).locator('[data-next-session-directions]')).toBeHidden();
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveCount(0);
     await expect(card(page).locator('[data-next-session-fallback]')).toHaveAttribute('href', '/whatsapp/');
   });
 
-  test('links to directions for the session venue', async ({ page }) => {
+  test('the venue\'s name links to its directions', async ({ page }) => {
     await openAt(page, '/', '2026-09-29T09:00:00Z', TUESDAYS.map(session));
-    const link = card(page).locator('[data-next-session-directions]');
-    await expect(link).toHaveText("Directions to The Stag's Head");
+    await expect(card(page).locator('.next-event-detail')).toHaveText("Upstairs at The Stag's Head · Free · All levels welcome");
+    const link = card(page).getByRole('link', { name: "Directions to The Stag's Head" });
+    await expect(link).toHaveText("The Stag's Head");
     await expect(link).toHaveAttribute(
       'href',
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STAGS_HEAD)}`,
@@ -144,7 +145,8 @@ test.describe('A session away from the usual venue or day', () => {
     await expect(card(page).locator('.next-event-detail')).toHaveText(
       'Next session: Tuesday 8 December, 8pm · The Wild Duck Dublin',
     );
-    await expect(card(page).locator('[data-next-session-directions]')).toHaveText('Directions to The Wild Duck Dublin');
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveText('The Wild Duck Dublin');
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveAttribute('aria-label', 'Directions to The Wild Duck Dublin');
   });
 
   test('a session at another venue names that venue', async ({ page }) => {
@@ -294,7 +296,7 @@ test.describe('Next session without a location, and on the Play-Along Session pa
     const { location, ...noLocation } = session('2026-10-06');
     await openAt(page, '/', '2026-09-30T11:00:00Z', [noLocation]);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
-    await expect(card(page).locator('[data-next-session-directions]')).toBeHidden();
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveCount(0);
     await expect(card(page).locator('[data-next-session-fallback]')).toBeVisible();
   });
 

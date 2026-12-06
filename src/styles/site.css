@@ -1574,30 +1574,6 @@ icons, side by side on wide screens and centred on phones.
 .entry-content .home-hero .button:focus-visible {
   outline-color: var(--color-role-focus-on-color);
 }
-/* Two text links on the deep green: white, with the orange underline turning
-   white on hover. */
-.entry-content .home-hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-24);
-  margin: 0;
-}
-.entry-content .home-hero-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-height: 44px;
-  color: var(--color-ink-on-color);
-  font-weight: var(--font-weight-semibold);
-}
-.entry-content .home-hero-links a:hover {
-  color: var(--color-ink-on-color);
-  text-decoration-color: var(--color-ink-on-color);
-}
-.entry-content .home-hero-links a:focus-visible {
-  outline: var(--border-thin) solid var(--color-role-focus-on-color);
-  outline-offset: 2px;
-}
 .home-hero-media {
   display: flex;
   flex-direction: column;
@@ -2451,11 +2427,9 @@ icons, side by side on wide screens and centred on phones.
 .next-event-link[hidden] {
   display: none;
 }
-/* The homepage's directions link leads with a pin, outside the underline. */
-.next-event-link:not([hidden]):has(.icon) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
+/* On the homepage the venue's name in the detail line is the directions link. */
+.next-event-venue {
+  font-weight: var(--font-weight-semibold);
 }
 .next-session {
   border-left-color: var(--color-brand-orange);
@@ -2501,7 +2475,8 @@ icons, side by side on wide screens and centred on phones.
 .entry-content label a,
 .entry-content .home-section-header > a,
 .event-description a,
-.next-event-link {
+.next-event-link,
+.next-event-venue {
   color: var(--color-role-link);
   text-decoration: underline;
   text-decoration-color: var(--color-role-link-underline);
@@ -2514,7 +2489,8 @@ icons, side by side on wide screens and centred on phones.
 .entry-content label a:hover,
 .entry-content .home-section-header > a:hover,
 .event-description a:hover,
-.next-event-link:hover {
+.next-event-link:hover,
+.next-event-venue:hover {
   color: var(--color-role-link-hover);
   text-decoration-color: var(--color-role-link-hover);
 }

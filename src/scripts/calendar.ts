@@ -358,11 +358,12 @@ function renderNextSession(events: CalendarEvent[], now: Date) {
     slot.setAttribute('data-state', next.state);
     const link = slot.querySelector<HTMLAnchorElement>('[data-next-session-directions]');
     const fallback = slot.querySelector<HTMLElement>('[data-next-session-fallback]');
-    if (link && directions) {
+    // The homepage's card links the venue's name itself rather than adding a line.
+    if (directions && slot.hasAttribute('data-next-session-venue-link') && linkVenue(slot, directions)) {
+      if (fallback) fallback.hidden = true;
+    } else if (link && directions) {
       link.href = directions.href;
-      // The homepage's link keeps its pin icon: only its label changes.
-      const label = link.querySelector('[data-next-session-directions-label]') || link;
-      label.textContent = directions.label;
+      link.textContent = directions.label;
       link.hidden = false;
       if (fallback) fallback.hidden = true;
     }
@@ -381,8 +382,31 @@ function directionsLink(event: CalendarEvent) {
   const place = SESSION_VENUE_PATTERN.test(location) ? 'The Stag\'s Head' : location.split(',')[0].trim();
   return {
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`,
-    label: `Directions to ${place}`
+    label: `Directions to ${place}`,
+    place
   };
+}
+
+/**
+ * Turn the venue's name in a card's detail line into its directions link:
+ * "The Wild Duck Dublin" in "The Wild Duck Dublin · Free · All levels welcome".
+ * Its accessible name says where it goes. False when the line doesn't name the place.
+ */
+function linkVenue(slot: Element, directions: { href: string; label: string; place: string }) {
+  const detail = slot.querySelector('.next-event-detail');
+  const text = detail?.textContent ?? '';
+  const at = text.indexOf(directions.place);
+  if (!detail || at < 0) {
+    return false;
+  }
+  const link = document.createElement('a');
+  link.className = 'next-event-venue';
+  link.href = directions.href;
+  link.textContent = directions.place;
+  link.setAttribute('aria-label', directions.label);
+  link.setAttribute('data-next-session-venue', '');
+  detail.replaceChildren(text.slice(0, at), link, text.slice(at + directions.place.length));
+  return true;
 }
 
 /**
