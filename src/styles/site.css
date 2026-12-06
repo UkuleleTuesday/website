@@ -1676,23 +1676,25 @@ icons, side by side on wide screens and centred on phones.
     line-height: var(--typography-heading-l-line-height);
   }
 }
-/* With the phone header, the video fills the whole hero behind the copy: clear
-   at the top, then darkening fast so the copy, from about 380px down, reads on
-   the deep green. The pause button sits on it, top right. */
+/* With the phone header, the video fills the top of the hero behind the copy:
+   clear at the top, then darkening fast so the copy, from 256px down, reads on
+   the deep green and the buttons still fit on a phone's first screen. The
+   pause button sits on it, top right. */
 @media (max-width: 978px) {
   .home-hero-inner {
     display: block;
-    padding: calc(3 * var(--space-128)) var(--space-40) var(--space-32);
+    padding: calc(2 * var(--space-128)) var(--space-40) var(--space-32);
   }
-  /* The video's area stops 640px down, so the clip's faces land in the clear
-     top rather than under the copy; the ground carries on below it. */
+  /* The video's area stops 512px down, cropped a little above its middle, so the
+     clip's faces land in the clear top rather than under the copy; the ground
+     carries on below it. */
   .home-hero-media {
     position: absolute;
     top: 0;
     right: 0;
     left: 0;
     display: block;
-    height: calc(5 * var(--space-128));
+    height: calc(4 * var(--space-128));
   }
   .home-hero-frame {
     position: absolute;
@@ -1705,7 +1707,7 @@ icons, side by side on wide screens and centred on phones.
     inset: 0;
     height: 100%;
     aspect-ratio: auto;
-    object-position: center 30%;
+    object-position: center 40%;
   }
   .home-hero-frame::after {
     content: '';
@@ -1713,9 +1715,9 @@ icons, side by side on wide screens and centred on phones.
     inset: 0;
     background: linear-gradient(
       color-mix(in srgb, var(--color-surface-hero) 10%, transparent) 0,
-      color-mix(in srgb, var(--color-surface-hero) 20%, transparent) calc(2 * var(--space-128)),
-      color-mix(in srgb, var(--color-surface-hero) 88%, transparent) calc(3 * var(--space-128) + var(--space-32)),
-      color-mix(in srgb, var(--color-surface-hero) 96%, transparent) calc(4 * var(--space-128) + var(--space-32)),
+      color-mix(in srgb, var(--color-surface-hero) 20%, transparent) var(--space-128),
+      color-mix(in srgb, var(--color-surface-hero) 88%, transparent) calc(2 * var(--space-128) + var(--space-32)),
+      color-mix(in srgb, var(--color-surface-hero) 96%, transparent) calc(3 * var(--space-128) + var(--space-32)),
       color-mix(in srgb, var(--color-surface-hero) 97%, transparent) 100%
     );
   }
@@ -1887,7 +1889,7 @@ icons, side by side on wide screens and centred on phones.
     line-height: var(--typography-display-phone-line-height);
   }
   .home-hero-inner {
-    padding: calc(3 * var(--space-128)) var(--space-16) var(--space-24);
+    padding: calc(2 * var(--space-128)) var(--space-16) var(--space-24);
   }
   .home-hero-copy {
     gap: var(--space-16);
