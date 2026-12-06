@@ -64,7 +64,7 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
                   All levels welcome. Bring your ukulele or borrow one. Play, sing, or just soak up the chaos. Organising an event? <a href="/book-us/">Book us</a>.
                 </p>
               </div>
-              <div class="home-hero-media">
+              <figure class="home-hero-media">
                 <div class="home-hero-frame">
                   <video
                     class="home-hero-video"
@@ -81,8 +81,11 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
                     aria-hidden="true"
                   />
                 </div>
-                <button class="home-hero-toggle" type="button" data-hero-video-toggle hidden>Pause video</button>
-              </div>
+                <figcaption class="home-hero-caption">
+                  <span class="home-hero-caption-text">A Tuesday night play-along, in 19 seconds</span>
+                  <button class="home-hero-toggle" type="button" data-hero-video-toggle hidden>Pause video</button>
+                </figcaption>
+              </figure>
             </div>
           </section>
           {
