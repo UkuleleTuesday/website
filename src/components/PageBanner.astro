@@ -24,7 +24,7 @@ interface Props {
   subtitle?: string;
   /** Widen it where the banner is taller than the photo's ratio. */
   sizes?: string;
-  modifier?: 'hero-banner-home' | 'hero-banner-session' | 'hero-banner-overlap';
+  modifier?: 'hero-banner-session' | 'hero-banner-overlap';
 }
 
 const { title, image, wideImage, focus, subtitle, sizes = '100vw', modifier } = Astro.props;
