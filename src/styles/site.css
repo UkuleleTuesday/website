@@ -1440,6 +1440,17 @@ icons, side by side on wide screens and centred on phones.
   background-color: var(--color-brand-green);
   color: var(--color-ink-on-color);
 }
+/* Orange with dark ink (6.16:1), on the homepage hero's deep green only. */
+.entry-content .button-accent {
+  border-color: var(--color-brand-orange);
+  background-color: var(--color-brand-orange);
+  color: var(--color-ink-heading);
+}
+.entry-content .button-accent:hover {
+  border-color: var(--color-surface-page);
+  background-color: var(--color-surface-page);
+  color: var(--color-ink-heading);
+}
 .entry-content .button-light {
   border-color: var(--color-ink-on-color);
   background-color: var(--color-surface-page);
@@ -1462,10 +1473,11 @@ icons, side by side on wide screens and centred on phones.
   outline-color: var(--color-role-focus-on-color);
 }
 
-/* Homepage. The hero is the first screen: on a deep green ground, the H1, the
-   first-timer's facts, this week's session and the two main buttons, beside a
-   framed portrait video of a Tuesday night. On phones the video fills the top
-   of the hero and fades into the ground under the H1. Below it, sections share
+/* Homepage. The hero is the first screen, on a deep green ground: the H1, a
+   line of voice, this week's session, the two main buttons, two links and the
+   first-timer's facts as a scoreboard, beside a framed portrait video of a
+   Tuesday night. On phones and tablets the video fills the hero behind the
+   copy, clear at the top and fading under it. Below the hero, sections share
    one 900px column and one header style (an H2 over a hairline), and the page
    ends in the maroon band. */
 .home-hero {
@@ -1480,7 +1492,7 @@ icons, side by side on wide screens and centred on phones.
   box-sizing: border-box;
   max-width: var(--size-container);
   margin: 0 auto;
-  padding: var(--space-64) var(--space-40);
+  padding: var(--space-64) var(--space-40) var(--space-48);
 }
 .home-hero-copy {
   display: flex;
@@ -1492,6 +1504,7 @@ icons, side by side on wide screens and centred on phones.
 .entry-content .home-hero-title {
   display: flex;
   flex-direction: column;
+  gap: var(--space-4);
   margin: 0;
   color: var(--color-ink-on-color);
 }
@@ -1501,18 +1514,31 @@ icons, side by side on wide screens and centred on phones.
   font-weight: var(--typography-heading-l-font-weight);
   line-height: var(--typography-heading-l-line-height);
 }
+/* "play-along" wraps whole, not at its hyphen. */
+.home-hero-nowrap {
+  white-space: nowrap;
+}
 .home-hero-title-main {
   color: var(--color-brand-orange);
-  font-family: var(--typography-display-font-family);
-  font-size: var(--typography-display-font-size);
-  font-weight: var(--typography-display-font-weight);
-  line-height: var(--typography-display-line-height);
+  font-family: var(--typography-display-hero-font-family);
+  font-size: var(--typography-display-hero-font-size);
+  font-weight: var(--typography-display-hero-font-weight);
+  line-height: var(--typography-display-hero-line-height);
 }
-/* The facts as a scoreboard: three short words in orange, each over a line. */
+.entry-content .home-hero-lede {
+  max-width: var(--size-lead);
+  margin: 0;
+  color: var(--color-ink-on-color);
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+}
+/* The facts as a scoreboard: three short words in orange over a line, last on
+   desktop and straight under the H1 on phones. */
 .entry-content .home-hero-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-24);
+  gap: var(--space-32);
+  order: 1;
   align-self: stretch;
   margin: 0;
   padding-top: var(--space-24);
@@ -1533,8 +1559,8 @@ icons, side by side on wide screens and centred on phones.
 .entry-content .home-hero-facts dd {
   margin: var(--space-4) 0 0;
   color: var(--color-ink-on-color);
-  font-size: var(--typography-small-font-size);
-  line-height: var(--typography-small-line-height);
+  font-size: var(--typography-body-font-size);
+  line-height: var(--typography-body-line-height);
 }
 .home-hero .next-event {
   align-self: stretch;
@@ -1548,20 +1574,27 @@ icons, side by side on wide screens and centred on phones.
 .entry-content .home-hero .button:focus-visible {
   outline-color: var(--color-role-focus-on-color);
 }
-.entry-content .home-hero-note {
-  max-width: var(--size-lead);
+/* Two text links on the deep green: white, with the orange underline turning
+   white on hover. */
+.entry-content .home-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-24);
   margin: 0;
-  color: var(--color-ink-on-color);
 }
-/* A text link on the deep green: white, with the orange underline turning white on hover. */
-.entry-content .home-hero-note a,
-.entry-content .home-hero-note a:hover {
+.entry-content .home-hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
   color: var(--color-ink-on-color);
+  font-weight: var(--font-weight-semibold);
 }
-.entry-content .home-hero-note a:hover {
+.entry-content .home-hero-links a:hover {
+  color: var(--color-ink-on-color);
   text-decoration-color: var(--color-ink-on-color);
 }
-.entry-content .home-hero-note a:focus-visible {
+.entry-content .home-hero-links a:focus-visible {
   outline: var(--border-thin) solid var(--color-role-focus-on-color);
   outline-offset: 2px;
 }
@@ -1594,78 +1627,97 @@ icons, side by side on wide screens and centred on phones.
   font-style: italic;
   line-height: var(--typography-small-line-height);
 }
-/* Pause and play: a small pill in the hero's ground, 44px tall to tap. */
+/* Pause and play: an icon and its label under the frame, 44px tall to tap; a
+   round icon button on the video on phones. It shows the action it takes. */
 .home-hero-toggle {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: var(--space-8);
   min-height: 44px;
-  padding: var(--space-8) var(--space-16);
-  border: var(--border-thin) solid var(--color-ink-on-color);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-hero);
+  padding: 0 var(--space-4);
+  border: 0;
+  background-color: transparent;
   color: var(--color-ink-on-color);
-  font-family: var(--typography-label-s-font-family);
-  font-size: var(--typography-label-s-font-size);
+  font-family: var(--typography-small-font-family);
+  font-size: var(--typography-small-font-size);
   font-style: normal;
-  font-weight: var(--typography-label-s-font-weight);
-  line-height: var(--typography-label-s-line-height);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--typography-small-line-height);
   cursor: pointer;
-  transition: background-color var(--transition-quick), color var(--transition-quick);
 }
-.home-hero-toggle[hidden] {
+.home-hero-toggle[hidden],
+.home-hero-toggle[data-state="playing"] [data-icon="play"],
+.home-hero-toggle[data-state="paused"] [data-icon="pause"] {
   display: none;
 }
-.home-hero-toggle:hover {
-  background-color: var(--color-surface-page);
-  color: var(--color-surface-hero);
+.home-hero-toggle:hover .home-hero-toggle-label {
+  text-decoration: underline;
 }
 .home-hero-toggle:focus-visible {
   outline: var(--border-thin) solid var(--color-role-focus-on-color);
   outline-offset: 2px;
 }
+@media (max-width: 1180px) {
+  .home-hero-title-main {
+    font-size: var(--typography-display-hero-phone-font-size);
+    line-height: var(--typography-display-hero-phone-line-height);
+  }
+}
 @media (max-width: 1080px) {
   .home-hero-inner {
     gap: var(--space-40);
   }
-  .home-hero-title-main {
-    font-size: var(--typography-display-tablet-font-size);
-    line-height: var(--typography-display-tablet-line-height);
+  .entry-content .home-hero-facts {
+    gap: var(--space-24);
   }
   .entry-content .home-hero-facts dt {
     font-size: var(--typography-heading-l-font-size);
     line-height: var(--typography-heading-l-line-height);
   }
 }
-/* With the phone header, the video moves above the copy, full width, cropped
-   from the middle of the portrait clip, and fades into the ground under the
-   H1. The pause button sits on it, top right. */
+/* With the phone header, the video fills the whole hero behind the copy: clear
+   at the top, then darkening fast so the copy, from about 380px down, reads on
+   the deep green. The pause button sits on it, top right. */
 @media (max-width: 978px) {
   .home-hero-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 0 0 var(--space-48);
+    display: block;
+    padding: calc(3 * var(--space-128)) var(--space-40) var(--space-32);
   }
+  /* The video's area stops 640px down, so the clip's faces land in the clear
+     top rather than under the copy; the ground carries on below it. */
   .home-hero-media {
-    position: relative;
-    order: -1;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: block;
+    height: calc(5 * var(--space-128));
   }
   .home-hero-frame {
-    position: relative;
-    aspect-ratio: 3 / 2;
+    position: absolute;
+    inset: 0;
     border: 0;
     border-radius: 0;
+  }
+  .home-hero-video {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: center 30%;
   }
   .home-hero-frame::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(transparent 40%, var(--color-surface-hero));
-  }
-  .home-hero-video {
-    height: 100%;
-    aspect-ratio: auto;
-    object-position: center 30%;
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-surface-hero) 10%, transparent) 0,
+      color-mix(in srgb, var(--color-surface-hero) 20%, transparent) calc(2 * var(--space-128)),
+      color-mix(in srgb, var(--color-surface-hero) 88%, transparent) calc(3 * var(--space-128) + var(--space-32)),
+      color-mix(in srgb, var(--color-surface-hero) 96%, transparent) calc(4 * var(--space-128) + var(--space-32)),
+      color-mix(in srgb, var(--color-surface-hero) 97%, transparent) 100%
+    );
   }
   .home-hero-caption {
     position: absolute;
@@ -1676,14 +1728,25 @@ icons, side by side on wide screens and centred on phones.
   .home-hero-caption-text {
     display: none;
   }
+  .home-hero-toggle {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-surface-hero) 50%, transparent);
+  }
+  .home-hero-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .home-hero-copy {
     position: relative;
     z-index: 1;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: var(--size-home-column);
-    margin: calc(-1 * var(--space-64)) auto 0;
-    padding: 0 var(--space-40);
   }
 }
 
@@ -1823,28 +1886,36 @@ icons, side by side on wide screens and centred on phones.
     font-size: var(--typography-display-phone-font-size);
     line-height: var(--typography-display-phone-line-height);
   }
-  .home-hero-frame {
-    aspect-ratio: 1 / 1;
+  .home-hero-inner {
+    padding: calc(3 * var(--space-128)) var(--space-16) var(--space-24);
   }
   .home-hero-copy {
-    gap: var(--space-20);
-    padding: 0 var(--space-16);
+    gap: var(--space-16);
   }
   .home-hero-title-lead {
     font-size: var(--typography-heading-l-phone-font-size);
     line-height: var(--typography-heading-l-phone-line-height);
   }
+  /* display-hero-phone wraps on a phone; display keeps "Every Tuesday" on one line. */
   .home-hero-title-main {
-    font-size: var(--typography-display-phone-font-size);
-    line-height: var(--typography-display-phone-line-height);
+    font-size: var(--typography-display-font-size);
+    line-height: var(--typography-display-line-height);
+  }
+  .entry-content .home-hero-lede {
+    display: none;
   }
   .entry-content .home-hero-facts {
     gap: var(--space-12);
-    padding-top: var(--space-16);
+    order: 0;
+    padding-top: var(--space-12);
   }
   .entry-content .home-hero-facts dt {
     font-size: var(--typography-heading-l-phone-font-size);
     line-height: var(--typography-heading-l-phone-line-height);
+  }
+  .entry-content .home-hero-facts dd {
+    font-size: var(--typography-small-font-size);
+    line-height: var(--typography-small-line-height);
   }
   .home-hero-actions {
     flex-direction: column;

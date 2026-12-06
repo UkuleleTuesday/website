@@ -336,6 +336,38 @@
       },
       "$description": "display at breakpoint.columns (767px) and below. 36/44px."
     },
+    "display-hero": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 112,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.0357
+      },
+      "$description": "The homepage hero's \"Every Tuesday\", in orange, above breakpoint.header-icons (1180px). 112/116px."
+    },
+    "display-hero-phone": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 68,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.1176
+      },
+      "$description": "display-hero at breakpoint.header-icons (1180px) and below. 68/76px."
+    },
     "heading-xl": {
       "$value": {
         "fontFamily": "{font.family.heading}",
@@ -759,10 +791,10 @@
     },
     "hero-video": {
       "$value": {
-        "value": 320,
+        "value": 380,
         "unit": "px"
       },
-      "$description": "Width of the homepage hero's portrait video, inside its frame, at 768px and wider."
+      "$description": "Width of the homepage hero's framed portrait video, frame included, above breakpoint.nav (978px)."
     },
     "session-card-min-height": {
       "$value": {

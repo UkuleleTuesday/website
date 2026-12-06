@@ -23,9 +23,12 @@ if (video && toggle) {
   let onScreen = false;
   let playing = false;
 
+  const label = toggle.querySelector<HTMLElement>('.home-hero-toggle-label') ?? toggle;
+  // The button shows the action it takes: Pause while playing, Play while paused.
   const show = (state: boolean) => {
     playing = state;
-    toggle.textContent = state ? 'Pause video' : 'Play video';
+    toggle.dataset.state = state ? 'playing' : 'paused';
+    label.textContent = state ? 'Pause video' : 'Play video';
   };
 
   const play = () => {

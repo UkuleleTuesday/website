@@ -67,6 +67,16 @@
   --typography-display-phone-font-weight: var(--font-weight-regular);
   --typography-display-phone-line-height: 44px;
   --typography-display-phone-letter-spacing: 0;
+  --typography-display-hero-font-family: var(--font-family-display);
+  --typography-display-hero-font-size: 112px;
+  --typography-display-hero-font-weight: var(--font-weight-regular);
+  --typography-display-hero-line-height: 116px;
+  --typography-display-hero-letter-spacing: 0;
+  --typography-display-hero-phone-font-family: var(--font-family-display);
+  --typography-display-hero-phone-font-size: 68px;
+  --typography-display-hero-phone-font-weight: var(--font-weight-regular);
+  --typography-display-hero-phone-line-height: 76px;
+  --typography-display-hero-phone-letter-spacing: 0;
   --typography-heading-xl-font-family: var(--font-family-heading);
   --typography-heading-xl-font-size: 36px;
   --typography-heading-xl-font-weight: var(--font-weight-bold);
@@ -153,7 +163,7 @@
   --size-session-band: 830px;
   --size-session-column: 790px;
   --size-lead: 640px;
-  --size-hero-video: 320px;
+  --size-hero-video: 380px;
   --size-session-card-min-height: 80px;
   --size-header: 90px;
   --size-header-phone: 60px;

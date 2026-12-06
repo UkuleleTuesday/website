@@ -23,8 +23,8 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
       <article>
         <div class="entry-content">
           {/* The first screen: the H1, the first-timer's facts, this week's session
-              and the two main buttons, beside a muted loop of a Tuesday night
-              (above them on phones). The next-session card is filled from the
+              and the two main buttons, beside a muted loop of a Tuesday night (behind
+              them on phones, clear at the top and fading under the copy). The next-session card is filled from the
               Events Calendar by src/scripts/calendar.ts; its built-in wording is the
               fallback and names no venue, since the venue can change. The video
               is started by src/scripts/home-hero-video.ts, which leaves the still
@@ -33,9 +33,10 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
             <div class="home-hero-inner">
               <div class="home-hero-copy">
                 <h1 class="home-hero-title" id="home-hero-title">
-                  <span class="home-hero-title-lead">Dublin’s free ukulele play-along</span>
+                  <span class="home-hero-title-lead">Dublin’s free ukulele <span class="home-hero-nowrap">play-along</span></span>
                   <span class="home-hero-title-main">Every Tuesday</span>
                 </h1>
+                <p class="home-hero-lede">No tickets, no need to book, all levels welcome. Bring your ukulele or borrow one. Play, sing, or just soak up the chaos.</p>
                 <dl class="home-hero-facts">
                   <div>
                     <dt>Free</dt>
@@ -57,11 +58,12 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
                   <a class="next-event-link" data-next-session-fallback href="/whatsapp/">This week’s venue is on WhatsApp</a>
                 </div>
                 <div class="home-hero-actions">
-                  <a class="button button-light" href="/songbook/">Open the songbook</a>
+                  <a class="button button-accent" href="/songbook/">Open the songbook</a>
                   <a class="button button-outline-light" href="/tuesday-session/">What to expect</a>
                 </div>
-                <p class="home-hero-note">
-                  All levels welcome. Bring your ukulele or borrow one. Play, sing, or just soak up the chaos. Organising an event? <a href="/book-us/">Book us</a>.
+                <p class="home-hero-links">
+                  <a href="/tuesday-session/#video"><Icon name="volume-2" />Watch a Tuesday night, sound on</a>
+                  <a href="/book-us/">Organising an event? Book us</a>
                 </p>
               </div>
               <figure class="home-hero-media">
@@ -82,8 +84,10 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
                   />
                 </div>
                 <figcaption class="home-hero-caption">
-                  <span class="home-hero-caption-text">A Tuesday night play-along, in 19 seconds</span>
-                  <button class="home-hero-toggle" type="button" data-hero-video-toggle hidden>Pause video</button>
+                  <span class="home-hero-caption-text">Tuesday nights, in 19 seconds</span>
+                  <button class="home-hero-toggle" type="button" data-hero-video-toggle data-state="paused" hidden>
+                    <Icon name="pause" data-icon="pause" /><Icon name="play" data-icon="play" /><span class="home-hero-toggle-label">Play video</span>
+                  </button>
                 </figcaption>
               </figure>
             </div>
