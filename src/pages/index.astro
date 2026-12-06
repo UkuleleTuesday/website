@@ -7,24 +7,35 @@ import Icon from '../components/Icon.astro';
 import RowMark from '../components/RowMark.astro';
 import { calendarEnabled } from '../data/site';
 import { QUALITY } from '../lib/images';
-import poster from '../assets/images/home-hero-poster.jpg';
+import posterPortrait from '../assets/images/home-hero-poster-portrait.jpg';
+import posterLandscape from '../assets/images/home-hero-poster-landscape.jpg';
 import bandPhoto from '../assets/images/Ukulele-Tuesday-Band-new.jpg';
 
-// The video's still: shown until it plays, and instead of it without JavaScript,
-// with reduced motion or with Save-Data. 720 px wide covers the 320 px frame at
-// 2x and the phone hero.
-const posterImage = await getImage({ src: poster, width: 720, format: 'webp', quality: QUALITY.webp });
+// The hero video comes in two cuts of the same edit: a portrait one for phones,
+// up to breakpoint.hero-cut (599px), and a landscape one for wider screens,
+// where the video is wider than it is tall. Each has its still, shown until the
+// video plays, and instead of it without JavaScript, with reduced motion or
+// with Save-Data. src/scripts/home-hero-video.ts reads the same media query.
+const portraitMedia = '(max-width: 599px)';
+const posterPortraitImage = await getImage({ src: posterPortrait, width: 720, format: 'webp', quality: QUALITY.webp });
+const posterLandscapeImage = await getImage({
+  src: posterLandscape,
+  width: Math.min(1920, posterLandscape.width),
+  format: 'webp',
+  quality: QUALITY.webp,
+});
 ---
 
 <Base path="/">
-  <link slot="head" rel="preload" as="image" href={posterImage.src} type="image/webp" fetchpriority="high" />
   <main class="site-main" id="page-main" role="main">
     <div class="site-container">
       <article>
         <div class="entry-content">
           {/* The first screen: the H1, the first-timer's facts, this week's session
-              and the two main buttons, beside a muted loop of a Tuesday night (behind
-              them on phones, clear at the top and fading under the copy). The next-session card is filled from the
+              and the two main buttons over a muted loop of a Tuesday night: full
+              width behind them on desktop, darkened on the copy's side; on phones
+              and tablets the top 512px, clear at the top and fading under the
+              copy. The next-session card is filled from the
               Events Calendar by src/scripts/calendar.ts; its built-in wording is the
               fallback and names no venue, since the venue can change. The video
               is started by src/scripts/home-hero-video.ts, which leaves the still
@@ -64,18 +75,29 @@ const posterImage = await getImage({ src: poster, width: 720, format: 'webp', qu
               </div>
               <figure class="home-hero-media">
                 <div class="home-hero-frame">
+                  <picture>
+                    <source media={portraitMedia} srcset={posterPortraitImage.src} type="image/webp" width={posterPortraitImage.attributes.width} height={posterPortraitImage.attributes.height} />
+                    <img
+                      class="home-hero-poster"
+                      src={posterLandscapeImage.src}
+                      alt=""
+                      width={posterLandscapeImage.attributes.width}
+                      height={posterLandscapeImage.attributes.height}
+                      fetchpriority="high"
+                    />
+                  </picture>
                   <video
                     class="home-hero-video"
                     data-hero-video
-                    data-av1-src="/assets/videos/ukulele-tuesday-night.webm"
-                    data-h264-src="/assets/videos/ukulele-tuesday-night.mp4"
+                    data-portrait-media={portraitMedia}
+                    data-portrait-av1-src="/assets/videos/ukulele-tuesday-night-portrait.webm"
+                    data-portrait-h264-src="/assets/videos/ukulele-tuesday-night-portrait.mp4"
+                    data-landscape-av1-src="/assets/videos/ukulele-tuesday-night-landscape.webm"
+                    data-landscape-h264-src="/assets/videos/ukulele-tuesday-night-landscape.mp4"
                     muted
                     loop
                     playsinline
                     preload="none"
-                    poster={posterImage.src}
-                    width="720"
-                    height="1280"
                     aria-hidden="true"
                   />
                 </div>

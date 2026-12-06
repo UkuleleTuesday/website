@@ -789,12 +789,12 @@
       },
       "$description": "Max width of a banner subtitle."
     },
-    "hero-video": {
+    "hero-min-height": {
       "$value": {
-        "value": 380,
+        "value": 760,
         "unit": "px"
       },
-      "$description": "Width of the homepage hero's framed portrait video, frame included, above breakpoint.nav (978px)."
+      "$description": "Minimum height of the homepage hero above breakpoint.nav (978px), where its video fills the hero behind the copy."
     },
     "session-card-min-height": {
       "$value": {
@@ -890,6 +890,13 @@
         "unit": "px"
       },
       "$description": "At and below: columns stack, buttons go full width, the session panel reorders and headings shrink."
+    },
+    "hero-cut": {
+      "$value": {
+        "value": 599,
+        "unit": "px"
+      },
+      "$description": "At and below: the homepage hero plays its portrait cut; above, its landscape cut."
     }
   },
   "transition": {

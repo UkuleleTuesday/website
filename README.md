@@ -71,12 +71,18 @@ Import a photo from `src/assets/images/` (or a sharing image from `static/assets
 
 The encoder settings are `QUALITY` in `src/lib/images.ts`. Set them there and not in `astro.config.ts`: Astro's cache doesn't notice a change to the image service's settings and would keep serving the old files.
 
-The homepage hero's video is not processed by Astro. It is served as it is from `static/assets/videos/`, in two encodings of the same muted, portrait (720 × 1280) loop: AV1 in WebM for the browsers that can decode it, and H.264 in MP4 for the rest. `src/scripts/home-hero-video.ts` picks one and loads it only when it plays: never with reduced motion or Save-Data, and only while the hero is on screen. Its poster, shown until then and instead of it, is a still from the clip in `src/assets/images/home-hero-poster.jpg`, which Astro turns into a 720 px WebP. To replace the clip, keep the file names and encode it the same way, without sound, ending on its first frame so the loop has no seam. Keep the action in the upper part of the frame: phones show only the top of the clip clearly, above the copy.
+The homepage hero's video is not processed by Astro. It is served as it is from `static/assets/videos/`, in two cuts of the same muted loop: a portrait cut (4:5 or 9:16, 1080 px wide at most) for phones up to 599 px wide, and a landscape cut (16:9, 1920 × 1080 at most) for wider screens. Each cut comes in two encodings: AV1 in WebM for the browsers that can decode it, and H.264 in MP4 for the rest. `src/scripts/home-hero-video.ts` picks the cut and the encoding and loads it only when it plays: never with reduced motion or Save-Data, and only while the hero is on screen. It switches cut if the screen crosses 599 px, as when a tablet turns. Each cut has a still, shown until the video plays and instead of it: `src/assets/images/home-hero-poster-portrait.jpg` and `home-hero-poster-landscape.jpg`, which Astro turns into WebP. To replace a cut, keep the file names and encode it the same way, without sound, ending on its first frame so the loop has no seam.
+
+Frame each cut for where the page shows it:
+
+- **Portrait (phones):** the video fills the phone's width and the top 512 px of the hero, cropped from the top. Only about the top quarter of the frame is clear, above the copy, so keep the faces there. The pause button sits in the top-right corner.
+- **Landscape (tablets and desktop):** on desktop the video fills the hero, darkened behind the copy (the left 40%) and behind the facts (along the bottom), and wide screens lose about the top and bottom 15%. Keep the faces between about 68% and 88% across, in the upper half. Tablets show the top 512 px, cropped at the sides around the point three quarters across.
 
 ```bash
-ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart static/assets/videos/ukulele-tuesday-night.mp4
-ffmpeg -i clip.mp4 -an -c:v libsvtav1 -preset 6 -crf 40 -pix_fmt yuv420p static/assets/videos/ukulele-tuesday-night.webm
-ffmpeg -ss 0.4 -i clip.mp4 -frames:v 1 -q:v 2 src/assets/images/home-hero-poster.jpg   # a sharp frame for the still
+cut=landscape   # or portrait
+ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart static/assets/videos/ukulele-tuesday-night-$cut.mp4
+ffmpeg -i clip.mp4 -an -c:v libsvtav1 -preset 6 -crf 40 -pix_fmt yuv420p static/assets/videos/ukulele-tuesday-night-$cut.webm
+ffmpeg -ss 0.4 -i clip.mp4 -frames:v 1 -q:v 2 src/assets/images/home-hero-poster-$cut.jpg   # a sharp frame for the still
 ```
 
 ### Configuration
