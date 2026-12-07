@@ -1,5 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
 import { readFileSync } from 'fs';
+import { currentSongbookRedirect } from '../netlify/edge-functions/current-songbook.js';
 import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
 
 /**
@@ -22,14 +23,19 @@ test('lists the songbooks, or links to the current one', async ({ page }) => {
   if ((await cards.count()) === 0) {
     await expect(page.locator('.songbook-fallback')).toHaveAttribute(
       'href',
-      'https://songbooks.ukuleletuesday.ie/current/',
+      '/songbook/current/',
     );
     return;
   }
 
-  // Every card opens a PDF and has a title and a cover with fixed proportions.
+  // The current card uses the live redirect; other cards point to their dated PDFs.
   for (const card of await page.locator('.songbook-card').all()) {
-    await expect(card.locator('.songbook-card-link')).toHaveAttribute('href', /^https:\/\/.+\.pdf$/);
+    const link = card.locator('.songbook-card-link');
+    if ((await card.getAttribute('id')) === 'current') {
+      await expect(link).toHaveAttribute('href', '/songbook/current/');
+    } else {
+      await expect(card.locator('.songbook-card-link')).toHaveAttribute('href', /^https:\/\/.+\.pdf$/);
+    }
     await expect(card.locator('.songbook-title')).not.toBeEmpty();
     await expect(card.locator('img')).toHaveAttribute('width', '1242');
     await expect(card.locator('img')).toHaveAttribute('height', '1755');
@@ -63,7 +69,8 @@ test('opening a songbook is tracked as a Songbook Download', async ({ page }) =>
 
   const [[name, properties]] = await page.evaluate(() => (window as any).trackedEvents);
   expect(name).toBe('Songbook Download');
-  expect(properties.songbook_url).toBe(await link.getAttribute('href'));
+  expect(properties.songbook_url).toBe(await link.getAttribute('data-songbook-url'));
+  expect(properties.songbook_filename).toBe(await link.getAttribute('data-songbook-filename'));
   expect(properties.songbook_title).toBeTruthy();
 });
 
@@ -232,4 +239,34 @@ test('no songbook text is cut off', async ({ page }) => {
       .map((el) => el.textContent!.trim()),
   );
   expect(clipped).toEqual([]);
+});
+
+test('the current download follows a new manifest without a rebuild', async () => {
+  const request = new Request('https://www.ukuleletuesday.ie/songbook/current/');
+  const bucket = 'https://storage.googleapis.com/ukulele-tuesday-songbooks/current/';
+  let filename = 'current-2026-12-06.pdf';
+  const handler = currentSongbookRedirect(async (url: URL) => {
+    expect(url.href).toBe(bucket + 'latest.json');
+    return Response.json({ pdf_filename: filename });
+  });
+
+  const first = await handler(request);
+  expect(first?.status).toBe(302);
+  expect(first?.headers.get('location')).toBe(bucket + filename);
+  expect(first?.headers.get('cache-control')).toBe('no-store');
+
+  filename = 'current-2026-12-08.pdf';
+  expect((await handler(request))?.headers.get('location')).toBe(bucket + filename);
+});
+
+test('the current download falls through to the generated redirect if the manifest fails', async () => {
+  const request = new Request('https://www.ukuleletuesday.ie/songbook/current/');
+  for (const fetchManifest of [
+    async () => new Response(null, { status: 503 }),
+    async () => Response.json({ pdf_filename: '../other.pdf' }),
+    async () => new Response('not json'),
+    async () => { throw new Error('bucket unavailable'); },
+  ]) {
+    expect(await currentSongbookRedirect(fetchManifest)(request)).toBeUndefined();
+  }
 });
