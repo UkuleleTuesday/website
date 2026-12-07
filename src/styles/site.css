@@ -1191,15 +1191,21 @@ icons, side by side on wide screens and centred on phones.
 .footer-links a {
   display: inline-block;
   padding: var(--space-8) 0;
+}
+
+.footer-links a,
+.site-footer__credit a {
   color: var(--color-footer-ink);
   text-decoration: underline;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.site-footer__credit a:hover {
   color: var(--color-ink-on-color);
 }
 
 .footer-links a:focus-visible,
+.site-footer__credit a:focus-visible,
 .site-footer__social .social-icon:focus-visible {
   outline: var(--border-thin) solid var(--color-role-focus-on-color);
   outline-offset: 2px;
@@ -1224,10 +1230,16 @@ icons, side by side on wide screens and centred on phones.
   padding: var(--space-20) var(--space-40);
 }
 
-.site-footer__copyright {
+.site-footer__copyright,
+.site-footer__credit {
   margin: 0;
   font-size: var(--typography-small-font-size);
   line-height: normal;
+}
+
+/* Credits for other people's photos or footage, under the copyright. */
+.site-footer__credit {
+  margin-top: var(--space-8);
 }
 
 .site-footer__social .social-icon {
@@ -1258,6 +1270,10 @@ icons, side by side on wide screens and centred on phones.
     flex-direction: column;
     row-gap: var(--space-32);
     padding: var(--space-20) var(--space-16);
+  }
+
+  .site-footer__legal {
+    text-align: center;
   }
 }
 
@@ -1349,8 +1365,7 @@ icons, side by side on wide screens and centred on phones.
   /* Where the photo is cropped from; PageBanner's focus prop sets it. */
   --banner-focus: center 30%;
 }
-/* The homepage panel and the Play-Along Session card overlap the banner's foot. */
-.hero-banner-home,
+/* The Play-Along Session card and the Songbook panel overlap the banner's foot. */
 .hero-banner-session,
 .hero-banner-overlap {
   margin-bottom: 0;
@@ -1382,7 +1397,6 @@ icons, side by side on wide screens and centred on phones.
   padding: var(--space-64) var(--space-20);
   text-align: center;
 }
-.hero-banner-home .hero-banner-content,
 .hero-banner-session .hero-banner-content,
 .hero-banner-overlap .hero-banner-content {
   padding: var(--space-80) var(--space-20) var(--space-128);
@@ -1442,6 +1456,17 @@ icons, side by side on wide screens and centred on phones.
   background-color: var(--color-brand-green);
   color: var(--color-ink-on-color);
 }
+/* Orange with dark ink (6.16:1), on the homepage hero's deep green only. */
+.entry-content .button-accent {
+  border-color: var(--color-brand-orange);
+  background-color: var(--color-brand-orange);
+  color: var(--color-ink-heading);
+}
+.entry-content .button-accent:hover {
+  border-color: var(--color-surface-page);
+  background-color: var(--color-surface-page);
+  color: var(--color-ink-heading);
+}
 .entry-content .button-light {
   border-color: var(--color-ink-on-color);
   background-color: var(--color-surface-page);
@@ -1464,50 +1489,289 @@ icons, side by side on wide screens and centred on phones.
   outline-color: var(--color-role-focus-on-color);
 }
 
-/* Homepage (#234). Under the page banner, a white panel overlaps it and groups
-   this week's session, the two main buttons and the first-timer's facts. Below
-   it, sections share one 900px column and one header style (an H2 over a
+/* Homepage. The hero is the first screen, on a deep green ground: the H1, a
+   line of voice, this week's session, the two main buttons and the
+   first-timer's facts as a scoreboard, over a muted video of a Tuesday night.
+   On desktop the video fills the hero, darkened on the copy's side and along
+   the bottom, where the facts sit; on phones and tablets it fills the top
+   512px, behind the copy, clear at the top and fading under it. Below the
+   hero, sections share one 900px column and one header style (an H2 over a
    hairline), and the page ends in the maroon band. */
-.home-session {
+.home-hero {
   position: relative;
-  z-index: 2;
-  box-sizing: border-box;
-  max-width: var(--size-session-panel);
-  margin: calc(-1 * var(--space-80)) auto 0;
-  padding: 0 var(--space-20);
+  overflow: hidden;
+  background-color: var(--color-surface-hero);
+  color: var(--color-ink-on-color);
 }
-.home-session-panel {
+/* A column: the copy at the top, its facts pushed to the bottom across the
+   full width, then the Pause/Play control at the bottom right. */
+.home-hero-inner {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-24) var(--space-40);
-  padding: var(--space-32) var(--space-32);
-  border-radius: var(--radius-large);
-  background-color: var(--color-surface-page);
-  box-shadow: var(--shadow-raised);
-}
-.home-session .next-event {
-  flex: 1 1 380px;
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-}
-.home-session-actions {
-  display: flex;
-  flex: 0 1 300px;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-24);
+  box-sizing: border-box;
+  min-height: var(--size-hero-min-height);
+  max-width: var(--size-container);
+  margin: 0 auto;
+  padding: var(--space-64) var(--space-40) var(--space-40);
 }
-.entry-content .home-session-summary {
-  flex: 1 1 100%;
+.home-hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  min-width: 0;
+}
+.entry-content .home-hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
   margin: 0;
-  padding-top: var(--space-20);
-  border-top: var(--border-hairline) solid var(--color-line-hairline);
+  color: var(--color-ink-on-color);
+}
+.home-hero-title-lead {
+  font-family: var(--typography-heading-l-font-family);
+  font-size: var(--typography-heading-l-font-size);
+  font-weight: var(--typography-heading-l-font-weight);
+  line-height: var(--typography-heading-l-line-height);
+}
+/* "play-along" wraps whole, not at its hyphen. */
+.home-hero-nowrap {
+  white-space: nowrap;
+}
+.home-hero-title-main {
+  color: var(--color-brand-orange);
+  font-family: var(--typography-display-hero-font-family);
+  font-size: var(--typography-display-hero-font-size);
+  font-weight: var(--typography-display-hero-font-weight);
+  line-height: var(--typography-display-hero-line-height);
+}
+.entry-content .home-hero-lede {
+  max-width: var(--size-lead);
+  margin: 0;
+  color: var(--color-ink-on-color);
+  font-size: var(--typography-lead-font-size);
+  line-height: var(--typography-lead-line-height);
+}
+/* The facts as a scoreboard: three short words in orange over a line, last on
+   desktop and straight under the H1 on phones. */
+.entry-content .home-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-32);
+  order: 1;
+  align-self: stretch;
+  margin: auto 0 0;
+  padding-top: var(--space-24);
+  border-top: var(--border-hairline) solid var(--color-line-on-color);
+}
+.home-hero-facts div {
+  min-width: 0;
+}
+.entry-content .home-hero-facts dt {
+  margin: 0;
+  color: var(--color-brand-orange);
+  font-family: var(--typography-heading-xl-font-family);
+  font-size: var(--typography-heading-xl-font-size);
+  font-weight: var(--typography-heading-xl-font-weight);
+  line-height: var(--typography-heading-xl-line-height);
+  text-transform: uppercase;
+}
+.entry-content .home-hero-facts dd {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-on-color);
   font-size: var(--typography-body-font-size);
   line-height: var(--typography-body-line-height);
 }
-.home-session-summary strong {
-  color: var(--color-ink-heading);
+.home-hero .next-event {
+  align-self: stretch;
+  max-width: var(--size-lead);
+  margin: 0;
+}
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-16);
+}
+.entry-content .home-hero .button:focus-visible {
+  outline-color: var(--color-role-focus-on-color);
+}
+/* The figure itself is not positioned, so its frame fills the whole hero, behind
+   the copy, while its caption, the Pause/Play control, stays last in the column. */
+.home-hero-media {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+}
+.home-hero-frame {
+  position: absolute;
+  inset: 0;
+  line-height: 0;
+}
+/* The still, then the video over it once it plays: the portrait cut's up to
+   breakpoint.hero-cut (599px), the landscape cut's above it. */
+.home-hero-poster,
+.home-hero-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Dark behind the copy (the left 40%), light from three quarters across, where
+   the faces are, and dark again along the bottom, behind the facts. */
+.home-hero-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-surface-hero) 94%, transparent) 0,
+      color-mix(in srgb, var(--color-surface-hero) 82%, transparent) 40%,
+      color-mix(in srgb, var(--color-surface-hero) 30%, transparent) 75%,
+      color-mix(in srgb, var(--color-surface-hero) 15%, transparent) 100%
+    ),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-surface-hero) 85%, transparent) 0, transparent 35%);
+}
+.home-hero-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--typography-small-font-size);
+  font-style: italic;
+  line-height: var(--typography-small-line-height);
+}
+/* The caption names the video for screen readers only. */
+.home-hero-caption-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Pause and play: an icon and its label at the hero's bottom right, 44px tall
+   to tap; a round icon button on the video on phones. It shows the action it
+   takes. */
+.home-hero-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background-color: transparent;
+  color: var(--color-ink-on-color);
+  font-family: var(--typography-small-font-family);
+  font-size: var(--typography-small-font-size);
+  font-style: normal;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--typography-small-line-height);
+  cursor: pointer;
+}
+.home-hero-toggle[hidden],
+.home-hero-toggle[data-state="playing"] [data-icon="play"],
+.home-hero-toggle[data-state="paused"] [data-icon="pause"] {
+  display: none;
+}
+.home-hero-toggle:hover .home-hero-toggle-label {
+  text-decoration: underline;
+}
+.home-hero-toggle:focus-visible {
+  outline: var(--border-thin) solid var(--color-role-focus-on-color);
+  outline-offset: 2px;
+}
+@media (max-width: 1180px) {
+  .home-hero-title-main {
+    font-size: var(--typography-display-hero-phone-font-size);
+    line-height: var(--typography-display-hero-phone-line-height);
+  }
+}
+@media (max-width: 1080px) {
+  .entry-content .home-hero-facts {
+    gap: var(--space-24);
+  }
+  .entry-content .home-hero-facts dt {
+    font-size: var(--typography-heading-l-font-size);
+    line-height: var(--typography-heading-l-line-height);
+  }
+}
+/* With the phone header, the video fills the top of the hero behind the copy:
+   clear at the top, then darkening fast so the copy, from 256px down, reads on
+   the deep green and the buttons still fit on a phone's first screen. The
+   pause button sits on it, top right. */
+@media (max-width: 978px) {
+  .home-hero-inner {
+    display: block;
+    min-height: 0;
+    padding: calc(2 * var(--space-128)) var(--space-40) var(--space-32);
+  }
+  .home-hero .next-event {
+    max-width: none;
+  }
+  /* The video's area stops 512px down, cropped from its top: the clip keeps its
+     action in the upper part of the frame, so the faces land in the clear top
+     rather than under the copy; the ground carries on below it. */
+  .home-hero-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: block;
+    height: calc(4 * var(--space-128));
+  }
+  /* Tablets get the landscape cut, cropped at the sides: placed three quarters
+     across, it keeps the right of centre, where the cut has its faces. */
+  .home-hero-poster,
+  .home-hero-video {
+    object-position: 75% top;
+  }
+  .home-hero-frame::after {
+    background: linear-gradient(
+      color-mix(in srgb, var(--color-surface-hero) 10%, transparent) 0,
+      color-mix(in srgb, var(--color-surface-hero) 20%, transparent) var(--space-128),
+      color-mix(in srgb, var(--color-surface-hero) 88%, transparent) calc(2 * var(--space-128) + var(--space-32)),
+      color-mix(in srgb, var(--color-surface-hero) 96%, transparent) calc(3 * var(--space-128) + var(--space-32)),
+      color-mix(in srgb, var(--color-surface-hero) 97%, transparent) 100%
+    );
+  }
+  .home-hero-caption {
+    position: absolute;
+    top: var(--space-12);
+    right: var(--space-12);
+    z-index: 2;
+  }
+  .home-hero-toggle {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-surface-hero) 50%, transparent);
+  }
+  .home-hero-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Phones get the portrait cut, which fills their width. */
+@media (max-width: 599px) {
+  .home-hero-poster,
+  .home-hero-video {
+    object-position: center top;
+  }
 }
 
 .home-section {
@@ -1632,14 +1896,12 @@ icons, side by side on wide screens and centred on phones.
   .hero-banner {
     margin-bottom: var(--space-32);
   }
-  .hero-banner-home,
   .hero-banner-session {
     margin-bottom: 0;
   }
   .hero-banner-content {
     padding: var(--space-40) var(--space-16);
   }
-  .hero-banner-home .hero-banner-content,
   .hero-banner-session .hero-banner-content,
   .hero-banner-overlap .hero-banner-content {
     padding: var(--space-32) var(--space-16) var(--space-80);
@@ -1648,24 +1910,40 @@ icons, side by side on wide screens and centred on phones.
     font-size: var(--typography-display-phone-font-size);
     line-height: var(--typography-display-phone-line-height);
   }
-  .home-session {
-    margin-top: calc(-1 * var(--space-48));
-    padding: 0;
+  .home-hero-inner {
+    padding: calc(2 * var(--space-128)) var(--space-16) var(--space-24);
   }
-  .home-session-panel {
+  .home-hero-copy {
     gap: var(--space-16);
-    padding: var(--space-20);
   }
-  .home-session .next-event,
-  .home-session-actions {
-    flex: 1 1 100%;
+  .home-hero-title-lead {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
   }
-  /* On a phone the facts come first, then this week's card and the buttons */
-  .entry-content .home-session-summary {
-    order: -1;
-    padding: 0 0 var(--space-16);
-    border-top: 0;
-    border-bottom: var(--border-hairline) solid var(--color-line-hairline);
+  /* display-hero-phone wraps on a phone; display keeps "Every Tuesday" on one line. */
+  .home-hero-title-main {
+    font-size: var(--typography-display-font-size);
+    line-height: var(--typography-display-line-height);
+  }
+  .entry-content .home-hero-lede {
+    display: none;
+  }
+  .entry-content .home-hero-facts {
+    gap: var(--space-12);
+    order: 0;
+    padding-top: var(--space-12);
+  }
+  .entry-content .home-hero-facts dt {
+    font-size: var(--typography-heading-l-phone-font-size);
+    line-height: var(--typography-heading-l-phone-line-height);
+  }
+  .entry-content .home-hero-facts dd {
+    font-size: var(--typography-small-font-size);
+    line-height: var(--typography-small-line-height);
+  }
+  .home-hero-actions {
+    flex-direction: column;
+    align-self: stretch;
   }
   .home-section {
     padding-top: var(--space-48);
@@ -2159,7 +2437,7 @@ icons, side by side on wide screens and centred on phones.
 }
 
 /* Next session card: filled from the calendar by src/scripts/calendar.ts. A bold
-   headline with the date and time, a detail line with where, and a link to
+   headline with the date and time, and a detail line whose venue name links to
    directions. The card keeps the design system's tint for live calendar facts:
    orange-tint normally, maroon-tint when there is no session this Tuesday. */
 .next-event {
@@ -2195,11 +2473,18 @@ icons, side by side on wide screens and centred on phones.
 .next-event-link[hidden] {
   display: none;
 }
-/* The homepage's directions link leads with a pin, outside the underline. */
-.next-event-link:not([hidden]):has(.icon) {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
+/* A session with no location has no detail line. */
+.next-event-detail:empty {
+  display: none;
+}
+/* The venue's name in the detail line is the directions link, after a map pin
+   that sits outside the underline. */
+.next-event-venue {
+  font-weight: var(--font-weight-semibold);
+}
+.next-event-venue .icon {
+  margin-right: var(--space-4);
+  vertical-align: -0.125em;
 }
 .next-session {
   border-left-color: var(--color-brand-orange);
@@ -2245,7 +2530,8 @@ icons, side by side on wide screens and centred on phones.
 .entry-content label a,
 .entry-content .home-section-header > a,
 .event-description a,
-.next-event-link {
+.next-event-link,
+.next-event-venue {
   color: var(--color-role-link);
   text-decoration: underline;
   text-decoration-color: var(--color-role-link-underline);
@@ -2258,7 +2544,8 @@ icons, side by side on wide screens and centred on phones.
 .entry-content label a:hover,
 .entry-content .home-section-header > a:hover,
 .event-description a:hover,
-.next-event-link:hover {
+.next-event-link:hover,
+.next-event-venue:hover {
   color: var(--color-role-link-hover);
   text-decoration-color: var(--color-role-link-hover);
 }

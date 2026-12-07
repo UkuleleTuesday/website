@@ -121,6 +121,14 @@
           "hex": "#f9f9f9"
         },
         "$description": "The one grey ground: calendar event cards and the error box, the hover of homepage event rows, and the frame round the embedded map."
+      },
+      "hero": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.2275, 0.2314],
+          "hex": "#003a3b"
+        },
+        "$description": "The homepage hero's ground: a deep brand green behind the H1 and the video. White on it is 12.59:1, brand.orange 6.06:1."
       }
     },
     "line": {
@@ -327,6 +335,38 @@
         "lineHeight": 1.2222
       },
       "$description": "display at breakpoint.columns (767px) and below. 36/44px."
+    },
+    "display-hero": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 112,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.0357
+      },
+      "$description": "The homepage hero's \"Every Tuesday\", in orange, above breakpoint.header-icons (1180px). 112/116px."
+    },
+    "display-hero-phone": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": {
+          "value": 68,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.1176
+      },
+      "$description": "display-hero at breakpoint.header-icons (1180px) and below. 68/76px."
     },
     "heading-xl": {
       "$value": {
@@ -749,6 +789,13 @@
       },
       "$description": "Max width of a banner subtitle."
     },
+    "hero-min-height": {
+      "$value": {
+        "value": 760,
+        "unit": "px"
+      },
+      "$description": "Minimum height of the homepage hero above breakpoint.nav (978px), where its video fills the hero behind the copy."
+    },
     "session-card-min-height": {
       "$value": {
         "value": 80,
@@ -843,6 +890,13 @@
         "unit": "px"
       },
       "$description": "At and below: columns stack, buttons go full width, the session panel reorders and headings shrink."
+    },
+    "hero-cut": {
+      "$value": {
+        "value": 599,
+        "unit": "px"
+      },
+      "$description": "At and below: the homepage hero plays its portrait cut; above, its landscape cut."
     }
   },
   "transition": {

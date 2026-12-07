@@ -319,13 +319,13 @@ function describeNextSession(next: NextSession) {
       const until = next.event.end && next.event.end.dateTime ? ` until ${formatClockTime(eventEnd(next.event))}` : '';
       return {
         headline: `On now${until}`,
-        detail: joinDetail(venue, 'Free', 'Come on up')
+        detail: joinDetail(venue, 'Come on up')
       };
     }
     case 'tonight':
       return {
         headline: `Tonight from ${time}`,
-        detail: joinDetail(venue, 'Free', 'All levels welcome')
+        detail: venue
       };
     case 'skipped':
       return {
@@ -335,7 +335,7 @@ function describeNextSession(next: NextSession) {
     default:
       return {
         headline: `Next session: ${formatDay(start, 'long')}, ${time}`,
-        detail: joinDetail(venue, 'Free', 'All levels welcome')
+        detail: venue
       };
   }
 }
@@ -356,15 +356,10 @@ function renderNextSession(events: CalendarEvent[], now: Date) {
     fillNextEvent(slot, text);
     // The card's colour follows its state: a week off is called out in maroon.
     slot.setAttribute('data-state', next.state);
-    const link = slot.querySelector<HTMLAnchorElement>('[data-next-session-directions]');
     const fallback = slot.querySelector<HTMLElement>('[data-next-session-fallback]');
-    if (link && directions) {
-      link.href = directions.href;
-      // The homepage's link keeps its pin icon: only its label changes.
-      const label = link.querySelector('[data-next-session-directions-label]') || link;
-      label.textContent = directions.label;
-      link.hidden = false;
-      if (fallback) fallback.hidden = true;
+    // The venue's name in the detail line is the directions link: no extra line.
+    if (directions && linkVenue(slot, directions) && fallback) {
+      fallback.hidden = true;
     }
   });
 }
@@ -381,8 +376,34 @@ function directionsLink(event: CalendarEvent) {
   const place = SESSION_VENUE_PATTERN.test(location) ? 'The Stag\'s Head' : location.split(',')[0].trim();
   return {
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`,
-    label: `Directions to ${place}`
+    label: `Directions to ${place}`,
+    place
   };
+}
+
+/**
+ * Turn the venue's name in a card's detail line into its directions link, after
+ * a map pin: "The Wild Duck Dublin" in "The Wild Duck Dublin · Free · All levels
+ * welcome". Its accessible name says where it goes. False when the line doesn't name the place.
+ */
+function linkVenue(slot: Element, directions: { href: string; label: string; place: string }) {
+  const detail = slot.querySelector('.next-event-detail');
+  const text = detail?.textContent ?? '';
+  const at = text.indexOf(directions.place);
+  if (!detail || at < 0) {
+    return false;
+  }
+  const link = document.createElement('a');
+  link.className = 'next-event-venue';
+  link.href = directions.href;
+  link.setAttribute('aria-label', directions.label);
+  link.setAttribute('data-next-session-venue', '');
+  // The card carries its map pin in a <template>, rendered at build time.
+  const pin = slot.querySelector<HTMLTemplateElement>('template[data-next-session-pin]');
+  if (pin) link.append(pin.content.cloneNode(true));
+  link.append(directions.place);
+  detail.replaceChildren(text.slice(0, at), link, text.slice(at + directions.place.length));
+  return true;
 }
 
 /**

@@ -1,11 +1,13 @@
 ---
 /**
  * The site footer: two link lists and the "T" mark on the dark ground, then a
- * strip with the copyright and the social icons.
+ * strip with the copyright, the media credits from src/data/credits.ts, and
+ * the social icons.
  */
 import SocialIcons from './SocialIcons.astro';
 import StaticPicture from './StaticPicture.astro';
 import mark from '../assets/images/ut-icon-white-green-header-1.png';
+import { mediaCredits } from '../data/credits';
 ---
 
 <footer class="site-footer">
@@ -36,7 +38,22 @@ import mark from '../assets/images/ut-icon-white-green-header-1.png';
   </div>
   <div class="site-footer__sub">
     <div class="site-footer__sub-inner">
-      <p class="site-footer__copyright">© {new Date().getFullYear()} Ukulele Tuesday</p>
+      <div class="site-footer__legal">
+        <p class="site-footer__copyright">© {new Date().getFullYear()} Ukulele Tuesday</p>
+        {
+          mediaCredits.length > 0 && (
+            <p class="site-footer__credit">
+              Media credits:{' '}
+              {mediaCredits.map(({ name, href }, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {href ? <a href={href}>{name}</a> : name}
+                </>
+              ))}
+            </p>
+          )
+        }
+      </div>
       <div class="site-footer__social"><SocialIcons variant="simple" /></div>
     </div>
   </div>

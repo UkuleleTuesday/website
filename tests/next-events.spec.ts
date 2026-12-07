@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 
 /**
- * The next-session card in the homepage's session panel, filled from the
+ * The next-session card in the homepage's hero, filled from the
  * Events Calendar (issue #187), and the upcoming events list below it.
  *
  * The clock is frozen on dates in late September 2026, when Dublin is on UTC+1:
@@ -49,7 +49,7 @@ test.describe('Next session on the homepage', () => {
     await openAt(page, '/', '2026-09-29T09:00:00Z', TUESDAYS.map(session));
     await expect(card(page).locator('.next-event-headline')).toHaveText('Tonight from 8pm');
     await expect(card(page).locator('.next-event-detail')).toHaveText(
-      "Upstairs at The Stag's Head · Free · All levels welcome",
+      "Upstairs at The Stag's Head",
     );
   });
 
@@ -71,7 +71,7 @@ test.describe('Next session on the homepage', () => {
   test('any play-along counts as the next session, wherever it is', async ({ page }) => {
     await openAt(page, '/', '2026-09-30T11:00:00Z', [festivalPlayAlong, ...TUESDAYS.slice(1).map(session)]);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Saturday 3 October, 2pm');
-    await expect(card(page).locator('.next-event-detail')).toHaveText('Festival Field · Free · All levels welcome');
+    await expect(card(page).locator('.next-event-detail')).toHaveText('Festival Field');
   });
 
   test('a Tuesday with no session in the calendar is called out', async ({ page }) => {
@@ -100,15 +100,17 @@ test.describe('Next session on the homepage', () => {
     await page.goto('/');
     await expect(page.locator('.error-events')).toContainText('Sessions run every Tuesday from 8pm');
     await expect(card(page).locator('.next-event-headline')).toHaveText('Every Tuesday from 8pm');
-    await expect(card(page).locator('.next-event-detail')).toHaveText('Central Dublin · Free · All levels welcome');
-    await expect(card(page).locator('[data-next-session-directions]')).toBeHidden();
+    await expect(card(page).locator('.next-event-detail')).toHaveText('Central Dublin');
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveCount(0);
     await expect(card(page).locator('[data-next-session-fallback]')).toHaveAttribute('href', '/whatsapp/');
   });
 
-  test('links to directions for the session venue', async ({ page }) => {
+  test('the venue\'s name links to its directions', async ({ page }) => {
     await openAt(page, '/', '2026-09-29T09:00:00Z', TUESDAYS.map(session));
-    const link = card(page).locator('[data-next-session-directions]');
-    await expect(link).toHaveText("Directions to The Stag's Head");
+    await expect(card(page).locator('.next-event-detail')).toHaveText("Upstairs at The Stag's Head");
+    const link = card(page).getByRole('link', { name: "Directions to The Stag's Head" });
+    await expect(link).toHaveText("The Stag's Head");
+    await expect(link.locator('svg.icon')).toHaveCount(1);
     await expect(link).toHaveAttribute(
       'href',
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STAGS_HEAD)}`,
@@ -116,10 +118,10 @@ test.describe('Next session on the homepage', () => {
     await expect(card(page).locator('[data-next-session-fallback]')).toBeHidden();
   });
 
-  test('the hero carries no next-session line', async ({ page }) => {
+  test('the page has one next-session card, in the hero', async ({ page }) => {
     await openAt(page, '/', '2026-09-30T11:00:00Z', TUESDAYS.slice(1).map(session));
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
-    await expect(page.locator('.hero-banner [data-next-session]')).toHaveCount(0);
+    await expect(page.locator('.home-hero [data-next-session]')).toHaveCount(1);
     await expect(page.locator('[data-next-session]')).toHaveCount(1);
   });
 });
@@ -144,13 +146,14 @@ test.describe('A session away from the usual venue or day', () => {
     await expect(card(page).locator('.next-event-detail')).toHaveText(
       'Next session: Tuesday 8 December, 8pm · The Wild Duck Dublin',
     );
-    await expect(card(page).locator('[data-next-session-directions]')).toHaveText('Directions to The Wild Duck Dublin');
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveText('The Wild Duck Dublin');
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveAttribute('aria-label', 'Directions to The Wild Duck Dublin');
   });
 
   test('a session at another venue names that venue', async ({ page }) => {
     await openAt(page, '/', '2026-12-08T09:00:00Z', [at('2026-12-08T20:00:00Z', WILD_DUCK)]);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Tonight from 8pm');
-    await expect(card(page).locator('.next-event-detail')).toHaveText('The Wild Duck Dublin · Free · All levels welcome');
+    await expect(card(page).locator('.next-event-detail')).toHaveText('The Wild Duck Dublin');
   });
 
   test('a session moved to Monday is the next one', async ({ page }) => {
@@ -161,7 +164,7 @@ test.describe('A session away from the usual venue or day', () => {
     await openAt(page, '/', '2026-11-29T11:00:00Z', items);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Monday 30 November, 8pm');
     await expect(card(page).locator('.next-event-detail')).toHaveText(
-      "Upstairs at The Stag's Head · Free · All levels welcome",
+      "Upstairs at The Stag's Head",
     );
   });
 
@@ -294,7 +297,7 @@ test.describe('Next session without a location, and on the Play-Along Session pa
     const { location, ...noLocation } = session('2026-10-06');
     await openAt(page, '/', '2026-09-30T11:00:00Z', [noLocation]);
     await expect(card(page).locator('.next-event-headline')).toHaveText('Next session: Tuesday 6 October, 8pm');
-    await expect(card(page).locator('[data-next-session-directions]')).toBeHidden();
+    await expect(card(page).locator('[data-next-session-venue]')).toHaveCount(0);
     await expect(card(page).locator('[data-next-session-fallback]')).toBeVisible();
   });
 
@@ -305,6 +308,8 @@ test.describe('Next session without a location, and on the Play-Along Session pa
     ]);
     const slot = page.locator('[data-next-session]');
     await expect(slot.locator('.next-event-headline')).toHaveText('Tonight from 8pm');
-    await expect(slot.locator('[data-next-session-directions]')).toHaveText('Directions to The Wild Duck Dublin');
+    await expect(slot.locator('.next-event-detail')).toHaveText('The Wild Duck Dublin');
+    await expect(slot.getByRole('link', { name: 'Directions to The Wild Duck Dublin' })).toHaveText('The Wild Duck Dublin');
+    await expect(slot.getByRole('link', { name: /^Directions to/ })).toHaveCount(1);
   });
 });

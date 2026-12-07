@@ -7,6 +7,7 @@ import OfferMedia from '../../components/OfferMedia.astro';
 import OfferFacts from '../../components/OfferFacts.astro';
 import Fact from '../../components/Fact.astro';
 import RowMark from '../../components/RowMark.astro';
+import Icon from '../../components/Icon.astro';
 import ContentPicture from '../../components/ContentPicture.astro';
 import YouTube from '../../components/YouTube.astro';
 import ColourBand from '../../components/ColourBand.astro';
@@ -31,20 +32,21 @@ const mapUrl =
             modifier="hero-banner-session"
           />
           {/* The first-timer's answers, on the first screen: the next session overlaps the
-              banner. calendar.js fills the card from the Events Calendar and points the
-              directions button at that session's venue; the built-in wording and the
-              Stag's Head directions are the fallback, as the venue can change. */}
+              banner. calendar.ts fills the card from the Events Calendar and links the
+              venue's name to directions to that session's venue; the built-in wording
+              and the Stag's Head link are the fallback, as the venue can change. */}
           <section class="session-next" id="next-session" aria-labelledby="next-session-title">
             <h2 class="screen-reader-text" id="next-session-title">Next session</h2>
             <div class="next-event next-session" data-next-session>
+              <template data-next-session-pin><Icon name="map-pin" /></template>
               <strong class="next-event-headline">Every Tuesday from 8pm</strong>
-              <span class="next-event-detail">Usually upstairs at The Stag’s Head · Free · All levels welcome</span>
+              <span class="next-event-detail">Usually upstairs at <a
+                  class="next-event-venue"
+                  data-next-session-venue
+                  aria-label="Directions to The Stag’s Head"
+                  href="https://www.google.com/maps/search/?api=1&query=The%20Stag%27s%20Head%2C%201%20Dame%20Court%2C%20Dublin%202"><Icon name="map-pin" />The Stag’s Head</a></span>
               <div class="session-next-actions">
-                <a
-                  class="button button-primary"
-                  data-next-session-directions
-                  href="https://www.google.com/maps/search/?api=1&query=The%20Stag%27s%20Head%2C%201%20Dame%20Court%2C%20Dublin%202">Directions to The Stag’s Head</a>
-                <a class="button button-secondary" href="/songbook/">Open the songbook</a>
+                <a class="button button-primary" href="/songbook/">Open the songbook</a>
               </div>
             </div>
           </section>

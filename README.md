@@ -54,6 +54,7 @@ pnpm dev        # dev server with hot reload on http://localhost:4321
 - `src/pages/` holds one `.astro` file per page; its path is the page's URL (`src/pages/book-us/index.astro` is `/book-us/`). `src/pages/robots.txt.ts` writes `robots.txt`, pointing at the sitemap.
 - `src/data/pages.ts` holds every page's title, description, sharing image and last-modified date. The layout reads it, and `pnpm check` fails for a page that isn't listed.
 - The sitemap, `/sitemap-index.xml` and `/sitemap-0.xml`, is written by [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) (`astro.config.ts`). It lists every page, with its `lastmod` from the `modified` date in `src/data/pages.ts`. `_redirects` sends the sitemaps' earlier `/sitemaps/…` addresses to the new ones.
+- `src/data/credits.ts` lists the people whose photos or footage the site uses. The footer credits them on every page, under the copyright; add an entry when the site uses someone's work.
 - `src/layouts/Base.astro` is the page shell; `src/components/` holds the shared parts (header, footer, banner, offer rows, contact form…).
 - `src/styles/` holds `site.css` and the generated `tokens.css`; `src/scripts/` the browser scripts, in TypeScript (`globals.d.ts` declares the globals they use, such as `window.mixpanel`). Astro bundles and minifies both, with a content hash in each file name.
 - `src/assets/images/` holds the photos the pages show. Astro resizes them into AVIF, WebP and JPEG at build time; see [Images](#images).
@@ -70,6 +71,22 @@ Import a photo from `src/assets/images/` (or a sharing image from `static/assets
 - `StaticPicture` for a logo or icon shown at a fixed size.
 
 The encoder settings are `QUALITY` in `src/lib/images.ts`. Set them there and not in `astro.config.ts`: Astro's cache doesn't notice a change to the image service's settings and would keep serving the old files.
+
+The homepage hero's video is not processed by Astro. It is served as it is from `static/assets/videos/`, in two cuts of the same muted loop: a portrait cut (4:5 or 9:16, 1080 px wide at most) for phones up to 599 px wide, and a landscape cut (16:9, 1920 × 1080 at most) for wider screens. Each cut comes in two encodings: AV1 in WebM for the browsers that can decode it, and H.264 in MP4 for the rest. `src/scripts/home-hero-video.ts` picks the cut and the encoding and loads it only when it plays: never with reduced motion or Save-Data, and only while the hero is on screen. It switches cut if the screen crosses 599 px, as when a tablet turns. Each cut has a still, shown until the video plays and instead of it: `src/assets/images/home-hero-poster-portrait.jpg` and `home-hero-poster-landscape.jpg`, which Astro turns into WebP. To replace a cut, keep the file names and encode it the same way, without sound, ending on its first frame so the loop has no seam.
+
+Frame each cut for where the page shows it:
+
+- **Portrait (phones):** the video fills the phone's width and the top 512 px of the hero, cropped from the top. Only about the top quarter of the frame is clear, above the copy, so keep the faces there. The pause button sits in the top-right corner.
+- **Landscape (tablets and desktop):** on desktop the video fills the hero, darkened behind the copy (the left 40%) and behind the facts (along the bottom), and wide screens lose about the top and bottom 15%. Keep the faces between about 68% and 88% across, in the upper half. Tablets show the top 512 px, cropped at the sides around the point three quarters across.
+
+The landscape cut has more than twice the pixels, so it is compressed harder (`-crf 31` and `-crf 44`), which keeps it under 5 MB with no visible loss behind the gradient:
+
+```bash
+cut=portrait; h264=28; av1=40   # the landscape cut: cut=landscape; h264=31; av1=44
+ffmpeg -i clip.mp4 -an -c:v libx264 -preset slow -crf $h264 -pix_fmt yuv420p -movflags +faststart static/assets/videos/ukulele-tuesday-night-$cut.mp4
+ffmpeg -i clip.mp4 -an -c:v libsvtav1 -preset 6 -crf $av1 -pix_fmt yuv420p static/assets/videos/ukulele-tuesday-night-$cut.webm
+ffmpeg -ss 0.4 -i clip.mp4 -frames:v 1 -q:v 2 src/assets/images/home-hero-poster-$cut.jpg   # a sharp frame for the still
+```
 
 ### Configuration
 
@@ -92,7 +109,7 @@ The homepage lists upcoming events from the "Ukulele Tuesday Public Events" Goog
 When adding an event:
 
 - Tag it in the description: `#playalong` (or `#jam`) for a play-along, `#concert` for a gig. Anything else shows as "Other".
-- The next-session box shows the next timed event tagged `#playalong` (or `#jam`), whatever its venue or day, so a session moved to another pub or night just needs the tag. It names the event's location, or "Upstairs at The Stag's Head" for the Stag's, and links to directions from the event's location, so make sure the location is filled in. A one-off play-along, such as at a festival, shows there too if it comes first. When the coming Tuesday has no session, the box turns maroon and says so.
+- The next-session box shows the next timed event tagged `#playalong` (or `#jam`), whatever its venue or day, so a session moved to another pub or night just needs the tag. It names the event's location, or "Upstairs at The Stag's Head" for the Stag's, and links to directions from the event's location (the venue's name is the link), so make sure the location is filled in. A one-off play-along, such as at a festival, shows there too if it comes first. When the coming Tuesday has no session, the box turns maroon and says so.
 - To cancel a week or a gig, delete it, or put "Cancelled" in its title.
 - Google Calendar event colours are ignored ([#107](https://github.com/UkuleleTuesday/website/issues/107)).
 

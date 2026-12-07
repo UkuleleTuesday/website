@@ -1,48 +1,113 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageBanner from '../components/PageBanner.astro';
-import BannerPreload from '../components/BannerPreload.astro';
 import ContentPicture from '../components/ContentPicture.astro';
 import ColourBand from '../components/ColourBand.astro';
 import Icon from '../components/Icon.astro';
 import RowMark from '../components/RowMark.astro';
 import { calendarEnabled } from '../data/site';
-import banner from '../assets/images/banner-ukulele-tuesday-showcase.jpg';
+import { QUALITY } from '../lib/images';
+import posterPortrait from '../assets/images/home-hero-poster-portrait.jpg';
+import posterLandscape from '../assets/images/home-hero-poster-landscape.jpg';
 import bandPhoto from '../assets/images/Ukulele-Tuesday-Band-new.jpg';
 
-// The band is taller than the photo's ratio on the narrowest phones, where the title takes three lines.
-const bannerSizes = '(max-width: 359px) 410px, 100vw';
+// The hero video comes in two cuts of the same edit: a portrait one for phones,
+// up to breakpoint.hero-cut (599px), and a landscape one for wider screens,
+// where the video is wider than it is tall. Each has its still, shown until the
+// video plays, and instead of it without JavaScript, with reduced motion or
+// with Save-Data. src/scripts/home-hero-video.ts reads the same media query.
+const portraitMedia = '(max-width: 599px)';
+const posterPortraitImage = await getImage({ src: posterPortrait, width: 720, format: 'webp', quality: QUALITY.webp });
+const posterLandscapeImage = await getImage({
+  src: posterLandscape,
+  width: Math.min(1920, posterLandscape.width),
+  format: 'webp',
+  quality: QUALITY.webp,
+});
 ---
 
 <Base path="/">
-  <BannerPreload slot="head" image={banner} sizes={bannerSizes} />
   <main class="site-main" id="page-main" role="main">
     <div class="site-container">
       <article>
         <div class="entry-content">
-          {/* 45% keeps the middle of the crowd, not the back row's heads, in the strip between the H1 and the panel. */}
-          <PageBanner title="Dublin’s free weekly ukulele play-along" image={banner} focus="center 45%" sizes={bannerSizes} modifier="hero-banner-home" />
-          {/* This week's session, the songbook and the first-timer's facts, grouped in one
-              panel that overlaps the banner so it sits on the first screen. The card is
-              filled from the Events Calendar by src/scripts/calendar.ts; its built-in
-              wording is the fallback and names no venue, since the venue can change. */}
-          <section class="home-session" id="play-along" aria-labelledby="session-title">
-            <h2 class="screen-reader-text" id="session-title">This week’s session</h2>
-            <div class="home-session-panel">
-              <div class="next-event next-session" data-next-session>
-                <strong class="next-event-headline">Every Tuesday from 8pm</strong>
-                <span class="next-event-detail">Central Dublin · Free · All levels welcome</span>
-                <a class="next-event-link" data-next-session-directions hidden href="/tuesday-session/"><Icon name="map-pin" /><span data-next-session-directions-label>Directions</span></a>
-                <a class="next-event-link" data-next-session-fallback href="/whatsapp/">This week’s venue is on WhatsApp</a>
+          {/* The first screen: the H1, the first-timer's facts, this week's session
+              and the two main buttons over a muted loop of a Tuesday night: full
+              width behind them on desktop, darkened on the copy's side; on phones
+              and tablets the top 512px, clear at the top and fading under the
+              copy. The next-session card is filled from the
+              Events Calendar by src/scripts/calendar.ts; its built-in wording is the
+              fallback and names no venue, since the venue can change. The video
+              is started by src/scripts/home-hero-video.ts, which leaves the still
+              in place for reduced motion and Save-Data. */}
+          <section class="home-hero full-bleed" id="play-along" aria-labelledby="home-hero-title">
+            <div class="home-hero-inner">
+              <div class="home-hero-copy">
+                <h1 class="home-hero-title" id="home-hero-title">
+                  <span class="home-hero-title-lead">Dublin’s free ukulele <span class="home-hero-nowrap">play-along</span></span>
+                  <span class="home-hero-title-main">Every Tuesday</span>
+                </h1>
+                <p class="home-hero-lede">No tickets, no need to book, all levels welcome. Bring your ukulele or borrow one. Play, sing, or just soak up the chaos.</p>
+                <dl class="home-hero-facts">
+                  <div>
+                    <dt>Free</dt>
+                    <dd>No tickets, no booking</dd>
+                  </div>
+                  <div>
+                    <dt>Weekly</dt>
+                    <dd>Every Tuesday, 8pm to 10:30pm</dd>
+                  </div>
+                  <div>
+                    <dt>Dublin</dt>
+                    <dd>City centre</dd>
+                  </div>
+                </dl>
+                <div class="next-event next-session" data-next-session>
+                  <template data-next-session-pin><Icon name="map-pin" /></template>
+                  <strong class="next-event-headline">Every Tuesday from 8pm</strong>
+                  <span class="next-event-detail">Central Dublin</span>
+                  <a class="next-event-link" data-next-session-fallback href="/whatsapp/">This week’s venue is on WhatsApp</a>
+                </div>
+                <div class="home-hero-actions">
+                  <a class="button button-accent" href="/songbook/">Open the songbook</a>
+                  <a class="button button-outline-light" href="/tuesday-session/">What to expect</a>
+                </div>
               </div>
-              <div class="home-session-actions">
-                <a class="button button-primary" href="/songbook/">Open the songbook</a>
-                <a class="button button-secondary" href="/tuesday-session/">What to expect</a>
-              </div>
-              <p class="home-session-summary">
-                <strong>Every Tuesday, 8pm to 10:30pm. Free, no tickets, no need to book, all levels welcome.</strong>{' '}
-                Bring your ukulele or borrow one. Play, sing, or just soak up the chaos.
-              </p>
+              <figure class="home-hero-media">
+                <div class="home-hero-frame">
+                  <picture>
+                    <source media={portraitMedia} srcset={posterPortraitImage.src} type="image/webp" width={posterPortraitImage.attributes.width} height={posterPortraitImage.attributes.height} />
+                    <img
+                      class="home-hero-poster"
+                      src={posterLandscapeImage.src}
+                      alt=""
+                      width={posterLandscapeImage.attributes.width}
+                      height={posterLandscapeImage.attributes.height}
+                      fetchpriority="high"
+                    />
+                  </picture>
+                  <video
+                    class="home-hero-video"
+                    data-hero-video
+                    data-portrait-media={portraitMedia}
+                    data-portrait-av1-src="/assets/videos/ukulele-tuesday-night-portrait.webm"
+                    data-portrait-h264-src="/assets/videos/ukulele-tuesday-night-portrait.mp4"
+                    data-landscape-av1-src="/assets/videos/ukulele-tuesday-night-landscape.webm"
+                    data-landscape-h264-src="/assets/videos/ukulele-tuesday-night-landscape.mp4"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-hidden="true"
+                  />
+                </div>
+                <figcaption class="home-hero-caption">
+                  <span class="home-hero-caption-text">A Tuesday night, in a short loop</span>
+                  <button class="home-hero-toggle" type="button" data-hero-video-toggle data-state="paused" hidden>
+                    <Icon name="pause" data-icon="pause" /><Icon name="play" data-icon="play" /><span class="home-hero-toggle-label">Play video</span>
+                  </button>
+                </figcaption>
+              </figure>
             </div>
           </section>
           {
@@ -122,3 +187,7 @@ const bannerSizes = '(max-width: 359px) 410px, 100vw';
     </script>
   )
 }
+
+<script>
+  import '../scripts/home-hero-video.ts';
+</script>
