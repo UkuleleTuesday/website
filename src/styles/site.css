@@ -1191,15 +1191,21 @@ icons, side by side on wide screens and centred on phones.
 .footer-links a {
   display: inline-block;
   padding: var(--space-8) 0;
+}
+
+.footer-links a,
+.site-footer__credit a {
   color: var(--color-footer-ink);
   text-decoration: underline;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.site-footer__credit a:hover {
   color: var(--color-ink-on-color);
 }
 
 .footer-links a:focus-visible,
+.site-footer__credit a:focus-visible,
 .site-footer__social .social-icon:focus-visible {
   outline: var(--border-thin) solid var(--color-role-focus-on-color);
   outline-offset: 2px;
@@ -1231,7 +1237,7 @@ icons, side by side on wide screens and centred on phones.
   line-height: normal;
 }
 
-/* A page's credit for someone's photos or footage, under the copyright. */
+/* Credits for other people's photos or footage, under the copyright. */
 .site-footer__credit {
   margin-top: var(--space-8);
 }

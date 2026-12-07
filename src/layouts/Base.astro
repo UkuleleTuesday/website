@@ -19,15 +19,12 @@ interface Props {
   robots?: string;
   /** Extra JSON-LD nodes for the @graph, e.g. Book Us's MusicGroup. */
   jsonLd?: Record<string, unknown>[];
-  /** A credit for someone's photos or footage on the page, under the footer's copyright. */
-  credit?: string;
 }
 
 const {
   path,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   jsonLd = [],
-  credit,
 } = Astro.props;
 const page: PageMeta = pages[path];
 const { title, description, ogImage, readingTime } = page;
@@ -98,7 +95,7 @@ const speculationRules = {
     <div class="site-content" id="main-content">
       <slot />
     </div>
-    <Footer credit={credit} />
+    <Footer />
     <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
     <script>
       import '../scripts/mobile-menu.ts';

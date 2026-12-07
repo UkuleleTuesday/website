@@ -70,9 +70,7 @@ test.describe('Homepage hero video', () => {
 
   test('credits the footage at the bottom of the page', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.site-footer__credit')).toHaveText('Media credits: @abbydankmusic');
-    await page.goto('/songbook/');
-    await expect(page.locator('.site-footer__credit')).toHaveCount(0);
+    await expect(page.locator('.site-footer__credit')).toContainText('@abbydankmusic');
   });
 
   test('shows the still and no button without JavaScript', async ({ browser }) => {

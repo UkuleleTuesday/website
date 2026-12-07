@@ -1,19 +1,13 @@
 ---
 /**
  * The site footer: two link lists and the "T" mark on the dark ground, then a
- * strip with the copyright, the page's credit if it has one, and the social
- * icons.
+ * strip with the copyright, the media credits from src/data/credits.ts, and
+ * the social icons.
  */
 import SocialIcons from './SocialIcons.astro';
 import StaticPicture from './StaticPicture.astro';
 import mark from '../assets/images/ut-icon-white-green-header-1.png';
-
-interface Props {
-  /** Credit for someone's photos or footage on the page, e.g. the homepage video's. */
-  credit?: string;
-}
-
-const { credit } = Astro.props;
+import { mediaCredits } from '../data/credits';
 ---
 
 <footer class="site-footer">
@@ -46,7 +40,19 @@ const { credit } = Astro.props;
     <div class="site-footer__sub-inner">
       <div class="site-footer__legal">
         <p class="site-footer__copyright">© {new Date().getFullYear()} Ukulele Tuesday</p>
-        {credit && <p class="site-footer__credit">{credit}</p>}
+        {
+          mediaCredits.length > 0 && (
+            <p class="site-footer__credit">
+              Media credits:{' '}
+              {mediaCredits.map(({ name, href }, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {href ? <a href={href}>{name}</a> : name}
+                </>
+              ))}
+            </p>
+          )
+        }
       </div>
       <div class="site-footer__social"><SocialIcons variant="simple" /></div>
     </div>

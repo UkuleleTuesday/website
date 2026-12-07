@@ -54,6 +54,7 @@ pnpm dev        # dev server with hot reload on http://localhost:4321
 - `src/pages/` holds one `.astro` file per page; its path is the page's URL (`src/pages/book-us/index.astro` is `/book-us/`). `src/pages/robots.txt.ts` writes `robots.txt`, pointing at the sitemap.
 - `src/data/pages.ts` holds every page's title, description, sharing image and last-modified date. The layout reads it, and `pnpm check` fails for a page that isn't listed.
 - The sitemap, `/sitemap-index.xml` and `/sitemap-0.xml`, is written by [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) (`astro.config.ts`). It lists every page, with its `lastmod` from the `modified` date in `src/data/pages.ts`. `_redirects` sends the sitemaps' earlier `/sitemaps/…` addresses to the new ones.
+- `src/data/credits.ts` lists the people whose photos or footage the site uses. The footer credits them on every page, under the copyright; add an entry when the site uses someone's work.
 - `src/layouts/Base.astro` is the page shell; `src/components/` holds the shared parts (header, footer, banner, offer rows, contact form…).
 - `src/styles/` holds `site.css` and the generated `tokens.css`; `src/scripts/` the browser scripts, in TypeScript (`globals.d.ts` declares the globals they use, such as `window.mixpanel`). Astro bundles and minifies both, with a content hash in each file name.
 - `src/assets/images/` holds the photos the pages show. Astro resizes them into AVIF, WebP and JPEG at build time; see [Images](#images).
