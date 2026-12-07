@@ -1224,10 +1224,16 @@ icons, side by side on wide screens and centred on phones.
   padding: var(--space-20) var(--space-40);
 }
 
-.site-footer__copyright {
+.site-footer__copyright,
+.site-footer__credit {
   margin: 0;
   font-size: var(--typography-small-font-size);
   line-height: normal;
+}
+
+/* A page's credit for someone's photos or footage, under the copyright. */
+.site-footer__credit {
+  margin-top: var(--space-8);
 }
 
 .site-footer__social .social-icon {
@@ -1258,6 +1264,10 @@ icons, side by side on wide screens and centred on phones.
     flex-direction: column;
     row-gap: var(--space-32);
     padding: var(--space-20) var(--space-16);
+  }
+
+  .site-footer__legal {
+    text-align: center;
   }
 }
 

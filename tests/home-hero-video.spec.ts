@@ -68,6 +68,13 @@ test.describe('Homepage hero video', () => {
     await expect(page.locator('.home-hero-poster')).toHaveAttribute('src', /\.webp$/);
   });
 
+  test('credits the footage at the bottom of the page', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.site-footer__credit')).toHaveText(/footage by Abby Dank \(@abbydankmusic\)/);
+    await page.goto('/songbook/');
+    await expect(page.locator('.site-footer__credit')).toHaveCount(0);
+  });
+
   test('shows the still and no button without JavaScript', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
