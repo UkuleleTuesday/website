@@ -22,14 +22,19 @@ test('lists the songbooks, or links to the current one', async ({ page }) => {
   if ((await cards.count()) === 0) {
     await expect(page.locator('.songbook-fallback')).toHaveAttribute(
       'href',
-      'https://songbooks.ukuleletuesday.ie/current/',
+      '/songbook/current/',
     );
     return;
   }
 
-  // Every card opens a PDF and has a title and a cover with fixed proportions.
+  // The current card uses the live redirect; other cards point to their dated PDFs.
   for (const card of await page.locator('.songbook-card').all()) {
-    await expect(card.locator('.songbook-card-link')).toHaveAttribute('href', /^https:\/\/.+\.pdf$/);
+    const link = card.locator('.songbook-card-link');
+    if ((await card.getAttribute('id')) === 'current') {
+      await expect(link).toHaveAttribute('href', '/songbook/current/');
+    } else {
+      await expect(card.locator('.songbook-card-link')).toHaveAttribute('href', /^https:\/\/.+\.pdf$/);
+    }
     await expect(card.locator('.songbook-title')).not.toBeEmpty();
     await expect(card.locator('img')).toHaveAttribute('width', '1242');
     await expect(card.locator('img')).toHaveAttribute('height', '1755');
@@ -63,7 +68,8 @@ test('opening a songbook is tracked as a Songbook Download', async ({ page }) =>
 
   const [[name, properties]] = await page.evaluate(() => (window as any).trackedEvents);
   expect(name).toBe('Songbook Download');
-  expect(properties.songbook_url).toBe(await link.getAttribute('href'));
+  expect(properties.songbook_url).toBe(await link.getAttribute('data-songbook-url'));
+  expect(properties.songbook_filename).toBe(await link.getAttribute('data-songbook-filename'));
   expect(properties.songbook_title).toBeTruthy();
 });
 

@@ -24,6 +24,11 @@
   path = "/support-us"
   function = "donate"
 
+# Resolve the current PDF at click time; the generated redirect is the fallback.
+[[edge_functions]]
+  pattern = "^/songbook/current/?$"
+  function = "current-songbook"
+
 [[redirects]]
   from = "https://ukuleletuesday.ie/*"
   to = "https://www.ukuleletuesday.ie/:splat"

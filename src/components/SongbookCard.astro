@@ -16,6 +16,9 @@ interface Props {
 }
 
 const { book, eager = false, lead = false } = Astro.props;
+const downloadUrl = book.edition === 'current' ? '/songbook/current/' : book.pdfUrl;
+// Keep the listing snapshot in the existing analytics properties. The current
+// download can be newer than that snapshot because its link resolves on click.
 const tracking = {
   'data-songbook-title': book.title,
   'data-songbook-url': book.pdfUrl,
@@ -47,7 +50,7 @@ if (book.coverUrl) {
 <li class:list={['songbook-card', { 'songbook-card-lead': lead }]} id={book.edition}>
   <div class="songbook-card-main">
     {lead && <p class="songbook-lead-label">This week’s songbook</p>}
-    <a class="songbook-card-link" href={book.pdfUrl} {...tracking}>
+    <a class="songbook-card-link" href={downloadUrl} {...tracking}>
       <span class="songbook-cover">
         {
           cover ? (
@@ -83,7 +86,7 @@ if (book.coverUrl) {
   </div>
   {
     lead && (
-      <a class="button button-primary songbook-open" href={book.pdfUrl} {...tracking}>
+      <a class="button button-primary songbook-open" href={downloadUrl} {...tracking}>
         Open the songbook
       </a>
     )
