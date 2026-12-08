@@ -13,3 +13,8 @@
 # Links to the Concerts and Testimonials pages go to Book Us, which covers both (#178).
 /concerts/* /book-us/ 301
 /testimonials/* /book-us/ 301
+
+# The old site's booking page. The songbook cover's QR code goes to our lnk.at
+# page, whose "Book us" link points here.
+/gig-group /book-us/ 301
+/gig-group/* /book-us/ 301
