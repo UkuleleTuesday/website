@@ -52,6 +52,7 @@ pnpm dev        # dev server with hot reload on http://localhost:4321
 ```
 
 - `src/pages/` holds one `.astro` file per page; its path is the page's URL (`src/pages/book-us/index.astro` is `/book-us/`). `src/pages/robots.txt.ts` writes `robots.txt`, pointing at the sitemap.
+- Renamed or removed a page? Add a 301 from its old address to `static/_redirects`: QR codes, lnk.at and other sites still link there.
 - `src/data/pages.ts` holds every page's title, description and last-modified date. The layout reads it, and `pnpm check` fails for a page that isn't listed.
 - The sitemap, `/sitemap-index.xml` and `/sitemap-0.xml`, is written by [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) (`astro.config.ts`). It lists every page, with its `lastmod` from the `modified` date in `src/data/pages.ts`. `_redirects` sends the sitemaps' earlier `/sitemaps/…` addresses to the new ones.
 - `src/layouts/Base.astro` is the page shell; `src/components/` holds the shared parts (header, footer, banner, offer rows, contact form…).
