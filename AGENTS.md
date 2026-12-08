@@ -40,7 +40,8 @@ GitHub Copilot's cloud environment is prepared by `.github/workflows/copilot-set
 2. Run the pre-commit hooks; CI runs them on every file.
 3. Run the functional tests that cover what you changed.
 4. Look at the change in a browser, at phone width as well as desktop: pages load without 404s, styling and scripts work, the mobile menu opens, images scale. Use Netlify Dev when the page depends on the calendar, the donate redirects or the WhatsApp gate.
-5. Update `README.md` or `docs/` if the change affects anything they describe. If this file should change too, say so in the pull request description instead of editing it.
+5. If you renamed or removed a page, add a 301 from its old address to `static/_redirects` (see [Building the Site](README.md#building-the-site)).
+6. Update `README.md` or `docs/` if the change affects anything they describe. If this file should change too, say so in the pull request description instead of editing it.
 
 ## Pull request conventions
 
