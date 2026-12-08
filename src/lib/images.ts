@@ -44,3 +44,8 @@ export async function bannerSources(meta: ImageMetadata): Promise<BannerSources>
     height: meta.height,
   };
 }
+
+/** A JPEG crop of the page's banner for link previews (not the on-page picture). */
+export function sharingImage(meta: ImageMetadata) {
+  return getImage({ src: meta, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: QUALITY.jpg });
+}

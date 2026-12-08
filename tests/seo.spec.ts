@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
 import { getPageFiles } from './utils/pages';
 
 const pageFiles = getPageFiles();
 const baseUrl = process.env.BASE_URL || 'https://www.ukuleletuesday.ie';
 
 // Define expected breadcrumbs for each page to verify against.
-// This logic mirrors the breadcrumbs in src/components/JsonLd.astro.
 const expectedBreadcrumbs = {
-    'index.html': [{ name: 'Home', url: '/' }],
+    'index.html': [],
     'code-of-conduct/index.html': [{ name: 'Home', url: '/' }, { name: 'Code Of Conduct', url: '/code-of-conduct/' }],
     'book-us/index.html': [{ name: 'Home', url: '/' }, { name: 'Book Us', url: '/book-us/' }],
     'contact-us/index.html': [{ name: 'Home', url: '/' }, { name: 'Contact Us', url: '/contact-us/' }],
@@ -37,17 +37,47 @@ for (const pageFile of pageFiles) {
             }
         });
 
-        test('should contain valid BreadcrumbList schema', () => {
+        test('should omit homepage breadcrumbs and keep a valid trail on subpages', () => {
             const breadcrumbList = jsonLdContent['@graph'].find(item => item['@type'] === 'BreadcrumbList');
+            const expectedCrumbs = expectedBreadcrumbs[pageFile];
+            if (pageFile === 'index.html') {
+                expect(breadcrumbList, 'The homepage has no breadcrumb trail.').toBeUndefined();
+                return;
+            }
             expect(breadcrumbList, 'BreadcrumbList schema should exist.').toBeDefined();
             
             const actualCrumbs = breadcrumbList.itemListElement.map(item => ({
                 name: item.name,
+                position: item.position,
                 url: new URL(item.item).pathname, // Compare pathnames to ignore domain differences.
             }));
             
-            const expectedCrumbs = expectedBreadcrumbs[pageFile];
-            expect(actualCrumbs).toEqual(expectedCrumbs);
+            expect(actualCrumbs).toEqual(expectedCrumbs.map((crumb, i) => ({ ...crumb, position: i + 1 })));
+        });
+
+        test('should serve a JPEG link preview made from the page banner', async ({ page, request }) => {
+            const ogImage = page.locator('head meta[property="og:image"]');
+            await expect(ogImage).toHaveCount(1);
+
+            const imageUrl = new URL((await ogImage.getAttribute('content'))!);
+            expect(imageUrl.origin).toBe(new URL(baseUrl).origin);
+            await expect(page.locator('head meta[name="twitter:image"]')).toHaveAttribute('content', imageUrl.href);
+            await expect(page.locator('head meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+            await expect(page.locator('head meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+            await expect(page.locator('head meta[property="og:image:type"]')).toHaveAttribute('content', 'image/jpeg');
+
+            // Astro appends different hashes to the original and the JPEG crop.
+            const bannerSrc = (await page.locator('.hero-banner-bg img').getAttribute('src'))!;
+            const bannerName = bannerSrc.split('/').pop()!.split('.')[0];
+            expect(imageUrl.pathname.split('/').pop()).toMatch(new RegExp(`^${bannerName}\\.`));
+
+            // Fetch the built asset locally, even when og:image names the live domain.
+            const response = await request.get(new URL(imageUrl.pathname, page.url()).href);
+            expect(response.ok()).toBe(true);
+            expect(response.headers()['content-type']).toMatch(/^image\/jpeg\b/);
+            expect(await sharp(await response.body()).metadata()).toMatchObject({
+                format: 'jpeg', width: 1200, height: 630,
+            });
         });
 
         test('should link the social profiles from the Organization', () => {

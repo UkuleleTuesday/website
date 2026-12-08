@@ -46,16 +46,19 @@ const graph = {
       isPartOf: { '@id': `${base}/#website` },
       inLanguage: 'en-GB',
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${base}${path}#breadcrumb`,
-      itemListElement: breadcrumbs.map((crumb, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: crumb.name,
-        item: `${base}${crumb.url}`,
-      })),
-    },
+    // Google requires two or more entries; the homepage only has Home.
+    ...(breadcrumbs.length > 1 ? [
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${base}${path}#breadcrumb`,
+        itemListElement: breadcrumbs.map((crumb, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: crumb.name,
+          item: `${base}${crumb.url}`,
+        })),
+      },
+    ] : []),
     ...extra,
   ],
 };
