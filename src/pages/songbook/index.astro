@@ -15,7 +15,7 @@ const editions = Object.fromEntries((await getCollection('songbooks')).map((entr
 const songbooks = buildListing(editions);
 ---
 
-<Base path="/songbook/">
+<Base path="/songbook/" shareImage={banner}>
   <BannerPreload slot="head" image={banner} wideImage={wideBanner} />
   <main class="site-main" id="page-main" role="main">
     <div class="site-container">

@@ -4,6 +4,7 @@
  * the header, the footer and the JSON-LD.
  */
 import { Font } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
@@ -11,11 +12,14 @@ import Footer from '../components/Footer.astro';
 import JsonLd from '../components/JsonLd.astro';
 import PromoBanner from '../components/PromoBanner.astro';
 import { analyticsEnabled } from '../data/site';
+import { sharingImage } from '../lib/images';
 import { pages, type PageMeta, type PagePath } from '../data/pages';
 
 interface Props {
   /** The page's URL path; its title, description and so on come from src/data/pages.ts. */
   path: PagePath;
+  /** The page's banner photo, used to generate a JPEG for link previews. */
+  shareImage: ImageMetadata;
   robots?: string;
   /** Extra JSON-LD nodes for the @graph, e.g. Book Us's MusicGroup. */
   jsonLd?: Record<string, unknown>[];
@@ -23,12 +27,15 @@ interface Props {
 
 const {
   path,
+  shareImage,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   jsonLd = [],
 } = Astro.props;
 const page: PageMeta = pages[path];
-const { title, description, ogImage, readingTime } = page;
+const { title, description, readingTime } = page;
 const base = Astro.site!.href.replace(/\/$/, '');
+const preview = await sharingImage(shareImage);
+const shareImageUrl = new URL(preview.src, base).href;
 
 const speculationRules = {
   prefetch: [
@@ -65,14 +72,14 @@ const speculationRules = {
     <meta content={`${base}${path}`} property="og:url" />
     <meta content="Ukulele Tuesday" property="og:site_name" />
     {page.modified && <meta content={page.modified} property="article:modified_time" />}
-    <meta content={`${base}${ogImage}`} property="og:image" />
-    <meta content="1000" property="og:image:width" />
-    <meta content="667" property="og:image:height" />
+    <meta content={shareImageUrl} property="og:image" />
+    <meta content={preview.attributes.width} property="og:image:width" />
+    <meta content={preview.attributes.height} property="og:image:height" />
     <meta content="image/jpeg" property="og:image:type" />
     <meta content="summary_large_image" name="twitter:card" />
     <meta content={title} name="twitter:title" />
     <meta content={description} name="twitter:description" />
-    <meta content={`${base}${ogImage}`} name="twitter:image" />
+    <meta content={shareImageUrl} name="twitter:image" />
     <meta content="Estimated reading time" name="twitter:label1" />
     <meta content={readingTime} name="twitter:data1" />
     <JsonLd base={base} path={path} title={title} extra={jsonLd} />
