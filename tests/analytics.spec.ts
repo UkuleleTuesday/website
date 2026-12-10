@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { buildSync } from 'esbuild';
@@ -5,35 +6,45 @@ import { collectConsoleProblems } from './utils/console';
 import { blockOtherOrigins, stubNetlifyEndpoints } from './utils/network';
 
 /**
- * Mixpanel is loaded through its official snippet with the SDK and the
- * tracking API proxied through our own origin (see src/scripts/mixpanel.ts and
- * netlify.toml), so tracking protection has nothing to block and the console
- * stays clean (issue #125).
- *
- * Production builds (ENABLE_ANALYTICS=true) bundle src/scripts/mixpanel.ts
- * into every page; other builds leave it out. When the page has no Mixpanel,
- * the same module is bundled here and added to it, and its requests are
- * inspected either way.
+ * Production builds serve the SDK as an Astro chunk. On builds with analytics
+ * disabled, inject the same module to exercise it against the stubbed API.
  */
-test('Mixpanel loads through our origin and only talks to the Netlify proxies', async ({ page, baseURL }) => {
+test('Mixpanel loads from our origin and tracks through /mp/', async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin;
-  const requests: string[] = [];
-  page.on('request', (request) => requests.push(request.url()));
+  const requests: URL[] = [];
+  page.on('request', (request) => requests.push(new URL(request.url())));
   await blockOtherOrigins(page, origin);
   await stubNetlifyEndpoints(page);
   const problems = collectConsoleProblems(page, origin);
 
-  await page.goto('/');
-  if (!(await page.evaluate(() => 'mixpanel' in window))) {
-    const bundle = buildSync({ entryPoints: [path.join(__dirname, '../src/scripts/mixpanel.ts')], bundle: true, write: false, format: 'esm' });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const sdkChunk = readdirSync(path.join(__dirname, '../dist/_astro')).find((file) =>
+    /^loader-module-with-async-modules\.[\w-]+\.js$/.test(file),
+  );
+  if (process.env.ENABLE_ANALYTICS === 'true' || sdkChunk) {
+    expect(sdkChunk).toBeDefined();
+    expect(requests.map((url) => url.href)).toContain(`${origin}/_astro/${sdkChunk}`);
+  } else {
+    expect(await page.evaluate(() => typeof window.mixpanel)).toBe('undefined');
+    const bundle = buildSync({
+      stdin: {
+        contents: "import { initMixpanel } from './src/scripts/mixpanel.ts'; initMixpanel();",
+        resolveDir: path.join(__dirname, '..'),
+      },
+      bundle: true,
+      write: false,
+      format: 'esm',
+    });
     await page.addScriptTag({ type: 'module', content: bundle.outputFiles[0].text });
   }
 
   // The SDK batches events; the page view is flushed within a few seconds.
   await expect
-    .poll(() => requests.find((url) => url.includes('/mp/track/')), { timeout: 15_000 })
-    .toMatch(new RegExp(`^${origin}/mp/track/\\?`));
-  expect(requests).toContain(`${origin}/mp-lib/mixpanel-2-latest.min.js`);
-  expect(requests.filter((url) => /(^|\.)(mixpanel\.com|mxpnl\.com)$/.test(new URL(url).hostname))).toEqual([]);
+    .poll(() => requests.some((url) => url.origin === origin && url.pathname === '/mp/track/'), { timeout: 15_000 })
+    .toBe(true);
+  expect(await page.evaluate(() => typeof window.mixpanel?.track)).toBe('function');
+  expect(requests.filter(({ pathname, hostname }) =>
+    pathname.startsWith('/mp-lib/') || /(^|\.)(mixpanel\.com|mxpnl\.com)$/.test(hostname),
+  )).toEqual([]);
   expect(problems).toEqual([]);
 });
