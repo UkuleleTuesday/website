@@ -1,4 +1,5 @@
-import { ENABLE_ANALYTICS, ENABLE_CALENDAR } from 'astro:env/server';
+import { ENABLE_ANALYTICS } from 'astro:env/client';
+import { ENABLE_CALENDAR } from 'astro:env/server';
 
 /** Social profile URLs, shared by the icons and the Organization sameAs in the JSON-LD. */
 export const socialProfiles = {
