@@ -1,7 +1,7 @@
 const CURRENT_BUCKET = 'https://storage.googleapis.com/ukulele-tuesday-songbooks/current/';
 
 // Run before the generated _redirects rule. If the manifest can't be read,
-// let Netlify serve the build-time PDF (or the microsite if there was no snapshot).
+// let Netlify serve the build-time PDF (or /songbook/ if there was no snapshot).
 export function currentSongbookRedirect(fetchManifest = fetch) {
   return async (request) => {
     if (request.method !== 'GET' && request.method !== 'HEAD') return;

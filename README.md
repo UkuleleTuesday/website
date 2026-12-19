@@ -118,7 +118,7 @@ Featured and pinned editions, and editions updated in the last 30 days, are list
 
 Each book can be linked to as `/songbook/#<edition>`, for example `/songbook/#ukulele-hooley-2026`: the page scrolls to it, opening "Show all songbooks" if needed, and rings its cover. The Share link on each card's date line opens the phone's share sheet with that address, or copies it on a computer.
 
-The build also adds (`src/integrations/songbook-redirects.ts`) a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Other editions fall through to `songbooks.ukuleletuesday.ie/<edition>/`.
+The build also adds (`src/integrations/songbook-redirects.ts`) a `/songbook/<edition>/` rule per edition, unlisted ones included, to `_redirects`: a 302 to that edition's current PDF, so every edition also has a stable link straight to its PDF (for QR codes and event pages). Anything else under `/songbook/`, such as an edition published since the last deploy, redirects (302) to `/songbook/`. Don't point that catch-all at `songbooks.ukuleletuesday.ie`: the old songbooks site redirects to `/songbook/`, so the two would loop.
 
 The bucket's covers are 1242 × 1755 PNGs of about 350 kB each, so they aren't hotlinked. Astro downloads each listed edition's cover and resizes it to 96, 128, 192 and 256 px wide, as AVIF and WebP (about 10 kB each; `src/components/SongbookCard.astro`). The page picks the size with `srcset` and `sizes`. A cover that fails to download is hotlinked from the bucket.
 
