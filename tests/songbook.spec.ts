@@ -75,10 +75,12 @@ test('opening a songbook is tracked as a Songbook Download', async ({ page }) =>
 
 test('every edition has a stable /songbook/<edition>/ link', () => {
   const redirects = readFileSync('dist/_redirects', 'utf-8');
-  // The catch-all for editions the bucket did not have comes after the generated rules.
+  // The catch-alls for editions the bucket did not have come after the generated rules.
+  // They must stay on this site: songbooks.ukuleletuesday.ie redirects here, so a rule
+  // back to it would loop.
   const rules = redirects.split('\n').filter((line) => line.startsWith('/songbook/'));
-  expect(rules.at(-1)).toBe('/songbook/:edition/ https://songbooks.ukuleletuesday.ie/:edition/ 302');
-  for (const rule of rules.slice(0, -1)) {
+  expect(rules.slice(-2)).toEqual(['/songbook/:edition/ /songbook/ 302', '/songbook/:edition/* /songbook/ 302']);
+  for (const rule of rules.slice(0, -2)) {
     expect(rule).toMatch(/^\/songbook\/[\w-]+\/ https:\/\/\S+\.pdf 302$/);
   }
 });
