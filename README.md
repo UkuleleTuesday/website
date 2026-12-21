@@ -75,7 +75,7 @@ The encoder settings are `QUALITY` in `src/lib/images.ts`. Set them there and no
 
 ### Configuration
 
-The build's switches, `ENABLE_ANALYTICS`, `ENABLE_CALENDAR` and `SONGBOOKS_SOURCE`, are declared in `env.schema` in `astro.config.ts`, with their defaults, and the code reads them from `astro:env/server`. `ENABLE_ANALYTICS` and `ENABLE_CALENDAR` take `true` or `false`: any other value fails the build. To add a switch, declare it there too.
+The build's switches, `ENABLE_ANALYTICS`, `ENABLE_CALENDAR` and `SONGBOOKS_SOURCE`, are declared in `env.schema` in `astro.config.ts` with their defaults. The analytics switch is available to the client bundle through `astro:env/client`. The other switches are read from `astro:env/server`. The two `ENABLE_*` switches take `true` or `false`. Any other value fails the build.
 
 #### Promo Banner
 
@@ -131,16 +131,11 @@ SONGBOOKS_SOURCE=false pnpm build
 
 #### Analytics (Mixpanel)
 
-Mixpanel is only included in production builds (`ENABLE_ANALYTICS=true`, set by CI for deploys from `main`). It is the standard integration: `src/scripts/mixpanel.ts` bundles Mixpanel's loader snippet, unmodified, from the pinned `mixpanel-browser` package (`dist/mixpanel-jslib-snippet.min.js`), followed by `mixpanel.init(...)` with the project token and options, plus the two proxy settings Mixpanel documents, so the browser never talks to Mixpanel's own domains (tracking protection and ad blockers block them, which logged a CORS error on every page, see [#125](https://github.com/UkuleleTuesday/website/issues/125)):
+Mixpanel is only included in production builds (`ENABLE_ANALYTICS=true`, set by CI for deploys from `main`). `src/scripts/mixpanel.ts` dynamically imports the async-modules entry from the pinned `mixpanel-browser` package. Astro serves the SDK as a hashed `/_astro/` asset with a one-year cache. The dynamic import lets `DOMContentLoaded` fire while the SDK downloads. Optional modules such as session replay are left out of the bundle.
 
-- `MIXPANEL_CUSTOM_LIB_URL = '/mp-lib/mixpanel-2-latest.min.js'` (in `src/scripts/mixpanel-lib-url.ts`, which `mixpanel.ts` imports before the snippet, as the snippet reads it as soon as it runs): the SDK is fetched from our origin; `netlify.toml` proxies `/mp-lib/*` to `https://cdn.mxpnl.com/libs/`.
-- `api_host: '/mp'`: events are sent to our origin; `netlify.toml` proxies `/mp/*` to Mixpanel's EU ingestion API (`https://api-eu.mixpanel.com`).
+The script enables autocapture and sets `window.mixpanel` for the Songbook Download event. With `disable_persistence: true`, page views and clicks are counted independently across pages. Events go to `/mp/` on our own origin, avoiding requests blocked by tracking protection (see [#125](https://github.com/UkuleleTuesday/website/issues/125)). Netlify proxies them to Mixpanel's EU ingestion API at `https://api-eu.mixpanel.com`.
 
-The init also sets `disable_persistence: true`, on purpose: Mixpanel then stores nothing on the visitor's device, so the site needs no cookie consent banner. The cost is that it cannot follow a visitor from one page to the next: page views and clicks are counted, but there are no sessions, journeys or funnels.
-
-Astro minifies the script and, as it is under 4 KB, inlines it in each page's `<head>` as a module script, so it costs no extra request; a build without analytics has no Mixpanel code at all.
-
-Neither proxy exists on the local static server, so `tests/analytics.spec.ts` and `tests/console-errors.spec.ts` stub them and serve the SDK from the `mixpanel-browser` package. As pull request builds leave Mixpanel out, `tests/analytics.spec.ts` bundles `src/scripts/mixpanel.ts` with esbuild and adds it to the page itself. To upgrade the snippet and the SDK the tests use, bump `mixpanel-browser` in `package.json`.
+The static test server has no `/mp/` proxy, so the analytics and console tests stub it. Pull request builds leave Mixpanel out of `dist/`. For those builds, `tests/analytics.spec.ts` bundles `src/scripts/mixpanel.ts` with esbuild and injects it into the page. Set `ENABLE_ANALYTICS=true` for both the build and the analytics test to require the hashed SDK chunk. Bump `mixpanel-browser` in `package.json` to upgrade the SDK used by both the site and the tests.
 
 #### YouTube embeds
 

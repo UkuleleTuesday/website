@@ -19,7 +19,7 @@ export default defineConfig({
   env: {
     schema: {
       // Mixpanel, on production builds only: CI sets it for deploys from main.
-      ENABLE_ANALYTICS: envField.boolean({ context: 'server', access: 'public', default: false }),
+      ENABLE_ANALYTICS: envField.boolean({ context: 'client', access: 'public', default: false }),
       // The Events Calendar; false leaves it out, e.g. without Netlify Dev.
       ENABLE_CALENDAR: envField.boolean({ context: 'server', access: 'public', default: true }),
       // Where the songbook listing comes from: unset for the bucket, a JSON

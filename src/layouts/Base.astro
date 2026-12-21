@@ -91,7 +91,11 @@ const speculationRules = {
     {
       analyticsEnabled && (
         <script>
-          import '../scripts/mixpanel.ts';
+          import { ENABLE_ANALYTICS } from 'astro:env/client';
+          import { initMixpanel } from '../scripts/mixpanel';
+
+          // Astro bundles this script even when the layout doesn't render it.
+          if (ENABLE_ANALYTICS) void initMixpanel();
         </script>
       )
     }
